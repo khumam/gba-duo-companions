@@ -1,8 +1,9 @@
--- Castlevania: Harmony of Dissonance (USA, ACHE) companion.
+-- Castlevania: Harmony of Dissonance (USA ACHE, Europe ACHP) companion.
 -- Names and descriptions are read from the player's ROM (the game's 16-bit text, decoded below); numbers from RAM.
 -- Addresses and how they were found are in NOTES.md.
 
 local CODE = "ACHE"
+local CODES = { ["ACHE"] = true, ["ACHP"] = true }   -- USA and Europe read the same here
 
 -- ROM
 local STR_PTRS = 0x08495498    -- 709 u32 pointers; each string: u16 header, then u16 characters
@@ -89,7 +90,7 @@ local function buildData()
 end
 
 function init()
-  romOk = mem.read(0x080000AC, 4) == CODE
+  romOk = CODES[mem.read(0x080000AC, 4)] == true
   if romOk then buildData() end
 end
 
@@ -336,7 +337,7 @@ end
 
 function update(ui)
   if not romOk then
-    return { ready = false, waiting = true, maxim = false, wrongRom = mem.u32(0x08000000) ~= 0 and mem.read(0x080000AC, 4) ~= CODE }
+    return { ready = false, waiting = true, maxim = false, wrongRom = mem.u32(0x08000000) ~= 0 and not CODES[mem.read(0x080000AC, 4)] }
   end
   B = mem.read(R, BLOCK_N)
   local level, maxHp = b8(O.level), b16(O.maxHp)
@@ -451,4 +452,50 @@ function actions.defaultKeys()
     if not ok then return fail(why) end
   end
   return { set = { note = "Default settings restored." } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Castlevania - Harmony of Dissonance (USA), ACHE v0, CRC32 88C1B562); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["ACHE"] = {
+    { 0x08495498, "A4560C08A0560C0898560C088C560C08" },
+  },
+  -- Europe (CRC32 521B3091)
+  ["ACHP"] = {
+    { 0x08495498, "A4560C08A0560C0898560C088C560C08" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Castlevania: Harmony of Dissonance (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Castlevania: Harmony of Dissonance (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

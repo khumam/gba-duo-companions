@@ -42,18 +42,52 @@ Only `manifest.json` and `layout.json` are required.
 | `id` | (required) | Lowercase letters, digits and `-`, up to 64 characters. Unique per pack. |
 | `name` | the `id` | Shown in the pack menu. |
 | `version`, `author` | `0.0.0`, empty | For people; GBA Duo doesn't compare versions. |
-| `formatVersion` | (required) | `1` to `4`. Use `2`; it's needed for `styles`. `3` adds `permissions`, `4` adds `gameScript`. |
-| `match.gameCode` | (required) | The 4-letter codes from the ROM header, e.g. `BPRE` for FireRed (US). |
+| `formatVersion` | (required) | `1` to `5`. Use `2`; it's needed for `styles`. `3` adds `permissions`, `4` adds `gameScript`, `5` adds `match.variants`. |
+| `match.gameCode` | (required) | The 4-letter codes from the ROM header, e.g. `BPRE` for FireRed (US). Optional when `match.variants` lists them. |
 | `match.crc32` | any | Optional ROM checksums (hex strings) to narrow the match to exact dumps. |
+| `match.variants` | none | Needs `formatVersion` 5. One entry per build the pack can read, so one pack covers several regions and revisions. See [below](#several-regions-and-revisions). |
 | `tickHz` | `4` | How many times per second `update()` runs, 1 to 30. |
 | `layout` | `layout.json` | The layout file. |
 | `styles` | none | Stylesheets, applied in order after the built-in styles. |
 | `script` | none | The Lua script. |
 | `permissions` | none | Needs `formatVersion` 3. `["memory-write"]` lets taps [change the game](/docs/pages#changing-the-game). |
 | `gameScript` | none | Needs `formatVersion` 4. A second script that runs against the game every frame, mostly for [Wide view](/docs/game-script). |
+| `screen` | 538 × 468, `contain` | The screen size the pack was designed for; on other screens the app scales it evenly to fit. See [Fit to screen](/docs/styling#fit-to-screen-screen-in-manifestjson). |
 
 Finding a game code: it's the 4 bytes at `0xAC` in a GBA ROM header. Most ROM tools
 and databases (No-Intro, the mGBA ROM info panel) list it.
+
+### Several regions and revisions
+
+Each region and revision of a game keeps its data at different addresses. To support more than one,
+list them as variants. Each variant has an `id` (lowercase letters, digits and `-`), one or more
+`gameCode`s, and optionally the header `version` (0 = 1.0, 1 = Rev 1) and `crc32`s:
+
+```json
+"formatVersion": 5,
+"match": {
+  "variants": [
+    { "id": "us10", "gameCode": "AXYE", "version": 0 },
+    { "id": "us11", "gameCode": "AXYE", "version": 1 },
+    { "id": "eu", "gameCode": ["AXYD", "AXYF"] }
+  ]
+}
+```
+
+When the game starts, GBA Duo picks the first variant that fits the ROM and gives its id to your
+scripts as [`game.variant`](/docs/lua#game). It's `nil` when none fits, for example a revision you
+haven't mapped. Keep each variant's addresses in its own module, and let
+[`probe()`](/docs/lua#probe) turn down the rest:
+
+```lua
+local A = game.variant and pack.require("addr-" .. game.variant)  -- addr-us10.lua, addr-eu.lua, ...
+
+function probe()
+  return A ~= nil, "This pack has no addresses for " .. game.code .. " v" .. game.version .. " yet."
+end
+```
+
+Put variants that pin a `crc32` (one patched ROM) before the plain ones, since the first match wins.
 
 ## 2. The script
 

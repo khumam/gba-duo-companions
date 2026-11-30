@@ -1,0 +1,242 @@
+/* Final Fantasy Tactics Advance companion, redesigned 2026-11-30 from the game's Party, Status, Laws and Info screens.
+   Source of style.css: write here in ap (1 ap = 2.168 dp, the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the teal floor is the quiet surface, olive bars and slate panels the structure, gold the one accent
+   (the selected unit, the open page, the higher value). */
+:root {
+  --floor: #649396; --floor-d: #436a73;
+  --ink: #080704; --cream: #fefbee; --cream-d: #cfeee2;
+  --olive: #a09a67; --olive-l: #eee3a4; --olive-d: #5d5338;
+  --slate: #2b5781; --slate-l: #376691;
+  --tan: #bd8f74; --tan-l: #edbc9d; --tan-d: #947b67;
+  --gold: #f7d98f; --gold-d: #d7d693;
+  --hp: #3e79b4; --hp-bg: #cfeee2; --mp: #95404b; --mp-bg: #eddff3;
+  --blue: #4281be; --red: #ae4e5a; --pill-edge: #1a3349;
+  --label: #e4c988; --pink: #f0a0a8;
+  --slot: rgba(52, 82, 89, 0.8); --slot-press: rgba(38, 62, 68, 0.88); --slot-on: rgba(95, 122, 110, 0.82);   /* recessed slots: the floor shows faintly, text stays readable */
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--cream); text-shadow: 1ap 1ap 0 var(--ink); }
+.gone { display: none; }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--floor); background-image: url("assets/ui/floor.png"); background-size: 24ap 24ap; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 4ap 5ap 3ap; gap: 4ap; font-size: 9ap; }
+
+/* the game's olive title bar, used for page headers and menu windows */
+.hdr { flex-direction: row; align-items: center; gap: 4ap; height: 15ap; padding: 0 6ap; flex-shrink: 0;
+  background-color: var(--olive); border: 1ap solid var(--ink); border-bottom: 2ap solid var(--olive-d); }
+.ttl { font-size: 11ap; color: var(--cream); }
+.ttl.grow { flex: 1; text-align: center; }
+.hdr .ttl { flex: 1; }
+.sum { font-size: 8ap; color: var(--ink); text-shadow: none; }
+.step { width: 16ap; height: 11ap; padding: 0; margin: 0; justify-content: center; align-items: center; flex-shrink: 0;
+  background-color: var(--tan); border: 1ap solid var(--ink); box-shadow: 0 1ap 0 var(--tan-d); }
+.step:pressed { background-color: var(--tan-l); box-shadow: none; }
+.step-t { font-size: 9ap; }
+
+.menu { background-color: var(--slate); border: 1ap solid var(--ink); }
+.mhd { height: 12ap; padding: 0 5ap; justify-content: center; flex-shrink: 0; background-color: var(--olive); border-bottom: 1ap solid var(--ink); }
+.mhd.sub { margin-top: 3ap; border-top: 1ap solid var(--ink); }
+.mhd-t { font-size: 9ap; color: var(--olive-d); text-shadow: 1ap 1ap 0 var(--olive-l); }
+.mbody { flex: 1; min-height: 0; padding: 3ap 5ap; gap: 1ap; background: linear-gradient(180deg, var(--slate-l), var(--slate)); }
+
+/* HP / MP bars as on the Status screen: pale track, blue or red fill, ink edge */
+bar { height: 4ap; background-color: var(--hp-bg); border: 1ap solid var(--ink); border-radius: 0; }
+bar > fill { background-color: var(--hp); }
+bar.mp { background-color: var(--mp-bg); }
+bar.mp > fill { background-color: var(--mp); }
+.vrow { flex-direction: row; align-items: center; gap: 4ap; }
+.vl { width: 12ap; font-size: 8ap; }
+.vl.hp { color: #8fc7f4; }
+.vl.mp { color: var(--pink); }
+.vl.jp { color: #9fe0a8; }
+.vbar { flex: 1; }
+.vn { width: 40ap; font-size: 9ap; text-align: right; }
+
+/* a short line of text on the floor, for "no clan yet" / "no battle" */
+.note { flex: 1; align-items: center; justify-content: center; gap: 4ap; padding: 0 16ap; }
+.note-t { font-size: 13ap; }
+.note-s { font-size: 8ap; white-space: normal; text-align: center; color: var(--cream-d); }
+
+/* ---- the tab bar (ui-principle 2026-12-01): the game's tan command plates; the open one gold and pressed down ---- */
+.tabbar { flex-direction: row; align-items: center; height: 27ap; padding: 0 5ap 4ap; gap: 3ap; flex-shrink: 0; }
+.ntab { flex: 1; height: 20ap; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--tan); border: 1ap solid var(--ink); border-radius: 0; box-shadow: 0 2ap 0 var(--tan-d); }
+.ntab:pressed { background-color: var(--tan-l); box-shadow: none; }
+.ntab.on { background-color: var(--gold); box-shadow: none; margin-top: 2ap; }
+.ntab-t { font-size: 10ap; letter-spacing: 0.3ap; }
+.ntab.on .ntab-t { color: var(--ink); text-shadow: none; }
+.ntab.nmore { flex: 0; min-width: 24ap; }
+.ntab-i { width: 11ap; height: 11ap; image-rendering: auto; }
+.ntab.on .ntab-i.lite { width: 0; height: 0; }
+
+/* ---- MORE: launcher tiles for the pages not on the bar ---- */
+.mtiles { flex: 1; flex-direction: row; gap: 4ap; padding-top: 2ap; }
+.mtile { flex: 1; height: 70ap; flex-direction: column; align-items: center; justify-content: center; gap: 4ap; padding: 0 5ap; margin: 0;
+  background-color: var(--slot); border: 1ap solid var(--ink); border-radius: 0; }
+.mtile:pressed { background-color: var(--slot-press); }
+.mtile-t { font-size: 13ap; color: var(--gold); }
+.mtile-s { font-size: 9ap; color: var(--cream-d); white-space: normal; text-align: center; }
+
+/* ---- PARTY: the unit grid and the inspection pane (the Party screen) -------------------------------------------- */
+.filters { flex-direction: row; gap: 3ap; flex-shrink: 0; }
+.chips { flex: 1; flex-direction: row; gap: 3ap; }
+.chip { flex: 1; height: 13ap; padding: 0 3ap; margin: 0; justify-content: center; align-items: center;
+  background-color: var(--slot); border: 1ap solid transparent; }
+.chip:pressed { background-color: var(--slot-press); }
+.chip.on { border-color: var(--gold); }
+.chip.on .chip-t { color: var(--gold); }
+.chip.sort { flex: 0; min-width: 34ap; background-color: var(--tan); border-color: var(--ink); }
+.chip-t { font-size: 8ap; }
+
+.grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3ap; }
+.tile { flex-direction: column; align-items: stretch; gap: 1ap; padding: 3ap 4ap 4ap; margin: 0;
+  background-color: var(--slot); border: 1ap solid transparent; }
+.tile:pressed { background-color: var(--slot-press); }
+.tile.on { border-color: var(--gold); background-color: var(--slot-on); }
+.tl1 { flex-direction: row; align-items: center; gap: 2ap; }
+.tname { flex: 1; font-size: 9ap; overflow: hidden; }
+.tlv { font-size: 8ap; color: var(--gold); }
+.tjob { font-size: 8ap; color: var(--cream-d); overflow: hidden; }
+.tbar { height: 3ap; margin-top: 1ap; }
+
+.pane { flex-direction: row; align-items: center; gap: 6ap; height: 40ap; padding: 3ap 6ap; flex-shrink: 0;
+  background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 1ap solid var(--ink); border-bottom: 2ap solid var(--olive); }
+.pl { width: 82ap; gap: 1ap; }
+.pname { font-size: 12ap; }
+.pjob { font-size: 8ap; color: var(--cream-d); }
+.plv { font-size: 8ap; color: var(--label); }
+.pm { flex: 1; gap: 3ap; }
+.go { width: 40ap; height: 20ap; padding: 0; margin: 0; justify-content: center; align-items: center;
+  background-color: var(--tan); border: 1ap solid var(--ink); box-shadow: 0 2ap 0 var(--tan-d); }
+.go:pressed { background-color: var(--tan-l); box-shadow: none; }
+.go-t { font-size: 9ap; }
+
+/* ---- STATUS: the Status screen ---------------------------------------------------------------------------------- */
+.stop { flex-direction: row; gap: 8ap; padding: 2ap 4ap 0; flex-shrink: 0; }
+.sid { width: 92ap; gap: 1ap; }
+.sjob { font-size: 12ap; }
+.srace { font-size: 9ap; color: var(--cream-d); }
+.slv { font-size: 9ap; color: var(--label); }
+.svit { flex: 1; gap: 2ap; }
+.rule { height: 3ap; flex-shrink: 0; background-color: var(--olive); border-top: 1ap solid var(--ink); border-bottom: 1ap solid var(--ink); }
+.sbot { flex: 1; min-height: 0; flex-direction: row; gap: 6ap; }
+.stats { flex: 1; flex-direction: row; gap: 8ap; padding: 6ap 2ap 0; }
+.scol { flex: 1; gap: 7ap; }
+.st { flex-direction: row; align-items: center; }
+.stl { flex: 1; font-size: 10ap; color: var(--cream); }
+.stl.gold { color: var(--label); }
+.stl.pink { color: var(--pink); }
+.stv { font-size: 12ap; }
+.equip { width: 92ap; }
+.gear { gap: 4ap; }
+.gname { font-size: 9ap; }
+
+/* ---- ABILITIES ---------------------------------------------------------------------------------------------------- */
+.fill { flex: 1; min-height: 0; }
+.ablist { gap: 2ap; overflow: auto; }
+.abrow { flex-direction: row; align-items: center; gap: 6ap; height: 16ap; padding: 0 3ap; border-bottom: 1ap solid rgba(8, 7, 4, 0.35); }
+.abk { width: 48ap; font-size: 9ap; color: var(--label); }
+.abn { flex: 1; font-size: 10ap; }
+.abap { font-size: 8ap; color: var(--cream-d); }
+
+/* ---- JOBS --------------------------------------------------------------------------------------------------------- */
+.jpane { gap: 1ap; padding: 3ap 6ap; flex-shrink: 0; background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 1ap solid var(--ink); border-bottom: 2ap solid var(--olive); }
+.jl { flex-direction: row; align-items: center; gap: 6ap; }
+.jname { font-size: 11ap; }
+.jrace { font-size: 8ap; color: var(--cream-d); }
+.jwho { font-size: 8ap; color: var(--label); white-space: normal; }
+.jgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3ap; }
+.job { flex-direction: row; align-items: center; height: 15ap; padding: 0 4ap; margin: 0; gap: 2ap;
+  background-color: var(--slot); border: 1ap solid transparent; opacity: 0.45; }
+.job.has { opacity: 1; }
+.job.on { opacity: 1; border-color: var(--gold); background-color: var(--slot-on); }
+.job:pressed { background-color: var(--slot-press); }
+.jn { flex: 1; font-size: 8ap; overflow: hidden; }
+.jc { font-size: 8ap; color: var(--gold); }
+
+/* ---- RANKS -------------------------------------------------------------------------------------------------------- */
+.rgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3ap; align-content: start; }
+.rtile { flex-direction: column; align-items: stretch; gap: 2ap; padding: 4ap 5ap 5ap; margin: 0;
+  background-color: var(--slot); border: 1ap solid transparent; }
+.rtile:pressed { background-color: var(--slot-press); }
+.rtile.first { border-color: var(--gold); background-color: var(--slot-on); }
+.rt1 { flex-direction: row; align-items: center; }
+.rk { flex: 1; font-size: 10ap; color: var(--gold); }
+.rv { font-size: 16ap; }
+.rn { font-size: 10ap; overflow: hidden; }
+.rj { font-size: 8ap; color: var(--cream-d); overflow: hidden; }
+.rbar { height: 3ap; margin-top: 2ap; }
+
+/* ---- COMPARE ------------------------------------------------------------------------------------------------------ */
+.cheads { flex-direction: row; gap: 5ap; flex-shrink: 0; }
+.chead { flex: 1; flex-direction: row; align-items: center; gap: 3ap; height: 24ap; padding: 0 3ap;
+  background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 1ap solid var(--ink); border-bottom: 2ap solid var(--olive); }
+.cname { flex: 1; align-items: center; }
+.cn { font-size: 10ap; }
+.cj { font-size: 8ap; color: var(--cream-d); }
+.xlist { flex: 1; min-height: 0; overflow: auto; gap: 1ap; }
+.xrow { flex-direction: row; align-items: center; height: 12ap; padding: 0 8ap; flex-shrink: 0; background-color: var(--slot); }
+.xa, .xb { width: 40ap; font-size: 10ap; }
+.xb { text-align: right; }
+.xa.win, .xb.win { color: var(--gold); }
+.xmid { flex: 1; flex-direction: row; justify-content: center; gap: 4ap; }
+.xl { font-size: 9ap; color: var(--label); }
+.xd { font-size: 9ap; color: var(--cream-d); }
+
+/* ---- CLAN (stats) ------------------------------------------------------------------------------------------------- */
+.scols { flex: 1; min-height: 0; flex-direction: row; gap: 5ap; }
+.half { flex: 1; }
+.blist, .alist { gap: 1ap; }
+.brow { flex-direction: row; align-items: center; gap: 4ap; height: 9ap; }
+.bn { width: 30ap; font-size: 8ap; }
+.bbar { flex: 1; height: 3ap; }
+.bv { width: 12ap; font-size: 8ap; text-align: right; }
+.arow { flex-direction: row; height: 9ap; align-items: center; }
+.al { flex: 1; font-size: 8ap; color: var(--label); }
+.av { font-size: 8ap; }
+
+/* ---- BATTLE: the Laws window and the units ----------------------------------------------------------------------- */
+.laws { flex-shrink: 0; gap: 2ap; }
+.lawhd { flex-direction: row; height: 11ap; border: 1ap solid var(--ink); }
+.lhf, .lhr { flex: 1; font-size: 8ap; text-align: center; color: #bccec1; background-color: #252e37; }
+.lhr { color: #252e37; text-shadow: none; background-color: #bccec1; }
+.lawlist { gap: 2ap; }
+.lawrow { flex-direction: row; gap: 2ap; }
+.lawf, .lawr { flex: 1; height: 14ap; padding: 0 6ap; font-size: 10ap; border: 1ap solid var(--pill-edge); border-radius: 7ap; }
+.lawf { background-color: var(--blue); }
+.lawr { background-color: var(--red); }
+.flist { flex: 1; min-height: 0; overflow: auto; gap: 2ap; }
+.frow { gap: 0; padding: 2ap 5ap; flex-shrink: 0; background-color: var(--slot); border-left: 2ap solid transparent; }
+.frow.ally { border-left-color: var(--blue); }
+.frow.foe { border-left-color: var(--red); }
+.fl1 { flex-direction: row; align-items: center; gap: 5ap; }
+.fname { font-size: 10ap; }
+.fjob { flex: 1; font-size: 8ap; color: var(--cream-d); }
+.fside { font-size: 8ap; padding: 0 3ap; border: 1ap solid var(--pill-edge); }
+.frow.ally .fside { background-color: var(--blue); }
+.frow.foe .fside { background-color: var(--red); }
+.flv { font-size: 8ap; color: var(--gold); }
+.fl2 { flex-direction: row; gap: 8ap; }
+.fhp { font-size: 8ap; color: #8fc7f4; }
+.fmp { font-size: 8ap; color: var(--pink); }
+.fmv, .fstat { font-size: 8ap; color: var(--cream-d); }
+
+/* ---- the waiting screen ------------------------------------------------------------------------------------------ */
+.wait { width: 100%; height: 100%; align-items: center; justify-content: center; }
+.wcard { width: 150ap; align-items: center; gap: 4ap; padding-bottom: 8ap;
+  background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 1ap solid var(--ink); border-bottom: 2ap solid var(--olive); }
+.wcard .mhd { align-self: stretch; align-items: center; height: 14ap; }
+.wcard .mhd-t { font-size: 10ap; }
+.w2 { font-size: 13ap; margin-top: 4ap; }
+.w3 { font-size: 8ap; color: var(--cream-d); }
+.wait-open { align-self: center; margin-top: 6ap; width: 56ap; height: 18ap; padding: 0; justify-content: center; align-items: center;
+  background-color: var(--tan); border: 1ap solid var(--ink); box-shadow: 0 2ap 0 var(--tan-d); }
+.wait-open:pressed { background-color: var(--tan-l); box-shadow: none; }
+.wait-open-t { font-size: 10ap; }

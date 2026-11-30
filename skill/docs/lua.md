@@ -39,6 +39,61 @@ An optional global `init` function runs once, right after the script loads, each
 a game starts. It gets the bigger loading budget (see [limits](#the-sandbox)), so it's
 the place to build data tables from the ROM.
 
+## `game`
+
+A table naming the ROM that's running, so one pack can serve several regions, revisions
+and patched copies of a game. It's there from the first line of the script, in both
+`main.lua` and `game.lua`.
+
+| Field | Example | Meaning |
+| --- | --- | --- |
+| `game.code` | `"BPRE"`, `"CGB-BXTJ"` | The game code the manifest's `match.gameCode` matches on |
+| `game.version` | `0`, `1` | The header's software version byte: 0 = 1.0, 1 = 1.1 / Rev 1 |
+| `game.title` | `"POKEMON FIRE"` | The header's internal title |
+| `game.crc32` | `0xDD88761C` | CRC32 of the whole ROM; a patched ROM has its own |
+| `game.platform` | `"gba"` | `"gba"`, `"gbc"` or `"gb"` |
+| `game.variant` | `"us11"` | The id of the [`match.variants`](/docs/first-pack#several-regions-and-revisions) entry that fits this ROM; `nil` when none does (or the manifest has none) |
+
+With `match.variants`, load one address module per variant:
+`local A = game.variant and pack.require("addr-" .. game.variant)`. Without them, pick
+addresses in the script (the codes and addresses here are placeholders):
+
+```lua
+local BUILDS = {
+  ["AXYE.0"] = { hp = 0x02001230, gold = 0x02001300 },  -- US 1.0
+  ["AXYE.1"] = { hp = 0x02001230, gold = 0x02001304 },  -- US Rev 1
+  ["AXYP.0"] = { hp = 0x02001250, gold = 0x02001324 },  -- Europe
+}
+local A = BUILDS[game.code .. "." .. game.version]
+```
+
+## `probe()`
+
+An optional global `probe` function says whether the pack can read *this* ROM. GBA Duo
+calls it once, right after `init()`. Return `true` if the pack supports the ROM. Return
+`false` (and optionally a reason string) if it doesn't:
+
+```lua
+function probe()
+  if not A then
+    return false, "Made for the US and European releases. This is " .. game.code .. " v" .. game.version .. "."
+  end
+  -- A patched ROM can keep the code but move things: check bytes only the right build has,
+  -- e.g. a string or table the pack reads from ROM.
+  return mem.read(0x08123400, 6) == "SWORD\0"
+end
+```
+
+When `probe()` returns false or throws an error, the pack's scripts stop, including
+`game.lua`'s wide view and hooks. The companion screen then says the pack doesn't support
+this copy of the game, and shows your reason. Without `probe()`, the pack runs on every ROM
+its manifest matches.
+
+- Check ROM data (`0x08000000`), not RAM. `probe()` runs while the game is still booting,
+  so RAM isn't set up yet.
+- `probe()` is read-only: `mem.write*` is refused.
+- It gets the loading budget, like `init()`.
+
 ## Reading memory
 
 All reads are little-endian, from the GBA's address space: EWRAM (`0x02000000`),

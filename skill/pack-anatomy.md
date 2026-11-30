@@ -25,7 +25,8 @@ Older packs:
 
 ```
 <pack>/
-  manifest.json        id, name, version, formatVersion 2-4, match.gameCode[], tickHz 4, layout/styles/script/gameScript, permissions
+  manifest.json        id, name, version, formatVersion 2-5, match.gameCode[] or match.variants[], tickHz 4, layout/styles/script/gameScript, permissions
+  addr-<variant>.lua   (formatVersion 5) one address table per build, picked by game.variant
   layout.json          widget tree (one root box id="screen")
   style.css            tokens, @font-face, rules
   main.lua             update(ui) -> table of values for the layout; actions.* for taps
@@ -49,6 +50,36 @@ Older packs:
 | 2 | `styles` (CSS), the default for new packs |
 | 3 | `"permissions": ["memory-write"]` (an unknown permission makes the manifest invalid) |
 | 4 | `"gameScript": "game.lua"` (an older app refuses the pack; set `minAppVersion` in the catalog) |
+| 5 | `match.variants`: one entry per build the pack reads (region / revision / patched ROM), `game.variant` in Lua |
+
+### One pack, many builds (formatVersion 5)
+
+List every build the pack has addresses for, most specific first (CRC-pinned hacks before plain codes).
+The first entry that fits the running ROM becomes `game.variant`. Keep one address table per variant
+in `addr-<id>.lua`; `main.lua` and `game.lua` both pick it, and `probe()` turns down everything else:
+
+```json
+"match": {
+  "variants": [
+    { "id": "us10", "gameCode": "AXYE", "version": 0 },
+    { "id": "us11", "gameCode": "AXYE", "version": 1 },
+    { "id": "eu",   "gameCode": ["AXYD", "AXYF", "AXYI", "AXYS"] }
+  ]
+}
+```
+
+```lua
+local A = game.variant and pack.require("addr-" .. game.variant)
+function probe() return A ~= nil, "No address table for " .. game.code .. " v" .. game.version end
+```
+
+- A variant's `version` (header byte 0xBC, 0 = 1.0, 1 = Rev 1) and `crc32` are optional: leave them out to take every ROM with that code.
+- Matching (which packs the library offers) only uses the codes and CRCs. The version is checked when the game starts, so a pack is
+  offered to a Rev 1 ROM even when only `us10` exists. `game.variant` is then nil and `probe()` should explain why.
+- The top-level `gameCode` / `crc32` still work beside `variants` (no `game.variant` for those ROMs).
+- Also add every code to the catalog entry's `games[]` in companions.json, so the store lists the pack for each region.
+- Porting to a new region = adding one variant entry + one `addr-<id>.lua`. Never guess addresses: verify each in the
+  harness on that region's ROM.
 
 `gameScript` and the permission list are part of the pack's fingerprint: changing `game.lua` asks the
 player again before it may write. Wide view needs app v0.1.9+ (Minish Cap v0.1.10, Golden Sun v0.1.11),

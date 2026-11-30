@@ -1,0 +1,162 @@
+/* FFIV Advance companion: the game's pause menu, re-laid for the second screen. Units: ap = one art pixel of the 248 x 216 grid.
+   Sampled from FFIV (US, art/ref/; same window as FFV): window = white line, grey #cecece, dark #212121, steel blue #21528c
+   around a vertical gradient #3939de -> #000063; text white with a dark shadow, greyed text #8c8cad, the white glove cursor.
+   Accent: the glove + a lighter row band on the selected / current thing. 60/30/10: blue / frames + text / glove + bars. */
+:root { --top: #3939de; --bot: #000063; --frame: #ffffff; --grey: #cecece; --dark: #212121; --steel: #21528c; --text: #ffffff;
+  --dim: #8c8cad; --lab: #9cc6ff; --band: #5252ef; --hp: #ffd84a; --mp: #6fe0ff; --low: #ff6b6b; --bg: #10102a; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; color: var(--text); text-shadow: 2.168px 2.168px 0 #000000; }
+#screen { width: 100%; height: 100%; background-color: var(--bg); font-family: "Jersey"; font-size: 28.184px; }
+.main, .waiting, .ready, .stage { width: 100%; height: 100%; }
+.grow { flex: 1; min-height: 0; }
+.ready { padding: 8.672px; }
+.page { width: 100%; height: 100%; gap: 6.504px; }
+
+/* the game's window: white line, grey, dark, steel blue, then the gradient */
+.win { flex-shrink: 0; padding: 2.168px; background-color: var(--grey); border: 2.168px solid var(--frame); border-radius: 6.504px; }
+.win.grow { flex: 1; min-height: 0; }
+.win-in { flex: 1; min-height: 0; gap: 4.336px; padding: 8.672px 13.008px; border: 2.168px solid var(--dark); border-radius: 4.336px;
+  background-color: var(--top); background-image: linear-gradient(to bottom, #3939de, #000063); }
+.lab { font-size: 26.016px; letter-spacing: 0.867px; color: var(--lab); }
+.num { font-size: 28.184px; letter-spacing: 0.65px; }
+.big { font-size: 32.52px; letter-spacing: 1.084px; }
+.empty { font-size: 26.016px; color: var(--dim); }
+.hand-w { position: absolute; left: -4.336px; top: 6.504px; width: 30.352px; height: 26.016px; }
+.hand { width: 30.352px; height: 26.016px; }
+.w-head { flex-direction: row; align-items: center; height: 30.352px; flex-shrink: 0; border-bottom: 2.168px solid var(--steel); }
+
+/* tab bar (ui-principle 2026-12-01): one game window, four commands; the open one has the glove and white text */
+.tabbar { height: 60.704px; }
+.tabbar .win-in { padding: 0 8.672px; justify-content: center; }
+.tabrow { flex-direction: row; flex: 1; }
+.ntab { flex: 1; position: relative; flex-direction: row; align-items: center; justify-content: center; gap: 4.336px; padding: 0; margin: 0;
+  background-color: transparent; border: 0; border-radius: 4.336px; }
+.ntab:pressed { background-color: var(--band); }
+.ncur { width: 30.352px; height: 26.016px; }
+.ntab-t { font-size: 30.352px; letter-spacing: 1.084px; color: var(--lab); }
+.ntab.on .ntab-t { color: var(--text); }
+
+/* character tabs */
+.tabs .win-in { padding: 2.168px 8.672px; }
+.tablist { flex-direction: row; height: 39.024px; }
+.tab { flex: 1; position: relative; padding: 0 0 0 30.352px; margin: 0; align-items: center; justify-content: flex-start; flex-direction: row;
+  background-color: transparent; border: 0; border-radius: 4.336px; }
+.tab:pressed { background-color: var(--band); }
+.tab-t { font-size: 28.184px; letter-spacing: 0.867px; color: var(--dim); }
+.tab.sel .tab-t { color: var(--text); }
+
+/* Party */
+.members { flex: 1; justify-content: space-around; }
+.mem { position: relative; flex-direction: row; align-items: center; gap: 13.008px; height: 82.384px; padding: 0 4.336px 0 32.52px; margin: 0;
+  justify-content: flex-start; background-color: transparent; border: 0; border-radius: 4.336px; }
+.mem:pressed { background-color: var(--band); }
+.mem .hand-w { top: 28.184px; }
+.m-l { width: 112.736px; gap: 2.168px; }
+.m-name { font-size: 32.52px; letter-spacing: 1.084px; }
+.m-lvr { flex-direction: row; align-items: center; gap: 8.672px; }
+.m-lv { font-size: 30.352px; }
+.m-r { flex: 1; min-width: 0; gap: 2.168px; }
+.m-top { flex-direction: row; align-items: center; gap: 6.504px; height: 28.184px; }
+.m-job { font-size: 28.184px; letter-spacing: 0.867px; }
+.m-abp { font-size: 23.848px; color: var(--dim); }
+.bar-row { flex-direction: row; align-items: center; gap: 8.672px; height: 23.848px; }
+.bl { width: 30.352px; font-size: 23.848px; }
+.bar { flex: 1; height: 10.84px; background-color: var(--bot); border: 2.168px solid var(--steel); }
+.bar-f { height: 6.504px; background-color: var(--hp); }
+.bar-f.mp { background-color: var(--mp); }
+.bar-f.low { background-color: var(--low); }
+.bn { width: 121.408px; text-align: right; font-size: 26.016px; }
+.bn.low { color: var(--low); }
+.mem.ko .m-name { color: var(--dim); }
+.info .win-in { padding: 4.336px 17.344px; }
+.info-row { flex-direction: row; align-items: center; gap: 10.84px; height: 32.52px; }
+
+/* Status */
+.s-head .win-in { gap: 2.168px; }
+.sh-row { flex-direction: row; align-items: center; gap: 10.84px; height: 32.52px; }
+.s-job { font-size: 28.184px; color: var(--lab); }
+.s-mid { flex-direction: row; gap: 6.504px; }
+.stgrid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 26.016px; align-content: space-around; }
+.st { flex-direction: row; align-items: center; height: 34.688px; border-bottom: 2.168px solid var(--steel); }
+.st .lab { font-size: 26.016px; }
+.st .num { font-size: 30.352px; }
+.s-right { flex: 1; gap: 6.504px; }
+.gear { flex: 1; justify-content: space-around; }
+.joblist { gap: 0 17.344px; }
+.g-row { flex-direction: row; align-items: center; gap: 13.008px; height: 39.024px; border-bottom: 2.168px solid var(--steel); }
+.g-l { width: 108.4px; font-size: 26.016px; }
+.g-n { flex: 1; min-width: 0; font-size: 30.352px; letter-spacing: 0.65px; text-overflow: ellipsis; }
+.g-n.empty { color: var(--dim); }
+.cmds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4.336px 17.344px; }
+.cmdw .win-in { gap: 4.336px; }
+.cmd { font-size: 30.352px; letter-spacing: 0.65px; height: 32.52px; }
+.cmd.empty { color: var(--dim); }
+
+/* Jobs */
+.joblist { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 17.344px; align-content: start; }
+.job { position: relative; flex-direction: row; align-items: center; height: 19.512px; padding: 0 4.336px 0 30.352px; border-radius: 2.168px; }
+.job .hand-w { top: -2.168px; }
+.job.cur { background-color: var(--band); }
+.j-n { font-size: 23.848px; line-height: 21.68px; letter-spacing: 0.65px; }
+.j-lv { font-size: 21.68px; line-height: 21.68px; color: var(--lab); }
+.job.locked .j-n { color: var(--dim); }
+
+/* Abilities */
+.ablist { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.168px 17.344px; align-content: start; }
+.ab { position: relative; flex-direction: row; align-items: center; height: 30.352px; padding-left: 30.352px; }
+.ab .hand-w { top: 2.168px; }
+.ab-n { font-size: 28.184px; letter-spacing: 0.65px; }
+.ab.passive .ab-n { color: var(--lab); }
+
+/* Magic */
+.mtabs .win-in { padding: 4.336px 6.504px; }
+.mtablist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.336px; }
+.mtab { height: 45.528px; flex-direction: column; padding: 0; margin: 0; align-items: center; justify-content: center; gap: 0; background-color: transparent;
+  border: 2.168px solid var(--steel); border-radius: 4.336px; }
+.mtab:pressed { background-color: var(--band); }
+.mtab.sel { background-color: var(--band); border-color: var(--grey); }
+.mt-n { font-size: 23.848px; letter-spacing: 0.65px; line-height: 21.68px; }
+.mt-c { font-size: 21.68px; line-height: 19.512px; color: var(--lab); }
+.splist { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.168px 13.008px; align-content: start; }
+.sp { font-size: 28.184px; letter-spacing: 0.65px; height: 30.352px; }
+
+/* Items */
+.itlist { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 17.344px; align-content: start; }
+.it { position: relative; flex-direction: row; align-items: center; height: 32.52px; padding: 0 4.336px 0 30.352px; margin: 0; justify-content: flex-start;
+  background-color: transparent; border: 0; border-radius: 2.168px; }
+.it:pressed { background-color: var(--band); }
+.it.sel { background-color: var(--band); }
+.it .hand-w { top: 4.336px; }
+.it-n { min-width: 0; font-size: 28.184px; letter-spacing: 0.65px; text-overflow: ellipsis; }
+.it-q { width: 39.024px; text-align: right; }
+.it-sel { font-size: 28.184px; letter-spacing: 0.65px; }
+
+/* waiting */
+.waiting { padding: 65.04px 43.36px; }
+.wait .win-in { align-items: center; justify-content: center; gap: 13.008px; padding: 34.688px; }
+.w1 { font-size: 39.024px; letter-spacing: 3.252px; }
+.w2 { font-size: 26.016px; letter-spacing: 0.867px; color: var(--lab); white-space: normal; text-align: center; }
+
+/* FFIV: portraits */
+.face { width: 69.376px; height: 52.032px; flex-shrink: 0; border: 2.168px solid var(--steel); }
+.face-s { width: 69.376px; height: 52.032px; flex-shrink: 0; border: 2.168px solid var(--steel); }
+.mem { height: 69.376px; padding-left: 30.352px; }
+.mem .hand-w { top: 21.68px; }
+.m-l { width: 104.064px; }
+.sh-t { flex: 1; gap: 2.168px; }
+.s-head .sh-row { gap: 8.672px; }
+.eq-top { flex-direction: row; align-items: center; gap: 13.008px; height: 65.04px; flex-shrink: 0; border-bottom: 2.168px solid var(--steel); }
+.sh-wrap { flex-direction: row; align-items: center; gap: 13.008px; }
+.mem { height: 62.872px; }
+.mem .hand-w { top: 17.344px; }
+.m-l { width: 125.744px; gap: 0; }
+.m-cls { font-size: 21.68px; letter-spacing: 0.65px; color: var(--lab); }
+.mem .m-r { gap: 0; }
+.mem .bar-row { height: 19.512px; }
+.mem .bn { font-size: 23.848px; line-height: 19.512px; }
+.mem .m-lv { font-size: 26.016px; line-height: 19.512px; }
+.mem .bl { font-size: 21.68px; line-height: 19.512px; }
+.tab { padding-left: 26.016px; }
+.tab-t { font-size: 26.016px; }

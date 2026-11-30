@@ -197,7 +197,9 @@ section "In GBADuo packs": check a pack against its checklist before calling it 
   `bindStyle: {"--c": "{color}"}` and `var(--c)` in CSS.
 - **State as classes.** `classIf` for `on`, `low`, `down`, `locked`, `selected`;
   never rebuild structure per state.
-- **Pixel fonts need size boost** (~1.3× vs a regular face) and `white-space: nowrap`.
+- **Fonts: the game's face, PokeDaisy's sizes.** Each pack uses the font that matches its game; sizes follow the
+  cap-height table in `ui-principle.md` (labels ~5 ap, headers ~6.5 ap, never below 4 ap). Pixel fonts keep
+  `white-space: nowrap` and whole device pixels.
 - **Sprites are pixel art:** `image { image-rendering: pixelated }` and sized in whole
   device pixels (see `sprites-and-assets.md`). Smooth art (SVG-rendered) opts out with
   `image-rendering: auto`.
@@ -232,8 +234,13 @@ section "In GBADuo packs": check a pack against its checklist before calling it 
 - Shipping third-party sprites when the ROM can draw them (legal risk, bigger zip).
   Prefer `gfx.*` when the addresses are findable; ship PNGs only when they aren't
   (FireRed's PokeAPI sprites are the existing exception, credited in the README).
-- Guessing addresses for another region. EU/US/JP differ; keep a per-game-code table
-  and fall back to drawn art for unknown codes.
+- Guessing addresses for another region. EU/US/JP differ; keep a table keyed by
+  `game.code .. "." .. game.version` and fall back to drawn art for unknown codes.
+- No `probe()`. Any ROM sharing the game code (other revisions, translations, romhacks)
+  then gets garbage numbers. Define `probe()` to return `false, "why"` for builds the pack
+  can't read; the app shows that message and keeps game.lua off. See `docs/lua.md#probe`.
+  It needs an app release with `game`/`probe` (set `minAppVersion`; older apps have no
+  `game` global).
 - A read-only pack with no detail pages, popups or settings: the player sees numbers they could
   read in the game. Add at least one tap-through and the WIDE/COLOR pills if the pack supports them.
 - Adding `wide()` / `ambient()` but no button for it (the app has no menu entry for them).

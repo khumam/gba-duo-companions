@@ -6,6 +6,33 @@ Edit here, not layout.json:   python3 art/layout.py
 import json
 import os
 
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "w-1 wait-open-t", "text": "OPEN"}]})
+
 
 def box(cls, ch=(), **kw): return {"type": "box", "class": cls, "children": list(ch), **kw}
 def text(cls, t, **kw): return {"type": "text", "class": cls, "text": t, **kw}
@@ -18,7 +45,18 @@ PAGES = [("units", "Units"), ("personal", "Personal"), ("items", "Items"), ("wea
          ("supply", "Supply"), ("status", "Status")]
 
 
+# The tab bar (ui-principle 2026-11-30): UNITS, UNIT (the game's unit screen: Personal 1/3, Items 2/3, Weapons 3/3, paged
+# by its own arrows), SUPPLY, STATUS and the gear for Settings. main.lua lights nav_<tab>.
+TABS = [("units", "UNITS"), ("personal", "UNIT"), ("supply", "SUPPLY"), ("status", "STATUS")]
+
+
 def nav(i):
+    return [box("tabbar", [button("ntab", [{"navigate": pid}], [text("ntab-t", label)], classIf={"on": "$nav_" + pid})
+                           for pid, label in TABS] +
+                [button("ngear", [{"navigate": "settings"}], [img("ngear-i", "asset:ui/gear.png")], classIf={"on": "$nav_settings"})])]
+
+
+def _old_nav(i):
     prev, nxt = PAGES[(i - 1) % len(PAGES)], PAGES[(i + 1) % len(PAGES)]
     return [
         button("nbtn nbtn-l", [{"navigate": prev[0]}], [img("narrow narrow-l", "asset:ui/arrow-l.png"), text("nb", prev[1])]),
@@ -183,10 +221,20 @@ waiting = box("page page-waiting", [
     img("leaves", "asset:ui/leaves.png"),
     box("wbox", [text("w-1", "FIRE EMBLEM"), text("w-2", "Companion"),
                  text("w-3", "Load a chapter to see your army."),
-                 text("w-4", "This pack reads the European cartridge (AE7Y).", visibleIf="$wrongRom")]),
+                 text("w-4", "This pack reads the European (AE7Y) and USA (AE7E) cartridges.", visibleIf="$wrongRom")]),
 ])
 
-body = [(n, p) for n, p in zip([p[0] for p in PAGES], [units, personal, items, weapons, supply, status])]
+settings = page("settings", [
+    box("setwin", [
+        text("set-h", "Settings"),
+        button("setrow", {"call": "writePermission", "args": ["toggle"]}, [
+            box("set-text", [text("set-l", "GAME CHANGES"),
+                             text("set-c", "Lets this pack give items, use them and repair weapons in your game.")]),
+            text("set-v", "{_writePermLabel}")]),
+    ]),
+], 6)
+
+body = [(n, p) for n, p in zip([p[0] for p in PAGES], [units, personal, items, weapons, supply, status])] + [("settings", settings)]
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [
@@ -200,6 +248,7 @@ root = box("main", [
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
+    _add_open_button(root)
     json.dump(root, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
     # portrait block offsets are generated into the stylesheet between the markers
     p = os.path.join(here, "style.src.css")

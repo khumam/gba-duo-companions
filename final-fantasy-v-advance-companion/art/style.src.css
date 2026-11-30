@@ -1,0 +1,150 @@
+/* FFV Advance companion: the game's pause menu, re-laid for the second screen. Units: ap = one art pixel of the 248 x 216 grid.
+   Sampled from the game (US, harness captures in art/ref/): window = white line, grey #cecece, dark #212121, steel blue #21528c
+   around a vertical gradient #3939de -> #000063; text white with a dark shadow, greyed text #8c8cad, the white glove cursor.
+   Accent: the glove + a lighter row band on the selected / current thing. 60/30/10: blue / frames + text / glove + bars. */
+:root { --top: #3939de; --bot: #000063; --frame: #ffffff; --grey: #cecece; --dark: #212121; --steel: #21528c; --text: #ffffff;
+  --dim: #8c8cad; --lab: #9cc6ff; --band: #5252ef; --hp: #ffd84a; --mp: #6fe0ff; --low: #ff6b6b; --bg: #10102a; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; color: var(--text); text-shadow: 1ap 1ap 0 #000000; }
+#screen { width: 100%; height: 100%; background-color: var(--bg); font-family: "Jersey"; font-size: 13ap; }
+.main, .waiting, .ready, .stage { width: 100%; height: 100%; }
+.grow { flex: 1; min-height: 0; }
+.ready { padding: 4ap; }
+.page { width: 100%; height: 100%; gap: 3ap; }
+
+/* the game's window: white line, grey, dark, steel blue, then the gradient */
+.win { flex-shrink: 0; padding: 1ap; background-color: var(--grey); border: 1ap solid var(--frame); border-radius: 3ap; }
+.win.grow { flex: 1; min-height: 0; }
+.win-in { flex: 1; min-height: 0; gap: 2ap; padding: 4ap 6ap; border: 1ap solid var(--dark); border-radius: 2ap;
+  background-color: var(--top); background-image: linear-gradient(to bottom, #3939de, #000063); }
+.lab { font-size: 12ap; letter-spacing: 0.4ap; color: var(--lab); }
+.num { font-size: 13ap; letter-spacing: 0.3ap; }
+.big { font-size: 15ap; letter-spacing: 0.5ap; }
+.empty { font-size: 12ap; color: var(--dim); }
+.hand-w { position: absolute; left: -2ap; top: 3ap; width: 14ap; height: 12ap; }
+.hand { width: 14ap; height: 12ap; }
+.w-head { flex-direction: row; align-items: center; height: 14ap; flex-shrink: 0; border-bottom: 1ap solid var(--steel); }
+
+/* tab bar (ui-principle 2026-12-01): one game window, the open command on the lighter selection band */
+.tabbar { height: 28ap; }
+.tabbar .win-in { padding: 2ap 3ap; justify-content: center; }
+.tabrow { flex-direction: row; flex: 1; gap: 2ap; }
+.ntab { flex: 1; align-items: center; justify-content: center; padding: 0; margin: 0; background-color: transparent; border: 0; border-radius: 2ap; }
+.ntab.nmore { flex: 0; min-width: 30ap; border-left: 1ap solid var(--steel); border-radius: 0 2ap 2ap 0; }
+.ntab:pressed { background-color: var(--bot); }
+.ntab.on { background-color: var(--band); background-image: linear-gradient(to bottom, #7373ff, #4242d6); border: 1ap solid var(--grey); }
+.ntab-t { font-size: 14ap; letter-spacing: 0.5ap; color: var(--lab); }
+.ntab.on .ntab-t { color: var(--text); }
+.ntab-i { width: 12ap; height: 12ap; opacity: 0.7; image-rendering: auto; }
+.ntab.on .ntab-i { opacity: 1; }
+
+/* More: launcher tiles for the character pages */
+.mtiles { flex: 1; flex-direction: row; gap: 6ap; padding: 6ap 0; }
+.mtile { flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 3ap; padding: 0 8ap; margin: 0; background-color: var(--bot);
+  border: 1ap solid var(--steel); border-radius: 3ap; }
+.mtile:pressed { background-color: var(--band); }
+.mtile-t { font-size: 18ap; letter-spacing: 0.8ap; }
+.mtile-s { font-size: 11ap; color: var(--lab); white-space: normal; text-align: center; }
+
+/* character tabs */
+.tabs .win-in { padding: 1ap 4ap; }
+.tablist { flex-direction: row; height: 18ap; }
+.tab { flex: 1; position: relative; padding: 0 0 0 14ap; margin: 0; align-items: center; justify-content: flex-start; flex-direction: row;
+  background-color: transparent; border: 0; border-radius: 2ap; }
+.tab:pressed { background-color: var(--band); }
+.tab-t { font-size: 13ap; letter-spacing: 0.4ap; color: var(--dim); }
+.tab.sel .tab-t { color: var(--text); }
+
+/* Party */
+.members { flex: 1; justify-content: space-around; }
+.mem { position: relative; flex-direction: row; align-items: center; gap: 6ap; height: 38ap; padding: 0 2ap 0 15ap; margin: 0;
+  justify-content: flex-start; background-color: transparent; border: 0; border-radius: 2ap; }
+.mem:pressed { background-color: var(--band); }
+.mem .hand-w { top: 13ap; }
+.m-l { width: 52ap; gap: 1ap; }
+.m-name { font-size: 15ap; letter-spacing: 0.5ap; }
+.m-lvr { flex-direction: row; align-items: center; gap: 4ap; }
+.m-lv { font-size: 14ap; }
+.m-r { flex: 1; min-width: 0; gap: 1ap; }
+.m-top { flex-direction: row; align-items: center; gap: 3ap; height: 13ap; }
+.m-job { font-size: 13ap; letter-spacing: 0.4ap; }
+.m-abp { font-size: 11ap; color: var(--dim); }
+.bar-row { flex-direction: row; align-items: center; gap: 4ap; height: 11ap; }
+.bl { width: 14ap; font-size: 11ap; }
+.bar { flex: 1; height: 5ap; background-color: var(--bot); border: 1ap solid var(--steel); }
+.bar-f { height: 3ap; background-color: var(--hp); }
+.bar-f.mp { background-color: var(--mp); }
+.bar-f.low { background-color: var(--low); }
+.bn { width: 56ap; text-align: right; font-size: 12ap; }
+.bn.low { color: var(--low); }
+.mem.ko .m-name { color: var(--dim); }
+.info .win-in { padding: 2ap 8ap; }
+.info-row { flex-direction: row; align-items: center; gap: 5ap; height: 15ap; }
+
+/* Status */
+.s-head .win-in { gap: 1ap; }
+.sh-row { flex-direction: row; align-items: center; gap: 5ap; height: 15ap; }
+.s-job { font-size: 13ap; color: var(--lab); }
+.s-mid { flex-direction: row; gap: 3ap; }
+.stgrid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 12ap; align-content: space-around; }
+.st { flex-direction: row; align-items: center; height: 16ap; border-bottom: 1ap solid var(--steel); }
+.st .lab { font-size: 12ap; }
+.st .num { font-size: 14ap; }
+.s-right { flex: 1; gap: 3ap; }
+.gear { flex: 1; justify-content: space-around; }
+.joblist { gap: 0 8ap; }
+.g-row { flex-direction: row; align-items: center; gap: 6ap; height: 18ap; border-bottom: 1ap solid var(--steel); }
+.g-l { width: 50ap; font-size: 12ap; }
+.g-n { flex: 1; min-width: 0; font-size: 14ap; letter-spacing: 0.3ap; text-overflow: ellipsis; }
+.g-n.empty { color: var(--dim); }
+.cmds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2ap 8ap; }
+.cmdw .win-in { gap: 2ap; }
+.cmd { font-size: 14ap; letter-spacing: 0.3ap; height: 15ap; }
+.cmd.empty { color: var(--dim); }
+
+/* Jobs */
+.joblist { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8ap; align-content: start; }
+.job { position: relative; flex-direction: row; align-items: center; height: 9ap; padding: 0 2ap 0 14ap; border-radius: 1ap; }
+.job .hand-w { top: -1ap; }
+.job.cur { background-color: var(--band); }
+.j-n { font-size: 11ap; line-height: 10ap; letter-spacing: 0.3ap; }
+.j-lv { font-size: 10ap; line-height: 10ap; color: var(--lab); }
+.job.locked .j-n { color: var(--dim); }
+
+/* Abilities */
+.ablist { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1ap 8ap; align-content: start; }
+.ab { position: relative; flex-direction: row; align-items: center; height: 14ap; padding-left: 14ap; }
+.ab .hand-w { top: 1ap; }
+.ab-n { font-size: 13ap; letter-spacing: 0.3ap; }
+.ab.passive .ab-n { color: var(--lab); }
+
+/* Magic */
+.mtabs .win-in { padding: 2ap 3ap; }
+.mtablist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2ap; }
+.mtab { height: 21ap; flex-direction: column; padding: 0; margin: 0; align-items: center; justify-content: center; gap: 0; background-color: transparent;
+  border: 1ap solid var(--steel); border-radius: 2ap; }
+.mtab:pressed { background-color: var(--band); }
+.mtab.sel { background-color: var(--band); border-color: var(--grey); }
+.mt-n { font-size: 11ap; letter-spacing: 0.3ap; line-height: 10ap; }
+.mt-c { font-size: 10ap; line-height: 9ap; color: var(--lab); }
+.splist { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1ap 6ap; align-content: start; }
+.sp { font-size: 13ap; letter-spacing: 0.3ap; height: 14ap; }
+
+/* Items */
+.itlist { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8ap; align-content: start; }
+.it { position: relative; flex-direction: row; align-items: center; height: 15ap; padding: 0 2ap 0 14ap; margin: 0; justify-content: flex-start;
+  background-color: transparent; border: 0; border-radius: 1ap; }
+.it:pressed { background-color: var(--band); }
+.it.sel { background-color: var(--band); }
+.it .hand-w { top: 2ap; }
+.it-n { min-width: 0; font-size: 13ap; letter-spacing: 0.3ap; text-overflow: ellipsis; }
+.it-q { width: 18ap; text-align: right; }
+.it-sel { font-size: 13ap; letter-spacing: 0.3ap; }
+
+/* waiting */
+.waiting { padding: 30ap 20ap; }
+.wait .win-in { align-items: center; justify-content: center; gap: 6ap; padding: 16ap; }
+.w1 { font-size: 18ap; letter-spacing: 1.5ap; }
+.w2 { font-size: 12ap; letter-spacing: 0.4ap; color: var(--lab); white-space: normal; text-align: center; }

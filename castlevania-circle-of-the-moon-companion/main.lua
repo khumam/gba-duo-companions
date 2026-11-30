@@ -1,11 +1,14 @@
--- Castlevania: Circle of the Moon (USA, AAME) companion.
+-- Castlevania: Circle of the Moon (USA AAME, Europe AAMP) companion.
 -- Names and descriptions are read from the player's ROM (the game's own text, decoded with CHARS below); numbers from RAM.
 -- Addresses and table layouts are in NOTES.md.
 
 local CODE = "AAME"
+local CODES = { ["AAME"] = true, ["AAMP"] = true }   -- USA and Europe read the same here
 
 -- ROM (USA)
-local STR_PTRS  = 0x086707D8   -- u32 pointers to 0-terminated strings (1270)
+local STR_PTRS  = 0x086707D8   -- u32 pointers to 0-terminated strings (1270); Europe: see STR_PTRS_BY
+-- The only table that moved in the Europe release (AAMP); its 1270 strings are byte-for-byte the USA ones.
+local STR_PTRS_BY = { AAME = 0x086707D8, AAMP = 0x0867078C }
 local GEAR_STAT = 0x080E0970   -- s16 STR, DEF, INT, LCK per equipment id (8 bytes)
 local EXP_TABLE = 0x080E0734   -- u32 total EXP to leave level L (index L)
 
@@ -134,7 +137,8 @@ local function buildData()
 end
 
 function init()
-  romOk = mem.read(0x080000AC, 4) == CODE
+  romOk = CODES[mem.read(0x080000AC, 4)] == true
+  STR_PTRS = STR_PTRS_BY[mem.read(0x080000AC, 4)] or STR_PTRS
   if romOk then buildData() end
 end
 
@@ -404,7 +408,7 @@ end
 
 function update(ui)
   if not romOk then
-    return { ready = false, waiting = true, wrongRom = mem.u32(0x08000000) ~= 0 and mem.read(0x080000AC, 4) ~= CODE }
+    return { ready = false, waiting = true, wrongRom = mem.u32(0x08000000) ~= 0 and not CODES[mem.read(0x080000AC, 4)] }
   end
   B = mem.read(R, BLOCK_N)
   local level, maxHp = b16(O.level), b16(O.maxHp)
@@ -539,4 +543,54 @@ function actions.defaultKeys()
     if not ok then return fail(why) end
   end
   return { set = { note = "Default buttons restored." } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Castlevania - Circle of the Moon (USA), AAME v0, CRC32 1CC059A4); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["AAME"] = {
+    { 0x086707D8, "8C1339088E133908" },
+    { 0x080E0970, "64000A004006A000" },
+    { 0x080E0738, "BD00000092010000" },
+  },
+  -- Europe (CRC32 611535DC)
+  ["AAMP"] = {
+    { 0x0867078C, "8C1339088E133908" },
+    { 0x080E0970, "64000A004006A000" },
+    { 0x080E0738, "BD00000092010000" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Castlevania: Circle of the Moon (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Castlevania: Circle of the Moon (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

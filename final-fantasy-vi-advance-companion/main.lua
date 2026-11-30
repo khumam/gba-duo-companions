@@ -1,9 +1,10 @@
--- Final Fantasy VI Advance (USA, BZ6E) companion.
+-- Final Fantasy VI Advance (USA BZ6E, Europe BZ6P) companion.
 -- The game keeps the SNES layout in EWRAM (0x02000000 + the SNES WRAM offset): character structs at +0x1600,
 -- party bytes at +0x1850, gil/time/steps at +0x1860. The sorted inventory is at 0x02039010 (ids) / 0x02039130 (quantities).
 -- Found with a headless mGBA run on the real ROM; see NOTES.md.
 
 local GAME   = "BZ6E"
+local GAMES  = { BZ6E = true, BZ6P = true }   -- USA and Europe: same RAM and tables, except the enemy names (RAGE_NAMES)
 local CHAR   = 0x02001600   -- 37 bytes per character, indexed by actor id
 local PARTY  = 0x02001850   -- one byte per actor: bits 0-2 party number, bits 3-4 position in the party
 local GIL    = 0x02001860
@@ -15,7 +16,7 @@ local SPELLS = 0x02001A6E   -- 54 bytes per actor: 0xFF = learned, otherwise the
 local NAMES  = pack.require("item_names")
 -- the techniques: learned flags in the SNES layout (one bit each), and the names the game shows
 local BUSHIDO, BLITZ, LORE, RAGE, DANCE = 0x02001CF7, 0x02001D28, 0x02001D29, 0x02001D2C, 0x02001D4C
-local RAGE_NAMES = 0x08722C94   -- ROM: enemy names, 8 characters each in enemy-id order (the game shows longer names than these); Gau's rages are enemy ids
+local RAGE_NAMES = (mem.read(0x080000AC, 4) == "BZ6P") and 0x08722D48 or 0x08722C94   -- ROM: enemy names, 8 characters each in enemy-id order (the game shows longer names than these); Gau's rages are enemy ids
 local TECH = {
   { name = "Bushido", cmd = 7, addr = BUSHIDO, n = 8, names = { "Fang", "Sky", "Tiger", "Flurry", "Dragon", "Eclipse", "Tempest", "Oblivion" } },
   { name = "Blitz", cmd = 10, addr = BLITZ, n = 8, names = { "Raging Fist", "Aura Cannon", "Meteor Strike", "Rising Phoenix", "Chakra", "Razor Gale", "Soul Spiral", "Phantom Rush" } },
@@ -195,7 +196,7 @@ local function member(actor)
 end
 
 function update(ui)
-  if mem.read(0x080000AC, 4) ~= GAME then return { ready = false, waiting = true } end
+  if not GAMES[mem.read(0x080000AC, 4)] then return { ready = false, waiting = true } end
   -- the party: actors flagged for party 1, in their party order
   local order = {}
   for actor = 0, 15 do
@@ -356,4 +357,69 @@ function actions.useItem(slot, actor)
     mem.write8(INV_QT + i, mem.u8(INV_QT + i + 1))
   end
   mem.write8(INV_ID + 239, 0xFF); mem.write8(INV_QT + 239, 0)
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Final Fantasy VI Advance (USA), BZ6E v0, CRC32 D708F5AB); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["BZ6E"] = {
+    { 0x08722C94, "264E3A4B3DFFFFFF" },
+    { 0x0862CC64, "11DB970000000000" },
+    { 0x0862ABC8, "040008000E001800" },
+  },
+  -- Europe (CRC32 D15DEBA5)
+  ["BZ6P"] = {
+    { 0x08722D48, "264E3A4B3D423AFF" },
+    { 0x0862CC64, "11DB970000000000" },
+    { 0x0862ABC8, "040008000E001800" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Final Fantasy VI Advance (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Final Fantasy VI Advance (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): light the open page's tab; pages behind More light More, Config lights the gear --
+do
+  local realUpdate = update
+  local UNDER = { relics = "more", formation = "more", status = "more", more = "more", config = "config" }
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "party"
+      out["nav_" .. (UNDER[page] or page)] = true
+    end
+    return out
+  end
 end

@@ -1,7 +1,11 @@
--- Mario & Luigi: Superstar Saga (USA, A88E) companion.
+-- Mario & Luigi: Superstar Saga (USA A88E, Europe A88P) companion.
 -- Addresses found with a headless mGBA run on the real ROM and a save at Bowser's Castle; see NOTES.md.
 
 local GAME   = "A88E"
+-- Europe (A88P, En/Fr/De/Es/It): same RAM; the item / bean name tables and EXP tables sit 0x1994 further on, the
+-- enemy table 0x19D0 (English names; found by their strings and bytes, 2026-11-30).
+local GAMES  = { A88E = true, A88P = true }
+local EU     = mem.read(0x080000AC, 4) == "A88P"
 local DEBUG  = false       -- true logs the foe ids and the item uses (adb logcat -s GBADuoPack)
 local MARIO  = 0x02004840      -- live stat block, Luigi's is 0x3C bytes later
 local STRIDE = 0x3C
@@ -9,10 +13,10 @@ local COINS  = 0x020048E0
 local ITEMS  = 0x020048E2      -- one quantity byte per item, in the menu's order
 local BEANS  = 0x02004902      -- Woo, Hoo, Chuckle, Hee
 local TIME   = 0x03000370      -- play time in frames (60 per second)
-local ITAB   = 0x083BB7F4      -- item name / description pointers, 8 bytes each (ROM order)
-local BTAB   = 0x083BCCD4      -- bean name / description pointers
+local ITAB   = EU and 0x083BD188 or 0x083BB7F4      -- item name / description pointers, 8 bytes each (ROM order)
+local BTAB   = EU and 0x083BE668 or 0x083BCCD4      -- bean name / description pointers
 -- level thresholds: 12-byte entries, the EXP in the first four bytes; Mario's table starts at level 2, Luigi's at level 1
-local EXPT   = { [0] = { 0x083BAEB2, 1 }, [1] = { 0x083BB34A, 0 } }
+local EXPT   = EU and { [0] = { 0x083BC846, 1 }, [1] = { 0x083BCCDE, 0 } } or { [0] = { 0x083BAEB2, 1 }, [1] = { 0x083BB34A, 0 } }
 
 local ORDER = { "Mushrooms", "Super Mushrooms", "Ultra Mushrooms", "Max Mushrooms", "Nuts", "Super Nuts", "Ultra Nuts", "Max Nuts",
   "Syrup", "Super Syrup", "Ultra Syrup", "Max Syrup", "1-Up Mushrooms", "1-Up Supers", "Golden Mushrooms", "Refreshing Herbs",
@@ -90,7 +94,7 @@ local FOE_NAMES = { [12] = "Goomba", [85] = "Bowser" }       -- type ids seen so
 -- an entry from 0x08500A9C, indexed by the type id. u16 at +2 max HP (a boss has 5000 added), +20 POW, +22 DEF, +24 low byte
 -- SPEED (the rest of that word is flags). Only the max HP is checked against a live fight; POW matches the slot (Goomba 19,
 -- Bowser 28), DEF / SPEED are read as the table has them and are not confirmed against the game.
-local ENEMY_TABLE, ENEMY_SIZE, ENEMY_COUNT = 0x08500A9C, 44, 189
+local ENEMY_TABLE, ENEMY_SIZE, ENEMY_COUNT = EU and 0x0850246C or 0x08500A9C, 44, 189
 local function foeStats(id, maxHp)
   if id >= ENEMY_COUNT then return nil end
   local e = ENEMY_TABLE + id * ENEMY_SIZE
@@ -251,7 +255,7 @@ function actions.useItem(whoName)
 end
 
 function update(ui)
-  if mem.read(0x080000AC, 4) ~= GAME then return { ready = false, waiting = true } end
+  if not GAMES[mem.read(0x080000AC, 4)] then return { ready = false, waiting = true } end
   local mario, luigi = bro(0, "Mario"), bro(1, "Luigi")
   if mario.maxHp == 0 or mario.maxHp > 999 or luigi.maxHp == 0 or luigi.maxHp > 999 then return { ready = false, waiting = true } end
 
@@ -343,4 +347,65 @@ function update(ui)
   end
   wasBattle = battle ~= nil
   return out
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Mario & Luigi - Superstar Saga (USA) (Virtual Console), A88E v0, CRC32 F87EA3C3); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["A88E"] = {
+    { 0x083BB7F4, "802F2008942F2008" },
+    { 0x083BCCD4, "7C70200890702008" },
+    { 0x08500A9C, "02000400FCB84F08" },
+  },
+  -- Europe (CRC32 170CC574)
+  ["A88P"] = {
+    { 0x083BD188, "5040200864402008" },
+    { 0x083BE668, "4C81200860812008" },
+    { 0x0850246C, "02000400CCD24F08" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Mario & Luigi: Superstar Saga (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Mario & Luigi: Superstar Saga (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): light the open page's tab; the gear lights on Settings -------------------------------
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then out["nav_" .. ((ui and ui.page) or "pass")] = true end
+    return out
+  end
 end

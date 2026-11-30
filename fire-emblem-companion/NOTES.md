@@ -59,3 +59,12 @@ Aid: mounted (25 - Con, female 20 - Con), else Con - 1. Con = class + char (s8) 
 - Support / tactician bonuses for units the game hasn't put in its battle struct (shown "Before support bonuses").
 - B / W / L battle record (the game's Personal data footer) not mapped.
 - A map page (the chapter map with unit positions) would be a good next page.
+
+## USA (AE7E) support (2026-11-30, not device-tested)
+- USA ROM used: "Fire Emblem (USA) (Virtual Console)", CRC32 1B8713C7 (no cartridge dump on hand; probe() fingerprints it).
+- RAM: the same in both; every RAM address the pack reads is used by the same code in each ROM.
+- ROM addresses (`RELEASES` in main.lua) read from the literal pools of the same functions in the USA ROM: Huffman tree
+  0x08B7D71C, root pointer 0x08B808A8, text table 0x08B808AC, characters 0x08BDCE18, items 0x08BE222C, portraits 0x08C96584,
+  item icons 0x080C5EA4 / palette 0x080CBEA4 / symbols 0x080CBEC4, chapters 0x08C9A200.
+- Checked offline with a new game in both ROMs (prologue map): identical output on every page, every ROM-drawn picture
+  (portraits, icons) decodes to the same bytes.

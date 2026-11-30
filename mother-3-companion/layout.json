@@ -24,6 +24,24 @@
               "type": "text",
               "class": "boot-pill",
               "text": "GBA DUO COMPANION PACK"
+            },
+            {
+              "type": "button",
+              "class": "wait-open",
+              "onClick": [
+                {
+                  "set": {
+                    "openEarly": "1"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "class": "boot-title wait-open-t",
+                  "text": "OPEN"
+                }
+              ]
             }
           ]
         }
@@ -310,23 +328,6 @@
                                     ]
                                   }
                                 ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "perm",
-                                "classIf": {
-                                  "on": "$_writePerm"
-                                },
-                                "onClick": {
-                                  "call": "writePermission"
-                                },
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "perm-t",
-                                    "text": "GAME CHANGES {_writePermLabel}"
-                                  }
-                                ]
                               }
                             ]
                           }
@@ -541,11 +542,71 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_goods"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "goods"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "GOODS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_equip"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "equip"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "EQUIP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_psi"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "psi"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "PSI"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_status"
+                        },
                         "onClick": [
                           {
                             "navigate": "status"
@@ -554,55 +615,27 @@
                         "children": [
                           {
                             "type": "text",
-                            "class": "bar-chev",
-                            "text": "<"
-                          },
-                          {
-                            "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-status.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "Status"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "bar-mid",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "bar-title",
-                            "text": "Goods"
+                            "class": "ntab-t",
+                            "text": "STATUS"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
                         "onClick": [
                           {
-                            "navigate": "equip"
+                            "navigate": "settings"
                           }
                         ],
                         "children": [
                           {
                             "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-equip.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "Equip"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-chev",
-                            "text": ">"
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
@@ -992,11 +1025,14 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_goods"
+                        },
                         "onClick": [
                           {
                             "navigate": "goods"
@@ -1005,35 +1041,36 @@
                         "children": [
                           {
                             "type": "text",
-                            "class": "bar-chev",
-                            "text": "<"
-                          },
-                          {
-                            "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-goods.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "Goods"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "bar-mid",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "bar-title",
-                            "text": "Equip"
+                            "class": "ntab-t",
+                            "text": "GOODS"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_equip"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "equip"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "EQUIP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_psi"
+                        },
                         "onClick": [
                           {
                             "navigate": "psi"
@@ -1041,19 +1078,47 @@
                         ],
                         "children": [
                           {
-                            "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-psi.png"
-                          },
-                          {
                             "type": "text",
-                            "class": "bar-label",
+                            "class": "ntab-t",
                             "text": "PSI"
-                          },
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_status"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "status"
+                          }
+                        ],
+                        "children": [
                           {
                             "type": "text",
-                            "class": "bar-chev",
-                            "text": ">"
+                            "class": "ntab-t",
+                            "text": "STATUS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
@@ -1277,11 +1342,33 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_goods"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "goods"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "GOODS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_equip"
+                        },
                         "onClick": [
                           {
                             "navigate": "equip"
@@ -1290,35 +1377,36 @@
                         "children": [
                           {
                             "type": "text",
-                            "class": "bar-chev",
-                            "text": "<"
-                          },
-                          {
-                            "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-equip.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "Equip"
+                            "class": "ntab-t",
+                            "text": "EQUIP"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "bar-mid",
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_psi"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "psi"
+                          }
+                        ],
                         "children": [
                           {
                             "type": "text",
-                            "class": "bar-title",
+                            "class": "ntab-t",
                             "text": "PSI"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_status"
+                        },
                         "onClick": [
                           {
                             "navigate": "status"
@@ -1326,19 +1414,28 @@
                         ],
                         "children": [
                           {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "STATUS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
                             "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-status.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "Status"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-chev",
-                            "text": ">"
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
@@ -1874,11 +1971,52 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_goods"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "goods"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "GOODS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_equip"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "equip"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "EQUIP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_psi"
+                        },
                         "onClick": [
                           {
                             "navigate": "psi"
@@ -1887,35 +2025,207 @@
                         "children": [
                           {
                             "type": "text",
-                            "class": "bar-chev",
-                            "text": "<"
-                          },
-                          {
-                            "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-psi.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
+                            "class": "ntab-t",
                             "text": "PSI"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "bar-mid",
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_status"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "status"
+                          }
+                        ],
                         "children": [
                           {
                             "type": "text",
-                            "class": "bar-title",
-                            "text": "Status"
+                            "class": "ntab-t",
+                            "text": "STATUS"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "settings",
+              "child": {
+                "type": "box",
+                "class": "page page-settings",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "hdr",
+                    "children": [
+                      {
+                        "type": "list",
+                        "class": "ctabs",
+                        "items": "$chars",
+                        "template": {
+                          "type": "button",
+                          "class": "ctab",
+                          "classIf": {
+                            "on": "$on"
+                          },
+                          "onClick": [
+                            {
+                              "set": {
+                                "ch": "{idx}",
+                                "slot": 1,
+                                "eq": 0
+                              }
+                            }
+                          ],
+                          "children": [
+                            {
+                              "type": "image",
+                              "class": "ctab-img",
+                              "src": "$portrait",
+                              "visibleIf": "$hasPortrait"
+                            },
+                            {
+                              "type": "box",
+                              "class": "ctab-init",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "ctab-init-t",
+                                  "text": "{initial}"
+                                }
+                              ],
+                              "visibleIf": "$noPortrait"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "grow",
+                        "children": []
+                      },
+                      {
+                        "type": "box",
+                        "class": "hdr-right",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "pill",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "pill-t",
+                                "text": "Settings"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "dp",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "dp-l",
+                                "text": "DP"
+                              },
+                              {
+                                "type": "text",
+                                "class": "dp-v",
+                                "text": "{dp}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "win set-win",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "name-line",
+                            "text": "Settings"
+                          },
+                          {
+                            "type": "box",
+                            "class": "setrow",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "set-text",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "set-l",
+                                    "text": "GAME CHANGES"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "set-c",
+                                    "text": "Lets this pack use, give and drop goods in your game."
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "set-v",
+                                "text": "{_writePermLabel}"
+                              }
+                            ],
+                            "onClick": {
+                              "call": "writePermission"
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "grow",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "tabbar",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_goods"
+                        },
                         "onClick": [
                           {
                             "navigate": "goods"
@@ -1923,19 +2233,85 @@
                         ],
                         "children": [
                           {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "GOODS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_equip"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "equip"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "EQUIP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_psi"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "psi"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "PSI"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_status"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "status"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "STATUS"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
                             "type": "image",
-                            "class": "bar-ico",
-                            "src": "asset:ui/i-goods.png"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "Goods"
-                          },
-                          {
-                            "type": "text",
-                            "class": "bar-chev",
-                            "text": ">"
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }

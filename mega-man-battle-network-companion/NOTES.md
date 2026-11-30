@@ -44,3 +44,10 @@ MegaMan page: tap a pip to set ATTACK / RAPID / CHARGE, tap an armor to wear it.
 - Real max HP (the page shows current HP), HP memories.
 - Folder editing from the sack (code of sack chips not known), battle page.
 - LV formula, see above.
+
+## Europe (AREP) support (2026-11-30, not device-tested)
+- "Mega Man Battle Network (Europe)", CRC32 1A7FB4FA. All ROM tables at the USA addresses except the chip records,
+  12 bytes further on (CHIPS_BY, picked in init()).
+- The Europe ROM refuses the USA save (only NEW GAME), so RAM was checked by starting a new game in both and stepping
+  them identically: folder, pack, HP, stats, zenny, mail order, key items and win/loss counts held identical values.
+- probe() fingerprints both. Offline: identical output on every page from those new-game dumps; chip names/stats read right.

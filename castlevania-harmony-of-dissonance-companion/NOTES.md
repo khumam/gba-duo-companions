@@ -55,3 +55,10 @@ ids 97-224, +0xDE book bits, +0xDF relic owned (u16, odd address), +0xE1 relic O
 
 Not done: device check, equip writes (needs the stat table), Secret Info (enemy / furniture lists), player marker on the map, status
 ailments, spell book ON/OFF, EU/JP.
+
+## Europe (ACHP) support (2026-11-30, not device-tested)
+- "Castlevania - Harmony of Dissonance (Europe)", CRC32 521B3091: only 267 bytes differ from the USA ROM (header, three tiny
+  code patches, one 558-byte block); every table the pack reads is at the same address with the same bytes.
+- The USA save loads in it; save block, live stats, map rate, explored bits, position and play time held identical values.
+- main.lua accepts both codes (`CODES`), probe() fingerprints both. Offline: run.lua over each ROM with its RAM dump gives
+  identical output on Status, Equip, Items, Relics, Book, Map and Config.

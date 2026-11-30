@@ -136,6 +136,25 @@ The companion screen isn't always the same size. The Thor's bottom screen is abo
 bottom one, can be much larger or portrait. Everything here is measured on the
 **companion screen itself**, in CSS px, not the whole device.
 
+### Fit to screen (`screen` in manifest.json)
+
+By default a pack is taken to be drawn for the Thor's bottom screen, 538 × 468. On a screen of
+another size or shape (the Thor's top screen, a phone, a single screen) the app lays the pack out
+at that size, exactly as designed, then scales it evenly to fit and centres it. The spare bands
+take the pack's background colour. On a screen within 3% of the design size nothing is scaled.
+
+```json
+"screen": { "width": 538, "height": 468, "fit": "contain" }
+```
+
+- `width`, `height`: the size the pack was designed at (100 to 4000), default 538 × 468.
+- `fit`: `contain` (default) scales as above; `native` lays the pack out at whatever size the
+  screen is, for a pack that reflows by itself with the tools below.
+- With `contain` the pack always sees its design size, so `@media` rules and `%`/`vw` sizes
+  answer for 538 × 468 (or your `width` × `height`), not the real screen. Use `native` if your
+  pack relies on them to adapt.
+- Older apps ignore `screen` and lay every pack out at the screen's size.
+
 ### `@media`
 
 ```css

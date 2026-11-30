@@ -29,6 +29,24 @@
               "type": "text",
               "class": "boot-pill",
               "text": "GBA DUO COMPANION PACK"
+            },
+            {
+              "type": "button",
+              "class": "wait-open",
+              "onClick": [
+                {
+                  "set": {
+                    "openEarly": "1"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "class": "boot-title wait-open-t",
+                  "text": "OPEN"
+                }
+              ]
             }
           ]
         }
@@ -41,116 +59,6 @@
       "type": "box",
       "class": "shell",
       "children": [
-        {
-          "type": "box",
-          "class": "pdock pdock-l",
-          "children": [
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "map"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "MAP"
-                }
-              ],
-              "visibleIf": "$L1",
-              "classIf": {
-                "on": "$on1"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "party"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "POK\u00e9MON"
-                }
-              ],
-              "visibleIf": "$L2",
-              "classIf": {
-                "on": "$on2"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "dex"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "POK\u00e9DEX"
-                }
-              ],
-              "visibleIf": "$L3",
-              "classIf": {
-                "on": "$on3"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "options"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "OPTIONS"
-                }
-              ],
-              "visibleIf": "$L4",
-              "classIf": {
-                "on": "$on4"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "bag"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "BAG"
-                }
-              ],
-              "visibleIf": "$L5",
-              "classIf": {
-                "on": "$on5"
-              }
-            }
-          ],
-          "visibleIf": "$dockL",
-          "classIf": {
-            "narrow": "$posSplit"
-          }
-        },
         {
           "type": "pages",
           "initial": "bag",
@@ -844,11 +752,122 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "map"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
                         "onClick": [
                           {
                             "navigate": "options"
@@ -857,50 +876,39 @@
                         "children": [
                           {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-l.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
                           },
                           {
                             "type": "text",
-                            "class": "bar-label",
-                            "text": "OPTIONS"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "bar-mid",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "bar-title",
-                            "text": "BAG"
+                            "class": "ntab-t",
+                            "text": "CARD"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
                         "onClick": [
                           {
-                            "navigate": "map"
+                            "navigate": "settings"
                           }
                         ],
                         "children": [
                           {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "MAP"
-                          },
-                          {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-r.png"
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
-                    ],
-                    "visibleIf": "$posBottom"
+                    ]
                   }
                 ]
               }
@@ -1330,11 +1338,95 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "map"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
                         "onClick": [
                           {
                             "navigate": "bag"
@@ -1343,50 +1435,66 @@
                         "children": [
                           {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-l.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
                           },
                           {
                             "type": "text",
-                            "class": "bar-label",
+                            "class": "ntab-t",
                             "text": "BAG"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "bar-mid",
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-title",
-                            "text": "{map.route}"
+                            "class": "ntab-t",
+                            "text": "CARD"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
                         "onClick": [
                           {
-                            "navigate": "party"
+                            "navigate": "settings"
                           }
                         ],
                         "children": [
                           {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "POK\u00e9MON"
-                          },
-                          {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-r.png"
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
-                    ],
-                    "visibleIf": "$posBottom"
+                    ]
                   }
                 ]
               }
@@ -1743,11 +1851,14 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
                         "onClick": [
                           {
                             "navigate": "map"
@@ -1756,30 +1867,52 @@
                         "children": [
                           {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-l.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
                           },
                           {
                             "type": "text",
-                            "class": "bar-label",
+                            "class": "ntab-t",
                             "text": "MAP"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "bar-mid",
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-title",
+                            "class": "ntab-t",
                             "text": "POK\u00e9MON"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
                         "onClick": [
                           {
                             "navigate": "dex"
@@ -1787,19 +1920,94 @@
                         ],
                         "children": [
                           {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "POK\u00e9DEX"
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
                           },
                           {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-r.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
-                    ],
-                    "visibleIf": "$posBottom"
+                    ]
                   }
                 ]
               }
@@ -2574,40 +2782,159 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
-                        "onClick": "back",
-                        "children": [
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
+                        "onClick": [
                           {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "BACK"
+                            "navigate": "map"
                           }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "bar-mid",
+                        ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-title",
-                            "text": "POK\u00e9MON INFO"
+                            "class": "ntab-t",
+                            "text": "MAP"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
-                        "onClick": "back",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-label",
-                            "text": "BACK"
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
@@ -3155,11 +3482,41 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "map"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
                         "onClick": [
                           {
                             "navigate": "party"
@@ -3168,30 +3525,79 @@
                         "children": [
                           {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-l.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
                           },
                           {
                             "type": "text",
-                            "class": "bar-label",
+                            "class": "ntab-t",
                             "text": "POK\u00e9MON"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "bar-mid",
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-title",
+                            "class": "ntab-t",
                             "text": "POK\u00e9DEX"
                           }
                         ]
                       },
                       {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
                         "onClick": [
                           {
                             "navigate": "options"
@@ -3199,19 +3605,40 @@
                         ],
                         "children": [
                           {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "OPTIONS"
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
                           },
                           {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-r.png"
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
-                    ],
-                    "visibleIf": "$posBottom"
+                    ]
                   }
                 ]
               }
@@ -3563,64 +3990,6 @@
                         "children": [
                           {
                             "type": "box",
-                            "class": "win set-win",
-                            "children": [
-                              {
-                                "type": "box",
-                                "class": "wtop",
-                                "children": [
-                                  {
-                                    "type": "box",
-                                    "class": "wtab",
-                                    "children": [
-                                      {
-                                        "type": "text",
-                                        "class": "wtab-text",
-                                        "text": "SETTINGS"
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "type": "box",
-                                    "class": "grow",
-                                    "children": []
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "wbody",
-                                "children": [
-                                  {
-                                    "type": "button",
-                                    "class": "opt-btn opt-nav",
-                                    "onClick": {
-                                      "call": "cycleNav"
-                                    },
-                                    "children": [
-                                      {
-                                        "type": "text",
-                                        "class": "opt-label",
-                                        "text": "NAV"
-                                      },
-                                      {
-                                        "type": "box",
-                                        "class": "grow",
-                                        "children": []
-                                      },
-                                      {
-                                        "type": "text",
-                                        "class": "opt-state",
-                                        "text": "{navLabel}"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "type": "box",
                             "class": "win badge-win",
                             "children": [
                               {
@@ -3682,11 +4051,68 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-l",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "map"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
                         "onClick": [
                           {
                             "navigate": "dex"
@@ -3695,30 +4121,25 @@
                         "children": [
                           {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-l.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
                           },
                           {
                             "type": "text",
-                            "class": "bar-label",
+                            "class": "ntab-t",
                             "text": "POK\u00e9DEX"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "bar-mid",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "bar-title",
-                            "text": "OPTIONS"
-                          }
-                        ]
-                      },
-                      {
                         "type": "button",
-                        "class": "bar-btn bar-r",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
                         "onClick": [
                           {
                             "navigate": "bag"
@@ -3726,19 +4147,67 @@
                         ],
                         "children": [
                           {
-                            "type": "text",
-                            "class": "bar-label",
-                            "text": "BAG"
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
                           },
                           {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
+                        "children": [
+                          {
                             "type": "image",
-                            "class": "chev",
-                            "src": "asset:ui/chev-r.png"
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
-                    ],
-                    "visibleIf": "$posBottom"
+                    ]
                   }
                 ]
               }
@@ -4379,21 +4848,159 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-full",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
                         "onClick": [
                           {
-                            "navigate": "battle"
+                            "navigate": "map"
                           }
                         ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-title",
-                            "text": "BATTLE"
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
@@ -4940,21 +5547,538 @@
                   },
                   {
                     "type": "box",
-                    "class": "bar",
+                    "class": "tabbar",
                     "children": [
                       {
                         "type": "button",
-                        "class": "bar-btn bar-full",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
                         "onClick": [
                           {
-                            "navigate": "battle"
+                            "navigate": "map"
                           }
                         ],
                         "children": [
                           {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
                             "type": "text",
-                            "class": "bar-title",
-                            "text": "BATTLE"
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "settings",
+              "child": {
+                "type": "box",
+                "class": "page page-settings",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "hdr",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "hdr-title",
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "hdr-emblem",
+                            "src": "asset:ui/px-emblem.png"
+                          },
+                          {
+                            "type": "text",
+                            "class": "hdr-name",
+                            "text": "SETTINGS"
+                          },
+                          {
+                            "type": "box",
+                            "class": "hdr-dots",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "dot",
+                                "children": []
+                              },
+                              {
+                                "type": "box",
+                                "class": "dot",
+                                "children": []
+                              },
+                              {
+                                "type": "box",
+                                "class": "dot",
+                                "children": []
+                              },
+                              {
+                                "type": "box",
+                                "class": "dot",
+                                "children": []
+                              },
+                              {
+                                "type": "box",
+                                "class": "dot",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "hdr-tail",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "hstat",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "hicon",
+                                "src": "asset:ui/clock.png"
+                              },
+                              {
+                                "type": "text",
+                                "class": "hval",
+                                "text": "{time}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "hstat money",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "hicon",
+                                "src": "asset:ui/coin.png"
+                              },
+                              {
+                                "type": "text",
+                                "class": "hval",
+                                "text": "{money}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "list",
+                            "class": "gems",
+                            "items": "$badges",
+                            "template": {
+                              "type": "image",
+                              "class": "gem",
+                              "src": "$src",
+                              "classIf": {
+                                "off": "$locked"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "set-content",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "win set-win set-full",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "wtop",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "wtab",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "wtab-text",
+                                    "text": "SETTINGS"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "box",
+                                "class": "grow",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "wbody",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "set-row",
+                                "onClick": {
+                                  "call": "wideView",
+                                  "args": [
+                                    "toggle"
+                                  ]
+                                },
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "set-text",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "set-l",
+                                        "text": "WIDE VIEW"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "set-cap",
+                                        "text": "Paints the world beyond the game's frame. Tap again for extra wide."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "set-v",
+                                    "text": "{_wideLabel}"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "set-row",
+                                "onClick": {
+                                  "call": "ambientView",
+                                  "args": [
+                                    "toggle"
+                                  ]
+                                },
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "set-text",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "set-l",
+                                        "text": "COLOR"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "set-cap",
+                                        "text": "Richer colour: soft shadows and sunlit edges."
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "set-v",
+                                    "text": "{_ambientLabel}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "tabbar",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_map"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "map"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_map"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "MAP"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_party"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "party"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_party"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9MON"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_dex"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "dex"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_dex"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "POK\u00e9DEX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_bag"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "bag"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_bag"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "BAG"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ntab",
+                        "classIf": {
+                          "on": "$nav_options"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "options"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ncur",
+                            "src": "asset:ui/cursor.png",
+                            "classIf": {
+                              "on": "$nav_options"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "ntab-t",
+                            "text": "CARD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "ngear",
+                        "classIf": {
+                          "on": "$nav_settings"
+                        },
+                        "onClick": [
+                          {
+                            "navigate": "settings"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "ngear-i",
+                            "src": "asset:ui/gear.png"
                           }
                         ]
                       }
@@ -4964,116 +6088,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "box",
-          "class": "pdock pdock-r",
-          "children": [
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "map"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "MAP"
-                }
-              ],
-              "visibleIf": "$R1",
-              "classIf": {
-                "on": "$on1"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "party"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "POK\u00e9MON"
-                }
-              ],
-              "visibleIf": "$R2",
-              "classIf": {
-                "on": "$on2"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "dex"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "POK\u00e9DEX"
-                }
-              ],
-              "visibleIf": "$R3",
-              "classIf": {
-                "on": "$on3"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "options"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "OPTIONS"
-                }
-              ],
-              "visibleIf": "$R4",
-              "classIf": {
-                "on": "$on4"
-              }
-            },
-            {
-              "type": "button",
-              "class": "dock-btn",
-              "onClick": [
-                {
-                  "navigate": "bag"
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "dock-label",
-                  "text": "BAG"
-                }
-              ],
-              "visibleIf": "$R5",
-              "classIf": {
-                "on": "$on5"
-              }
-            }
-          ],
-          "visibleIf": "$dockR",
-          "classIf": {
-            "narrow": "$posSplit"
-          }
         }
       ],
       "classIf": {

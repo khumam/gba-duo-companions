@@ -17,13 +17,13 @@ A game companion screen is **not a web analytics dashboard**—it is a **tactile
 
 ### 1. One Screen, One Job
 * **80% Hero Widget Rule:** Dedicate at least 80% of the viewport to a single primary task (e.g., *either* an interactive Quick-Equip Grid *or* a Live Dungeon Map—never both fighting for space).
-* **Chunky Edge Tabs:** Hide secondary modes behind 2–3 large, thumb-accessible tabs along the outer top or side edges, mirroring 3DS sub-screen navigation.
+* **Chunky Edge Tabs:** One full-width bar of large, thumb-accessible tabs along the bottom (or side) edge: **up to 5 page tabs, then a More button and a Settings gear** (7 targets at most). Less-used pages live on the More page, never as extra tabs. *(Changed 2026-11-30 after PokeDaisy; previously "2–3 tabs".)*
 * **Intentional Dead Space:** Leave breathing room around the outer perimeter to act as a visual frame that draws the eye immediately to interactive targets.
 
 ### 2. Murder the Text Labels
-* **Zero Labels Under Grid Icons:** Never place text labels (e.g., "Health Potion", "Hookshot", "Poké Ball") beneath recognizable item sprites.
+* **Zero Labels Under Grid Icons:** Never place text labels (e.g., "Health Potion", "Hookshot", "Poké Ball") beneath recognizable item sprites. **Exception: launcher tiles** (big icon tiles that open a page, like a More page's BOXES / NUZLOCKE / CARD) carry one short uppercase word under the icon.
 * **Isolate Text to One Zone:** If item names or descriptions are needed, display them in *one* dedicated inspection pane or a temporary press-and-hold banner—never inside grid tiles.
-* **Badges Over Sentences:** Replace verbose status strings (`"Equipped to Slot A"`, `"HP: 14 of 20"`) with compact corner badges (`A`, `B`, `L`, `R`, `14/20`).
+* **Badges Over Sentences:** Replace verbose status strings (`"Equipped to Slot A"`, `"HP: 14 of 20"`) with compact corner badges (`A`, `B`, `L`, `R`, `14/20`). **Exception: Options / Settings pages**, where each setting may have one short grey caption line under it ("The pace with FF off, kept per game").
 
 ### 3. One Unified Physical Surface (No Nested Cards)
 * **Diegetic Container:** Frame the entire viewport as a single physical artifact from the target game's universe (e.g., weathered parchment, carved stone tablet, Pokédex bezel, dark Sheikah slate).
@@ -191,6 +191,21 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
 
 ### 1. Navigation: big, centred, every page one tap away
 
+- The default nav is the **bottom tab bar** (PokeDaisy, 2026-11-30): one row across the full width, at most **5 page
+  tabs + a More (grid) button + a Settings (gear) button**. All tabs are the same width; More and Settings are square
+  icon buttons at the right end. Pages beyond 5 go on the More page as launcher tiles (see "Patterns from PokeDaisy").
+  An L / R pager (FFTA) or side plates are still fine when they copy the game's own menu.
+- **Every game gets its own nav style** (user, 2026-11-30). The rule fixes only the structure (<= 5 tabs, More, gear,
+  the open tab marked by the accent); how the bar looks comes from that game's own menus: a command window with a
+  selection band (Fire Emblem), leather straps (Mario & Luigi), the pause screen's plates (FFVI, Golden Sun), word
+  pills in the menu's colour (Mother 3, Harvest Moon). Never paste one pack's bar into another. A pass may also change
+  text sizes, fonts within the game's look, and spacing, not only the nav.
+- **The Settings gear is the same icon in every pack:** `skill/assets/cog.svg`, made into the pack's PNG with
+  `python3 skill/tools/packkit/svgicon.py skill/assets/cog.svg PACK/assets/img/gear.png --color <the game's text colour>`
+  (72 px, drop shadow), shown at about 32 px with `image-rendering: auto`.
+- **No settings, no gear.** A pack with nothing to set (no `gameScript` for Wide / Ambient, no `memory-write` for
+  the GAME CHANGES switch, no options of its own) leaves the gear out rather than show an empty page.
+
 - The nav column (side plates, pillar slabs, menu rows) is **centred vertically** (`justify-content: center`), no
   `padding-top` pushing it toward the top.
 - Plates are tall enough to hit with a thumb: about **25–28 ap** high, labels **8 ap** in Silkscreen or **14 ap** in
@@ -200,9 +215,12 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
 - A label too long for the plate gets a `long` class with a smaller font (`label.length > 6 ? "vslab long" : "vslab"`),
   not a wider plate: all plates stay the same size.
 
-### 2. Clean-style tab bar: icons, no labels, no jumping
+### 2. Tab bar: labels or icons, no jumping
 
-- Tabs are **icon only** (rule 2): the page name lives in the page header, not under the icon.
+- Tabs may be **short uppercase words** (PARTY, DEX, MAP, BAG, GUIDE; PokeDaisy) or **icons only**. With words, the
+  open tab is marked by the **accent colour on its label** (PokeDaisy: red text, same plate), not a bigger plate.
+  Words are the default up to 5 tabs; icons when the words don't fit.
+- Icon-only tabs: the page name lives in the page header, not under the icon.
 - Idle icon about **24 px at 50% opacity**, the open tab about **31 px at full opacity** with its accent underline.
 - **Nothing moves when a tab opens**: the open tab keeps the idle width (no `.tab.on { width: ... }`), and idle tabs
   hold an empty underline-sized box (`.tab-line-space`) so the icon stays at the same height.
@@ -229,12 +247,62 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
   remembered between launches.
 - Text that only existed for a removed element goes with it: delete its `readability.css` letter-spacing lines too.
 
+### 6. Patterns from PokeDaisy (2026-11-30)
+
+Reference screens: `references/pokedaisy/` (bottom screen of the PokeDaisy companion app with Emerald, every tab and
+sub-page). It is the best-feeling dual-screen companion we've seen; these patterns are now part of the principle.
+
+- **Fonts stay the game's; sizes may follow PokeDaisy.** PokeDaisy uses one fixed font for every game; we don't:
+  every pack keeps the font that matches its own game, so it still reads as that game. The **sizes** may come down to
+  PokeDaisy's, which keeps more on screen without crowding. Measured on the Thor (`references/pokedaisy/`, 1 ap = 5
+  device px), as **capital-letter height** so it works for any font:
+
+  | Text | PokeDaisy cap height | Use |
+  |---|---|---|
+  | Page header | ~6.5 ap | 6–7 ap |
+  | Tab labels, list rows, setting labels, values | ~5 ap | 5–5.5 ap |
+  | Captions, secondary info (job, sub-line) | ~4 ap | 4–4.5 ap |
+  | Hero numbers (a stat value, HP) | — | may stay bigger (7–9 ap) |
+
+  **Never below 4 ap cap height** (about 9 dp): anything smaller isn't readable at a glance. Convert to `font-size` per
+  font (cap height / the font's cap ratio: Jersey 10 about 0.6, Silkscreen and Press Start about 0.7), keep pixel
+  fonts on whole device pixels, and check every page in `preview-pack.sh` and on the Thor before calling it done.
+- **One surface, windows from the game.** A quiet game-coloured backdrop (Emerald's olive with fine horizontal
+  stripes) and content in the **game's own text window**: cream fill, dark double border. Inside a window, rows are
+  separated by **dashed hairlines**, never by nested boxes.
+- **Two panes, not a dashboard.** A narrow left column (summary counts, filters, or a column of group buttons) and
+  one wide right pane with the content (Dex, Guide, Settings). The left column is the page's own secondary nav: chunky
+  stacked buttons, the open one in the accent colour.
+- **One accent, used the same way everywhere.** Red for: the open tab, the selected group, section headings inside
+  a window (TOWNS & CITIES, TO DO, COMPANION), and values (ON / OFF / 2x / BUTTONS). Everything else is dark ink on
+  cream.
+- **Settings rows.** Label on the left in caps, value right-aligned in the accent, a grey caption line under it, an
+  optional small `NEW` badge after the label, a `>` at the right edge when the row opens a sub-page. Grouped by
+  headings, with group buttons on the left.
+- **Empty states keep the shape.** An empty party shows its six empty recessed slots; an empty bag says "No items"
+  inside its window; a feature that needs setup says what to do in one or two sentences with one big button
+  (Nuzlocke: TURN ON; Achievements: where to sign in). Never a blank page.
+- **Hero fills the frame.** The Map tab is the map edge to edge, with small overlay buttons in its corners (PLACES)
+  and the current place in a game-style window on top (LITTLEROOT TOWN). Places opens as a list page with a back
+  arrow in the header.
+- **Spoilers on demand.** The Guide lists hints with a right-aligned `HINT` / `ANSWER` tag; the text shows only when
+  tapped. Use it for objectives and puzzle help (with the `?????????` rule for names not reached).
+- **Detail pages.** A row opens a detail page with sub-tabs across the top (INFO / EVOLVE / AREA / MOVES), and big
+  coloured square buttons in the bottom thumb corners: previous / next on the left, back on the right, with the
+  position (`1 / 202`) between them.
+- **Copy the game's own screens** when the game has one: the PC box and the Trainer Card are drawn as in the game.
+- **The More page.** A grid of big launcher tiles (icon + one word: BOXES, NUZLOCKE, CARD, STATES, CHEEVOS) and a
+  short note with a `TAB BAR` button that lets the player choose which pages sit on the bar.
+- **Header status.** The Settings header shows the game and the battery (`EMERALD  76%`) at the right: one line,
+  only on Settings.
+
 ### Checklist for a pack's polish pass
 
-1. Nav centred, plates >= 25 ap, labels readable at a glance; Options in the nav.
-2. Tab bar icon-only, open tab same width, no vertical jump.
+1. Nav centred, plates >= 25 ap, labels readable at a glance; at most 5 page tabs + More + Settings; Settings in the nav.
+2. Tabs are words or icons, open tab marked by the accent only (same width, no vertical jump).
 3. Map cropped and filling its frame; markers still on the right cell.
 4. Background calm; one accent colour for "current / equipped / alert".
 5. Clean is the default if the pack has it.
+5a. Empty states keep their slots / window and say what to do; spoilers behind HINT / ANSWER taps.
 6. `skill/preview-pack.sh` with no warnings, every page next to the game's reference screens, overview regenerated
    (`tools/packkit/overview.sh`), then the Thor.

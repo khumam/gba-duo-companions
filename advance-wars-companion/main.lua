@@ -1,15 +1,22 @@
--- Advance Wars (USA, AWRE) companion: the day, funds and every army's units.
+-- Advance Wars (USA AWRE, Europe AWRP) companion: the day, funds and every army's units.
 -- Addresses found with a headless mGBA run on the real ROM and a save state; see NOTES.md.
 
 local GAME     = "AWRE"
+-- Europe (AWRP, En/Fr/De/Es): same RAM. Its unit records are 0x6C bytes and start with three u16 text ids (name first)
+-- instead of three name pointers, so stats sit 6 bytes earlier and move costs 4; text is interleaved per language
+-- (English name of text id n = string at u32 [EU_TEXT + 16 n], after one control byte). Other tables just moved.
+local GAMES    = { AWRE = true, AWRP = true }
+local EU       = mem.read(0x080000AC, 4) == "AWRP"
+local EU_TEXT  = 0x08412C58
 local DAY      = 0x03004420     -- the day, a 32-bit counter
 local TURN     = 0x03004424     -- whose turn it is: 0x20 Orange Star, 0x40 Blue Moon, 0x80, 0x100 ...
 local FUNDS    = 0x0201AB9C     -- Orange Star's funds (32-bit)
 local ARMIES   = 0x02019F40     -- the units of each army: 64 records of 12 bytes, 0x300 bytes per army
 local ARMY_GAP = 0x300
 local SLOTS    = 64
-local UTAB     = 0x08283058     -- unit types in the ROM: 0x70 bytes per type id; name pointer first
-local USIZE    = 0x70
+local UTAB     = EU and 0x082FD5EC or 0x08283058     -- unit types in the ROM: 0x70 bytes per type id; name pointer first
+local USIZE    = EU and 0x6C or 0x70
+local UFIELD   = EU and -6 or 0   -- where the stat fields sit, relative to the USA record
 local TYPES    = 32
 
 local ARMY_NAMES  = { "Orange Star", "Blue Moon", "Green Earth", "Yellow Comet" }
@@ -30,7 +37,7 @@ local function str(p)
   for i = 0, 15 do
     local b = mem.u8(p + i)
     if b == 0 then break end
-    t[#t + 1] = string.char(b)
+    if not (b < 0x20 and #t == 0) then t[#t + 1] = string.char(b) end   -- Europe's strings open with a control byte
   end
   s = table.concat(t); cache[p] = s; return s
 end
@@ -42,12 +49,19 @@ local function utype(id)
   local t = typeCache[id]
   if t == nil then
     local a = UTAB + USIZE * id
-    local name = str(mem.u32(a))
+    local name
+    if EU then
+      local tid = mem.u16(a)
+      name = tid ~= 0 and str(mem.u32(EU_TEXT + 16 * tid)) or ""
+    else
+      name = str(mem.u32(a))
+    end
+    local f = a + UFIELD
     if name == "" then t = false
     else
-      local lo, hi = mem.u8(a + 0x10), mem.u8(a + 0x11)
-      t = { id = id, name = name, fuel = mem.u8(a + 0x12), move = mem.u8(a + 0x0C), cost = mem.u16(a + 0x18) * 10,
-        ammo = mem.u8(a + 0x0D), vision = mem.u8(a + 0x0E), rmin = lo, rmax = hi }
+      local lo, hi = mem.u8(f + 0x10), mem.u8(f + 0x11)
+      t = { id = id, name = name, fuel = mem.u8(f + 0x12), move = mem.u8(f + 0x0C), cost = mem.u16(f + 0x18) * 10,
+        ammo = mem.u8(f + 0x0D), vision = mem.u8(f + 0x0E), rmin = lo, rmax = hi }
       if t.cost == 0 or t.fuel == 0 then t = false end      -- a name with no stats is not a unit
     end
     typeCache[id] = t
@@ -81,7 +95,7 @@ end
 -- the map: the terrain as the game draws it, from its own RAM grid and ROM tile table (drawn by the engine; no art shipped)
 local MAP_DIMS   = 0x030036E0     -- width, height (bytes)
 local MAP_GRID   = 0x02008014     -- one u16 metatile id per cell, row-major
-local MAP_TABLE  = 0x080D1FC0     -- ROM: 4 u16 tile entries per id
+local MAP_TABLE  = EU and 0x080F2C84 or 0x080D1FC0     -- ROM: 4 u16 tile entries per id
 local MAP_TILES  = 0x06008000     -- the terrain layer's tiles (BG3's character base): valid while the map screen is up
 local MAP_CODES  = 0x02016C2A   -- one terrain code per cell: 6 city, 8 HQ (+0x20 per owner: 0x26 Orange, 0x46 Blue ...), 7 sea, 1 plain, 5 road ...
 local OWNER_COLORS = { "#d9d9d9", "#f7a57b", "#7b9cff", "#6fd08a", "#f1d84a" }
@@ -117,9 +131,9 @@ end
 -- ROM tables (all read at run time, nothing copied into the pack) --------------------------------------------------------------------
 -- damage: two 24 x 24 byte tables, one row per attacker unit id, one column per defender id (minus 1). The first is the main gun, the second the
 -- machine gun; the game uses the main gun while the unit has ammo and the number is not 0, so the best of the two is the damage at full HP.
-local DMG_MAIN, DMG_MG, DMG_ROW = 0x08283B48, 0x08283D88, 24
-local DEF_TAB  = 0x08284314     -- defence stars x 10, by terrain id
-local MOVE_OFF = 0x4C           -- inside a unit record: move cost by terrain id (255 = cannot enter)
+local DMG_MAIN, DMG_MG, DMG_ROW = EU and 0x082FE078 or 0x08283B48, EU and 0x082FE2B8 or 0x08283D88, 24
+local DEF_TAB  = EU and 0x082FE9AC or 0x08284314     -- defence stars x 10, by terrain id
+local MOVE_OFF = EU and 0x48 or 0x4C           -- inside a unit record: move cost by terrain id (255 = cannot enter)
 local function dmg(a, d)
   local o = (a - 1) * DMG_ROW + (d - 1)
   return math.max(mem.u8(DMG_MAIN + o), mem.u8(DMG_MG + o))
@@ -149,7 +163,7 @@ local function pct(v, max) return string.format("%d%%", math.max(0, math.min(100
 local function px(v) return string.format("%.1fpx", v) end
 
 local function baseUpdate(ui)
-  if mem.read(0x080000AC, 4) ~= GAME then return { ready = false, waiting = true } end
+  if not GAMES[mem.read(0x080000AC, 4)] then return { ready = false, waiting = true } end
   local day = mem.u32(DAY)
   if day < 1 or day > 999 then return { ready = false, waiting = true } end
   local turnBits, turn = mem.u32(TURN), 0
@@ -289,4 +303,54 @@ function update(ui)
     r = lastGood
   end
   return r
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Advance Wars (USA) (Rev 1), AWRE v1, CRC32 26FD0FC9); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["AWRE"] = {
+    { 0x08283060, "400D080800000000" },
+    { 0x080D1FC4, "0001000102201220" },
+    { 0x08284314, "000A002814001E00" },
+  },
+  -- Europe (CRC32 66FB29E9)
+  ["AWRP"] = {
+    { 0x08300658, "5005300858053008" },
+    { 0x080F2C88, "0001000102201220" },
+    { 0x082FE9AC, "000A002814001E00" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Advance Wars (USA, Rev 1). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Advance Wars (USA, Rev 1)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

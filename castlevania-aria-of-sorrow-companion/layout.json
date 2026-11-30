@@ -33,8 +33,26 @@
       {
        "type": "text",
        "class": "wait-4",
-       "text": "This pack reads the USA cartridge (A2CE).",
+       "text": "This pack reads the USA (A2CE) and Europe (A2CP) cartridges.",
        "visibleIf": "$wrongRom"
+      },
+      {
+       "type": "button",
+       "class": "abtn wait-open",
+       "onClick": [
+        {
+         "set": {
+          "openEarly": "1"
+         }
+        }
+       ],
+       "children": [
+        {
+         "type": "text",
+         "class": "abtn-t",
+         "text": "OPEN"
+        }
+       ]
       }
      ]
     }
@@ -65,7 +83,14 @@
           {
            "type": "text",
            "class": "cmd-lv",
-           "text": "LV.{st.level}"
+           "text": "LV.{st.level}",
+           "visibleIf": "$st.level"
+          },
+          {
+           "type": "text",
+           "class": "cmd-lv early",
+           "text": "WAITING",
+           "visibleIf": "$notReady"
           }
          ]
         },

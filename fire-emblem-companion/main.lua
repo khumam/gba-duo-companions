@@ -1,9 +1,10 @@
--- Fire Emblem (GBA, 2003/2004; Europe AE7Y) companion: the game's own unit screen (Personal data / Items / Weapon
+-- Fire Emblem (GBA, 2003/2004; Europe AE7Y, USA AE7E) companion: the game's own unit screen (Personal data / Items / Weapon
 -- and support level, 1/3 .. 3/3), the army list, the convoy (Supply) and the chapter Status, joined by left / right
 -- plates. Names, portraits, mini portraits and item icons are read from the player's ROM at run time.
 -- RAM / ROM map and how it was found: NOTES.md.
 
 local CODE = "AE7Y"
+local CODES = { ["AE7Y"] = true, ["AE7E"] = true }   -- both releases; RELEASES below has their ROM tables
 actions = actions or {}
 
 -- RAM
@@ -13,12 +14,20 @@ local CHAP = 0x0202BBF8          -- +0 play time (frames), +8 funds, +0xE chapte
 local CONVOY, NCONVOY = 0x0203A720, 100
 local BATTLE = 0x0203A3F0        -- the battle struct the game fills for the unit on its stat screen / forecast
 
--- ROM (Europe)
-local HBASE, HROOTP, TEXT = 0x08C34E30, 0x08C3979C, 0x08C397A0
-local CHARS, ITEMS = 0x08CA3EC8, 0x08CA92DC
-local PORTRAITS = 0x08D5D634
-local ICONS, ICONPAL, SYMPAL = 0x081E5190, 0x081EB190, 0x081EB1B0   -- items / weapon-type + affinity symbols
-local CHAPTERS = 0x08D612B0
+-- ROM, per release. RAM is the same in both: every RAM address above is used by the same code in each ROM.
+-- USA addresses were read from the literal pools of the same functions in the USA ROM (2026-11-30).
+local RELEASES = {
+  AE7Y = { hbase = 0x08C34E30, hrootp = 0x08C3979C, text = 0x08C397A0, chars = 0x08CA3EC8, items = 0x08CA92DC,   -- Europe (En, Es, It)
+           portraits = 0x08D5D634, icons = 0x081E5190, iconpal = 0x081EB190, sympal = 0x081EB1B0, chapters = 0x08D612B0 },
+  AE7E = { hbase = 0x08B7D71C, hrootp = 0x08B808A8, text = 0x08B808AC, chars = 0x08BDCE18, items = 0x08BE222C,   -- USA
+           portraits = 0x08C96584, icons = 0x080C5EA4, iconpal = 0x080CBEA4, sympal = 0x080CBEC4, chapters = 0x08C9A200 },
+}
+local REL = RELEASES[mem.read(0x080000AC, 4)] or RELEASES[CODE]
+local HBASE, HROOTP, TEXT = REL.hbase, REL.hrootp, REL.text
+local CHARS, ITEMS = REL.chars, REL.items
+local PORTRAITS = REL.portraits
+local ICONS, ICONPAL, SYMPAL = REL.icons, REL.iconpal, REL.sympal   -- items / weapon-type + affinity symbols
+local CHAPTERS = REL.chapters
 
 local HIDDEN = "?????????"
 local WTYPES = { "Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark" }
@@ -375,7 +384,7 @@ end
 
 function update(ui)
   tick = tick + 1
-  if mem.read(0x080000AC, 4) ~= CODE then
+  if not RELEASES[mem.read(0x080000AC, 4)] then
     return { ready = false, waiting = true, wrongRom = mem.u32(0x08000000) ~= 0 }
   end
   local list = army()
@@ -516,4 +525,69 @@ function actions.give(k, ci)
     end
   end
   return { set = { note = ok and (u.name .. " received " .. item(v & 0xFF).name .. ".") or ("Not changed: " .. tostring(why)), cv = -1 } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Fire Emblem (Europe) (En,Es,It), AE7Y v0, CRC32 9DECC754); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["AE7Y"] = {
+    { 0x08CA3EC8, "39B9060800000000" },
+    { 0x08CA92FC, "000000001C083501" },
+    { 0x08D612B0, "E879490801000203" },
+  },
+  -- USA, Virtual Console dump (CRC32 1B8713C7)
+  ["AE7E"] = {
+    { 0x08BDCE18, "DDB8060800000000" },
+    { 0x08BE224C, "00000000F3037902" },
+    { 0x08C9A200, "A48C3B0801000203" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Fire Emblem (Europe or USA). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Fire Emblem, Europe or USA): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): the unit screen's three pages light UNIT; the gear lights on Settings ---------------
+do
+  local realUpdate = update
+  local TAB = { personal = "personal", items = "personal", weapons = "personal" }
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "personal"
+      out["nav_" .. (TAB[page] or page)] = true
+    end
+    return out
+  end
 end

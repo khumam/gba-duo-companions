@@ -6,6 +6,33 @@ Every page repeats the chrome (window, tab bar, corner arrows), so edit here, no
 """
 import json, os
 
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "who wait-open-t", "text": "OPEN"}]})
+
 def box(cls, children=(), **kw):  return {"type": "box", "class": cls, "children": list(children), **kw}
 def text(cls, t, **kw):          return {"type": "text", "class": cls, "text": t, **kw}
 def img(cls, src, **kw):         return {"type": "image", "class": cls, "src": src, **kw}
@@ -147,5 +174,6 @@ root = box("main", [
 ], id="screen")
 
 here = os.path.dirname(os.path.abspath(__file__))
+_add_open_button(root)
 json.dump(root, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
 print("ok")

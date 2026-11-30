@@ -1,10 +1,13 @@
--- Mega Man Battle Network (USA, AREE) companion. RAM and ROM map: NOTES.md
+-- Mega Man Battle Network (USA AREE, Europe AREP) companion. RAM and ROM map: NOTES.md
 local ZENNY, HP, STAT, ARMOR = 0x02000284, 0x0200022C, 0x02000224, 0x02000227
 local FOLDER, SACK = 0x020001C0, 0x020002CF
 local MAILORD, MAILHDR, MAILBODY = 0x02001FA0, 0x087A7F48, 0x087A83C8      -- received order (u8 ids, 0x40 = empty), ROM tables
 local ITEMCNT, ITEMNAMES, ITEMDESC = 0x020002D0, 0x0869FD50, 0x086A0118   -- key item counts (u8 per id), ROM tables
 local PACK, WINS, LOSSES = 0x020004B0, 0x020003E6, 0x020003E4
 local NAMES, DESCS, CHIPS = 0x0869D57C, 0x0869E310, 0x08007D7C
+-- Europe (AREP): RAM and every table but the chip records are the same; those sit 12 bytes further on.
+local CHIPS_BY = { AREE = 0x08007D7C, AREP = 0x08007D88 }
+function init() CHIPS = CHIPS_BY[mem.read(0x080000AC, 4)] or CHIPS end
 local ORDER = {0,1,2,3,14,15,10,11,12,13,7,8,9,4,5,6,30,32,33,25,27,26,136,16,17,18,19,20,21,22,23,24,28,29,31,43,37,38,39,58,59,60,133,134,135,127,128,129,44,45,46,112,113,114,40,41,42,49,50,51,121,122,123,55,64,65,52,34,145,67,68,69,70,71,72,73,74,76,79,80,82,83,88,97,98,99,91,92,93,124,125,126,139,140,141,105,106,107,61,62,63,115,116,117,142,94,95,108,109,110,111,118,119,100,101,102,137,138,103,147,130,131,132,146,85,86,87,84,160,161,162,163,164,165,166,167,168,172,173,174,175,176,177,178,179,180,181,182,183,187,188,189,196,197,198,190,191,192,157,158,159,169,170,171,184,185,186,193,194,195,148,149,150,151,152,153,199}
 local ARMORS = { [0] = "Armor", [2] = "HeatArmr", [3] = "AquaArmr", [4] = "WoodArmr" }
 local ARMOR_SEQ = { 0, 2, 3, 4 }
@@ -350,4 +353,68 @@ function actions.mailStep(d)
   d = tonumber(d) or 0
   local pg = math.max(0, math.min(mailNow.n - 1, mailNow.pg + d))
   return { set = { mpage = pg } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Mega Man Battle Network (USA), AREE v0, CRC32 1D347971); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["AREE"] = {
+    { 0x0869FD50, "C200CA00D700E400" },
+    { 0x0869D57C, "00020B0216022302" },
+    { 0x08007D7C, "0F27005034866308" },
+  },
+  -- Europe (CRC32 1A7FB4FA)
+  ["AREP"] = {
+    { 0x0869FD50, "C200CA00D700E400" },
+    { 0x0869D57C, "00020B0216022302" },
+    { 0x08007D88, "0F27005034866308" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Mega Man Battle Network (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Mega Man Battle Network (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): Library lights Folder; the gear lights on Settings -----------------------------------
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "folder"
+      out["nav_" .. (page == "library" and "folder" or page)] = true
+    end
+    return out
+  end
 end

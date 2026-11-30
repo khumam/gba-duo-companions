@@ -4,6 +4,7 @@
 --
 --   cd PACK_DIR
 --   lua ../skill/tools/packkit/run.lua ROM DUMP [--page NAME] [--ui k=v,k=v]          -> update() as JSON
+--   (any form) [--variant ID]: force game.variant instead of picking it from manifest.json like the app
 --   lua ../skill/tools/packkit/run.lua ROM DUMP --preview preview-data.json --states states.json [--ui k=v]
 --   lua ../skill/tools/packkit/run.lua ROM DUMP --act "useItem(41)" --act "equip(1, 3)" [--writes w.txt]
 --
@@ -60,9 +61,58 @@ local function mockKey(fn, t)
 end
 gfx = setmetatable({}, { __index = function(_, fn) return function(t) return mockKey(fn, t) end end })
 function lz77() return "" end
+-- `game`, like the app: read from the ROM header; crc32 only computed if the script asks for it (pure Lua, slow).
+local function headerText(off, n) return (ROM:sub(off + 1, off + n):gsub("%z.*", ""):gsub("%s+$", "")) end
+local function crc32(s)
+  local t = {}
+  for i = 0, 255 do local c = i for _ = 1, 8 do c = (c & 1 ~= 0) and (0xEDB88320 ~ (c >> 1)) or (c >> 1) end t[i] = c end
+  local c = 0xFFFFFFFF
+  for i = 1, #s do c = t[(c ~ s:byte(i)) & 0xFF] ~ (c >> 8) end
+  return c ~ 0xFFFFFFFF
+end
+game = setmetatable({ code = headerText(0xAC, 4), title = headerText(0xA0, 12), version = ROM:byte(0xBD) or 0, platform = "gba" },
+  { __index = function(t, k) if k == "crc32" then rawset(t, k, crc32(ROM)); return t.crc32 end end })
+
+-- game.variant, like the app: the first manifest.json match.variants entry that fits this ROM (code, then optional
+-- version and crc32), or --variant ID to force one. A small pattern reader, enough for manifest.json's flat entries.
+local function pickVariant()
+  for i = 3, #arg do if arg[i] == "--variant" then return arg[i + 1] end end
+  local f = io.open("manifest.json", "rb"); if not f then return nil end
+  local m = f:read("a"); f:close()
+  local list = m:match('"variants"%s*:%s*(%b[])'); if not list then return nil end
+  local function values(obj, key)       -- "k": "x" | "k": 1 | "k": ["x", 1]
+    local raw = obj:match('"' .. key .. '"%s*:%s*(%b[])') or obj:match('"' .. key .. '"%s*:%s*("[^"]*")')
+      or obj:match('"' .. key .. '"%s*:%s*(%d+)')
+    if not raw then return nil end
+    local out = {}
+    for s in raw:gmatch('"([^"]*)"') do out[#out + 1] = s end
+    if #out == 0 then for n in raw:gmatch("%d+") do out[#out + 1] = tonumber(n) end end
+    return out
+  end
+  local function has(t, v) for _, x in ipairs(t) do if x == v then return true end end return false end
+  for obj in list:gmatch("%b{}") do
+    local codes, vers, crcs = values(obj, "gameCode") or {}, values(obj, "version"), values(obj, "crc32")
+    local ok = has(codes, game.code) and (not vers or has(vers, game.version))
+    if ok and crcs then
+      local hit = false
+      for _, c in ipairs(crcs) do if tonumber((c:gsub("^0[xX]", "")), 16) == game.crc32 then hit = true end end
+      ok = hit
+    end
+    if ok then return obj:match('"id"%s*:%s*"([^"]+)"') end
+  end
+end
+rawset(game, "variant", (pickVariant()))
+if game.variant then io.stderr:write("game.variant = ", game.variant, "\n") end
 
 dofile("main.lua")
 if init then init() end
+if probe then
+  local ok, why = probe()
+  if not ok then
+    io.stderr:write("probe() turns this ROM down (", game.code, " v", game.version, ")",
+      why and (": " .. tostring(why)) or "", " - the app would show only that message\n")
+  end
+end
 
 local function json(v, ind)
   ind = ind or ""

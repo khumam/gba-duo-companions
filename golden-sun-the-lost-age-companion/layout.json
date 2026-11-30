@@ -1,87 +1,81 @@
 {
   "type": "box",
-  "id": "screen",
   "children": [
     {
       "type": "box",
       "class": "waiting",
-      "visibleIf": "$waiting",
       "children": [
         {
           "type": "box",
-          "class": "boot",
+          "class": "boot win",
           "children": [
             {
-              "type": "box",
-              "class": "boot-band",
-              "children": []
+              "type": "text",
+              "class": "boot-title",
+              "text": "GOLDEN SUN"
+            },
+            {
+              "type": "text",
+              "class": "boot-sub",
+              "text": "THE LOST AGE"
             },
             {
               "type": "box",
-              "class": "boot-body",
+              "class": "boot-dots",
               "children": [
                 {
-                  "type": "text",
-                  "class": "boot-title",
-                  "text": "GOLDEN SUN"
-                },
-                {
-                  "type": "text",
-                  "class": "boot-sub",
-                  "text": "PARTY LINK"
+                  "type": "box",
+                  "class": "boot-dot venus",
+                  "children": []
                 },
                 {
                   "type": "box",
-                  "class": "boot-dots",
-                  "children": [
-                    {
-                      "type": "box",
-                      "class": "boot-dot venus",
-                      "children": []
-                    },
-                    {
-                      "type": "box",
-                      "class": "boot-dot mercury",
-                      "children": []
-                    },
-                    {
-                      "type": "box",
-                      "class": "boot-dot mars",
-                      "children": []
-                    },
-                    {
-                      "type": "box",
-                      "class": "boot-dot jupiter",
-                      "children": []
-                    }
-                  ]
+                  "class": "boot-dot mercury",
+                  "children": []
                 },
                 {
                   "type": "box",
-                  "class": "boot-pill",
-                  "children": [
-                    {
-                      "type": "text",
-                      "class": "boot-pill-text",
-                      "text": "GBADUO COMPANION PACK"
-                    }
-                  ]
+                  "class": "boot-dot mars",
+                  "children": []
+                },
+                {
+                  "type": "box",
+                  "class": "boot-dot jupiter",
+                  "children": []
                 }
               ]
             },
             {
-              "type": "box",
-              "class": "boot-band",
-              "children": []
+              "type": "text",
+              "class": "boot-pill",
+              "text": "GBADUO COMPANION PACK"
+            },
+            {
+              "type": "button",
+              "class": "wait-open",
+              "onClick": [
+                {
+                  "set": {
+                    "openEarly": "1"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "class": "wait-open-t",
+                  "text": "OPEN"
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "visibleIf": "$waiting"
     },
     {
       "type": "box",
       "class": "main",
-      "visibleIf": "$ready",
       "children": [
         {
           "type": "pages",
@@ -93,67 +87,85 @@
               "name": "party",
               "child": {
                 "type": "box",
-                "class": "page party-page",
+                "class": "page two",
                 "children": [
                   {
-                    "type": "list",
-                    "class": "roster panel",
-                    "items": "$members",
-                    "template": {
-                      "type": "box",
-                      "class": "rcard",
-                      "classIf": {
-                        "on": "$active",
-                        "down": "$down"
-                      },
-                      "bindStyle": {
-                        "--c": "{color}"
-                      },
-                      "onClick": [
-                        {
-                          "set": {
-                            "member": "{@index}",
-                            "item": 0
+                    "type": "box",
+                    "class": "win roster",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "wh",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "wh-t",
+                            "text": "PARTY"
+                          },
+                          {
+                            "type": "box",
+                            "class": "fill",
+                            "children": []
                           }
-                        }
-                      ],
-                      "children": [
-                        {
-                          "type": "box",
-                          "class": "rcard-top",
+                        ]
+                      },
+                      {
+                        "type": "list",
+                        "class": "mlist",
+                        "items": "$members",
+                        "template": {
+                          "type": "button",
+                          "class": "mrow",
+                          "onClick": [
+                            {
+                              "set": {
+                                "member": "{@index}",
+                                "item": 0
+                              }
+                            }
+                          ],
                           "children": [
                             {
-                              "type": "text",
-                              "class": "rcard-name",
-                              "text": "{name}"
+                              "type": "box",
+                              "class": "mr1",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "mname",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "mlv",
+                                  "text": "L{level}"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "bar",
+                              "class": "hp mini",
+                              "value": "$hp",
+                              "classIf": {
+                                "low": "$low"
+                              }
                             },
                             {
                               "type": "text",
-                              "class": "rcard-lv",
-                              "text": "L{level}"
+                              "class": "mhp",
+                              "text": "{hp}/{maxHp}"
                             }
-                          ]
-                        },
-                        {
-                          "type": "bar",
-                          "class": "hp mini",
+                          ],
                           "classIf": {
-                            "low": "$low"
-                          },
-                          "value": "$hp",
-                          "maxKey": "$maxHp"
-                        },
-                        {
-                          "type": "text",
-                          "class": "rcard-hp",
-                          "text": "{hp}/{maxHp}"
+                            "on": "$active",
+                            "down": "$down"
+                          }
                         }
-                      ]
-                    }
+                      }
+                    ]
                   },
                   {
                     "type": "box",
-                    "class": "detail",
+                    "class": "win detail",
                     "children": [
                       {
                         "type": "box",
@@ -162,9 +174,6 @@
                           {
                             "type": "box",
                             "class": "portrait",
-                            "bindStyle": {
-                              "--c": "{m.color}"
-                            },
                             "children": [
                               {
                                 "type": "image",
@@ -190,83 +199,64 @@
                                 "children": [
                                   {
                                     "type": "text",
-                                    "class": "hero-name",
+                                    "class": "hname",
                                     "text": "{m.name}"
                                   },
                                   {
                                     "type": "text",
-                                    "class": "hero-lv",
-                                    "text": "L {m.level}"
+                                    "class": "hlv",
+                                    "text": "L{m.level}"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "hsub",
+                                "text": "{m.sub}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "gauge",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "gk",
+                                    "text": "HP"
+                                  },
+                                  {
+                                    "type": "bar",
+                                    "class": "hp",
+                                    "value": "$m.hp",
+                                    "classIf": {
+                                      "low": "$m.low"
+                                    }
                                   },
                                   {
                                     "type": "text",
-                                    "class": "hero-class",
-                                    "text": "{m.sub}"
+                                    "class": "gv",
+                                    "text": "{m.hp}/{m.maxHp}"
                                   }
                                 ]
                               },
                               {
                                 "type": "box",
-                                "class": "gauges",
+                                "class": "gauge",
                                 "children": [
                                   {
-                                    "type": "box",
-                                    "class": "gauge",
-                                    "children": [
-                                      {
-                                        "type": "box",
-                                        "class": "gauge-head",
-                                        "children": [
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-key",
-                                            "text": "HP"
-                                          },
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-val",
-                                            "text": "{m.hp}/{m.maxHp}"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "type": "bar",
-                                        "class": "hp",
-                                        "classIf": {
-                                          "low": "$m.low"
-                                        },
-                                        "value": "$m.hp",
-                                        "maxKey": "$m.maxHp"
-                                      }
-                                    ]
+                                    "type": "text",
+                                    "class": "gk",
+                                    "text": "PP"
                                   },
                                   {
-                                    "type": "box",
-                                    "class": "gauge",
-                                    "children": [
-                                      {
-                                        "type": "box",
-                                        "class": "gauge-head",
-                                        "children": [
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-key",
-                                            "text": "PP"
-                                          },
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-val",
-                                            "text": "{m.pp}/{m.maxPp}"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "type": "bar",
-                                        "class": "pp",
-                                        "value": "$m.pp",
-                                        "maxKey": "$m.maxPp"
-                                      }
-                                    ]
+                                    "type": "bar",
+                                    "class": "pp",
+                                    "value": "$m.pp",
+                                    "classIf": {}
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "gv",
+                                    "text": "{m.pp}/{m.maxPp}"
                                   }
                                 ]
                               }
@@ -276,178 +266,274 @@
                       },
                       {
                         "type": "box",
-                        "class": "body",
+                        "class": "subtabs",
                         "children": [
                           {
-                            "type": "box",
-                            "class": "panel stats",
+                            "type": "button",
+                            "class": "st",
+                            "onClick": [
+                              {
+                                "set": {
+                                  "ptab": "status"
+                                }
+                              }
+                            ],
                             "children": [
                               {
                                 "type": "text",
-                                "class": "panel-title",
-                                "text": "STATS"
+                                "class": "st-t",
+                                "text": "STATUS"
+                              }
+                            ],
+                            "classIf": {
+                              "on": "$ptStatus"
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "class": "st",
+                            "onClick": [
+                              {
+                                "set": {
+                                  "ptab": "items"
+                                }
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "st-t",
+                                "text": "ITEMS"
+                              }
+                            ],
+                            "classIf": {
+                              "on": "$ptItems"
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "class": "st",
+                            "onClick": [
+                              {
+                                "set": {
+                                  "ptab": "psy"
+                                }
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "st-t",
+                                "text": "PSYNERGY"
+                              }
+                            ],
+                            "classIf": {
+                              "on": "$ptPsy"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "rows",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "rk",
+                                "text": "Attack"
                               },
                               {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Attack"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.atk}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Defense"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.def}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Agility"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.agi}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Luck"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.lck}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Exp"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.exp}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row last",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Coins"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val gold",
-                                    "text": "{coins}"
-                                  }
-                                ]
+                                "type": "text",
+                                "class": "rv ",
+                                "text": "{m.atk}"
                               }
                             ]
                           },
                           {
                             "type": "box",
-                            "class": "right",
+                            "class": "row",
                             "children": [
                               {
-                                "type": "box",
-                                "class": "panel inventory",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "panel-title",
-                                    "text": "ITEMS"
-                                  },
-                                  {
-                                    "type": "list",
-                                    "class": "item-list",
-                                    "items": "$m.items",
-                                    "empty": "No items",
-                                    "template": {
-                                      "type": "box",
-                                      "class": "item-row",
-                                      "classIf": {
-                                        "sel": "$selected",
-                                        "broken": "$broken"
-                                      },
-                                      "onClick": [
-                                        {
-                                          "set": {
-                                            "item": "{@index}"
-                                          }
-                                        }
-                                      ],
-                                      "children": [
-                                        {
-                                          "type": "image",
-                                          "class": "item-icon",
-                                          "src": "$icon",
-                                          "visibleIf": "$hasIcon"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "class": "item-name",
-                                          "text": "{name}"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "class": "item-qty",
-                                          "text": "{qty}"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "class": "item-eq",
-                                          "text": "E",
-                                          "visibleIf": "$equipped"
-                                        }
-                                      ]
-                                    }
-                                  }
-                                ]
+                                "type": "text",
+                                "class": "rk",
+                                "text": "Defense"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rv ",
+                                "text": "{m.def}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "rk",
+                                "text": "Agility"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rv ",
+                                "text": "{m.agi}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "rk",
+                                "text": "Luck"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rv ",
+                                "text": "{m.lck}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "rk",
+                                "text": "Exp"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rv ",
+                                "text": "{m.exp}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "row",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "rk",
+                                "text": "Coins"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rv gold",
+                                "text": "{coins}"
                               }
                             ]
                           }
-                        ]
+                        ],
+                        "visibleIf": "$ptStatus"
+                      },
+                      {
+                        "type": "box",
+                        "class": "rows",
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "ilist",
+                            "items": "$m.items",
+                            "template": {
+                              "type": "button",
+                              "class": "irow",
+                              "onClick": [
+                                {
+                                  "set": {
+                                    "item": "{@index}"
+                                  }
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "icon",
+                                  "src": "$icon",
+                                  "visibleIf": "$hasIcon"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "iname",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "iqty",
+                                  "text": "{qty}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "ieq",
+                                  "text": "E",
+                                  "visibleIf": "$equipped"
+                                }
+                              ],
+                              "classIf": {
+                                "sel": "$selected",
+                                "broken": "$broken"
+                              }
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "empty",
+                            "text": "Nothing carried",
+                            "visibleIf": "$m.noItems"
+                          }
+                        ],
+                        "visibleIf": "$ptItems"
+                      },
+                      {
+                        "type": "box",
+                        "class": "rows",
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "ilist",
+                            "items": "$m.spells",
+                            "template": {
+                              "type": "box",
+                              "class": "irow",
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "icon",
+                                  "src": "$icon"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "iname",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "iqty",
+                                  "text": "{pp}"
+                                }
+                              ],
+                              "classIf": {
+                                "noicon": "$noIcon"
+                              }
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "empty",
+                            "text": "No field Psynergy yet",
+                            "visibleIf": "$m.noSpells"
+                          }
+                        ],
+                        "visibleIf": "$ptPsy"
                       }
                     ]
                   }
@@ -462,211 +548,114 @@
                 "children": [
                   {
                     "type": "box",
-                    "class": "hero slim",
+                    "class": "win full",
                     "children": [
                       {
                         "type": "box",
-                        "class": "hero-main",
+                        "class": "wh",
                         "children": [
                           {
                             "type": "text",
-                            "class": "hero-name",
-                            "text": "Djinn"
+                            "class": "wh-t",
+                            "text": "DJINN"
+                          },
+                          {
+                            "type": "box",
+                            "class": "fill",
+                            "children": []
                           },
                           {
                             "type": "text",
-                            "class": "hero-class",
+                            "class": "wh-v",
                             "text": "{djinnNote}"
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "list",
-                    "class": "djinn-cols",
-                    "items": "$djinnCols",
-                    "template": {
-                      "type": "box",
-                      "class": "panel djinn-col",
-                      "bindStyle": {
-                        "--c": "{color}"
                       },
-                      "children": [
-                        {
-                          "type": "text",
-                          "class": "djinn-title",
-                          "text": "{element}"
-                        },
-                        {
-                          "type": "list",
-                          "class": "djinn-list",
-                          "items": "$djinn",
-                          "template": {
-                            "type": "box",
-                            "class": "djinn-row",
-                            "classIf": {
-                              "locked": "$locked",
-                              "standby": "$standby"
-                            },
-                            "children": [
-                              {
-                                "type": "box",
-                                "class": "djinn-dot"
-                              },
-                              {
-                                "type": "text",
-                                "class": "djinn-name",
-                                "text": "{name}"
-                              },
-                              {
-                                "type": "text",
-                                "class": "djinn-tag",
-                                "text": "{holder}"
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "name": "psynergy",
-              "child": {
-                "type": "box",
-                "class": "page party-page",
-                "children": [
-                  {
-                    "type": "list",
-                    "class": "roster panel",
-                    "items": "$members",
-                    "template": {
-                      "type": "box",
-                      "class": "rcard",
-                      "classIf": {
-                        "on": "$active",
-                        "down": "$down"
-                      },
-                      "bindStyle": {
-                        "--c": "{color}"
-                      },
-                      "onClick": [
-                        {
-                          "set": {
-                            "member": "{@index}",
-                            "item": 0
-                          }
-                        }
-                      ],
-                      "children": [
-                        {
+                      {
+                        "type": "list",
+                        "class": "dcols",
+                        "items": "$djinnCols",
+                        "template": {
                           "type": "box",
-                          "class": "rcard-top",
+                          "class": "dcol",
                           "children": [
                             {
                               "type": "text",
-                              "class": "rcard-name",
-                              "text": "{name}"
+                              "class": "dhead",
+                              "text": "{element}"
                             },
                             {
-                              "type": "text",
-                              "class": "rcard-lv",
-                              "text": "L{level}"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "bar",
-                          "class": "hp mini",
-                          "classIf": {
-                            "low": "$low"
-                          },
-                          "value": "$hp",
-                          "maxKey": "$maxHp"
-                        },
-                        {
-                          "type": "text",
-                          "class": "rcard-hp",
-                          "text": "{hp}/{maxHp}"
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "type": "box",
-                    "class": "detail",
-                    "children": [
-                      {
-                        "type": "box",
-                        "class": "panel hero slim",
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "hero-main",
-                            "children": [
-                              {
+                              "type": "list",
+                              "class": "dlist",
+                              "items": "$djinn",
+                              "template": {
                                 "type": "box",
-                                "class": "hero-top",
+                                "class": "drow",
                                 "children": [
                                   {
-                                    "type": "text",
-                                    "class": "hero-name",
-                                    "text": "{m.name}"
+                                    "type": "box",
+                                    "class": "ddot",
+                                    "children": []
                                   },
                                   {
                                     "type": "text",
-                                    "class": "hero-class",
-                                    "text": "{m.sub}"
+                                    "class": "dname",
+                                    "text": "{name}"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "dtag",
+                                    "text": "{holder}"
                                   }
-                                ]
+                                ],
+                                "classIf": {
+                                  "locked": "$locked",
+                                  "standby": "$standby"
+                                }
                               }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "panel inventory",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "panel-title",
-                            "text": "PSYNERGY"
-                          },
-                          {
-                            "type": "list",
-                            "class": "item-list",
-                            "items": "$m.spells",
-                            "empty": "No Psynergy learned",
-                            "template": {
+                            },
+                            {
                               "type": "box",
-                              "class": "item-row",
+                              "class": "fill",
+                              "children": []
+                            },
+                            {
+                              "type": "box",
+                              "class": "dfoot",
                               "children": [
                                 {
-                                  "type": "image",
-                                  "class": "item-icon",
-                                  "src": "$icon"
+                                  "type": "text",
+                                  "class": "dfk",
+                                  "text": "FOUND"
                                 },
                                 {
                                   "type": "text",
-                                  "class": "item-name",
-                                  "text": "{name}"
-                                },
-                                {
-                                  "type": "text",
-                                  "class": "item-qty",
-                                  "text": "{pp}"
+                                  "class": "dfv",
+                                  "text": "{count}"
                                 }
-                              ],
-                              "classIf": {
-                                "noicon": "$noIcon"
-                              }
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "class": "dfoot",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "dfset",
+                                  "text": "SET {setN}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "dfsb",
+                                  "text": "STBY {standbyN}"
+                                }
+                              ]
                             }
+                          ],
+                          "bindStyle": {
+                            "--c": "{color}"
                           }
-                        ]
+                        }
                       }
                     ]
                   }
@@ -677,17 +666,12 @@
               "name": "maps",
               "child": {
                 "type": "box",
-                "class": "page maps-page",
+                "class": "page",
                 "children": [
                   {
                     "type": "box",
-                    "class": "panel map-panel",
+                    "class": "win full mapwin",
                     "children": [
-                      {
-                        "type": "text",
-                        "class": "panel-title",
-                        "text": "AREA MAP"
-                      },
                       {
                         "type": "box",
                         "class": "map-zw",
@@ -699,10 +683,6 @@
                               {
                                 "type": "box",
                                 "class": "map-frame",
-                                "visibleIf": "$map.on",
-                                "bindStyle": {
-                                  "aspect-ratio": "{map.ratio}"
-                                },
                                 "children": [
                                   {
                                     "type": "image",
@@ -712,19 +692,34 @@
                                   {
                                     "type": "box",
                                     "class": "map-me",
+                                    "children": [],
                                     "visibleIf": "$map.hasMe",
                                     "bindStyle": {
                                       "left": "{map.mx}",
                                       "top": "{map.my}"
-                                    },
-                                    "children": []
+                                    }
                                   }
-                                ]
+                                ],
+                                "visibleIf": "$map.on",
+                                "bindStyle": {
+                                  "aspect-ratio": "{map.ratio}"
+                                }
                               },
                               {
-                                "type": "text",
-                                "class": "map-off",
-                                "text": "No map here",
+                                "type": "box",
+                                "class": "note",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "note-t",
+                                    "text": "No map here"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "note-s",
+                                    "text": "The area map shows in towns, dungeons and on the world map, not in menus or battles."
+                                  }
+                                ],
                                 "visibleIf": "$map.off"
                               }
                             ],
@@ -733,44 +728,45 @@
                               "max": 4,
                               "state": "mapZoom"
                             }
-                          },
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "zoom",
+                        "children": [
                           {
-                            "type": "box",
-                            "class": "zoom-ctl",
+                            "type": "button",
+                            "class": "zkey",
+                            "onClick": {
+                              "zoom": "out",
+                              "state": "mapZoom"
+                            },
                             "children": [
                               {
-                                "type": "button",
-                                "class": "zoom-key",
-                                "onClick": {
-                                  "zoom": "out",
-                                  "state": "mapZoom"
-                                },
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "zoom-key-t",
-                                    "text": "-"
-                                  }
-                                ]
-                              },
+                                "type": "text",
+                                "class": "zkey-t",
+                                "text": "-"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "zkey",
+                            "onClick": {
+                              "zoom": "in",
+                              "state": "mapZoom"
+                            },
+                            "children": [
                               {
-                                "type": "button",
-                                "class": "zoom-key",
-                                "onClick": {
-                                  "zoom": "in",
-                                  "state": "mapZoom"
-                                },
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "zoom-key-t",
-                                    "text": "+"
-                                  }
-                                ]
+                                "type": "text",
+                                "class": "zkey-t",
+                                "text": "+"
                               }
                             ]
                           }
-                        ]
+                        ],
+                        "visibleIf": "$map.on"
                       }
                     ]
                   }
@@ -785,38 +781,32 @@
                 "children": [
                   {
                     "type": "box",
-                    "class": "hero slim",
+                    "class": "win full",
                     "children": [
                       {
                         "type": "box",
-                        "class": "hero-main",
+                        "class": "wh",
                         "children": [
                           {
                             "type": "text",
-                            "class": "hero-name",
-                            "text": "Options"
+                            "class": "wh-t",
+                            "text": "SETTINGS"
                           },
                           {
-                            "type": "text",
-                            "class": "hero-class",
-                            "text": "Settings for this game"
+                            "type": "box",
+                            "class": "fill",
+                            "children": []
                           }
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "box",
-                    "class": "panel options",
-                    "children": [
+                      },
                       {
                         "type": "text",
-                        "class": "panel-title",
+                        "class": "sgroup",
                         "text": "DISPLAY"
                       },
                       {
-                        "type": "box",
-                        "class": "opt-row",
+                        "type": "button",
+                        "class": "srow",
                         "onClick": {
                           "call": "wideView",
                           "args": [
@@ -826,39 +816,30 @@
                         "children": [
                           {
                             "type": "box",
-                            "class": "opt-text",
+                            "class": "stext",
                             "children": [
                               {
                                 "type": "text",
-                                "class": "opt-title",
-                                "text": "Wide view"
+                                "class": "sl",
+                                "text": "WIDE VIEW"
                               },
                               {
                                 "type": "text",
-                                "class": "opt-desc",
-                                "text": "Paint the world beyond the frame. Tap again for extra wide."
+                                "class": "sc",
+                                "text": "Paints the world beyond the frame. Tap again for extra wide."
                               }
                             ]
                           },
                           {
-                            "type": "box",
-                            "class": "opt-pill",
-                            "classIf": {
-                              "on": "$_wide"
-                            },
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "opt-state",
-                                "text": "{_wideLabel}"
-                              }
-                            ]
+                            "type": "text",
+                            "class": "sv",
+                            "text": "{_wideLabel}"
                           }
                         ]
                       },
                       {
-                        "type": "box",
-                        "class": "opt-row",
+                        "type": "button",
+                        "class": "srow",
                         "onClick": {
                           "call": "ambientView",
                           "args": [
@@ -868,33 +849,24 @@
                         "children": [
                           {
                             "type": "box",
-                            "class": "opt-text",
+                            "class": "stext",
                             "children": [
                               {
                                 "type": "text",
-                                "class": "opt-title",
-                                "text": "Color ambient"
+                                "class": "sl",
+                                "text": "COLOR AMBIENT"
                               },
                               {
                                 "type": "text",
-                                "class": "opt-desc",
-                                "text": "Richer color with soft shadows, sunlit edges and drifting clouds."
+                                "class": "sc",
+                                "text": "Richer colour: soft shadows, sunlit edges, drifting clouds."
                               }
                             ]
                           },
                           {
-                            "type": "box",
-                            "class": "opt-pill",
-                            "classIf": {
-                              "on": "$_ambient"
-                            },
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "opt-state",
-                                "text": "{_ambientLabel}"
-                              }
-                            ]
+                            "type": "text",
+                            "class": "sv",
+                            "text": "{_ambientLabel}"
                           }
                         ]
                       },
@@ -915,11 +887,8 @@
           "class": "nav",
           "children": [
             {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navParty"
-              },
+              "type": "button",
+              "class": "tab",
               "onClick": [
                 {
                   "set": {
@@ -930,17 +899,17 @@
               "children": [
                 {
                   "type": "text",
-                  "class": "nav-text",
-                  "text": "Party"
+                  "class": "tab-t",
+                  "text": "PARTY"
                 }
-              ]
+              ],
+              "classIf": {
+                "on": "$navParty"
+              }
             },
             {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navDjinn"
-              },
+              "type": "button",
+              "class": "tab",
               "onClick": [
                 {
                   "set": {
@@ -951,38 +920,17 @@
               "children": [
                 {
                   "type": "text",
-                  "class": "nav-text",
-                  "text": "Djinn"
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navPsynergy"
-              },
-              "onClick": [
-                {
-                  "set": {
-                    "page": "psynergy"
-                  }
+                  "class": "tab-t",
+                  "text": "DJINN"
                 }
               ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Psynergy"
-                }
-              ]
+              "classIf": {
+                "on": "$navDjinn"
+              }
             },
             {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navMaps"
-              },
+              "type": "button",
+              "class": "tab",
               "onClick": [
                 {
                   "set": {
@@ -993,17 +941,17 @@
               "children": [
                 {
                   "type": "text",
-                  "class": "nav-text",
-                  "text": "Maps"
+                  "class": "tab-t",
+                  "text": "MAP"
                 }
-              ]
+              ],
+              "classIf": {
+                "on": "$navMaps"
+              }
             },
             {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navOptions"
-              },
+              "type": "button",
+              "class": "tab gear",
               "onClick": [
                 {
                   "set": {
@@ -1013,15 +961,20 @@
               ],
               "children": [
                 {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Options"
+                  "type": "image",
+                  "class": "gear-i",
+                  "src": "asset:img/gear.png"
                 }
-              ]
+              ],
+              "classIf": {
+                "on": "$navOptions"
+              }
             }
           ]
         }
-      ]
+      ],
+      "visibleIf": "$ready"
     }
-  ]
+  ],
+  "id": "screen"
 }

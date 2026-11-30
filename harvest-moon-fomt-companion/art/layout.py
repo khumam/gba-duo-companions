@@ -2,6 +2,33 @@
 """Writes layout.json. Pages: Farm (clock, gold, family), Pack, Barn (chickens / cattle / sheep / sprites tabs),
 Maps (town / farm), Memo (shipped / fishing / records), bottom nav, animal + tool popups."""
 import json, os
+
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "w-title wait-open-t", "text": "OPEN"}]})
 def box(cls, children=None, **kw):
     d = {"type": "box", "class": cls}; d.update(kw)
     if children is not None: d["children"] = children
@@ -27,7 +54,7 @@ def animal_list(src, kind, icon):
 
 def slot_grid(src):
     return {"type": "list", "class": "grid", "items": src, "template": box("slot", [
-        img("slot-icon", "$icon"), text("slot-name", "{name}")],
+        img("slot-icon", "$icon")],   # no label under the icon (ui-principle): tap it, the popup names it
         classIf={"empty": "$empty"}, onClick={"set": {"tool": "{name}"}})}
 
 # ---------- Farm ----------
@@ -126,9 +153,19 @@ memo = box("page", [
             visibleIf="$tmRec")]),
 ])
 
+# ---------- Settings (the gear) ----------
+settings = box("page", [
+    bar("Settings"),
+    box("win", [
+        text("sec", "Game"),
+        box("srow-set", [box("stext", [text("sl", "GAME CHANGES"),
+                                       text("sc", "Lets this pack add gold and cure or befriend animals in your game.")]),
+                         text("sv", "{_writePermLabel}")], onClick={"call": "writePermission", "args": ["toggle"]})]),
+])
+
 def navbtn(label, page, key, icon):
     return {"type": "button", "class": "nav-btn", "classIf": {"on": key}, "onClick": [{"navigate": page}],
-            "children": [img("nav-i", icon), text("nav-text", label)]}
+            "children": [text("nav-text", label)]}   # word tabs (ui-principle); the icon argument is kept for reference
 
 animal_sheet = box("sheet", [box("win pop", [
     text("pop-name", "{dName}"), text("val", "{dHealth}  -  {dHearts} hearts"),
@@ -146,16 +183,19 @@ root = box("screen", [
     box("main", [
         {"type": "pages", "class": "stage", "state": "page", "initial": "farm", "pages": [
             {"name": "farm", "child": farm}, {"name": "ruck", "child": ruck}, {"name": "barn", "child": barn},
-            {"name": "maps", "child": maps}, {"name": "memo", "child": memo}]},
+            {"name": "maps", "child": maps}, {"name": "memo", "child": memo}, {"name": "settings", "child": settings}]},
         animal_sheet, tool_sheet,
         row("nav", [navbtn("Farm", "farm", "$navFarm", "asset:ui/coin.png"), navbtn("Pack", "ruck", "$navRuck", "asset:ui/tool.png"),
                     navbtn("Barn", "barn", "$navBarn", "asset:ui/chicken.png"), navbtn("Maps", "maps", "$navMaps", "asset:ui/pawn.png"),
-                    navbtn("Memo", "memo", "$navMemo", "asset:ui/crate.png")])], visibleIf="$ready"),
+                    navbtn("Memo", "memo", "$navMemo", "asset:ui/crate.png"),
+                    {"type": "button", "class": "nav-gear", "classIf": {"on": "$navSettings"}, "onClick": [{"navigate": "settings"}],
+                     "children": [img("gear-i", "asset:ui/gear.png")]}])], visibleIf="$ready"),
 ])
 def clean(o):
     if isinstance(o, dict): return {k: clean(v) for k, v in o.items() if v is not None and k != "class_extra"}
     if isinstance(o, list): return [clean(x) for x in o]
     return o
 here = os.path.dirname(os.path.abspath(__file__))
+_add_open_button(root)
 json.dump(clean(root), open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
 print("layout.json written")

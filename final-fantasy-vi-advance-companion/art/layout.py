@@ -1,8 +1,35 @@
 #!/usr/bin/env python3
 """Writes layout.json: every page of the FFVI pause menu (Party, Items, Abilities, Equip, Relics, Status, Formation, Config)
-for the second screen, joined by left / right buttons that cycle through them. Edit here, not by hand:
+for the second screen, joined by one tab bar (5 word tabs, More, the Config gear; ui-principle 2026-11-30). Edit here, not by hand:
     python3 art/layout.py"""
 import json, os
+
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "wt-1 wait-open-t", "text": "OPEN"}]})
 
 def box(cls, ch=(), **kw):   return {"type": "box", "class": cls, "children": list(ch), **kw}
 def text(cls, t, **kw):      return {"type": "text", "class": cls, "text": t, **kw}
@@ -15,12 +42,25 @@ win = lambda w, h, cls: img(f"win {cls}", f"asset:ui/win-{w}x{h}.png")
 PAGES = [("party", "Party"), ("items", "Items"), ("abilities", "Abilities"), ("skills", "Skills"), ("equip", "Equip"),
          ("relics", "Relics"), ("formation", "Formation"), ("config", "Config")]
 def nav(i, title=None, prev=None, nxt=None):
-    prev = prev or PAGES[(i - 1) % len(PAGES)]
-    nxt = nxt or PAGES[(i + 1) % len(PAGES)]
-    return [win(76, 26, "w-nl"), win(80, 26, "w-nt"), win(76, 26, "w-nr"),
-            button("nbtn nbtn-l", [{"navigate": prev[0]}], [text("nb nb-l", "< " + prev[1])]),
-            text("ntitle", title or PAGES[i][1]),
-            button("nbtn nbtn-r", [{"navigate": nxt[0]}], [text("nb nb-r", nxt[1] + " >")])]
+    return []   # the pages' own cycle bar is replaced by the shared tab bar (tabbar() below)
+
+# The tab bar (ui-principle 2026-11-30): five word tabs, More (Relics, Formation) and the gear (Config). The open one
+# is marked in amber; main.lua sets nav_<tab>.
+TABS = [("party", "PARTY"), ("items", "ITEMS"), ("abilities", "MAGIC"), ("skills", "SKILLS"), ("equip", "EQUIP")]
+def tabbar():
+    return box("tabbar", [button("ntab", [{"navigate": pid}], [text("ntab-t", label)], classIf={"on": "$nav_" + pid})
+                          for pid, label in TABS] + [
+        button("ntabi", [{"navigate": "more"}], [img("ntab-img", "asset:ui/more.png")], classIf={"on": "$nav_more"}),
+        button("ntabi", [{"navigate": "config"}], [img("ntab-img", "asset:ui/gear.png")], classIf={"on": "$nav_config"})])
+
+# ---- more: the pages not on the bar, as launcher tiles (icon-less words are fine on launchers) ------------------
+more = box("page page-more", [
+    win(240, 20, "w-head"), text("head-title", "More"),
+    box("tiles", [
+        button("tile", [{"navigate": "relics"}], [text("tile-t", "RELICS"), text("tile-s", "Two relics per character")]),
+        button("tile", [{"navigate": "formation"}], [text("tile-t", "FORMATION"), text("tile-s", "Swap who stands where")]),
+        button("tile", [{"navigate": "status"}], [text("tile-t", "STATUS"), text("tile-s", "Stats and combat numbers")]),
+    ])])
 
 # the party tabs on the character pages (tap a name to look at that character)
 def tabs():
@@ -148,17 +188,19 @@ config = box("page page-config", [
         text("lab clab", "{label}"),
         lst("copts", "$opts", button("copt", [{"call": "setConfig", "args": ["{row}", "{val}"]}], [text("copt-t", "{text}")],
                                        classIf={"sel": "$sel"}), classIf={})], classIf={"six": "$six"})),
+    button("cperm", {"call": "writePermission", "args": ["toggle"]}, [text("lab clab", "Game changes"), text("cperm-v", "{_writePermLabel}")]),
     *nav(7)])
 
 waiting = box("page page-waiting", [
     win(240, 208, "w-wait"),
     text("wt-1", "FINAL FANTASY VI"), text("wt-2", "ADVANCE"), text("wt-3", "Load a game to see your party")])
 body = [("party", party), ("items", items), ("abilities", abilities), ("skills", skills), ("equip", equip),
-        ("relics", relics), ("status", status), ("formation", formation), ("config", config)]
+        ("relics", relics), ("status", status), ("formation", formation), ("config", config), ("more", more)]
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [{"type": "pages", "class": "stage", "initial": "party",
-                   "pages": [{"name": n, "child": c} for n, c in body]}], visibleIf="$ready")], id="screen")
+                   "pages": [{"name": n, "child": c} for n, c in body]}, tabbar()], visibleIf="$ready")], id="screen")
 here = os.path.dirname(os.path.abspath(__file__))
+_add_open_button(root)
 json.dump(root, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
 print("ok", len(json.dumps(root)))

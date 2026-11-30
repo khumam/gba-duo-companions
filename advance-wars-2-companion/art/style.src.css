@@ -1,0 +1,196 @@
+/* Advance Wars 2 companion: the game's own screens re-laid for touch (references in art/ref/).
+   Units: ap = one art pixel of the 248 x 216 grid, expanded by skill/tools/packkit/css.py.
+
+   Identity, sampled from the game (USA, Versus mode captures): the cyan world-map backdrop of the CO / Rules screens
+   #8cdee7 / #94deef, window = black line, thick band in the turn army's colour (Orange Star #f75239), white line, paper #ffefef
+   with cell bands #f7efe7 and header bands #ffe7d6, ink #000000, soft brown labels #846b5a, the HUD's "G." funds plate, the CO
+   name on a lime plate #c6e731 with dark green ink #002900, the yellow arrow cursor.
+   ONE accent: the colour of the army whose turn it is (--acc, --soft from the script; --foe for the other side).
+   60 / 30 / 10: cyan + paper / ink, bands, lines / the army colour. */
+:root { --sky: #8cdee7; --sky2: #7bd0de; --paper: #ffefef; --cell: #f7efe7; --band: #ffe7d6; --ink: #000000; --mute: #846b5a;
+  --white: #ffffff; --lime: #c6e731; --lime-ink: #002900; --gold: #ffd830; --acc: #f75239; --soft: #ffd6c6; --foe: #5a6bf7; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; }
+#screen { width: 100%; height: 100%; background-color: var(--sky); font-family: "Jersey"; font-size: 13ap; color: var(--ink); }
+.main, .waiting, .ready { width: 100%; height: 100%; }
+.grow { flex: 1; }
+
+/* ---- shell ------------------------------------------------------------------------------------------------------------------ */
+.ready { flex-direction: row; gap: 5ap; padding: 5ap 5ap 5ap 12ap; }
+.stage-w { flex: 1; min-width: 0; }
+.stage { width: 100%; height: 100%; }
+.page { width: 100%; height: 100%; gap: 5ap; }
+.page.row { flex-direction: row; }
+
+/* the game's window: black line, the army band, a white line, paper */
+.win { flex-shrink: 0; padding: 3ap; background-color: var(--acc); border: 1ap solid var(--ink); border-radius: 2ap; }
+.win.grow { flex: 1; min-height: 0; }
+.win-in { flex: 1; min-height: 0; gap: 3ap; padding: 3ap 4ap 4ap; background-color: var(--paper); border: 1ap solid var(--white); }
+.head { flex-direction: row; align-items: center; gap: 4ap; height: 18ap; padding: 0 3ap; flex-shrink: 0; background-color: var(--band); }
+.h-ic { width: 16ap; height: 15ap; flex-shrink: 0; }
+.h-none { width: 0; }
+.h-t { font-size: 14ap; letter-spacing: 0.4ap; }
+.h-r { font-size: 14ap; letter-spacing: 0.4ap; }
+.band { height: 13ap; justify-content: center; padding: 0 4ap; background-color: var(--band); flex-shrink: 0; }
+.band-t { font-size: 11ap; letter-spacing: 0.5ap; color: var(--mute); }
+.arrow-w { position: absolute; left: -15ap; top: 4ap; width: 15ap; height: 14ap; }
+.arrow { width: 15ap; height: 14ap; }
+.emblem { width: 15ap; height: 15ap; flex-shrink: 0; }
+
+/* map menu */
+.side { width: 66ap; flex-shrink: 0; gap: 6ap; }
+.menu .win-in { gap: 1ap; padding: 3ap 2ap; }
+.nrow { height: 25ap; position: relative; flex-direction: row; align-items: center; gap: 2ap; padding: 0 1ap; margin: 0; justify-content: flex-start;
+  background-color: transparent; border: 0; border-bottom: 1ap solid var(--band); border-radius: 0; }
+.nrow:pressed { background-color: var(--band); }
+.nrow.on { background-color: var(--soft); }
+.narrow-w { position: absolute; left: -19ap; top: 5ap; width: 15ap; height: 14ap; }
+.n-icw { width: 16ap; height: 16ap; align-items: center; justify-content: center; flex-shrink: 0; }
+.n-ic { width: 16ap; height: 15ap; }
+.n-ic.n-terrain { width: 14ap; height: 14ap; }
+.n-ic.n-map { width: 16ap; height: 13ap; }
+.n-t { font-size: 12ap; letter-spacing: 0.2ap; color: var(--mute); }
+.nrow.on .n-t { color: var(--ink); }
+
+/* the HUD's funds plate: army band with "G." and the funds, a white body below */
+.gplate { flex: 1; min-height: 0; border: 1ap solid var(--ink); border-radius: 3ap; background-color: var(--white); }
+.g-band { flex-direction: row; align-items: center; height: 17ap; padding: 0 4ap; background-color: var(--acc); border-radius: 2ap; }
+.g-l { font-family: "Silk"; font-size: 8ap; color: var(--white); }
+.g-n { font-size: 15ap; color: var(--white); text-shadow: 1ap 1ap 0 #000000; }
+.g-body { flex: 1; flex-direction: row; align-items: center; gap: 4ap; padding: 3ap 4ap; }
+.g-t { flex: 1; min-width: 0; gap: 1ap; }
+.g-army { font-size: 14ap; letter-spacing: 0.3ap; text-overflow: ellipsis; }
+.g-inc { font-size: 12ap; letter-spacing: 0.3ap; color: var(--mute); }
+
+/* ---- CO ------------------------------------------------------------------------------------------------------------------- */
+.cos { flex: 1; gap: 5ap; }
+.cocard { position: relative; gap: 4ap; padding: 6ap 6ap 8ap; background-color: var(--cell); border-radius: 1ap; }
+.cocard.turn { background-color: var(--soft); }
+.cocard .arrow-w { top: 6ap; left: -17ap; }
+.co-top { flex-direction: row; align-items: center; gap: 5ap; height: 20ap; }
+.co-plate { height: 18ap; justify-content: center; padding: 0 8ap; background-color: var(--lime); border: 1ap solid var(--lime-ink); border-radius: 9ap; }
+.co-name { font-size: 16ap; letter-spacing: 0.6ap; color: var(--lime-ink); }
+.co-ready { height: 15ap; justify-content: center; padding: 0 5ap; background-color: var(--acc); border: 1ap solid var(--ink); border-radius: 2ap; }
+.co-ready-t { font-family: "Silk"; font-size: 6ap; letter-spacing: 0.6ap; color: var(--white); }
+.co-army-row { flex-direction: row; align-items: center; height: 12ap; }
+.co-army { font-size: 12ap; letter-spacing: 0.4ap; color: var(--mute); }
+.co-meter { font-size: 12ap; letter-spacing: 0.3ap; color: var(--mute); }
+.co-stars { flex-direction: row; align-items: flex-end; gap: 3ap; height: 22ap; }
+.cs { position: relative; width: 14ap; height: 14ap; }
+.cs.big { width: 18ap; height: 18ap; }
+.cs-img { width: 100%; height: 100%; }
+.cs-track { position: absolute; left: 0; bottom: -3ap; width: 100%; height: 2ap; background-color: #c6ced6; }
+.cs-part { height: 2ap; background-color: var(--gold); }
+
+/* ---- INTEL: Status ------------------------------------------------------------------------------------------------------- */
+.shead { flex-direction: row; align-items: flex-end; gap: 3ap; height: 13ap; padding: 0 3ap; }
+.sh { width: 24ap; align-items: flex-end; }
+.sh.wide, .sc.wide { flex: 1; }
+.sh-t { font-size: 10ap; letter-spacing: 0.4ap; color: var(--mute); }
+.s-em { width: 17ap; flex-shrink: 0; align-items: center; }
+.srows { gap: 2ap; }
+.srow { position: relative; flex-direction: row; align-items: center; gap: 3ap; height: 21ap; padding: 0 3ap; background-color: var(--cell); }
+.srow.turn { background-color: var(--soft); }
+.sc { width: 24ap; align-items: flex-end; }
+.s-n { font-size: 13ap; letter-spacing: 0.1ap; }
+.bars { flex: 1; justify-content: space-around; padding: 0 2ap; }
+.tug { flex-direction: row; align-items: center; gap: 5ap; height: 20ap; }
+.tug-ic { width: 14ap; height: 14ap; flex-shrink: 0; }
+.tug-n { width: 26ap; font-size: 15ap; color: var(--acc); text-shadow: 1ap 1ap 0 #ffffff; }
+.tug-n.foe { text-align: right; color: var(--foe); }
+.track { flex: 1; height: 9ap; flex-direction: row; border: 1ap solid var(--ink); background-color: var(--foe); }
+.tug-a { height: 7ap; background-color: var(--acc); }
+.tug-b { flex: 1; }
+.nobars { font-size: 13ap; color: var(--mute); }
+
+/* ---- UNIT: Build ------------------------------------------------------------------------------------------------------------ */
+.blist .win-in { gap: 2ap; }
+.ulist { height: 63ap; overflow: auto; gap: 0; }
+.urow { height: 21ap; position: relative; flex-direction: row; align-items: center; gap: 4ap; padding: 0 4ap 0 3ap; margin: 0; justify-content: flex-start;
+  flex-shrink: 0; background-color: transparent; border: 0; border-bottom: 1ap solid var(--band); border-radius: 0; }
+.urow:pressed { background-color: var(--band); }
+.urow.on { background-color: var(--soft); }
+.urow .arrow-w { left: -17ap; top: 3ap; }
+.u-ic { width: 18ap; height: 18ap; flex-shrink: 0; }
+.u-name { font-size: 14ap; letter-spacing: 0.4ap; }
+.u-own { font-size: 12ap; color: var(--mute); }
+.u-cost { width: 34ap; text-align: right; font-size: 14ap; letter-spacing: 0.3ap; }
+.u-cost.poor { color: #b03018; }
+.dossier .win-in { gap: 4ap; }
+.dtop { flex-direction: row; gap: 4ap; height: 38ap; flex-shrink: 0; }
+.dwell { width: 38ap; height: 38ap; align-items: center; justify-content: center; background-color: var(--cell); border: 1ap solid var(--band); }
+.d-big { width: 34ap; height: 34ap; }
+.dhead { flex: 1; min-width: 0; gap: 2ap; justify-content: center; }
+.dname-row { flex-direction: row; align-items: center; height: 16ap; padding: 0 4ap; background-color: var(--band); }
+.d-name { font-size: 15ap; letter-spacing: 0.5ap; }
+.d-cost { font-size: 15ap; }
+.d-cost.poor { color: #b03018; }
+.dline { flex-direction: row; gap: 2ap; height: 19ap; }
+.dl .ds-l { font-size: 9ap; letter-spacing: 0.2ap; }
+.dl { flex: 1; align-items: center; justify-content: center; gap: 0; background-color: var(--cell); }
+.ds-l { font-size: 10ap; letter-spacing: 0.3ap; color: var(--mute); }
+.ds-v { font-size: 13ap; line-height: 11ap; }
+.dmg { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1ap 8ap; align-content: center; }
+.drow { flex-direction: row; align-items: center; gap: 3ap; height: 16ap; }
+.dm-ic { width: 16ap; height: 16ap; flex-shrink: 0; }
+.dtrack { flex: 1; height: 8ap; background-color: var(--ink); padding: 1ap; }
+.dfill { height: 6ap; background-color: var(--gold); }
+.dfill.best { background-color: var(--acc); }
+.dm-n { width: 20ap; text-align: right; font-size: 14ap; }
+.dm-n.none { color: var(--mute); }
+
+/* ---- TERRAIN ------------------------------------------------------------------------------------------------------------------ */
+.tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2ap; }
+.ttile { height: 22ap; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--cell); border: 1ap solid var(--band); border-radius: 1ap; }
+.ttile:pressed { border-color: var(--ink); }
+.ttile.on { background-color: var(--acc); border: 2ap solid var(--acc); }
+.t-img { width: 16ap; height: 16ap; }
+.tinfo .win-in { gap: 4ap; }
+.ptop { flex-direction: row; align-items: center; gap: 8ap; flex-shrink: 0; }
+.p-well { width: 40ap; height: 40ap; align-items: center; justify-content: center; background-color: var(--cell); border: 1ap solid var(--band); }
+.p-tile { width: 32ap; height: 32ap; }
+.p-t { gap: 4ap; }
+.p-name { font-size: 18ap; letter-spacing: 0.5ap; }
+.p-def { flex-direction: row; align-items: center; gap: 4ap; }
+.starrow { flex-direction: row; gap: 1ap; }
+.star { width: 11ap; height: 11ap; }
+.p-defn { font-size: 15ap; }
+.costs { flex: 1; flex-direction: row; justify-content: space-between; align-items: center; }
+.cost { align-items: center; gap: 1ap; width: 30ap; padding: 3ap 0; background-color: var(--cell); }
+.c-ic { width: 18ap; height: 18ap; }
+.c-k { font-size: 10ap; letter-spacing: 0.3ap; color: var(--mute); }
+.c-n { font-size: 15ap; }
+.cost.blocked .c-n { color: var(--mute); }
+.cost.blocked .c-ic { opacity: 0.4; }
+
+/* ---- MAP --------------------------------------------------------------------------------------------------------------------- */
+.mapwin .win-in { padding: 3ap; }
+.mapzw { flex: 1; min-height: 0; position: relative; }
+.mapwell { flex: 1; min-height: 0; align-items: center; justify-content: center; background-color: var(--sky2); }
+.mapwrap { position: relative; }
+.mapbg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.mp { position: absolute; border: 1px solid var(--ink); border-radius: 1ap; }
+.mp.hq { border-color: #ffffff; }
+.mu { position: absolute; }
+.mui { width: 100%; height: 100%; }
+.view { position: absolute; border: 2px solid #ffffff; }
+.nomap { font-size: 13ap; letter-spacing: 0.4ap; color: var(--lime-ink); }
+.zoom-ctl { position: absolute; right: 2ap; bottom: 2ap; flex-direction: row; gap: 2ap; }
+.zoom-key { width: 16ap; height: 16ap; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--paper); border: 1ap solid var(--ink); border-radius: 2ap; }
+.zoom-key:pressed { background-color: var(--band); }
+.zoom-key-t { font-size: 13ap; line-height: 13ap; color: var(--ink); }
+.mrows { flex-direction: row; gap: 4ap; height: 24ap; flex-shrink: 0; }
+.mrow { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 1ap; padding: 0 3ap; background-color: var(--paper);
+  border: 1ap solid var(--ink); border-radius: 2ap; }
+.mrow.turn { background-color: var(--soft); border-bottom: 2ap solid var(--acc); }
+.m-ic { width: 14ap; height: 14ap; flex-shrink: 0; }
+.m-n { min-width: 12ap; font-size: 14ap; }
+
+/* ---- waiting ------------------------------------------------------------------------------------------------------------- */
+.wait { flex: 1; align-items: center; justify-content: center; gap: 5ap; }
+.w1 { font-family: "Silk"; font-size: 14ap; letter-spacing: 1ap; color: var(--white); text-shadow: 1ap 1ap 0 #2a5a9c; }
+.w2 { font-size: 16ap; letter-spacing: 0.5ap; color: var(--lime-ink); }
+.w3 { font-size: 12ap; letter-spacing: 0.4ap; color: var(--lime-ink); }

@@ -1,0 +1,196 @@
+/* Advance Wars 2 companion: the game's own screens re-laid for touch (references in art/ref/).
+   Units: ap = one art pixel of the 248 x 216 grid, expanded by skill/tools/packkit/css.py.
+
+   Identity, sampled from the game (USA, Versus mode captures): the cyan world-map backdrop of the CO / Rules screens
+   #8cdee7 / #94deef, window = black line, thick band in the turn army's colour (Orange Star #f75239), white line, paper #ffefef
+   with cell bands #f7efe7 and header bands #ffe7d6, ink #000000, soft brown labels #846b5a, the HUD's "G." funds plate, the CO
+   name on a lime plate #c6e731 with dark green ink #002900, the yellow arrow cursor.
+   ONE accent: the colour of the army whose turn it is (--acc, --soft from the script; --foe for the other side).
+   60 / 30 / 10: cyan + paper / ink, bands, lines / the army colour. */
+:root { --sky: #8cdee7; --sky2: #7bd0de; --paper: #ffefef; --cell: #f7efe7; --band: #ffe7d6; --ink: #000000; --mute: #846b5a;
+  --white: #ffffff; --lime: #c6e731; --lime-ink: #002900; --gold: #ffd830; --acc: #f75239; --soft: #ffd6c6; --foe: #5a6bf7; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; }
+#screen { width: 100%; height: 100%; background-color: var(--sky); font-family: "Jersey"; font-size: 28.184px; color: var(--ink); }
+.main, .waiting, .ready { width: 100%; height: 100%; }
+.grow { flex: 1; }
+
+/* ---- shell ------------------------------------------------------------------------------------------------------------------ */
+.ready { flex-direction: row; gap: 10.84px; padding: 10.84px 10.84px 10.84px 26.016px; }
+.stage-w { flex: 1; min-width: 0; }
+.stage { width: 100%; height: 100%; }
+.page { width: 100%; height: 100%; gap: 10.84px; }
+.page.row { flex-direction: row; }
+
+/* the game's window: black line, the army band, a white line, paper */
+.win { flex-shrink: 0; padding: 6.504px; background-color: var(--acc); border: 2.168px solid var(--ink); border-radius: 4.336px; }
+.win.grow { flex: 1; min-height: 0; }
+.win-in { flex: 1; min-height: 0; gap: 6.504px; padding: 6.504px 8.672px 8.672px; background-color: var(--paper); border: 2.168px solid var(--white); }
+.head { flex-direction: row; align-items: center; gap: 8.672px; height: 39.024px; padding: 0 6.504px; flex-shrink: 0; background-color: var(--band); }
+.h-ic { width: 34.688px; height: 32.52px; flex-shrink: 0; }
+.h-none { width: 0; }
+.h-t { font-size: 30.352px; letter-spacing: 0.867px; }
+.h-r { font-size: 30.352px; letter-spacing: 0.867px; }
+.band { height: 28.184px; justify-content: center; padding: 0 8.672px; background-color: var(--band); flex-shrink: 0; }
+.band-t { font-size: 23.848px; letter-spacing: 1.084px; color: var(--mute); }
+.arrow-w { position: absolute; left: -32.52px; top: 8.672px; width: 32.52px; height: 30.352px; }
+.arrow { width: 32.52px; height: 30.352px; }
+.emblem { width: 32.52px; height: 32.52px; flex-shrink: 0; }
+
+/* map menu */
+.side { width: 143.088px; flex-shrink: 0; gap: 13.008px; }
+.menu .win-in { gap: 2.168px; padding: 6.504px 4.336px; }
+.nrow { height: 54.2px; position: relative; flex-direction: row; align-items: center; gap: 4.336px; padding: 0 2.168px; margin: 0; justify-content: flex-start;
+  background-color: transparent; border: 0; border-bottom: 2.168px solid var(--band); border-radius: 0; }
+.nrow:pressed { background-color: var(--band); }
+.nrow.on { background-color: var(--soft); }
+.narrow-w { position: absolute; left: -41.192px; top: 10.84px; width: 32.52px; height: 30.352px; }
+.n-icw { width: 34.688px; height: 34.688px; align-items: center; justify-content: center; flex-shrink: 0; }
+.n-ic { width: 34.688px; height: 32.52px; }
+.n-ic.n-terrain { width: 30.352px; height: 30.352px; }
+.n-ic.n-map { width: 34.688px; height: 28.184px; }
+.n-t { font-size: 26.016px; letter-spacing: 0.434px; color: var(--mute); }
+.nrow.on .n-t { color: var(--ink); }
+
+/* the HUD's funds plate: army band with "G." and the funds, a white body below */
+.gplate { flex: 1; min-height: 0; border: 2.168px solid var(--ink); border-radius: 6.504px; background-color: var(--white); }
+.g-band { flex-direction: row; align-items: center; height: 36.856px; padding: 0 8.672px; background-color: var(--acc); border-radius: 4.336px; }
+.g-l { font-family: "Silk"; font-size: 17.344px; color: var(--white); }
+.g-n { font-size: 32.52px; color: var(--white); text-shadow: 2.168px 2.168px 0 #000000; }
+.g-body { flex: 1; flex-direction: row; align-items: center; gap: 8.672px; padding: 6.504px 8.672px; }
+.g-t { flex: 1; min-width: 0; gap: 2.168px; }
+.g-army { font-size: 30.352px; letter-spacing: 0.65px; text-overflow: ellipsis; }
+.g-inc { font-size: 26.016px; letter-spacing: 0.65px; color: var(--mute); }
+
+/* ---- CO ------------------------------------------------------------------------------------------------------------------- */
+.cos { flex: 1; gap: 10.84px; }
+.cocard { position: relative; gap: 8.672px; padding: 13.008px 13.008px 17.344px; background-color: var(--cell); border-radius: 2.168px; }
+.cocard.turn { background-color: var(--soft); }
+.cocard .arrow-w { top: 13.008px; left: -36.856px; }
+.co-top { flex-direction: row; align-items: center; gap: 10.84px; height: 43.36px; }
+.co-plate { height: 39.024px; justify-content: center; padding: 0 17.344px; background-color: var(--lime); border: 2.168px solid var(--lime-ink); border-radius: 19.512px; }
+.co-name { font-size: 34.688px; letter-spacing: 1.301px; color: var(--lime-ink); }
+.co-ready { height: 32.52px; justify-content: center; padding: 0 10.84px; background-color: var(--acc); border: 2.168px solid var(--ink); border-radius: 4.336px; }
+.co-ready-t { font-family: "Silk"; font-size: 13.008px; letter-spacing: 1.301px; color: var(--white); }
+.co-army-row { flex-direction: row; align-items: center; height: 26.016px; }
+.co-army { font-size: 26.016px; letter-spacing: 0.867px; color: var(--mute); }
+.co-meter { font-size: 26.016px; letter-spacing: 0.65px; color: var(--mute); }
+.co-stars { flex-direction: row; align-items: flex-end; gap: 6.504px; height: 47.696px; }
+.cs { position: relative; width: 30.352px; height: 30.352px; }
+.cs.big { width: 39.024px; height: 39.024px; }
+.cs-img { width: 100%; height: 100%; }
+.cs-track { position: absolute; left: 0; bottom: -6.504px; width: 100%; height: 4.336px; background-color: #c6ced6; }
+.cs-part { height: 4.336px; background-color: var(--gold); }
+
+/* ---- INTEL: Status ------------------------------------------------------------------------------------------------------- */
+.shead { flex-direction: row; align-items: flex-end; gap: 6.504px; height: 28.184px; padding: 0 6.504px; }
+.sh { width: 52.032px; align-items: flex-end; }
+.sh.wide, .sc.wide { flex: 1; }
+.sh-t { font-size: 21.68px; letter-spacing: 0.867px; color: var(--mute); }
+.s-em { width: 36.856px; flex-shrink: 0; align-items: center; }
+.srows { gap: 4.336px; }
+.srow { position: relative; flex-direction: row; align-items: center; gap: 6.504px; height: 45.528px; padding: 0 6.504px; background-color: var(--cell); }
+.srow.turn { background-color: var(--soft); }
+.sc { width: 52.032px; align-items: flex-end; }
+.s-n { font-size: 28.184px; letter-spacing: 0.217px; }
+.bars { flex: 1; justify-content: space-around; padding: 0 4.336px; }
+.tug { flex-direction: row; align-items: center; gap: 10.84px; height: 43.36px; }
+.tug-ic { width: 30.352px; height: 30.352px; flex-shrink: 0; }
+.tug-n { width: 56.368px; font-size: 32.52px; color: var(--acc); text-shadow: 2.168px 2.168px 0 #ffffff; }
+.tug-n.foe { text-align: right; color: var(--foe); }
+.track { flex: 1; height: 19.512px; flex-direction: row; border: 2.168px solid var(--ink); background-color: var(--foe); }
+.tug-a { height: 15.176px; background-color: var(--acc); }
+.tug-b { flex: 1; }
+.nobars { font-size: 28.184px; color: var(--mute); }
+
+/* ---- UNIT: Build ------------------------------------------------------------------------------------------------------------ */
+.blist .win-in { gap: 4.336px; }
+.ulist { height: 136.584px; overflow: auto; gap: 0; }
+.urow { height: 45.528px; position: relative; flex-direction: row; align-items: center; gap: 8.672px; padding: 0 8.672px 0 6.504px; margin: 0; justify-content: flex-start;
+  flex-shrink: 0; background-color: transparent; border: 0; border-bottom: 2.168px solid var(--band); border-radius: 0; }
+.urow:pressed { background-color: var(--band); }
+.urow.on { background-color: var(--soft); }
+.urow .arrow-w { left: -36.856px; top: 6.504px; }
+.u-ic { width: 39.024px; height: 39.024px; flex-shrink: 0; }
+.u-name { font-size: 30.352px; letter-spacing: 0.867px; }
+.u-own { font-size: 26.016px; color: var(--mute); }
+.u-cost { width: 73.712px; text-align: right; font-size: 30.352px; letter-spacing: 0.65px; }
+.u-cost.poor { color: #b03018; }
+.dossier .win-in { gap: 8.672px; }
+.dtop { flex-direction: row; gap: 8.672px; height: 82.384px; flex-shrink: 0; }
+.dwell { width: 82.384px; height: 82.384px; align-items: center; justify-content: center; background-color: var(--cell); border: 2.168px solid var(--band); }
+.d-big { width: 73.712px; height: 73.712px; }
+.dhead { flex: 1; min-width: 0; gap: 4.336px; justify-content: center; }
+.dname-row { flex-direction: row; align-items: center; height: 34.688px; padding: 0 8.672px; background-color: var(--band); }
+.d-name { font-size: 32.52px; letter-spacing: 1.084px; }
+.d-cost { font-size: 32.52px; }
+.d-cost.poor { color: #b03018; }
+.dline { flex-direction: row; gap: 4.336px; height: 41.192px; }
+.dl .ds-l { font-size: 19.512px; letter-spacing: 0.434px; }
+.dl { flex: 1; align-items: center; justify-content: center; gap: 0; background-color: var(--cell); }
+.ds-l { font-size: 21.68px; letter-spacing: 0.65px; color: var(--mute); }
+.ds-v { font-size: 28.184px; line-height: 23.848px; }
+.dmg { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.168px 17.344px; align-content: center; }
+.drow { flex-direction: row; align-items: center; gap: 6.504px; height: 34.688px; }
+.dm-ic { width: 34.688px; height: 34.688px; flex-shrink: 0; }
+.dtrack { flex: 1; height: 17.344px; background-color: var(--ink); padding: 2.168px; }
+.dfill { height: 13.008px; background-color: var(--gold); }
+.dfill.best { background-color: var(--acc); }
+.dm-n { width: 43.36px; text-align: right; font-size: 30.352px; }
+.dm-n.none { color: var(--mute); }
+
+/* ---- TERRAIN ------------------------------------------------------------------------------------------------------------------ */
+.tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4.336px; }
+.ttile { height: 47.696px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--cell); border: 2.168px solid var(--band); border-radius: 2.168px; }
+.ttile:pressed { border-color: var(--ink); }
+.ttile.on { background-color: var(--acc); border: 4.336px solid var(--acc); }
+.t-img { width: 34.688px; height: 34.688px; }
+.tinfo .win-in { gap: 8.672px; }
+.ptop { flex-direction: row; align-items: center; gap: 17.344px; flex-shrink: 0; }
+.p-well { width: 86.72px; height: 86.72px; align-items: center; justify-content: center; background-color: var(--cell); border: 2.168px solid var(--band); }
+.p-tile { width: 69.376px; height: 69.376px; }
+.p-t { gap: 8.672px; }
+.p-name { font-size: 39.024px; letter-spacing: 1.084px; }
+.p-def { flex-direction: row; align-items: center; gap: 8.672px; }
+.starrow { flex-direction: row; gap: 2.168px; }
+.star { width: 23.848px; height: 23.848px; }
+.p-defn { font-size: 32.52px; }
+.costs { flex: 1; flex-direction: row; justify-content: space-between; align-items: center; }
+.cost { align-items: center; gap: 2.168px; width: 65.04px; padding: 6.504px 0; background-color: var(--cell); }
+.c-ic { width: 39.024px; height: 39.024px; }
+.c-k { font-size: 21.68px; letter-spacing: 0.65px; color: var(--mute); }
+.c-n { font-size: 32.52px; }
+.cost.blocked .c-n { color: var(--mute); }
+.cost.blocked .c-ic { opacity: 0.4; }
+
+/* ---- MAP --------------------------------------------------------------------------------------------------------------------- */
+.mapwin .win-in { padding: 6.504px; }
+.mapzw { flex: 1; min-height: 0; position: relative; }
+.mapwell { flex: 1; min-height: 0; align-items: center; justify-content: center; background-color: var(--sky2); }
+.mapwrap { position: relative; }
+.mapbg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.mp { position: absolute; border: 1px solid var(--ink); border-radius: 2.168px; }
+.mp.hq { border-color: #ffffff; }
+.mu { position: absolute; }
+.mui { width: 100%; height: 100%; }
+.view { position: absolute; border: 2px solid #ffffff; }
+.nomap { font-size: 28.184px; letter-spacing: 0.867px; color: var(--lime-ink); }
+.zoom-ctl { position: absolute; right: 4.336px; bottom: 4.336px; flex-direction: row; gap: 4.336px; }
+.zoom-key { width: 34.688px; height: 34.688px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--paper); border: 2.168px solid var(--ink); border-radius: 4.336px; }
+.zoom-key:pressed { background-color: var(--band); }
+.zoom-key-t { font-size: 28.184px; line-height: 28.184px; color: var(--ink); }
+.mrows { flex-direction: row; gap: 8.672px; height: 52.032px; flex-shrink: 0; }
+.mrow { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 2.168px; padding: 0 6.504px; background-color: var(--paper);
+  border: 2.168px solid var(--ink); border-radius: 4.336px; }
+.mrow.turn { background-color: var(--soft); border-bottom: 4.336px solid var(--acc); }
+.m-ic { width: 30.352px; height: 30.352px; flex-shrink: 0; }
+.m-n { min-width: 26.016px; font-size: 30.352px; }
+
+/* ---- waiting ------------------------------------------------------------------------------------------------------------- */
+.wait { flex: 1; align-items: center; justify-content: center; gap: 10.84px; }
+.w1 { font-family: "Silk"; font-size: 30.352px; letter-spacing: 2.168px; color: var(--white); text-shadow: 2.168px 2.168px 0 #2a5a9c; }
+.w2 { font-size: 34.688px; letter-spacing: 1.084px; color: var(--lime-ink); }
+.w3 { font-size: 26.016px; letter-spacing: 0.867px; color: var(--lime-ink); }

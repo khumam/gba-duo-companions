@@ -22,6 +22,11 @@ local RELEASES = {
     tiles = 0x083EF61C, palette = 0x083EF2DC,
     maps = { [0] = 0x083F089C, 0x083F0AFC, 0x083F0C0C, 0x083F0CF0 },
   },
+  -- FireRed Rev 1 (1.1, BPRE version 1): the same graphics, 0x70 further on.
+  ["BPRE1"] = {
+    tiles = 0x083EF68C, palette = 0x083EF34C,
+    maps = { [0] = 0x083F090C, 0x083F0B6C, 0x083F0C7C, 0x083F0D60 },
+  },
 }
 
 M.REGIONS = { [0] = "KANTO", "SEVII 1-2-3", "SEVII 4-5", "SEVII 6-7" }

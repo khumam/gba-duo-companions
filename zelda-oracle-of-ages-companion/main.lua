@@ -258,3 +258,48 @@ function update(ui)
   out.exploredPctStr = string.format("%.1f%%", 100 * (tonumber(out.map and out.map.count) or 0) / 196)
   return out
 end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Legend of Zelda, The - Oracle of Ages (USA, Australia), CGB-AZ8E v0, CRC32 3800A387); another revision, region or a patched ROM that moved them is turned down.
+-- PROBE_TRUSTED: other releases the pack was made for, let through on their game code (not fingerprinted here).
+local PROBE_BYTES = {
+  ["CGB-AZ8E"] = {
+    { 0x00000150, "00F3FE113E002007" },
+    { 0x00001000, "4779FEE038421805" },
+    { 0x00002000, "2CFA0DD09680B9C9" },
+  },
+}
+local PROBE_TRUSTED = { ["CGB-AZ8P"] = true, ["CGB-AZ8J"] = true }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for The Legend of Zelda: Oracle of Ages. This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (The Legend of Zelda: Oracle of Ages): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end

@@ -1,17 +1,30 @@
--- Castlevania: Aria of Sorrow (USA, A2CE) companion.
+-- Castlevania: Aria of Sorrow (USA A2CE, Europe A2CP) companion.
 -- Every name, description and number comes from the player's ROM at load time (init) or from RAM each tick,
 -- so the pack ships no game text. Addresses and table layouts are in NOTES.md.
 
-local CODE = "A2CE"
+-- ROM tables per release. RAM is the same in both (checked with one save in each, 2026-11-30); only these moved.
+-- Europe (A2CP, En/Fr/De): the English text table, its rows and the stat tables sit 0x14-0x38 further on.
+--   STR_PTRS   u32 pointers; each string starts with 2 control bytes, 0x06 = newline, 0x0A = end
+--   ITEM_ROWS  32 x 16 bytes: +6 string id, +8 price, +12 kind (0 HP,1 MP%,2 cure,3 rotten,4 key), +14 value
+--   WEAP_ROWS  59 x 28 bytes: +12 type, +14 ATT, +16 STR, +17 CON, +18 INT, +19 LCK
+--   ARMOR_ROWS 45 x 20 bytes: +12 slot (0 body, 1 accessory), +14 ATT, +15 DEF, +16 STR .. +19 LCK
+--   BULLET_MP  55 x 16 bytes, MP at +8
+--   GUARD_MP   24 x 12 bytes, +4 MP, +5 cost kind (1 = per second)
+--   ENEMY_ROWS 113 x 36 bytes: +8/+10 drops (item+1), +12 HP, +16 EXP, +23 soul type, +24 soul id, +26 weak, +28 tolerance
+local RELEASES = {
+  A2CE = { str = 0x08506BD8, item = 0x08505B38, weap = 0x08505D38, armor = 0x085063AC, bullet = 0x080E15A6, guard = 0x080E1938, enemy = 0x080E9644 },
+  A2CP = { str = 0x08506C10, item = 0x08505B70, weap = 0x08505D70, armor = 0x085063E4, bullet = 0x080E15BA, guard = 0x080E194C, enemy = 0x080E9658 },
+}
+local STR_PTRS, ITEM_ROWS, WEAP_ROWS, ARMOR_ROWS, BULLET_MP, GUARD_MP, ENEMY_ROWS
 
--- ROM tables (USA 1.0)
-local STR_PTRS   = 0x08506BD8   -- u32 pointers; each string starts with 2 control bytes, 0x06 = newline, 0x0A = end
-local ITEM_ROWS  = 0x08505B38   -- 32 x 16 bytes: +6 string id, +8 price, +12 kind (0 HP,1 MP%,2 cure,3 rotten,4 key), +14 value
-local WEAP_ROWS  = 0x08505D38   -- 59 x 28 bytes: +12 type, +14 ATT, +16 STR, +17 CON, +18 INT, +19 LCK
-local ARMOR_ROWS = 0x085063AC   -- 45 x 20 bytes: +12 slot (0 body, 1 accessory), +14 ATT, +15 DEF, +16 STR .. +19 LCK
-local BULLET_MP  = 0x080E15A6   -- 55 x 16 bytes, MP at +8
-local GUARD_MP   = 0x080E1938   -- 24 x 12 bytes, +4 MP, +5 cost kind (1 = per second)
-local ENEMY_ROWS = 0x080E9644   -- 113 x 36 bytes: +8/+10 drops (item+1), +12 HP, +16 EXP, +23 soul type, +24 soul id, +26 weak, +28 tolerance
+-- Picks this ROM's tables; false for a release the pack doesn't know.
+local function pickRelease()
+  local r = RELEASES[mem.read(0x080000AC, 4)]
+  if not r then return false end
+  STR_PTRS, ITEM_ROWS, WEAP_ROWS, ARMOR_ROWS = r.str, r.item, r.weap, r.armor
+  BULLET_MP, GUARD_MP, ENEMY_ROWS = r.bullet, r.guard, r.enemy
+  return true
+end
 
 -- string ids
 local S_ITEM, S_WEAP, S_ARMOR, S_SOUL = 51, 83, 142, 187
@@ -175,7 +188,7 @@ local function buildData()
 end
 
 function init()
-  romOk = mem.read(0x080000AC, 4) == CODE
+  romOk = pickRelease()
   if romOk then buildData() end
 end
 
@@ -649,13 +662,29 @@ function pageMap(out)
   out.meText = on and string.format("%d,%d", cx, cy) or "--"
 end
 
+-- The waiting screen's OPEN button (ui.openEarly): the pages open before the game is ready, with no game values, so the
+-- companion never stays stuck on the waiting screen (title screen, no save yet, another cartridge). Nothing is read
+-- from the game until it is ready; then the normal pages take over by themselves.
+local function earlyView(ui)
+  local out = { ready = true, waiting = false, notReady = true, menu = {} }
+  for i, m in ipairs(MENU) do out.menu[i] = { label = m.label, page = m.page, hint = m.hint, sel = ui.menuHint == i } end
+  out.menuHint = MENU[clampInt(ui.menuHint or 1, 1, #MENU)].hint
+  local page = ui.page or "status"
+  out.onStatus, out.onSoul, out.onEquip, out.onItems, out.onMap = page == "status", page == "soul", page == "equip", page == "items", page == "map"
+  out.onEnemy, out.onConfig = page == "enemy" or page == "enemyDetail", page == "config"
+  return out
+end
+
 function update(ui)
+  local early = ui.openEarly == "1"
   if not romOk then
-    return { ready = false, waiting = true, wrongRom = mem.u32(0x08000000) ~= 0 and mem.read(0x080000AC, 4) ~= CODE }
+    if early then return earlyView(ui) end
+    return { ready = false, waiting = true, wrongRom = mem.u32(0x08000000) ~= 0 and RELEASES[mem.read(0x080000AC, 4)] == nil }
   end
   B = mem.read(R_BLOCK, BLOCK_N)
   local level, maxHp, frames = b8(O.level), b16(O.maxHp), mem.u32(R_FRAMES)
   if level < 1 or level > 99 or maxHp == 0 or maxHp > 9999 or frames == 0 then
+    if early then return earlyView(ui) end
     return { ready = false, waiting = true, wrongRom = false }
   end
   local out = { ready = true, waiting = false }
@@ -818,4 +847,39 @@ function actions.defaultKeys()
     if not ok then return result(false, why) end
   end
   return { set = { note = "Default settings restored." } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (castlevania-aria-of-sorrow, A2CE v0, CRC32 35536183); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["A2CE"] = {
+    { 0x08506BD8, "C4010F08C8040F08" },
+    { 0x08505D38, "0000000020004106" },
+    { 0x080E9644, "A9D20A0845D60A08" },
+  },
+  -- Europe, from the Castlevania Advance Collection dump (CRC32 E8156354): the same tables, moved.
+  ["A2CP"] = {
+    { 0x08506C10, "D8010F08DC040F08" },
+    { 0x08505D70, "0000000020004106" },
+    { 0x080E9658, "BDD20A0859D60A08" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Castlevania: Aria of Sorrow (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Castlevania: Aria of Sorrow, USA or Europe): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
 end

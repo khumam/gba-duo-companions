@@ -78,3 +78,10 @@ except the two map pictures (see above). `icons.lua` holds only ROM offsets (til
 No pointer table into the icon bank exists in the ROM (searched as absolute, relative and by item-table field), so the offsets are a lookup table of observed values; the item table's
 third / tool table's middle field increases with the icon address but is not an index.
 Still drawn by hand: crown, gift fallback, fish, nav-bar icons, empty heart (recoloured from the real heart). `art/build-overview.sh` rebuilds the overview (preview data uses `gfxmock`; keep `assets/_preview` out of the zip).
+
+## Europe (A4NP) support (2026-11-30, not device-tested)
+- "Harvest Moon - Friends of Mineral Town (Europe)", CRC32 F50F82AD: a different build (6.5 MB of 8 MB differ), but the save
+  block in RAM is identical (the USA save loads; 8 KB from 0x02004DE0 held the same bytes).
+- ROM: every icon graphic in icons.lua sits 0x5C further on (all 476 offsets matched byte-for-byte; ICONS.base = 0x0800005C),
+  the tool table 0x080EAB58 and item table 0x080EDD24 (+0x4C; names identical).
+- probe() fingerprints both. Offline: identical output on Farm, Rucksack, Barn, Memo and Maps (gfx keys compared with the 0x5C shift).

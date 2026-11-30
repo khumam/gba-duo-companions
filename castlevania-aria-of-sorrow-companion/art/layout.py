@@ -212,13 +212,17 @@ NAV = [("status", "STATUS", "onStatus"), ("soul", "SOUL SET", "onSoul"), ("equip
 navrow = lambda p, label, flag: button("nrow", [{"navigate": p}], [box("nglove-w", [img("nglove", GLOVE, visibleIf="$" + flag)]), text("nrow-t", label)],
                                        classIf={"on": "$" + flag})
 command = box("cmd", [
-    box("cmd-top", [img("cmd-port", "asset:game/portrait-soma.png"), text("cmd-lv", "LV.{st.level}")]),
+    box("cmd-top", [img("cmd-port", "asset:game/portrait-soma.png"), text("cmd-lv", "LV.{st.level}", visibleIf="$st.level"),
+                          # Pages opened early (waiting screen's OPEN): no level yet, the game fills it in.
+                          text("cmd-lv early", "WAITING", visibleIf="$notReady")]),
     *[navrow(*n) for n in NAV],
 ])
 
 pages = [("status", status), ("soul", soul), ("equip", equip), ("items", items), ("map", cmap), ("enemy", enemy), ("enemyDetail", enemy_detail), ("config", config)]
 waiting = box("wait", [img("wait-orb", "asset:game/orbbig-red.png"), text("wait-1", "ARIA OF SORROW"), text("wait-2", "COMPANION"),
-                       text("wait-3", "Load a save to see Soma's souls."), text("wait-4", "This pack reads the USA cartridge (A2CE).", visibleIf="$wrongRom")])
+                       text("wait-3", "Load a save to see Soma's souls."), text("wait-4", "This pack reads the USA (A2CE) and Europe (A2CP) cartridges.", visibleIf="$wrongRom"),
+                       # Opens the pages now, empty until the game is ready (never stuck here); the game fills them in by itself.
+                       button("abtn wait-open", [{"set": {"openEarly": "1"}}], [text("abtn-t", "OPEN")])])
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [

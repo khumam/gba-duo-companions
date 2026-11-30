@@ -12,7 +12,7 @@ text { white-space: nowrap; }
 #screen { width: 100%; height: 100%; position: relative; overflow: hidden; background-color: #000000; }
 .waiting, .ready, .stage { width: 100%; height: 100%; position: relative; }
 .page { width: 100%; height: 100%; position: relative; overflow: hidden; background-color: #000000;
-  font-family: "Jersey"; font-size: 10ap; color: #ffffff; text-shadow: 1ap 1ap 0 #000000; }
+  font-family: "Jersey"; font-size: 9ap; color: #ffffff; text-shadow: 1ap 1ap 0 #000000; }
 .lab { color: var(--cyan); position: absolute; }
 .num { position: absolute; text-align: right; }
 .win { position: absolute; }
@@ -49,9 +49,9 @@ text { white-space: nowrap; }
 .mface { position: absolute; left: 6ap; top: 0; width: 34ap; height: 37ap; }
 .mname { position: absolute; left: 46ap; top: 0; }
 .mclass { position: absolute; left: 46ap; width: 186ap; top: 0; text-align: right; }
-.mlv-l { left: 60ap; top: 9ap; } .mlv { left: 60ap; width: 52ap; top: 9ap; }
-.mhp-l { left: 60ap; top: 18ap; } .mhp { left: 60ap; width: 100ap; top: 18ap; }
-.mmp-l { left: 60ap; top: 27ap; } .mmp { left: 60ap; width: 100ap; top: 27ap; }
+.mlv-l { left: 60ap; top: 9ap; } .mlv { left: 60ap; width: 40ap; top: 9ap; }
+.mhp-l { left: 60ap; top: 18ap; } .mhp { left: 60ap; width: 80ap; top: 18ap; }
+.mmp-l { left: 60ap; top: 27ap; } .mmp { left: 60ap; width: 80ap; top: 27ap; }
 .i-time-l { left: 12ap; top: 167ap; } .i-time { left: 12ap; width: 66ap; top: 167ap; }
 .i-steps-l { left: 88ap; top: 167ap; } .i-steps { left: 88ap; width: 74ap; top: 167ap; }
 .i-gil-l { left: 170ap; top: 167ap; } .i-gil { left: 170ap; width: 66ap; top: 167ap; }
@@ -59,7 +59,7 @@ text { white-space: nowrap; }
 
 /* items */
 .head-title { position: absolute; left: 150ap; width: 86ap; top: 9ap; text-align: right; color: var(--cyan); }
-.itemlist { position: absolute; left: 10ap; top: 31ap; width: 228ap; height: 125ap; overflow: auto; display: grid; grid-template-columns: 108ap 108ap; column-gap: 12ap; }
+.itemlist { position: absolute; left: 10ap; top: 31ap; width: 228ap; height: 121ap; overflow: auto; display: grid; grid-template-columns: 108ap 108ap; column-gap: 12ap; }
 .icell { width: 108ap; height: 11ap; padding: 0; margin: 0; background: none; border: 0; border-radius: 0; flex-direction: row; justify-content: flex-start; align-items: center; }
 .iname { flex: 1; } .iqty { width: 30ap; text-align: right; }
 .icell.sel .iname, .icell.sel .iqty { color: var(--cyan); }
@@ -77,9 +77,9 @@ text { white-space: nowrap; }
 
 /* abilities */
 .esper-l { left: 12ap; top: 30ap; } .esper-n { position: absolute; left: 60ap; top: 30ap; }
-.espers { position: absolute; left: 10ap; top: 42ap; width: 228ap; height: 50ap; overflow: auto; display: grid; grid-template-columns: 76ap 76ap 76ap; }
+.espers { position: absolute; left: 10ap; top: 42ap; width: 228ap; height: 44ap; overflow: auto; display: grid; grid-template-columns: 76ap 76ap 76ap; }
 .magic-l { left: 12ap; top: 100ap; } .magic-n { position: absolute; left: 60ap; top: 100ap; }
-.spells { position: absolute; left: 10ap; top: 112ap; width: 228ap; height: 70ap; overflow: auto; display: grid; grid-template-columns: 76ap 76ap 76ap; }
+.spells { position: absolute; left: 10ap; top: 112ap; width: 228ap; height: 66ap; overflow: auto; display: grid; grid-template-columns: 76ap 76ap 76ap; }
 .cell { width: 76ap; height: 11ap; }
 .cell.mine { color: var(--cyan); }
 .cell.taken { color: var(--grey); }
@@ -132,7 +132,7 @@ text { white-space: nowrap; }
 
 /* config */
 .crows { position: absolute; left: 10ap; top: 32ap; width: 228ap; height: 148ap; }
-.crow { width: 228ap; height: 17ap; flex-direction: row; align-items: center; }
+.crow { width: 228ap; height: 16ap; flex-direction: row; align-items: center; }
 .crow .clab { position: relative; width: 96ap; }
 .copts { flex-direction: row; }
 .copt { height: 15ap; width: 66ap; padding: 0; margin: 0; background: none; border: 0; border-radius: 0; justify-content: flex-start; align-items: center; }
@@ -157,3 +157,39 @@ text { white-space: nowrap; }
 .wt-1 { position: absolute; left: 4ap; width: 240ap; top: 84ap; text-align: center; font-size: 14ap; }
 .wt-2 { position: absolute; left: 4ap; width: 240ap; top: 104ap; text-align: center; color: var(--cyan); }
 .wt-3 { position: absolute; left: 4ap; width: 240ap; top: 134ap; text-align: center; }
+
+/* The waiting screen's OPEN button: the title's own text, in a frame of the same colour. */
+.wait-open { align-self: center; flex-shrink: 0; margin-top: 12px; padding: 6px 22px; align-items: center; justify-content: center; background-color: transparent; border: 2px solid #ffffff; border-radius: 0; }
+.wait-open:pressed { opacity: 0.6; }
+.wait-open-t { white-space: nowrap; }
+/* The label borrows the title's text class for its font and colour; some titles are placed absolutely: not inside the button. */
+.wait-open .wait-open-t { position: relative; left: 0; top: 0; width: auto; margin: 0; }
+.page-waiting .wait-open { position: absolute; left: 94ap; top: 154ap; width: 60ap; margin: 0; padding: 3ap 0; }
+
+
+/* ---- the tab bar and the More page (ui-principle 2026-11-30, PokeDaisy sizes: Jersey 9ap = 5.4ap caps) ---------- */
+.tabbar { position: absolute; left: 4ap; top: 187ap; width: 240ap; height: 25ap; flex-direction: row; gap: 2ap; }
+.ntab { flex: 1; height: 25ap; padding: 0; margin: 0; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #292984, #121139); border: 1ap solid #8c8cb4; border-radius: 2ap; }
+.ntab:pressed { background: linear-gradient(180deg, #121139, #292984); }
+.ntab-t { font-family: "Jersey"; font-size: 9ap; color: #ffffff; text-shadow: 1ap 1ap 0 #000000; }
+.ntab.on { border-color: var(--amber); }
+.ntab.on .ntab-t { color: var(--amber); }
+.ntabi { width: 24ap; height: 25ap; padding: 0; margin: 0; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #292984, #121139); border: 1ap solid #8c8cb4; border-radius: 2ap; }
+.ntabi:pressed { background: linear-gradient(180deg, #121139, #292984); }
+.ntabi.on { border-color: var(--amber); }
+.ntab-img { width: 14ap; height: 14ap; image-rendering: auto; }
+.tiles { position: absolute; left: 10ap; top: 32ap; width: 228ap; flex-direction: row; flex-wrap: wrap; gap: 6ap; }
+.tile { flex-direction: column; width: 72ap; height: 60ap; padding: 4ap; margin: 0; align-items: center; justify-content: center; gap: 3ap;
+  background: linear-gradient(180deg, #292984, #121139); border: 1ap solid #8c8cb4; border-radius: 2ap; }
+.tile:pressed { border-color: var(--amber); }
+.tile-t { font-family: "Jersey"; font-size: 10ap; color: #ffffff; text-shadow: 1ap 1ap 0 #000000; }
+.tile-s { font-family: "Jersey"; font-size: 7ap; color: var(--cyan); white-space: normal; text-align: center; text-shadow: 1ap 1ap 0 #000000; }
+
+/* GAME CHANGES (ui-principle 2026-12-01): the pack's write permission, a Config row of its own under the game's options */
+.cperm { position: absolute; left: 10ap; top: 163ap; width: 228ap; height: 16ap; padding: 0; margin: 0; flex-direction: row; align-items: center; justify-content: flex-start;
+  background: none; border: 0; border-top: 1ap solid #8c8cb4; border-radius: 0; }
+.cperm .clab { position: relative; width: 96ap; }
+.cperm-v { color: #ffffff; }
+.cperm:pressed .cperm-v { color: var(--amber); }

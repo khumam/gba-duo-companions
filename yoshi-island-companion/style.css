@@ -1,0 +1,125 @@
+/* Yoshi menu identity, companion ergonomics: one book surface, quiet wells, one green focus.
+   Icons are the game's own, drawn from the player's ROM; the status-screen icons come on black, so they live in
+   the game's black panels (status screen, item bar). Type: Press Start 2P, tracked out a little at every size. */
+:root {--paper:#ffe794;--lime:#e7ffa5;--pink:#ffcee7;--cyan:#a5eff7;--ink:#000;--green:#087b35;--cursor:#38d038;--dim:#70606a;--well:#f4ffcf;--edge:#b6ce91;--pink-well:#f8dceb;--pink-edge:#caa7be;--night:#000;--rim:#f8f8f8;--rim-dim:#8c8c8c;}
+@font-face {font-family:BookPixel;src:url("assets/fonts/PressStart2P-Regular.ttf");}
+image {image-rendering:pixelated;}
+text {color:var(--ink);white-space:nowrap;}
+#screen {width:100%;height:100%;background-color:var(--paper);font-family:BookPixel;font-size:17.344px;}
+.main,.ready,.stage,.page,.waiting {width:100%;height:100%;}
+.ready {padding:6.504px 15.176px;}
+.page {gap:6.504px;}
+.grow {flex:1;min-width:0;}
+.book {position:relative;flex:1;min-height:0;background-color:var(--paper);}
+.book-frame {position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;pointer-events:none;}
+.book-body {position:relative;flex:1;min-height:0;margin:52.032px 23.848px 17.344px;gap:8.672px;}
+.scores .book-body {margin-top:78.048px;}
+/* Page tab: a black item-bar box carrying the page's icon. */
+.book-tab {position:absolute;top:0;left:36.856px;width:52.032px;height:32.52px;background-color:var(--night);border:2.168px solid var(--ink);align-items:center;justify-content:center;overflow:hidden;}
+.book-tab .gi,.book-tab .nav-sprite {transform:scale(.8);}
+.world-tabs {position:absolute;top:2.168px;left:36.856px;width:429.264px;height:60.704px;flex-direction:row;gap:6.504px;}
+.world-tab {width:65.04px;height:58.536px;flex-shrink:0;margin:0;padding:0;align-items:center;justify-content:center;background-color:var(--pink);border:2.168px solid var(--pink-edge);border-radius:0;}
+.world-tab.selected {background-color:var(--green);border-color:var(--ink);}
+.world-tab.selected .world-label {color:var(--paper);}
+.world-tab.locked .world-label {opacity:.5;}
+.world-tab:pressed {transform:translateY(2.168px);background-color:var(--cyan);}
+.world-label {font-size:21.68px;line-height:26.016px;}
+
+/* Type scale: 12 title, 9 numbers, 7-8 body, 6 chips. Tracking grows a little with size. */
+.head {height:39.024px;flex-shrink:0;flex-direction:row;align-items:center;gap:8.672px;}
+.title {font-size:26.016px;line-height:32.52px;letter-spacing:2.168px;}
+.small {font-size:15.176px;line-height:21.68px;letter-spacing:1.084px;}
+.badge {height:28.184px;flex-shrink:0;padding:0 8.672px;align-items:center;justify-content:center;background-color:var(--paper);border:2.168px solid var(--ink);}
+.badge-text {font-size:13.008px;line-height:17.344px;letter-spacing:1.084px;}
+
+/* ROM icons. .gi = status-screen icon (4 tiles of the 128x64 sheet), .oc = HUD star (window on the 256x256 sheet).
+   2.168px per game pixel = 5 device px, so every crop stays on whole pixels. */
+.gi {width:34.688px;height:34.688px;flex-shrink:0;}
+.gi-rom {width:34.688px;height:34.688px;}
+.gr {width:34.688px;height:17.344px;flex-direction:row;}
+.gq {position:relative;width:17.344px;height:17.344px;flex-shrink:0;overflow:hidden;}
+.gs {position:absolute;width:277.504px;height:138.752px;}
+.gi-fb {width:34.688px;height:34.688px;}
+.gi-stars .gq1 .gs,.c-stars .gq1 .gs {left:-138.752px;top:-69.376px;}
+.gi-stars .gq2 .gs,.c-stars .gq2 .gs {left:-156.096px;top:-69.376px;}
+.gi-stars .gq3 .gs,.c-stars .gq3 .gs {left:-138.752px;top:0;}
+.gi-stars .gq4 .gs,.c-stars .gq4 .gs {left:-138.752px;top:-17.344px;}
+.gi-coins .gq1 .gs,.c-coins .gq1 .gs {left:-208.128px;top:-69.376px;}
+.gi-coins .gq2 .gs,.c-coins .gq2 .gs {left:-225.472px;top:-69.376px;}
+.gi-coins .gq3 .gs,.c-coins .gq3 .gs {left:-260.16px;top:-34.688px;}
+.gi-coins .gq4 .gs,.c-coins .gq4 .gs {left:-260.16px;top:-52.032px;}
+.gi-flowers .gq1 .gs,.c-flowers .gq1 .gs {left:-173.44px;top:-69.376px;}
+.gi-flowers .gq2 .gs,.c-flowers .gq2 .gs {left:-190.784px;top:-69.376px;}
+.gi-flowers .gq3 .gs,.c-flowers .gq3 .gs {left:-86.72px;top:-34.688px;}
+.gi-flowers .gq4 .gs,.c-flowers .gq4 .gs {left:-86.72px;top:-52.032px;}
+.oc {position:relative;width:34.688px;height:34.688px;flex-shrink:0;overflow:hidden;}
+.os {position:absolute;left:-173.44px;top:-173.44px;width:555.008px;height:555.008px;}
+
+/* One navigation bar: the game's item bar. Same-size frames, icon only; the open page wears the green cursor. */
+.navbar {height:58.536px;flex-shrink:0;flex-direction:row;justify-content:center;gap:26.016px;}
+.nav-key {width:86.72px;height:58.536px;flex-shrink:0;margin:0;padding:0;align-items:center;justify-content:center;background-color:transparent;border:0;border-radius:0;}
+.nav-frame {width:56.368px;height:52.032px;align-items:center;justify-content:center;background-color:var(--night);border:4.336px solid var(--rim-dim);}
+.nav-frame .gi,.nav-frame .nav-sprite {opacity:.45;}
+.nav-key.active .nav-frame .gi,.nav-key.active .nav-frame .nav-sprite {opacity:1;}
+.nav-key.active .nav-frame {border-color:var(--cursor);}
+.nav-key:pressed .nav-frame {transform:translateY(2.168px);border-color:var(--cyan);}
+.nav-sprite {width:34.688px;height:34.688px;flex-shrink:0;}
+
+/* Collection's one job: glance at progress toward 100, tap a counter for its explanation. */
+.live {flex:1;min-height:0;align-items:center;justify-content:center;gap:10.84px;}
+.hero-tag {height:23.848px;padding:0 10.84px;align-items:center;justify-content:center;background-color:var(--green);}
+.hero-tag-text {font-size:13.008px;line-height:17.344px;letter-spacing:2.168px;color:var(--paper);}
+.hero-row {flex-direction:row;align-items:flex-end;gap:8.672px;}
+.score-num {font-size:78.048px;line-height:82.384px;letter-spacing:4.336px;color:var(--green);}
+.score-den {font-size:21.68px;line-height:30.352px;letter-spacing:1.084px;color:var(--dim);}
+/* The game's Select status screen: black panel, its own icons, white numbers. */
+.counters {height:78.048px;flex-shrink:0;flex-direction:row;gap:6.504px;padding:6.504px;background-color:var(--night);}
+.counter {flex:1;min-width:0;flex-direction:row;margin:0;padding:0 6.504px;gap:13.008px;align-items:center;justify-content:center;background-color:var(--night);border:2.168px solid var(--night);border-radius:0;}
+.counter:pressed {transform:translateY(2.168px);border-color:var(--cyan);}
+.counter.selected {border:2.168px solid var(--cursor);}
+.counter-icon {width:47.696px;height:47.696px;flex-shrink:0;align-items:center;justify-content:center;}
+.counter-icon .gi {transform:scale(1.4);}
+.counter-nums {flex-direction:column;align-items:flex-start;gap:6.504px;}
+.counter-value {font-size:23.848px;line-height:26.016px;letter-spacing:2.168px;color:var(--rim);}
+.counter.full .counter-value {color:var(--cursor);}
+.counter-max {font-size:13.008px;line-height:17.344px;letter-spacing:1.084px;color:var(--rim-dim);}
+.hint {height:39.024px;flex-shrink:0;align-items:center;justify-content:center;}
+.hint-text {font-size:15.176px;line-height:23.848px;letter-spacing:0.867px;text-align:center;}
+
+/* Score book: the game's own numbered windows. Selected tile alone carries the green focus. */
+.levels {height:177.776px;flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8.672px;}
+.level {position:relative;height:84.552px;min-width:0;margin:0;padding:0;gap:6.504px;flex-direction:column;align-items:center;justify-content:center;background-color:transparent;border:0;border-radius:0;}
+.level-window {width:73.712px;height:56.368px;flex-shrink:0;align-items:center;justify-content:center;background-color:var(--pink-well);border:2.168px solid var(--pink-edge);border-bottom:4.336px solid var(--pink-edge);}
+.level-score {font-size:19.512px;line-height:23.848px;letter-spacing:1.084px;}
+.level-label {font-size:13.008px;line-height:17.344px;letter-spacing:1.084px;}
+.level.locked {opacity:.45;}
+.level.selected .level-window {background-color:var(--green);border-color:var(--ink);}
+.level.selected .level-score {color:var(--paper);}
+.level:pressed {transform:translateY(2.168px);}
+.perfect-star {position:absolute;left:-13.008px;top:-15.176px;width:34.688px;height:34.688px;pointer-events:none;transform:scale(.8);}
+.glove {position:absolute;width:26.016px;height:19.512px;right:-6.504px;top:41.192px;pointer-events:none;}
+.score-footer {flex:1;min-height:0;gap:10.84px;justify-content:center;}
+.score-detail,.summary {height:32.52px;flex-shrink:0;flex-direction:row;align-items:center;gap:10.84px;}
+.detail-title {font-size:19.512px;line-height:23.848px;letter-spacing:2.168px;}
+.detail-score {font-size:19.512px;line-height:23.848px;letter-spacing:1.084px;color:var(--green);}
+.sum-text {font-size:15.176px;line-height:21.68px;letter-spacing:1.084px;}
+
+/* Item Box: the game's item-bar frames, icon only; the name lives in the one inspector below. */
+.slots {height:216.8px;flex-shrink:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10.84px;}
+.slot {position:relative;height:65.04px;margin:0;padding:0;align-items:center;justify-content:center;background-color:var(--night);border:4.336px solid var(--rim);border-radius:0;}
+.slot.empty {background-color:var(--well);border-color:var(--edge);}
+.slot.selected {border-color:var(--cursor);}
+.slot:pressed {transform:translateY(2.168px);border-color:var(--cyan);}
+.item-icon {width:55.501px;height:55.501px;flex-shrink:0;}
+.slot .glove {top:36.856px;right:6.504px;}
+.item-info {flex:1;min-height:0;gap:10.84px;justify-content:center;}
+.item-name {font-size:17.344px;line-height:23.848px;letter-spacing:1.084px;color:var(--green);white-space:normal;}
+.item-desc {font-size:15.176px;line-height:23.848px;letter-spacing:0.867px;white-space:normal;}
+
+.waiting {align-items:center;justify-content:center;gap:17.344px;background-color:var(--lime);}
+.wait-egg {width:69.376px;height:69.376px;}
+.wait-title {font-size:26.016px;line-height:32.52px;letter-spacing:2.168px;}
+.wait-text {font-size:15.176px;line-height:23.848px;letter-spacing:0.867px;white-space:normal;text-align:center;}
+.toast {position:absolute;top:8.672px;left:43.36px;right:43.36px;height:58.536px;font-family:BookPixel;background-color:var(--cyan);border:2.168px solid var(--ink);align-items:center;justify-content:center;}
+.toast-text {font-size:17.344px;line-height:21.68px;letter-spacing:1.084px;}
+@media (orientation:portrait) {.ready {padding:6.504px;}.book-body {margin-left:15.176px;margin-right:15.176px;}.world-tabs {left:21.68px;}.nav-key {height:58.536px;}}

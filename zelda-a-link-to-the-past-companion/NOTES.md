@@ -33,3 +33,10 @@ Cap pack. assets/ui: the pack's own hearts, pieces, crystals, dungeon marks, nav
 
 Device check; the equipped A-button item (not found); the Dark World map (world flag not found yet); small keys per dungeon;
 Four Swords; EU / JP releases.
+
+## Europe (AZLP) support (2026-11-30, not device-tested)
+- "Legend of Zelda, The - A Link to the Past & Four Swords (Europe) (En,Fr,De,Es,It)", CRC32 5A164321. The pack reads no ROM
+  tables; the EU save loads in both ROMs and the save block (0x02002320), Link's overworld position and the indoors flag
+  held identical values.
+- main.lua accepts both codes; probe() fingerprints the EU ROM's own bytes at the same three addresses. Offline: identical
+  output on Items, Status, Map and Dungeons.

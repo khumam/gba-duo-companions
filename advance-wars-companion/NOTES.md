@@ -47,3 +47,14 @@ Checked: Tank vs inf 75 / tank 55 / md tank 15 / artillery 70, Md Tank 105 / 85 
 
 ## Rebuild
 `python3 art/ui.py` (assets), `python3 art/layout.py` (layout.json), `python3 ../skill/tools/packkit/css.py .` (style.css from `art/style.src.css`).
+
+## Europe (AWRP) support (2026-11-30, not device-tested)
+- "Advance Wars (Europe) (En,Fr,De,Es)". The USA save (ADVWARSE.SAV) loads in it; on the same battle map the armies,
+  map grid, terrain codes and day held identical RAM.
+- Unit records differ: 0x6C bytes from 0x082FD5EC, opening with three u16 text ids instead of three name pointers, so the
+  stat fields sit 6 bytes earlier and the move-cost table 4 (MOVE_OFF 0x48). Text is interleaved by language: the English
+  string for text id n is the u32 at 0x08412C58 + 16 n, after one control byte (str() skips it). All 672 fields the pack
+  reads match the USA ones for every unit.
+- Other tables moved: map metatiles 0x080F2C84, damage 0x082FE078 / 0x082FE2B8, defence stars 0x082FE9AC (byte-equal).
+- Offline with the save on a battle map: identical output on Field, Map, Terrain and Units. probe() accepts USA Rev 1,
+  the USA Virtual Console dump and Europe.

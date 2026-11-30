@@ -23,6 +23,24 @@
        "type": "text",
        "class": "wait-line",
        "text": "Load your save to jog Lan's PET"
+      },
+      {
+       "type": "button",
+       "class": "wait-open",
+       "onClick": [
+        {
+         "set": {
+          "openEarly": "1"
+         }
+        }
+       ],
+       "children": [
+        {
+         "type": "text",
+         "class": "wait-title wait-open-t",
+         "text": "OPEN"
+        }
+       ]
       }
      ]
     }
@@ -228,11 +246,119 @@
        },
        {
         "type": "box",
-        "class": "nav",
+        "class": "tabbar",
         "children": [
          {
           "type": "button",
-          "class": "nbtn nbtn-l",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "folder"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "megaman"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "email"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "items"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "network"
@@ -240,54 +366,41 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "image",
-              "class": "nb arr arr-l",
-              "src": "asset:ui/arr-l-fff7ce-292929.png"
-             },
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Network"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
            }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "ntitle",
-          "text": "Folder"
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
          },
          {
           "type": "button",
-          "class": "nbtn nbtn-r",
+          "class": "ngear",
           "onClick": [
            {
-            "navigate": "library"
+            "navigate": "settings"
            }
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Library"
-             },
-             {
-              "type": "image",
-              "class": "nb arr arr-r",
-              "src": "asset:ui/arr-r-fff7ce-292929.png"
-             }
-            ]
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
            }
-          ]
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
          }
         ]
        }
@@ -315,8 +428,13 @@
           "text": "{libCount}"
          },
          {
-          "type": "box",
+          "type": "button",
           "class": "head-tab",
+          "onClick": [
+           {
+            "navigate": "folder"
+           }
+          ],
           "children": [
            {
             "type": "text",
@@ -464,11 +582,11 @@
        },
        {
         "type": "box",
-        "class": "nav",
+        "class": "tabbar",
         "children": [
          {
           "type": "button",
-          "class": "nbtn nbtn-l",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "folder"
@@ -476,31 +594,26 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "image",
-              "class": "nb arr arr-l",
-              "src": "asset:ui/arr-l-fff7ce-292929.png"
-             },
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Folder"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
            }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "ntitle",
-          "text": "Library"
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
          },
          {
           "type": "button",
-          "class": "nbtn nbtn-r",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "megaman"
@@ -508,22 +621,122 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "MegaMan"
-             },
-             {
-              "type": "image",
-              "class": "nb arr arr-r",
-              "src": "asset:ui/arr-r-fff7ce-292929.png"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
            }
-          ]
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "email"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "items"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "network"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ngear",
+          "onClick": [
+           {
+            "navigate": "settings"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
          }
         ]
        }
@@ -690,43 +903,65 @@
        },
        {
         "type": "box",
-        "class": "nav",
+        "class": "tabbar",
         "children": [
          {
           "type": "button",
-          "class": "nbtn nbtn-l",
+          "class": "ntab",
           "onClick": [
            {
-            "navigate": "library"
+            "navigate": "folder"
            }
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "image",
-              "class": "nb arr arr-l",
-              "src": "asset:ui/arr-l-fff7ce-292929.png"
-             },
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Library"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
            }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "ntitle",
-          "text": "MegaMan"
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
          },
          {
           "type": "button",
-          "class": "nbtn nbtn-r",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "megaman"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "email"
@@ -734,22 +969,95 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Email"
-             },
-             {
-              "type": "image",
-              "class": "nb arr arr-r",
-              "src": "asset:ui/arr-r-fff7ce-292929.png"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
            }
-          ]
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "items"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "network"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ngear",
+          "onClick": [
+           {
+            "navigate": "settings"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
          }
         ]
        }
@@ -943,11 +1251,38 @@
        },
        {
         "type": "box",
-        "class": "nav",
+        "class": "tabbar",
         "children": [
          {
           "type": "button",
-          "class": "nbtn nbtn-l",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "folder"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "megaman"
@@ -955,31 +1290,53 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "image",
-              "class": "nb arr arr-l",
-              "src": "asset:ui/arr-l-fff7ce-292929.png"
-             },
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "MegaMan"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
            }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "ntitle",
-          "text": "Email"
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
          },
          {
           "type": "button",
-          "class": "nbtn nbtn-r",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "email"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "items"
@@ -987,22 +1344,68 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Items"
-             },
-             {
-              "type": "image",
-              "class": "nb arr arr-r",
-              "src": "asset:ui/arr-r-fff7ce-292929.png"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
            }
-          ]
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "network"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ngear",
+          "onClick": [
+           {
+            "navigate": "settings"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
          }
         ]
        }
@@ -1131,11 +1534,65 @@
        },
        {
         "type": "box",
-        "class": "nav",
+        "class": "tabbar",
         "children": [
          {
           "type": "button",
-          "class": "nbtn nbtn-l",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "folder"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "megaman"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "email"
@@ -1143,31 +1600,53 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "image",
-              "class": "nb arr arr-l",
-              "src": "asset:ui/arr-l-fff7ce-292929.png"
-             },
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Email"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
            }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "ntitle",
-          "text": "Items"
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
          },
          {
           "type": "button",
-          "class": "nbtn nbtn-r",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "items"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "network"
@@ -1175,22 +1654,41 @@
           ],
           "children": [
            {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Network"
-             },
-             {
-              "type": "image",
-              "class": "nb arr arr-r",
-              "src": "asset:ui/arr-r-fff7ce-292929.png"
-             }
-            ]
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
            }
-          ]
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ngear",
+          "onClick": [
+           {
+            "navigate": "settings"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
          }
         ]
        }
@@ -1329,43 +1827,11 @@
        },
        {
         "type": "box",
-        "class": "nav",
+        "class": "tabbar",
         "children": [
          {
           "type": "button",
-          "class": "nbtn nbtn-l",
-          "onClick": [
-           {
-            "navigate": "items"
-           }
-          ],
-          "children": [
-           {
-            "type": "box",
-            "class": "arrrow",
-            "children": [
-             {
-              "type": "image",
-              "class": "nb arr arr-l",
-              "src": "asset:ui/arr-l-fff7ce-292929.png"
-             },
-             {
-              "type": "text",
-              "class": "nb",
-              "text": "Items"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "ntitle",
-          "text": "Network"
-         },
-         {
-          "type": "button",
-          "class": "nbtn nbtn-r",
+          "class": "ntab",
           "onClick": [
            {
             "navigate": "folder"
@@ -1373,22 +1839,383 @@
           ],
           "children": [
            {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "megaman"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "email"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "items"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "network"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ngear",
+          "onClick": [
+           {
+            "navigate": "settings"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "settings",
+     "child": {
+      "type": "box",
+      "class": "page page-settings",
+      "children": [
+       {
+        "type": "box",
+        "class": "head",
+        "children": [
+         {
+          "type": "text",
+          "class": "head-title",
+          "text": "Settings"
+         },
+         {
+          "type": "text",
+          "class": "head-count",
+          "text": ""
+         },
+         {
+          "type": "text",
+          "class": "head-zenny",
+          "text": "{zenny}"
+         }
+        ]
+       },
+       {
+        "type": "box",
+        "class": "setwin",
+        "children": [
+         {
+          "type": "button",
+          "class": "setrow",
+          "onClick": {
+           "call": "writePermission",
+           "args": [
+            "toggle"
+           ]
+          },
+          "children": [
+           {
             "type": "box",
-            "class": "arrrow",
+            "class": "set-text",
             "children": [
              {
               "type": "text",
-              "class": "nb",
-              "text": "Folder"
+              "class": "set-l",
+              "text": "GAME CHANGES"
              },
              {
-              "type": "image",
-              "class": "nb arr arr-r",
-              "src": "asset:ui/arr-r-fff7ce-292929.png"
+              "type": "text",
+              "class": "set-c",
+              "text": "Lets this pack edit your folder, chips and items in the game."
              }
             ]
+           },
+           {
+            "type": "text",
+            "class": "set-v",
+            "text": "{_writePermLabel}"
            }
           ]
+         },
+         {
+          "type": "box",
+          "class": "fill",
+          "children": []
+         }
+        ]
+       },
+       {
+        "type": "box",
+        "class": "tabbar",
+        "children": [
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "folder"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_folder"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Folder"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_folder"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "megaman"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_megaman"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "MegaMan"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_megaman"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "email"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_email"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Email"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_email"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "items"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_items"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Items"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ntab",
+          "onClick": [
+           {
+            "navigate": "network"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ncur",
+            "src": "asset:ui/cursor-green.png",
+            "classIf": {
+             "on": "$nav_network"
+            }
+           },
+           {
+            "type": "text",
+            "class": "ntab-t",
+            "text": "Network"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_network"
+          }
+         },
+         {
+          "type": "button",
+          "class": "ngear",
+          "onClick": [
+           {
+            "navigate": "settings"
+           }
+          ],
+          "children": [
+           {
+            "type": "image",
+            "class": "ngear-i",
+            "src": "asset:ui/gear.png"
+           }
+          ],
+          "classIf": {
+           "on": "$nav_settings"
+          }
          }
         ]
        }

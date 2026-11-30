@@ -10,10 +10,11 @@
 -- size in chunks and a table of chunk pointers. GBADuo unpacks the chunks itself (chunkCodec = 1).
 
 local ROM_CODE = 0x080000AC            -- "ALFE"
-local LAYER_PTRS = 0x0300107C          -- u32 pointer to the layer object of BG0..BG3
-local CAMERA_X = 0x03001094            -- s32, 22.10 fixed point: the screen's top-left in the game's world
-local CAMERA_Y = 0x03001098
-local LAYER_VTABLE = 0x08023868        -- first word of a map layer object
+local EU = mem.read(ROM_CODE, 4) == "ALFP"   -- Europe: these four sit elsewhere (checked against the USA save, 2026-11-30)
+local LAYER_PTRS = EU and 0x03000F1C or 0x0300107C          -- u32 pointer to the layer object of BG0..BG3
+local CAMERA_X = EU and 0x03000F34 or 0x03001094            -- s32, 22.10 fixed point: the screen's top-left in the game's world
+local CAMERA_Y = EU and 0x03000F38 or 0x03001098
+local LAYER_VTABLE = EU and 0x08023D18 or 0x08023868        -- first word of a map layer object
 local L_DESC = 0x08                    -- u32: the layer's descriptor in ROM
 local D_OFFX = 0x0C                    -- s32, 22.10: where the layer sits against the camera (BG1 64, BG2 128, BG3 192 px)
 local D_OFFY = 0x10
@@ -53,7 +54,7 @@ end
 local ready = false
 
 function init()
-  ready = mem.u32(ROM_CODE) == 0x45464C41
+  ready = mem.u32(ROM_CODE) == 0x45464C41 or mem.u32(ROM_CODE) == 0x50464C41   -- ALFE / ALFP
 end
 
 -- BG1..BG3 as the game has them now, bottom first: the lowest priority number is on top, and of equal ones the

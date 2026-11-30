@@ -9,6 +9,33 @@ Same data as before (main.lua only gained the config nav flag). The 0.2/0.3 sour
     python3 art/hod_ui.py && python3 art/layout.py && python3 art/css.py"""
 import json, os
 
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "wait-1 wait-open-t", "text": "OPEN"}]})
+
 here = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -163,7 +190,7 @@ navrow = lambda p, label, flag: button("nrow", [{"navigate": p}], [box("hand-w",
                                        classIf={"on": "$" + flag})
 pages = [("status", status), ("equip", equip), ("items", items), ("book", book), ("relics", relics), ("map", cmap), ("config", config)]
 waiting = box("wait", [img("wait-img", "asset:game/portrait-juste.png"), text("wait-1", "Harmony of Dissonance"), text("wait-2", "COMPANION"),
-                       text("wait-3", "Load a save to see Juste's relics."), text("wait-4", "This pack reads the USA cartridge (ACHE).", visibleIf="$wrongRom")])
+                       text("wait-3", "Load a save to see Juste's relics."), text("wait-4", "This pack reads the USA (ACHE) and Europe (ACHP) cartridges.", visibleIf="$wrongRom")])
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [
@@ -176,5 +203,6 @@ root = box("main", [
 ], id="screen")
 
 if __name__ == "__main__":
+    _add_open_button(root)
     json.dump(root, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
     print("ok", len(json.dumps(root)))

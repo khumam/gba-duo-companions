@@ -1,9 +1,14 @@
--- Harvest Moon: Friends of Mineral Town (US, A4NE) companion. Memory map and open items: NOTES.md.
+-- Harvest Moon: Friends of Mineral Town (US A4NE, Europe A4NP) companion. Memory map and open items: NOTES.md.
 -- The game keeps its save block byte for byte in EWRAM: RAM address = SAVE + save-file offset.
 -- Names come from the ROM's own tables at run time (nothing is shipped).
 
 local ICONS       = pack.require("icons")
-local US_ROM      = mem.read(0x080000AC, 4) == "A4NE"
+local ROM_CODE    = mem.read(0x080000AC, 4)
+-- Europe (A4NP) is another build of the same game: the save block in RAM is identical, the ROM data moved:
+-- every icon graphic 0x5C further on, the tool and item tables 0x4C (their names are byte-for-byte the USA ones).
+local EUROPE      = ROM_CODE == "A4NP"
+local US_ROM      = ROM_CODE == "A4NE" or EUROPE   -- a ROM whose icon offsets this pack knows
+if EUROPE then ICONS.base = 0x0800005C end
 local SAVE        = 0x02004DE0
 local GOLD        = SAVE + 0x1AD4
 local FARM_NAME   = SAVE + 0x40
@@ -14,8 +19,8 @@ local TOOLS       = SAVE + 0x1C8C    -- 8 x u16 tool id
 local ITEMS       = SAVE + 0x1C68    -- 8 x 4 bytes, byte1 = item id (>= N_ITEMS: empty), byte0 bit0 = gift wrapped
 local COOP        = SAVE + 0x460     -- chicken records, 0x30 each (name16, +0x10 age, +0x12 s16 affection, +0x14 health)
 local BARN        = SAVE + 0x654     -- cow / sheep records, 0x3C each (same field offsets)
-local TOOL_TABLE  = 0x080EAB0C       -- ROM, 12 bytes per tool id - 0x100, name pointer first
-local ITEM_TABLE  = 0x080EDCD8       -- ROM, 16 bytes per item id, name pointer first
+local TOOL_TABLE  = EUROPE and 0x080EAB58 or 0x080EAB0C   -- ROM, 12 bytes per tool id - 0x100, name pointer first
+local ITEM_TABLE  = EUROPE and 0x080EDD24 or 0x080EDCD8   -- ROM, 16 bytes per item id, name pointer first
 local N_ITEMS     = 171
 local GOLD_CAP    = 999999
 
@@ -293,4 +298,63 @@ function actions.addGold(n)
   local ok, why = mem.write32(GOLD, math.min(GOLD_CAP, mem.u32(GOLD) + n))
   if not ok then return { set = { note = "Couldn't change: " .. tostring(why) } } end
   return nil
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Harvest Moon - Friends of Mineral Town (U) [!], A4NE v0, CRC32 8E923168); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["A4NE"] = {
+    { 0x080EAB0C, "68960E0893010000" },
+    { 0x080EDCD8, "D8AE0E080003FF00" },
+  },
+  -- Europe (CRC32 F50F82AD)
+  ["A4NP"] = {
+    { 0x080EAB58, "B4960E0893010000" },
+    { 0x080EDD24, "24AF0E080003FF00" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Harvest Moon: Friends of Mineral Town (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Harvest Moon: Friends of Mineral Town (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- the gear's tab (2026-11-30): lit on the Settings page ---------------------------------------------------------
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then out.navSettings = (ui and ui.page) == "settings" end
+    return out
+  end
 end

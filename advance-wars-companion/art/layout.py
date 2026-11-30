@@ -7,6 +7,33 @@ The game's own intel screens, re-laid for touch:
     bars, TERRAIN = the terrain tiles + the field's dark info panel, MAP = the live minimap + one row per army.
 The 0.2 source is in art/v2/.   python3 art/layout.py && python3 ../skill/tools/packkit/css.py ."""
 import json, os
+
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "w1 wait-open-t", "text": "OPEN"}]})
 here = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -136,5 +163,6 @@ layout = box("main", [
         side,
     ], visibleIf="$ready"),
 ], id="screen", bindStyle={"--acc": "{accent}", "--pill": "{pill}", "--foe": "{foeAcc}"})
+_add_open_button(layout)
 json.dump(layout, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
 print("ok")

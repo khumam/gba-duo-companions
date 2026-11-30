@@ -1,9 +1,36 @@
 #!/usr/bin/env python3
 """Writes layout.json: A Link to the Past's item screen (Items), Link's status and the dungeons, joined by left /
-right plates. Edit here, not layout.json:   python3 art/layout.py
+the tab bar (ui-principle 2026-11-30). Edit here, not layout.json:   python3 art/layout.py
 """
 import json
 import os
+
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("visibleIf") == "$waiting" and n.get("type") == "box" and n.get("children"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "w-1 wait-open-t", "text": "OPEN"}]})
 
 
 def box(cls, ch=(), **kw): return {"type": "box", "class": cls, "children": list(ch), **kw}
@@ -18,6 +45,17 @@ PAGES = [("items", "Items"), ("status", "Status"), ("dungeons", "Dungeons"), ("m
 
 
 def nav(i):
+    return []   # replaced by the shared tab bar (ui-principle 2026-11-30): tabbar() below
+
+
+def tabbar():
+    """One tab bar under every page: the four pages by name, the open one in the item screen's yellow. No gear: the pack
+    has nothing to set."""
+    return box("tabbar", [button("ntab", [{"navigate": pid}], [text("ntab-t", label.upper())], classIf={"on": "$nav_" + pid})
+                          for pid, label in PAGES])
+
+
+def _old_nav(i):
     prev, nxt = PAGES[(i - 1) % len(PAGES)], PAGES[(i + 1) % len(PAGES)]
     return [
         button("nbtn nbtn-l", [{"navigate": prev[0]}], [img("nplate", "asset:ui/nav-l.png"), text("nb nb-l", prev[1].upper())]),
@@ -97,16 +135,17 @@ world = page("map", [
 waiting = box("page page-waiting", [
     text("w-1", "A LINK TO THE PAST"), text("w-2", "COMPANION"),
     text("w-3", "Load a file to see Link's items."),
-    text("w-4", "This pack reads the USA cartridge (AZLE).", visibleIf="$wrongRom"),
+    text("w-4", "This pack reads the USA (AZLE) and Europe (AZLP) cartridges.", visibleIf="$wrongRom"),
 ])
 
 body = [("items", items), ("status", status), ("dungeons", dungeons), ("map", world)]
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
-    box("ready", [{"type": "pages", "class": "stage", "initial": "items", "pages": [{"name": n, "child": c} for n, c in body]}], visibleIf="$ready"),
+    box("ready", [{"type": "pages", "class": "stage", "initial": "items", "pages": [{"name": n, "child": c} for n, c in body]}, tabbar()], visibleIf="$ready"),
 ], id="screen")
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
+    _add_open_button(root)
     json.dump(root, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
     print("ok", len(json.dumps(root)))

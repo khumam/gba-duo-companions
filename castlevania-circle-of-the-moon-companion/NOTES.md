@@ -97,3 +97,9 @@ game's arrow glyphs 0x59-0x5E. Unknown so far: Q, X, digits 6 7 9, '?', ':'.
 - Status ailments (STATUS/GOOD fixed), Antidote / Cure Curse can't be used from the pack, enemy list (not in the game's
   pause menu).
 - EU / JP releases.
+
+## Europe (AAMP) support (2026-11-30, not device-tested)
+- Dump "0032 - Castlevania - Circle of the Moon (E)(Eurasia)", CRC32 611535DC. Gear stats and the EXP table are at the USA
+  addresses; the string pointer table moved to 0x0867078C (STR_PTRS_BY), its 1270 strings identical to the USA ones.
+- The USA save loads in it; play time, map bits, the HP/stats block and Soma's position held identical values.
+- main.lua accepts both codes, probe() fingerprints both. Offline: identical output on Status, Gear, DSS, Items, Map, Config.

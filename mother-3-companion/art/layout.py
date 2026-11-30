@@ -6,6 +6,33 @@ name + DP) / windows / bottom bar (previous page | this page | next page), like 
 """
 import json, os
 
+def _add_open_button(root):
+    """The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages)."""
+    def find(n):
+        if isinstance(n, dict):
+            if n.get("type") == "box" and n.get("children") and (n.get("visibleIf") == "$waiting" or (n.get("classIf") or {}).get("gone") == "$ready"): return n
+            for v in n.values():
+                r = find(v)
+                if r: return r
+        elif isinstance(n, list):
+            for v in n:
+                r = find(v)
+                if r: return r
+    def holder(n):
+        # the box holding the first text (the card with the title), so OPEN sits with it
+        for c in n.get("children") or []:
+            if isinstance(c, dict) and c.get("type") == "text" and c.get("class"): return n
+        for c in n.get("children") or []:
+            if isinstance(c, dict):
+                r = holder(c)
+                if r: return r
+        if isinstance(n.get("child"), dict): return holder(n["child"])
+    box = find(root)
+    box = box and (holder(box) or box)
+    if box is not None and not any(isinstance(c, dict) and c.get("class") == "wait-open" for c in box["children"]):
+        box["children"].append({"type": "button", "class": "wait-open", "onClick": [{"set": {"openEarly": "1"}}],
+                                "children": [{"type": "text", "class": "boot-title wait-open-t", "text": "OPEN"}]})
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -66,9 +93,13 @@ def nav(to, label, icon, side):
 
 
 def bar(i):
-    p, pl = RING[(i - 1) % 4]
-    n, nl = RING[(i + 1) % 4]
-    return box("bar", [nav(p, pl, p, "l"), box("bar-mid", [text("bar-title", RING[i][1])]), nav(n, nl, n, "r")])
+    """One tab bar on every page (ui-principle 2026-11-30): the four pages by name (the open one in coral) and the
+    gear for Settings (the GAME CHANGES switch)."""
+    tabs = [{"type": "button", "class": "ntab", "classIf": {"on": "$nav_" + pid}, "onClick": [{"navigate": pid}],
+             "children": [text("ntab-t", label.upper())]} for pid, label in RING]
+    tabs.append({"type": "button", "class": "ngear", "classIf": {"on": "$nav_settings"}, "onClick": [{"navigate": "settings"}],
+                 "children": [img("ngear-i", ui("gear"))]})
+    return box("tabbar", tabs)
 
 
 def page(i, body):
@@ -118,8 +149,6 @@ goods_desc = win("desc", [
     ]),
     box("acts-col", [
         box("acts", [act("Use", "use", "$goods.noUse"), act("Give", "give", "$goods.noMove"), act("Drop", "drop", "$goods.noMove")]),
-        {"type": "box", "class": "perm", "classIf": {"on": "$_writePerm"}, "onClick": {"call": "writePermission"},
-         "children": [text("perm-t", "GAME CHANGES {_writePermLabel}")]},
     ]),
 ], visibleIf="$goods.hasSel")
 
@@ -237,6 +266,18 @@ status_page = box("body", [
     ]),
 ])
 
+# ---- 5. settings (the gear) --------------------------------------------------------------------------------
+settings_page = box("body", [
+    win("set-win", [
+        text("name-line", "Settings"),
+        box("setrow", [box("set-text", [text("set-l", "GAME CHANGES"),
+                                        text("set-c", "Lets this pack use, give and drop goods in your game.")]),
+                       text("set-v", "{_writePermLabel}")], onClick={"call": "writePermission"}),
+        grow,
+    ]),
+])
+settings = {"name": "settings", "child": box("page page-settings", [header("Settings"), settings_page, bar(4)])}
+
 layout = box("screen-root", [
     box("waiting", [box("boot", [
         text("boot-title", "MOTHER 3"),
@@ -245,9 +286,10 @@ layout = box("screen-root", [
     ])], classIf={"gone": "$ready"}),
     box("shell", [{
         "type": "pages", "initial": "goods",
-        "pages": [page(0, goods_page), page(1, equip_page), page(2, psi_page), page(3, status_page)],
+        "pages": [page(0, goods_page), page(1, equip_page), page(2, psi_page), page(3, status_page), settings],
     }], classIf={"on": "$ready"}),
 ], id="screen")
 
+_add_open_button(layout)
 json.dump(layout, open(os.path.join(HERE, "..", "layout.json"), "w"), indent=2)
 print("ok")

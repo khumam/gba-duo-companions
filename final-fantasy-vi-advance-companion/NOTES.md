@@ -73,3 +73,11 @@ python3 art/ui.py && python3 art/names.py "../ROMs/Final Fantasy VI Advance (USA
 skill/preview-pack.sh final-fantasy-vi-advance-companion --pages party,items,equip --no-tall
 ```
 Zip for release: manifest.json layout.json style.css main.lua item_names.lua assets.
+
+## Europe (BZ6P) support (2026-11-30, not device-tested)
+- "Final Fantasy VI Advance (Europe) (En,Fr,De,Es,It)". The USA save loads in it (same party, Lv 93).
+- RAM: every RAM address the pack reads is used by the same code in both ROMs; dumps at the load screen held identical
+  values. Items, actor base stats and the EXP table are at the USA addresses; the English enemy (Rage) names sit at
+  0x08722D48 (+0xB4), with some longer European spellings.
+- Checked offline with the save loaded on the overworld in both ROMs: identical output on all nine pages. (Harness: on
+  "Load this data?" the cursor starts on No: press Up, then A.)

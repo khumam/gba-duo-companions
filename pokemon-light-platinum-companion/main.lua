@@ -1122,3 +1122,35 @@ function update(ui)
   return r
 end
 -- <<< nav placement
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): the open page's tab is lit, the detail page lights the party tab; the battle pages open
+-- by themselves in a fight, so they have no tab. --------------------------------------------------------------------------
+do
+  local realUpdate = update
+  local TAB = { detail = "party" }
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "map"
+      out["nav_" .. (TAB[page] or page)] = true
+      out.posBottom = true
+    end
+    return out
+  end
+end

@@ -21,6 +21,24 @@
      "type": "text",
      "class": "w-hint",
      "text": "Load your farm to begin"
+    },
+    {
+     "type": "button",
+     "class": "wait-open",
+     "onClick": [
+      {
+       "set": {
+        "openEarly": "1"
+       }
+      }
+     ],
+     "children": [
+      {
+       "type": "text",
+       "class": "w-title wait-open-t",
+       "text": "OPEN"
+      }
+     ]
     }
    ]
   },
@@ -348,11 +366,6 @@
                  "type": "image",
                  "class": "slot-icon",
                  "src": "$icon"
-                },
-                {
-                 "type": "text",
-                 "class": "slot-name",
-                 "text": "{name}"
                 }
                ]
               }
@@ -388,11 +401,6 @@
                  "type": "image",
                  "class": "slot-icon",
                  "src": "$icon"
-                },
-                {
-                 "type": "text",
-                 "class": "slot-name",
-                 "text": "{name}"
                 }
                ]
               }
@@ -1342,6 +1350,70 @@
          }
         ]
        }
+      },
+      {
+       "name": "settings",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "bar",
+          "children": [
+           {
+            "type": "text",
+            "class": "bar-title",
+            "text": "Settings"
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "win",
+          "children": [
+           {
+            "type": "text",
+            "class": "sec",
+            "text": "Game"
+           },
+           {
+            "type": "box",
+            "class": "srow-set",
+            "onClick": {
+             "call": "writePermission",
+             "args": [
+              "toggle"
+             ]
+            },
+            "children": [
+             {
+              "type": "box",
+              "class": "stext",
+              "children": [
+               {
+                "type": "text",
+                "class": "sl",
+                "text": "GAME CHANGES"
+               },
+               {
+                "type": "text",
+                "class": "sc",
+                "text": "Lets this pack add gold and cure or befriend animals in your game."
+               }
+              ]
+             },
+             {
+              "type": "text",
+              "class": "sv",
+              "text": "{_writePermLabel}"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
       }
      ]
     },
@@ -1499,11 +1571,6 @@
        ],
        "children": [
         {
-         "type": "image",
-         "class": "nav-i",
-         "src": "asset:ui/coin.png"
-        },
-        {
          "type": "text",
          "class": "nav-text",
          "text": "Farm"
@@ -1522,11 +1589,6 @@
         }
        ],
        "children": [
-        {
-         "type": "image",
-         "class": "nav-i",
-         "src": "asset:ui/tool.png"
-        },
         {
          "type": "text",
          "class": "nav-text",
@@ -1547,11 +1609,6 @@
        ],
        "children": [
         {
-         "type": "image",
-         "class": "nav-i",
-         "src": "asset:ui/chicken.png"
-        },
-        {
          "type": "text",
          "class": "nav-text",
          "text": "Barn"
@@ -1570,11 +1627,6 @@
         }
        ],
        "children": [
-        {
-         "type": "image",
-         "class": "nav-i",
-         "src": "asset:ui/pawn.png"
-        },
         {
          "type": "text",
          "class": "nav-text",
@@ -1595,14 +1647,28 @@
        ],
        "children": [
         {
-         "type": "image",
-         "class": "nav-i",
-         "src": "asset:ui/crate.png"
-        },
-        {
          "type": "text",
          "class": "nav-text",
          "text": "Memo"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "nav-gear",
+       "classIf": {
+        "on": "$navSettings"
+       },
+       "onClick": [
+        {
+         "navigate": "settings"
+        }
+       ],
+       "children": [
+        {
+         "type": "image",
+         "class": "gear-i",
+         "src": "asset:ui/gear.png"
         }
        ]
       }

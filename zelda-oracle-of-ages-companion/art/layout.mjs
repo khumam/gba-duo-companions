@@ -156,5 +156,30 @@ const layout = box("screen", [
   prefixed(buildClean({ box, text, img, button, list, ui }), { visibleIf: "$showClean", classIf: { "theme-past": "$themePast", "theme-night": "$themeNight" } }),
 ], { id: "screen" });
 
+
+// The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages).
+function addOpenButton(root) {
+  const find = (n) => {
+    if (Array.isArray(n)) { for (const v of n) { const r = find(v); if (r) return r; } return null; }
+    if (n && typeof n === "object") {
+      if (n.visibleIf === "$waiting" && n.type === "box" && n.children && n.children.length) return n;
+      for (const v of Object.values(n)) { const r = find(v); if (r) return r; }
+    }
+    return null;
+  };
+  const holder = (n) => {
+    // the box holding the first text (the card with the title), so OPEN sits with it
+    for (const c of n.children || []) if (c && c.type === "text" && c.class) return n;
+    for (const c of n.children || []) if (c && typeof c === "object") { const r = holder(c); if (r) return r; }
+    if (n.child && typeof n.child === "object") return holder(n.child);
+    return null;
+  };
+  let box = find(root);
+  box = box && (holder(box) || box);
+  if (box && !box.children.some((c) => c && c.class === "wait-open"))
+    box.children.push({ type: "button", class: "wait-open", onClick: [{ set: { openEarly: "1" } }],
+                        children: [{ type: "text", class: "wait-title wait-open-t", text: "OPEN" }] });
+}
+addOpenButton(layout);
 fs.writeFileSync(new URL("../layout.json", import.meta.url), JSON.stringify(layout, null, 2) + "\n");
 console.log("wrote layout.json");

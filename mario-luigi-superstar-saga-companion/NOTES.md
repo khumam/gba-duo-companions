@@ -76,3 +76,9 @@ are not cleared when the fight ends, so the screen is the end-of-fight signal.
 **Enemy names are not mapped.** The ROM has an English enemy-name list (0x0021B380 on, Goomba first, Bowser the 66th) but the
 battle ids do not match its order (Goomba 12 vs entry 0, Bowser 85 vs entry 65), so only the two ids seen are named;
 other enemies show "Enemy #id". Enemy POW / DEF / SPEED are not read.
+
+## Europe (A88P) support (2026-11-30, not device-tested)
+- "Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It)". The USA save (MLSS.SAV, Lv 40, Bowser's Castle) loads in it.
+- RAM: the same layout; the only differing bytes in the stat blocks are ROM pointers the game keeps there (shifted with the ROM).
+- ROM: item / bean name tables (found through their English strings), both EXP tables +0x1994; enemy table +0x19D0.
+- Offline with the save loaded: identical output on Battle, Info, Items and Pass. probe() fingerprints both.

@@ -250,6 +250,9 @@ function update(ui)
     ready = false, waiting = true,
     navParty = page == "party", navDjinn = page == "djinn", navPsynergy = page == "psynergy", navMaps = page == "maps", navOptions = page == "options",
   }
+  -- the Party page's sub-tabs (the game's status screen, items and Psynergy for the selected member)
+  local ptab = ui.ptab or "status"
+  out.ptStatus, out.ptItems, out.ptPsy = ptab == "status", ptab == "items", ptab == "psy"
   if #party == 0 then return out end
 
   local sel = math.min(tonumber(ui.member) or 0, #party - 1)
@@ -294,6 +297,7 @@ function update(ui)
     elements = elements,
     items = items,
     spells = readSpells(b),
+    nItems = #items,
     low = hp > 0 and hp * 4 <= maxHp,
     down = hp == 0,
   }
@@ -304,6 +308,9 @@ function update(ui)
     broken = current.broken and "Yes" or "No",
     slot = tostring(itemSel + 1),
   }
+  out.m.nSpells = #out.m.spells
+  out.m.noSpells = #out.m.spells == 0
+  out.m.noItems = #items == 0
   local cols, owned = readDjinn()
   out.djinnCols = cols
   out.djinnNote = owned .. " of " .. (#djinn_names * 7) .. " collected"
@@ -315,4 +322,49 @@ function update(ui)
     end
   end
   return out
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Golden Sun (USA, Europe), AGSE v0, CRC32 E1FB68E8); another revision, region or a patched ROM that moved them is turned down.
+-- PROBE_TRUSTED: other releases the pack was made for, let through on their game code (not fingerprinted here).
+local PROBE_BYTES = {
+  ["AGSE"] = {
+    { 0x08013620, "1000000055D60008" },
+    { 0x08010000, "E0B55F4656464D46" },
+    { 0x08100000, "F5F0ECEAE9E8E7E6" },
+  },
+}
+local PROBE_TRUSTED = { ["AGSP"] = true, ["AGSJ"] = true, ["AGSI"] = true }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Golden Sun (USA, Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Golden Sun (USA, Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

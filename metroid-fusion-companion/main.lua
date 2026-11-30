@@ -53,9 +53,17 @@ local LOGO_TILES, LOGO_MAP, LOGO_PAL = 0x08593274, 0x085963B8, 0x08596D0C
 
 local ART -- built once; false when this ROM isn't the US build or a draw failed
 
+-- Europe (AMTP, En/Fr/De/Es/It): RAM identical; every one of these ROM graphics sits 0x65C further on (2026-11-30).
+local ART_SHIFT = { AMTE = 0, AMTP = 0x65C }
+do
+  local d = ART_SHIFT[mem.read(0x080000AC, 4)] or 0
+  TILES, PALETTE, MAP_STATUS, MINIMAP_TILES = TILES + d, PALETTE + d, MAP_STATUS + d, MINIMAP_TILES + d
+  LOGO_TILES, LOGO_MAP, LOGO_PAL = LOGO_TILES + d, LOGO_MAP + d, LOGO_PAL + d
+end
+
 local function buildArt()
   local code = string.char(mem.u8(0x080000AC), mem.u8(0x080000AD), mem.u8(0x080000AE), mem.u8(0x080000AF))
-  if code ~= "AMTE" then return false end
+  if not ART_SHIFT[code] then return false end
   return {
     -- Samus on her grid, from the status screen's tilemap (11 x 15 tiles)
     samus = gfx.tilemap{ tiles = TILES, map = MAP_STATUS, palette = PALETTE, x = 9, y = 5, width = 88, height = 120, lz77 = true },
@@ -181,7 +189,7 @@ function update()
       hasLogo = ART ~= false,
       noLogo = ART == false,
       waitTitle = noRom and "US ROM ONLY" or "",
-      waitSub = noRom and "Needs game code AMTE." or "GBADUO Companion Pack",
+      waitSub = noRom and "Needs game code AMTE or AMTP." or "GBADUO Companion Pack",
     }
   end
 
@@ -300,4 +308,19 @@ function update()
       msg = string.format("%d of %d bosses down. Story step %d of %d.", bossesDown, #BOSSES, counter, TOTAL_EVENTS),
     },
   }
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

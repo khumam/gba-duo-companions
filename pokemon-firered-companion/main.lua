@@ -1,4 +1,7 @@
--- Pokemon FireRed (US 1.0, BPRE), Pocket-OS companion.
+-- Pokemon FireRed (USA/Europe 1.0 and Rev 1, BPRE), Pocket-OS companion.
+-- Rev 1 (1.1, header version byte 1): the same RAM (every RAM address the pack reads is used identically by both
+-- revisions' code); ROM data sits a little further on. Picked once at load; 1.0 values stay the default.
+local REV1 = mem.u8(0x080000BC) == 1
 --
 -- RAM layout from the pret/pokefirered decompilation (include/global.h,
 -- include/pokemon.h, include/battle.h); battle addresses cross-checked with the
@@ -47,7 +50,7 @@ local COORDS_OFFSET = 0x10
 local MAP_OFFSET = 7
 
 -- gBaseStats in ROM: 0x1C bytes per species.
-local BASE_STATS_ADDR = 0x08254784
+local BASE_STATS_ADDR = REV1 and 0x082547F4 or 0x08254784
 local BASE_STATS_SIZE = 0x1C
 
 -- ---- Pokemon substructs ---------------------------------------------------------
@@ -301,7 +304,7 @@ local BATTLE_MON_SIZE = 0x58
 local BATTLERS_COUNT_ADDR = 0x02023BCC
 local BATTLE_OUTCOME_ADDR = 0x02023E8A     -- 0 while a battle is on
 local BATTLE_MAIN_FUNC_ADDR = 0x03004F84
-local RETURN_FROM_BATTLE_TO_OVERWORLD = 0x08015B59
+local RETURN_FROM_BATTLE_TO_OVERWORLD = REV1 and 0x08015B6D or 0x08015B59
 local MAX_SPECIES = 411
 
 -- name, offset in BattlePokemon, index in statStages[] (6 = neutral)
@@ -406,7 +409,7 @@ actions = actions or {}
 -- ---- Pokedex ----------------------------------------------------------------------------
 -- struct PokedexEntry (0x24 bytes) per national no.: category[12], height (dm) @12, weight (hg) @14,
 -- description ptr @16 (gPokedexEntries, from pret's pokefirered symbol files).
-local DEX_ENTRIES = 0x0844E850
+local DEX_ENTRIES = REV1 and 0x0844E8B0 or 0x0844E850
 local DEX_ENTRY_SIZE = 0x24
 local DEX_PAGE = 24
 local dexState = { start = 1, sel = 1 }
@@ -549,7 +552,7 @@ end
 -- mapGroup 0xFF. Each mon is { minLevel, maxLevel, species u16 }. The slot chances are
 -- wild_encounters.json's encounter_rates; fishing's 10 slots are three rods.
 -- The player's map is gSaveBlock1 location (+4 group, +5 number).
-local WILD_HEADERS_ADDR = 0x083C9CB8
+local WILD_HEADERS_ADDR = REV1 and 0x083C9D28 or 0x083C9CB8
 local LOCATION_OFFSET = 0x04
 local WILD_METHODS = {
   { key = "land", label = "GRASS", field = 4, slots = { 20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1 } },
@@ -632,12 +635,12 @@ end
 -- ---- Battle: moves, effectiveness and the controls ------------------------------------------
 -- Addresses from pret's pokefirered / pokeleafgreen symbol files (v1.0): the controller buffers, the
 -- busy flags, the menu cursors, gBattleMoves in ROM.
-local BATTLE_MOVES_ADDR = 0x08250C04      -- 12 bytes per move: effect, power, type, accuracy, pp, _, target
+local BATTLE_MOVES_ADDR = REV1 and 0x08250C74 or 0x08250C04      -- 12 bytes per move: effect, power, type, accuracy, pp, _, target
 local BUFFER_A_ADDR = 0x02022BC4       -- gBattleBufferA[battler][0x200]: [0] = the command the controller is on
 local BUFFER_B_ADDR = 0x020233C4       -- gBattleBufferB[battler][0x200]: what the controller answers the engine
 local EXEC_FLAGS_ADDR = 0x02023BC8     -- gBattleControllerExecFlags: bit n = battler n's controller is busy
 local CONTROLLER_FUNCS_ADDR = 0x03004FE0 -- gBattlerControllerFuncs[battler] (function pointers)
-local PLAYER_RUN_COMMAND = 0x0802E3B5  -- PlayerBufferRunCommand (thumb); also learned from the game below
+local PLAYER_RUN_COMMAND = REV1 and 0x0802E3C9 or 0x0802E3B5  -- PlayerBufferRunCommand (thumb); also learned from the game below
 local ACTION_CURSOR_ADDR = 0x02023FF8  -- gActionSelectionCursor[battler]: 0 FIGHT, 1 BAG, 2 POKEMON, 3 RUN
 local MOVE_CURSOR_ADDR = 0x02023FFC    -- gMoveSelectionCursor[battler]: move slot 0-3
 local BATTLE_TYPE_FLAGS_ADDR = 0x02022B4C
@@ -800,7 +803,7 @@ local OUTDOORS = { [1] = true, [2] = true, [3] = true, [6] = true }
 -- area changes. (The same approach as the Emerald pack's Map page; FireRed's VMap is gBackupMapLayout.)
 local VMAP_ADDR = 0x03005040              -- VMap { s32 width; s32 height; u16 *map }
 local GMAIN_ADDR = 0x030030F0             -- gMain; callback2 (+4) is CB2_Overworld while the player walks around
-local CB2_OVERWORLD = 0x080565B5          -- CB2_Overworld (thumb)
+local CB2_OVERWORLD = REV1 and 0x080565C9 or 0x080565B5          -- CB2_Overworld (thumb)
 local MAPGRID_UNDEFINED = 0x3FF
 local NUM_METATILES_IN_PRIMARY = 640
 local MAP_VIEW_ASPECT = 1.2335            -- the card's shape (280 x 227 dp): the picture fills it exactly
@@ -1094,3 +1097,35 @@ function update(ui)
   return r
 end
 -- <<< nav placement
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): MAP / PARTY / BAG / DEX / CARD + the gear; the detail page lights PARTY. The battle
+-- pages open by themselves in a fight (above), so they have no tab. --------------------------------------------------
+do
+  local realUpdate = update
+  local TAB = { detail = "party" }
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "map"
+      out["nav_" .. (TAB[page] or page)] = true
+      out.posBottom = true
+    end
+    return out
+  end
+end

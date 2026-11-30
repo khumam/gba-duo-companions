@@ -135,3 +135,20 @@ Soul rate = owned souls / 120 (the game's 99.1% with 119).
 - Device check (writes through the app's permission flow, fonts at size, scrolling the band lists).
 - Status ailments (STATUS / GOOD is fixed text), current area name, enemy sprites, the "recalculate" call.
 - EU / JP releases.
+
+## OPEN on the waiting screen (2026-11-30, pilot for all official packs; not device-tested)
+- The waiting screen has an OPEN button (`ui.openEarly = "1"`): the pages open at once with no game values, so the companion is
+  never stuck waiting (title screen, no save, another cartridge). `earlyView()` in main.lua returns only `ready`, `notReady`, the
+  menu and the nav flags; nothing is read from the game. When the game is ready the normal update() takes over by itself.
+- The level slot shows WAITING meanwhile (`LV.{st.level}` is `visibleIf: $st.level`, empty until the game is ready).
+- Normal pages render pixel-identical to before (checked with preview-pack.sh against the previous render).
+
+## Europe (A2CP) support (2026-11-30, not device-tested)
+- Dump: "Castlevania - Aria of Sorrow (Europe) (En,Fr,De) (Castlevania Advance Collection)", CRC32 E8156354. Boots into a
+  language menu (English / Français / Deutsch) before the Konami logo; harness path `w300 a w600 st w150 a w150 a w200 a`.
+- RAM is identical to USA: the USA save loads in it and every RAM address held the same values (play time, totals, save
+  block, souls, bestiary, map, position).
+- ROM tables moved (`RELEASES` in main.lua): item/weapon/armor rows and the English text pointer table +0x38, bullet /
+  guardian MP and enemy rows +0x14; string ids unchanged (the English table, whatever language the player picks).
+- Checked offline: `art/run.lua` over each ROM with a RAM dump of the same save gives identical output on Status, Soul,
+  Equip, Items, Enemy and Config. probe() fingerprints both releases.
