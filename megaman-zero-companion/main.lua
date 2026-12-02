@@ -92,7 +92,8 @@ local function baseUpdate(ui)
   local rank = mem.u8(RANK)
   local lives = mem.u8(LIVES)
   local frames = mem.u32(FRAMES)
-  if rank > 6 or code > 19 or lives > 9 or frames == 0 or frames > 360000000 then
+  -- lives is 0 at the title and 3 from a new game's first frame; the play-time counter is still 0 until the first save
+  if rank > 6 or code > 19 or lives < 1 or lives > 9 or frames > 360000000 then
     return { waiting = true, ready = false }
   end
   local inStage = stageRunning()

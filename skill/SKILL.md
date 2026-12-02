@@ -50,7 +50,8 @@ property or hook isn't covered here, and don't duplicate them.
 Tools for each step are in `tools/` (`tools/README.md`, section 0). The Castlevania trilogy, Zelda: A Link to the
 Past, FFVI and Metroid packs are worked examples (each pack's `NOTES.md` lists its addresses and how they were found).
 
-1. **Get the ROM and, ideally, a late-game save** from the player (they put them in `~/Downloads/rom`). Build the
+1. **Get the ROM and, ideally, a late-game save** from the player (they put them in `~/Downloads/rom`). **The save
+   is only for searching memory addresses**; the pack must never depend on it (see "Live, never save-gated" below). Build the
    harness (`tools/harness/build.sh`), boot with the save (`tools/harness/play.py`) and write a `base.steps` that
    reaches the field. A late save shows every item, list and menu filled in; an early one leaves gaps you'll have
    to fill by writing RAM.
@@ -113,6 +114,28 @@ Past, FFVI and Metroid packs are worked examples (each pack's `NOTES.md` lists i
 | A whole-area map the game keeps in RAM as plain BG tilemaps (Battle Network: map struct + block of 3 u16 tilemaps, tiles in VRAM) | find it by tracing who writes the BG's IWRAM/VRAM buffer (`play.py raw:watch_LO_HI` + `raw:wdump`, then capstone), draw it with `gfx.tilemap{ layers, scale }`; check the field is up by finding a piece of the BG buffer in the RAM tilemap (menus that reuse the BGs fail it); `play.py vram:` now saves `.io` and `run.lua --vram` serves VRAM / palette / I/O, `gfxmock.py --ram --vram` draws it |
 | `run.lua` says nothing about the 1M-instruction budget | `--ticks N` runs update() N times and prints each tick's cost the way the app counts it (mem.read and gfx mock work excluded) |
 | A face built from a sprite sheet (FE portraits) | `gfx.decode` the whole sheet, then show blocks of it in `overflow: hidden` boxes with negative offsets |
+
+## Live, never save-gated (every pack, learned 2026-12-02)
+
+The player's `.sav` exists to **find memory addresses**, nothing else. The people using the pack start a brand-new
+game with no save file, and a pack that shows data only after the first save looks broken (stuck waiting screen,
+empty pages on OPEN). Rules:
+
+1. **The pack is live from the moment the game starts.** It runs from the first frame and switches the waiting
+   screen to the pages **as soon as the data shows up in RAM**. The waiting screen is only for "the game has no data
+   yet" (title, file select, intro before the game builds its state), never for "the player hasn't saved".
+2. **Never gate on a save.** Don't make `ready` depend on a stamp or flag that only a save or a load writes:
+   `"ROCKMANEXE2"` / `"TOGQST02"` style magic strings, a "file loaded" flag (Drill Dozer's `INGAME` is 0 in a new
+   game), a checksum, the SRAM mirror, or a save-slot index. Gate on **sanity of live values** instead: HP > 0 and
+   <= max, a roster with at least one plausible unit, a party whose names and HP read as valid. Also don't over-check
+   fields that hold flag bits in a new game (FF2's hero id byte is `0x41` / `0x88` there): check the name and HP.
+3. **Test the new-game case every time**, with **no `--save`**: `play.py --rom game.gba --out run w600 st ...` through
+   the title, file select, "New Game" and the first scene, `dump:` at the title and at every step after it, then
+   `run.lua ROM dump.bin`. Required: **waiting at the title, ready once the game is playing**. Then repeat with the
+   player's save to check a Continue still works. Put the new-game steps in `art/harness/newgame.steps`.
+4. If a value truly isn't in RAM until the first save (Drill Dozer's file block), show the honest default (zeros,
+   full energy) once the game is clearly running (latch "started" on a scene counter that leaves 0), not the waiting screen.
+5. Write the new-game result in the pack's `NOTES.md` (what the title and the intro read), next to the address table.
 
 ## Previewing without the device
 
@@ -238,6 +261,8 @@ section "In GBADuo packs": check a pack against its checklist before calling it 
 
 ## Common mistakes
 
+- **Waiting for a save.** `ready` that needs a magic string, "file loaded" flag or any value a save writes: the pack
+  stays on the waiting screen in a new game (hit Drill Dozer, MMBN2/3, Tactics Ogre, FF Dawn of Souls). See "Live, never save-gated".
 - Copying the forest theme onto a game that doesn't look like a forest. The forest
   system (`theme-forest.css`) is one example; the method is "sample the game's UI".
 - Shipping third-party sprites when the ROM can draw them (legal risk, bigger zip).

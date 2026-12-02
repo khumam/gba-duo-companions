@@ -167,9 +167,14 @@ local function mapPage(ui, out, cv)
   out.stageN, out.secretN = bits(cv, 18), bits(secret, 6)
 end
 
+local started = false
+
 -- ---- update ------------------------------------------------------------------------------------------------------
 local function baseUpdate(ui)
-  if mem.u8(INGAME) ~= 1 then lastT, lastC = nil, nil; return { waiting = true, ready = false } end
+  -- A new game has no file in RAM until its first save (INGAME stays 0, the block stays zero): the scene counter
+  -- (MODE) leaves 0 once the intro starts, which a Continue never needs. Latch it: the pages open without a save.
+  if mem.u8(MODE) ~= 0 then started = true end
+  if mem.u8(INGAME) ~= 1 and not started then lastT, lastC = nil, nil; return { waiting = true, ready = false } end
   local tv, cv = mem.u32(TREAS) & 0x7FFFFFFF, mem.u32(CLEARED) & 0x3FFFF
   watch(tv, cv)
   local out = { waiting = false, ready = true }

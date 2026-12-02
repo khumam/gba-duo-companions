@@ -130,7 +130,8 @@ local function ff2Valid()
   for i = 0, 3 do
     local b = F2.party + F2.size * i
     local hp, hpm = u16(b + 0x12), u16(b + 0x14)
-    if u8(b + 2) >= 0x82 and u8(b) < 16 and hpm > 0 and hp <= hpm and hpm <= 9999 then n = n + 1 end
+    -- byte 0 is the hero id, but a new game's records carry flag bits in it (0x41, 0x88), so only the name and HP are checked
+    if u8(b + 2) >= 0x82 and u8(b + 1) == 0 and hpm > 0 and hp <= hpm and hpm <= 9999 then n = n + 1 end
   end
   return n == 4
 end
@@ -179,10 +180,11 @@ local F2STATS = { "Strength", "Agility", "Stamina", "Intellect", "Spirit", "Magi
 local function f2member(i)
   local b = F2.party + F2.size * i
   local id = u8(b)
+  local fid = (id & 0x80) ~= 0 and 99 or (id & 0x3F)   -- flag bits in a new game's records; 99 = no portrait
   local hp, hpm, mp, mpm = u16(b + 0x12), u16(b + 0x14), u16(b + 0x16), u16(b + 0x18)
   return { slot = i, base = b, id = id, name = str(b + 2, 12), sub = "", lv = 0, lvTxt = "",
     hp = hp, maxHp = hpm, mp = mp, maxMp = mpm, hpPct = pct(hp, hpm), mpPct = pct(mp, mpm),
-    low = hp * 4 <= hpm, ko = hp == 0, noMp = mpm == 0, spr = f2face(id) }
+    low = hp * 4 <= hpm, ko = hp == 0, noMp = mpm == 0, spr = f2face(fid) }
 end
 
 local function f2group(id)

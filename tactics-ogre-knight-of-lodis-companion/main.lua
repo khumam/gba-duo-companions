@@ -3,7 +3,7 @@
 -- save (2026-12-01); see NOTES.md for how each one was proven.
 
 -- ---- addresses -------------------------------------------------------------------------------------------------
-local MAGIC      = 0x02000000   -- "TOGQST02" once a file is loaded
+local MAGIC      = 0x02000000   -- "TOGQST02" (stamped by a save only; the pack no longer waits for it)
 local ROSTER     = 0x02000060   -- units: 0x68 bytes each, the first 16 the name
 local STRIDE     = 0x68
 local SLOTS      = 30
@@ -410,7 +410,8 @@ local function waitingScreen()
 end
 
 local function baseUpdate(ui)
-  if mem.read(MAGIC, 8) ~= "TOGQST02" then lastLevels = nil; return waitingScreen() end
+  -- No save needed: "TOGQST02" is only stamped by a save, but a new game already keeps its roster live in EWRAM
+  -- (empty / garbage-free before a game runs), so an empty roster is the only waiting state.
   local list = roster(-1)
   if #list == 0 then lastLevels = nil; return waitingScreen() end
   watch(list)

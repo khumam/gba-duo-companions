@@ -567,41 +567,66 @@
                     "class": "list-panel",
                     "children": [
                       {
-                        "type": "list",
+                        "type": "box",
                         "class": "rows",
-                        "items": "$library",
-                        "template": {
-                          "type": "button",
-                          "class": "row lrow",
-                          "onClick": [
-                            {
-                              "set": {
-                                "lib": "{id}"
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "rows-in",
+                            "items": "$library",
+                            "template": {
+                              "type": "button",
+                              "class": "row lrow",
+                              "onClick": [
+                                {
+                                  "set": {
+                                    "lib": "{id}"
+                                  }
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "lrow-no",
+                                  "text": "{no}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "lrow-own",
+                                  "text": "{ownedText}"
+                                }
+                              ],
+                              "classIf": {
+                                "sel": "$sel",
+                                "odd": "$odd"
                               }
                             }
-                          ],
-                          "children": [
-                            {
-                              "type": "text",
-                              "class": "lrow-no",
-                              "text": "{no}"
-                            },
-                            {
-                              "type": "text",
-                              "class": "row-name",
-                              "text": "{name}"
-                            },
-                            {
-                              "type": "text",
-                              "class": "lrow-own",
-                              "text": "{ownedText}"
-                            }
-                          ],
-                          "classIf": {
-                            "sel": "$sel",
-                            "odd": "$odd"
+                          },
+                          {
+                            "type": "button",
+                            "class": "row lrow lmore",
+                            "visibleIf": "$libMore",
+                            "onClick": [
+                              {
+                                "set": {
+                                  "libN": "{libNext}"
+                                }
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "row-name",
+                                "text": "{libMoreText}"
+                              }
+                            ]
                           }
-                        }
+                        ]
                       }
                     ]
                   }
@@ -2195,17 +2220,6 @@
                             "src": "$map.img",
                             "classIf": {
                               "smooth": "$map.smooth"
-                            }
-                          },
-                          {
-                            "type": "box",
-                            "class": "map-view",
-                            "children": [],
-                            "bindStyle": {
-                              "left": "{map.vX}%",
-                              "top": "{map.vY}%",
-                              "width": "{map.vW}%",
-                              "height": "{map.vH}%"
                             }
                           },
                           {

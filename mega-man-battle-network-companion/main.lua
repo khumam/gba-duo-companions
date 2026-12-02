@@ -124,6 +124,17 @@ function update(ui)
     end
   end
   if not selLib and lib[1] then selLib = lib[1]; selLib.sel = true end
+  -- lazy load: only the first `libN` rows are sent to the layout (hundreds of rows made the
+  -- page crawl); the selected chip always stays inside the window, MORE grows it by 40
+  local libN = math.max(40, tonumber(ui.libN) or 40)
+  for i, e in ipairs(lib) do if e == selLib and i > libN then libN = i end end
+  if #lib > libN then
+    for i = #lib, libN + 1, -1 do lib[i] = nil end
+    out.libMore, out.libNext = true, libN + 40
+    out.libMoreText = "MORE  " .. libN .. "/" .. seen
+  else
+    out.libMore = false
+  end
   out.library, out.libCount = lib, seen
   if selLib then
     local v = chipView(selLib.id, 0)

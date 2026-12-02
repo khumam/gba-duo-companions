@@ -3,7 +3,7 @@
 -- proven. The save block sits 1:1 in EWRAM from 0x02000000.
 
 -- ---- RAM ---------------------------------------------------------------------------------------------------------
-local MAGIC     = 0x02001E00   -- "ROCKMANEXE3 20021002" once a file is loaded
+local MAGIC     = 0x02001E00   -- (stamp only after a first save) "ROCKMANEXE3 20021002" once a file is loaded
 local SEEN      = 0x02000330   -- Library: one bit per chip id, MSB first (0x80 = id 0)
 local FOLDERS   = { { 0x02001410, "Fldr1" }, { 0x02001500, "Fldr2" }, { 0x02001488, "ApprFldr" } }   -- 30 x (u16 id, u16 code)
 local STYLE     = 0x02001881   -- type << 3 | element (0x13 = AquaCust)
@@ -304,9 +304,10 @@ end
 
 -- ---- update ------------------------------------------------------------------------------------------------------
 local function baseUpdate(ui)
-  if mem.read(MAGIC, 11) ~= "ROCKMANEXE3" then lastMail, lastSeen = nil, nil; return { waiting = true, ready = false } end
   local hp, hpMax = mem.u16(HP), mem.u16(HPMAX)
-  if hpMax == 0 or hpMax > 3000 then return { waiting = true, ready = false } end
+  -- No save needed: the file's "ROCKMANEXE3" stamp is only written by the first save, but a new game already
+  -- keeps live HP / Zenny / folders in the block (HP 0 / 0xFFFF before a game runs).
+  if hpMax == 0 or hpMax > 3000 then lastMail, lastSeen = nil, nil; return { waiting = true, ready = false } end
   watch()
   local out = { waiting = false, ready = true }
   out.alertText = alert and alert.text or ""
