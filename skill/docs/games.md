@@ -37,8 +37,39 @@ can start a game in GBA Duo directly. Picking another game replaces the one that
 
 ## The library
 
-Your games are listed with a **platform filter** that steps through All, GBA, GBC and GB
+Your games are listed with a **filter** that steps through All, Favorites, Recent, Packs, GBA, GBC and GB
 (platforms with no games are skipped) and a **List** or **Shelf** view. The filter is remembered.
+
+- **Favorites**: the games you starred. Press **R3** on a game to add or remove it.
+- **Recent**: the games you played last, newest first.
+- **Packs**: the games that have a companion pack: the ones you have installed, including packs you
+  imported yourself, and the ones the online catalog offers even if you haven't installed them yet.
+
+With the controller:
+
+| Button | In the library |
+| --- | --- |
+| ◀ ▶ | Browse |
+| L / R | Jump 5 games |
+| L2 / R2 | Change the filter |
+| SELECT | List or Shelf view |
+| R3 | Favorite |
+| X | [Game settings](/docs/settings#game-settings) |
+| Y | Companion packs for the game (see [Import companion packs](/docs/import-packs)) |
+
+The library remembers each ROM it has read, so it opens quickly and only reads files that are new or changed.
+
+## Patch a game
+
+To play a ROM hack or a translation, open the game's settings (**X** in the library) and tap
+**Patch › Apply a patch**. Pick an `.ips`, `.ups` or `.bps` file. GBA Duo makes a patched copy next to
+the original and adds it to your library; the original isn't changed.
+
+UPS and BPS patches say which ROM they were made for, so a patch for a different ROM, or a damaged
+patch file, is refused with a message. IPS patches can't be checked: make sure you patch the ROM the
+patch asks for.
+
+A patched copy has its own saves and its own companion pack, like any other game.
 
 ## Controls
 
@@ -62,13 +93,17 @@ A and B match the labels on the Thor's buttons. To swap them, use
 The controller keeps driving the game whichever screen has focus, so tapping the
 companion never takes it away.
 
+No buttons, or would rather tap? **Settings › Controller › Touch controller** puts a translucent GBA
+controller over the game (see [Settings](/docs/settings#controller)).
+
 ## The quick menu
 
 Press **L2** or **BACK** while playing to open the menu:
 
 - **Resume**
 - **Companion screen** (one-screen devices only): shows the [companion over the game](/docs/install#one-screen).
-- **Save state** / **Load state**: 9 slots per game, each showing when it was saved.
+- **Save state** / **Load state**: 9 slots per game, each showing when it was saved. With
+  [Auto save](/docs/settings#auto-save-and-auto-load) on, an **Auto** entry follows Slot 9 in both lists.
   **Before pack changes** appears under Load state once a pack has
   [changed the game](/docs/settings#packs-can-change-games).
 - **Fast-forward**: 2x, 3x or 4x, used while you hold R2.

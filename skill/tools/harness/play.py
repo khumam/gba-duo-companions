@@ -17,8 +17,10 @@ never touches the original. Steps (one word each):
     wr:<addr>=<val>[:<width>]  write (hex; width 1/2/4 bytes)
     rd:<addr>:<len>          print bytes (hex) to stdout
     io                       print the display registers (ioraw 0x04000000, 96 bytes)
-    vram:<name>              VRAM 96 KB + palette 1 KB + OAM 1 KB -> OUT/<name>.vram / .pal / .oam
+    vram:<name>              VRAM 96 KB + palette 1 KB + OAM 1 KB + I/O 96 bytes -> OUT/<name>.vram / .pal / .oam / .io
     @file                    include steps from a file (whitespace separated; # comments)
+    raw:<cmd_with_underscores>  any harness command, '_' for spaces (raw:watch_03001000_03001800, raw:wdump);
+                             its output lines go to OUT/log.txt (--log prints them too)
 
 Gotchas: a key passed to the raw `keys` command stays held for later `run`s, which is why every press here is
 followed by a release. Title screens and intros differ per game: write a base.steps that reaches the field with the
@@ -80,8 +82,10 @@ def compile_steps(words, outdir):
             reads.append(s)
         elif s.startswith("vram:"):
             name = os.path.join(outdir, s[5:])
-            cmds += ["rd 06000000 98304", "rd 05000000 1024", "rd 07000000 1024"]
+            cmds += ["rd 06000000 98304", "rd 05000000 1024", "rd 07000000 1024", "ioraw 04000000 96"]
             reads.append(("vram", name))
+        elif s.startswith("raw:"):
+            cmds.append(s[4:].replace("_", " "))
         else:
             sys.exit(f"bad step: {s}")
     return cmds, reads
@@ -94,6 +98,7 @@ def main():
     ap.add_argument("--save")
     ap.add_argument("--out", default="run")
     ap.add_argument("--base", help="steps file run before the steps (e.g. title screen -> field)")
+    ap.add_argument("--log", action="store_true", help="print the harness's own output lines (raw: commands)")
     ap.add_argument("steps", nargs="*")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -108,11 +113,16 @@ def main():
                              capture_output=True, text=True)
     # the harness logs to stdout too: keep the long hex lines our reads asked for
     hexes = [ln for ln in res.stdout.splitlines() if ln and all(c in "0123456789abcdef" for c in ln)]
+    other = [ln for ln in res.stdout.splitlines() if ln and not all(c in "0123456789abcdef" for c in ln)]
+    open(os.path.join(a.out, "log.txt"), "w").write("\n".join(other) + "\n")
+    if a.log:
+        print("\n".join(other))
     hi = 0
     for r in reads:
         if isinstance(r, tuple):
-            vram, pal, oam = hexes[hi:hi + 3]
-            hi += 3
+            vram, pal, oam, iob = hexes[hi:hi + 4]
+            hi += 4
+            open(r[1] + ".io", "wb").write(bytes.fromhex(iob))
             open(r[1] + ".vram", "wb").write(bytes.fromhex(vram))
             open(r[1] + ".pal", "wb").write(bytes.fromhex(pal))
             open(r[1] + ".oam", "wb").write(bytes.fromhex(oam))

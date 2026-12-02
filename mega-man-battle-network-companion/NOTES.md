@@ -51,3 +51,27 @@ MegaMan page: tap a pip to set ATTACK / RAPID / CHARGE, tap an armor to wear it.
 - The Europe ROM refuses the USA save (only NEW GAME), so RAM was checked by starting a new game in both and stepping
   them identically: folder, pack, HP, stats, zenny, mail order, key items and win/loss counts held identical values.
 - probe() fingerprints both. Offline: identical output on every page from those new-game dumps; chip names/stats read right.
+
+## Map (2026-12-01, needs app 1.0.5)
+
+A MAP page: the whole area Lan / MegaMan is in, from the game's own map data, the GBA screen's frame and a marker,
+pinch / - + zoom (1-4x). Battle Network's field engine (same code in BN1-3, traced in the harness: the routine that
+fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
+
+| Address | What |
+|---|---|
+| `0x02009A50` | map struct: u8 width, u8 height (tiles), +4 / +6 s16 camera tile relative to the area's middle, +8 ROM pointer (per area), +0xC pointer to the tilemap block |
+| block +4 / +8 / +0xC | u32 offsets of three u16 tilemaps, width x height each (entries exactly as the BG wants them) |
+| BG1-3 control | `1d03 3e02 3f05` in the field (char base from each), tiles in VRAM, BG palette RAM |
+
+- Area seen: 204 x 112 (ACDC Town); three tilemaps -> BG1, BG2, BG3. Camera middle in map pixels = ((camX + width / 2) x 8, (camY + height / 2) x 8); the
+  camera follows Lan / MegaMan, so that is the marker (the frame is the 240 x 160 screen around it).
+- Drawn with `gfx.tilemap{ layers = ..., scale = n }` (app change 2026-12-01: layered + shrunk tilemaps, up to 512 px
+  out), scale = the smallest that fits 512. Only while BG2's IWRAM buffer holds a piece of the area's BG2 tilemap: the
+  PET's menu overlay passes (field tiles stay), its sub-screens (Folder...) and battles don't, and the page keeps the last
+  map with a "PET open" tag.
+- Cost (run.lua --ticks): ~0.13M instructions a tick on the page (reading the BG2 tilemap for the check); first draw +
+  ~0.37M charged by the app.
+- Regions: USA (save); Europe: the code holds the same struct / block addresses (not run, no Europe save).
+- Place names: no place-name table in the ROM (names exist only inside dialogue).
+- Not device-tested; areas checked: the one the save stands in, plus a PET overlay and the Folder screen.

@@ -8,7 +8,13 @@ specific games, and each game remembers the pack you chose for it.
 
 ## Get a pack inside GBA Duo
 
-The quickest way. In your library, tap **⋮** next to the game, then **Companion pack ›
+The quickest way: in your library, select the game and press **Y**. The second screen shows its
+packs as cards: the packs on your device, the packs on the web, and a last card to import one from a
+file. Move with ◀ ▶, read a card's details with ▲ ▼, press **A** to use the pack (downloading it first
+if needed), **X** to reload the list, and **B** to go back to the clock. A card says **✓ in use**,
+**↓ download** or **↑ update**. Without a connection the shelf shows the list it saved last time.
+
+Or by touch: In your library, tap **⋮** next to the game, then **Companion pack ›
 Get from the web…**. GBA Duo lists the packs made for that game (and other versions of
 it), downloads the one you pick and installs it. Packs already installed say
 **installed**, newer ones say **update available**, and a pack that needs a newer
@@ -22,9 +28,9 @@ Packs live in the packs page,
 1. Open the [packs page](https://gbaduo.com/packs).
 2. Download the `.zip` for your game. Don't unzip it.
 
-Most packs need GBA Duo **v0.1.7** or newer. Each pack on the packs page says which
-version it needs; Pokémon's **WIDE** button needs **v0.1.9**, Golden Sun's Maps page and
-**WIDE** button need **v0.1.11**, and the **COLOR** look and Emerald need **v0.1.12**.
+Each pack on the packs page says which GBA Duo version it needs. Most run on **v0.1.15** or newer,
+but the newest packs are made for **v1.0.4**: on an older version their maps don't zoom, and they
+may not scale to your screen. Update GBA Duo first (**Settings › About › Check for updates**).
 
 ## Import it
 
@@ -44,12 +50,19 @@ only do it if you allow it: see [Packs can change games](/docs/settings#packs-ca
 
 Please check at [packs page](https://gbaduo.com/packs)
 
-Packs match games by the 4-letter game code in the ROM header, so a pack only shows
-up for the regions it supports.
+Packs match games by the 4-letter game code in the ROM header. Many packs support several
+regions (often the US and European releases). A pack made for another region of the same game
+still shows up, tagged **other region**: picking it asks first, because its numbers may be wrong
+there. If the pack can change the game, keep a backup of your save before you try it. Packs made
+for one patched ROM (hacks) only show up for that ROM.
+
+If a pack can't read your copy of the game (another region, revision or a patched ROM), the
+companion screen says so instead of showing wrong numbers.
 
 ## The pack doesn't show up
 
-- Check the game's region against the detail of each pack description.
+- Check the game's region against the detail of each pack description. A pack for another region
+  shows up tagged **other region**.
 - Make sure you imported the `.zip` itself, not a folder or a re-zipped folder.
   If you zip a pack yourself, `manifest.json` must be at the root of the zip.
 - If import fails, GBA Duo shows "Could not import pack" with the reason.

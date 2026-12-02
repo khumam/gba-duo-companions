@@ -174,7 +174,7 @@ local function baseUpdate(ui)
     mtabs = mtabs, spells = spells, noSpells = #spells == 0, spellTotal = total,
     items = items, noItems = #items == 0, itemCount = #items, selItem = selItem,
     navParty = page == "party", navJobs = page == "jobs", navAbil = page == "abilities", navMagic = page == "magic", navItems = page == "items",
-    navMore = page == "more" or page == "status" or page == "equip",
+    navMore = page == "more" or page == "status" or page == "equip" or page == "map",
   }
 end
 
@@ -204,4 +204,17 @@ function probe()
     end
   end
   return true
+end
+
+-- ---- Map page (2026-12-02): the overworld decoded from the ROM, see worldmap.lua ---------------------------------
+do
+  local realUpdate, wm = update, pack.require("worldmap")
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.ready then
+      local ok, extra = pcall(wm.update, ui)
+      if ok then for k, v in pairs(extra) do out[k] = v end elseif log then log("map error: " .. tostring(extra)) end
+    end
+    return out
+  end
 end

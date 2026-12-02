@@ -2240,6 +2240,310 @@
                   "text": "Gear and battle commands"
                  }
                 ]
+               },
+               {
+                "type": "button",
+                "class": "mtile",
+                "onClick": [
+                 {
+                  "navigate": "map"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "mtile-t",
+                  "text": "Map"
+                 },
+                 {
+                  "type": "text",
+                  "class": "mtile-s",
+                  "text": "The world, and where you are"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "win tabbar",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "box",
+              "class": "tabrow",
+              "children": [
+               {
+                "type": "button",
+                "class": "ntab",
+                "onClick": [
+                 {
+                  "navigate": "party"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Party"
+                 }
+                ],
+                "classIf": {
+                 "on": "$navParty"
+                }
+               },
+               {
+                "type": "button",
+                "class": "ntab",
+                "onClick": [
+                 {
+                  "navigate": "jobs"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Job"
+                 }
+                ],
+                "classIf": {
+                 "on": "$navJobs"
+                }
+               },
+               {
+                "type": "button",
+                "class": "ntab",
+                "onClick": [
+                 {
+                  "navigate": "abilities"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Ability"
+                 }
+                ],
+                "classIf": {
+                 "on": "$navAbil"
+                }
+               },
+               {
+                "type": "button",
+                "class": "ntab",
+                "onClick": [
+                 {
+                  "navigate": "magic"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Magic"
+                 }
+                ],
+                "classIf": {
+                 "on": "$navMagic"
+                }
+               },
+               {
+                "type": "button",
+                "class": "ntab",
+                "onClick": [
+                 {
+                  "navigate": "items"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Item"
+                 }
+                ],
+                "classIf": {
+                 "on": "$navItems"
+                }
+               },
+               {
+                "type": "button",
+                "class": "ntab nmore",
+                "onClick": [
+                 {
+                  "navigate": "more"
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "image",
+                  "class": "ntab-i",
+                  "src": "asset:ui/more.png"
+                 }
+                ],
+                "classIf": {
+                 "on": "$navMore"
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "map",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "win grow",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "box",
+              "class": "map-stage",
+              "children": [
+               {
+                "type": "box",
+                "class": "mapwin",
+                "children": [
+                 {
+                  "type": "image",
+                  "class": "mapimg",
+                  "src": "$mapImg",
+                  "visibleIf": "$mapReady"
+                 },
+                 {
+                  "type": "box",
+                  "class": "mdot",
+                  "children": [],
+                  "bindStyle": {
+                   "left": "{dotLeft}",
+                   "top": "{dotTop}"
+                  },
+                  "visibleIf": "$mapDot"
+                 }
+                ],
+                "zoom": {
+                 "min": 1,
+                 "max": 6,
+                 "state": "mapZoom"
+                }
+               },
+               {
+                "type": "text",
+                "class": "map-note",
+                "text": "{mapNote}",
+                "visibleIf": "$mapWait"
+               },
+               {
+                "type": "box",
+                "class": "zoom-ctl",
+                "children": [
+                 {
+                  "type": "button",
+                  "class": "zkey",
+                  "onClick": {
+                   "zoom": "out",
+                   "state": "mapZoom"
+                  },
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "zkey-t",
+                    "text": "-"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "button",
+                  "class": "zkey",
+                  "onClick": {
+                   "zoom": "in",
+                   "state": "mapZoom"
+                  },
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "zkey-t",
+                    "text": "+"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "win info",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "box",
+              "class": "info-row",
+              "children": [
+               {
+                "type": "text",
+                "class": "lab",
+                "text": "World"
+               },
+               {
+                "type": "text",
+                "class": "num",
+                "text": "{mapWorld}"
+               },
+               {
+                "type": "box",
+                "class": "grow",
+                "children": []
+               },
+               {
+                "type": "text",
+                "class": "lab",
+                "text": "At"
+               },
+               {
+                "type": "text",
+                "class": "num",
+                "text": "{mapPos}"
+               },
+               {
+                "type": "text",
+                "class": "lab live",
+                "text": "On map",
+                "visibleIf": "$mapLive"
+               },
+               {
+                "type": "text",
+                "class": "lab stale",
+                "text": "Last seen",
+                "visibleIf": "$mapStale"
                }
               ]
              }

@@ -1,0 +1,231 @@
+/* Tactics Ogre: The Knight of Lodis companion, 2026-12-01, built from the game's Organize and Data screens (art/ref/).
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the olive brushed cloth is the quiet surface, the parchment windows with their ink edge the structure,
+   and light is the one accent: the chosen unit / item / tab is lit parchment, the rest stays dimmed (as the game does). */
+:root {
+  --cloth: #6f7346; --cloth-d: #535631; --cloth-l: #807f46;
+  --paper: #ffff8c; --paper-d: #dee78c; --paper-l: #ffffef;
+  --dim: #a5ad63; --dim-d: #7b844a; --dim-l: #b8bf74;
+  --ink: #101008; --ink-2: #312921; --olive: #525231; --olive-l: #6b6b4a;
+  --hp: #5263ff; --hp-d: #29317f; --mp: #ff94b5; --mp-d: #b04a6a; --sp: #4ac24a; --sp-d: #2a7a2a;
+  --gold: #f7f739; --red: #ff4a10;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--ink); }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--cloth); background-image: url("assets/ui/cloth.png"); background-size: 52.032px 52.032px; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 8.672px 8.672px 4.336px; gap: 6.504px; }
+
+/* the game's window: parchment, a dark ink edge, a lit inner rim, rounded 3 px corners */
+.win { background-color: var(--paper); background-image: url("assets/ui/paper.png"); background-size: 52.032px 52.032px;
+  border: 2.168px solid var(--ink); border-radius: 6.504px; padding: 6.504px 8.672px; box-shadow: 2.168px 2.168px 0 var(--cloth-d); }
+.win.fill { flex: 1; min-height: 0; }
+.whead { flex-direction: row; align-items: center; gap: 6.504px; height: 19.512px; flex-shrink: 0; margin-bottom: 4.336px; }
+.grow-sp { flex: 1; }
+.wh-v { font-size: 23.848px; }
+
+/* the black tag chip: "EQUIP.", "TALENT", "POW" */
+.tag { height: 17.344px; padding: 0 4.336px; justify-content: center; background-color: var(--ink); border-radius: 2.168px;
+  box-shadow: 2.168px 2.168px 0 var(--dim-d); flex-shrink: 0; }
+.tag-t { font-family: "Silk"; font-size: 13.008px; color: var(--paper-l); letter-spacing: 0.65px; }
+.tag.sub { align-self: flex-start; margin-top: 6.504px; }
+
+/* names: text, or the picture the ROM draws for a long name (16 px tall, drawn 1:1) */
+.nm { flex-direction: row; align-items: center; min-width: 0; }
+.nm-t { font-size: 30.352px; }
+.nm-i { height: 34.688px; flex-shrink: 0; }
+
+/* icons from the ROM, 16 x 16, drawn 1:1 in a recessed slot like the game's EQUIP. squares */
+.icobox { width: 39.024px; height: 39.024px; align-items: center; justify-content: center; flex-shrink: 0;
+  background-color: var(--paper-d); border: 2.168px solid var(--dim); border-radius: 2.168px; }
+.ico-i { width: 34.688px; height: 34.688px; }
+
+/* ---- ARMY: status bar + the Organize grid -------------------------------------------------------------------- */
+.bar-top { flex-direction: row; align-items: center; gap: 13.008px; height: 56.368px; flex-shrink: 0; padding: 4.336px 10.84px; }
+.st-place { flex: 1; min-width: 0; }
+.st-where { font-size: 32.52px; }
+.st-date { font-size: 21.68px; color: var(--olive); margin-top: -4.336px; }
+.st-cell { align-items: flex-end; gap: 2.168px; }
+.st-val { flex-direction: row; align-items: baseline; gap: 4.336px; }
+.st-v { font-size: 28.184px; }
+.st-goth { font-family: "Silk"; font-size: 13.008px; color: var(--olive); }
+
+.alert { height: 32.52px; flex-shrink: 0; justify-content: center; padding: 0 13.008px; margin: 0;
+  background-color: var(--gold); border: 2.168px solid var(--ink); border-radius: 6.504px; box-shadow: 2.168px 2.168px 0 var(--cloth-d); }
+.alert:pressed { background-color: var(--paper-l); }
+.alert-t { font-size: 26.016px; }
+
+.ugrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6.504px; }
+/* a unit's slot: dimmed like the game's unchosen ones, lit when it is the one on the UNIT page */
+.utile { flex-direction: row; justify-content: flex-start; height: 78.048px; padding: 4.336px; margin: 0; gap: 4.336px;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 52.032px 52.032px;
+  border: 2.168px solid var(--olive); border-radius: 4.336px; box-shadow: 0 4.336px 0 var(--dim-d); }
+.utile:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.utile.on { background-color: var(--paper-l); background-image: none; border-color: var(--ink); }
+/* the vertical HP gauge at the slot's left, as on the Organize grid */
+.uhp { width: 6.504px; height: 65.04px; justify-content: flex-end; background-color: var(--hp-d); border: 2.168px solid var(--ink); flex-shrink: 0; }
+.uhp-fill { width: 100%; background-color: var(--hp); }
+.utile.low .uhp-fill { background-color: var(--red); }
+.ubody { flex: 1; min-width: 0; gap: 2.168px; }
+.urow { flex-direction: row; align-items: center; gap: 4.336px; }
+.uico { width: 34.688px; height: 34.688px; background-color: transparent; border-width: 0; }
+.uname { font-size: 30.352px; flex: 1; text-overflow: ellipsis; overflow: hidden; }
+.urow2 { flex-direction: row; align-items: center; gap: 4.336px; height: 26.016px; overflow: hidden; }
+.ulv { font-size: 23.848px; color: var(--olive); flex-shrink: 0; }
+.ujob { flex: 1; min-width: 0; overflow: hidden; }
+.ujob .nm-t { font-size: 23.848px; color: var(--olive); }
+.ujob .nm-i { height: 26.016px; }
+.uel { width: 6.504px; height: 6.504px; border: 2.168px solid var(--ink); flex-shrink: 0; }
+
+/* ---- UNIT: the Data screen ------------------------------------------------------------------------------------ */
+.uhead { flex-direction: row; align-items: center; gap: 8.672px; height: 56.368px; flex-shrink: 0; padding: 4.336px 6.504px; }
+.step { width: 43.36px; height: 39.024px; padding: 0; margin: 0; justify-content: center; align-items: center; flex-shrink: 0;
+  background-color: var(--dim); border: 2.168px solid var(--ink); border-radius: 4.336px; box-shadow: 0 4.336px 0 var(--dim-d); }
+.step:pressed { background-color: var(--paper-l); box-shadow: none; transform: translate(0, 4.336px); }
+.step-t { font-size: 30.352px; }
+.uh-id { flex: 1; min-width: 0; }
+.uh-name { font-size: 36.856px; }
+.uh-pos { font-size: 19.512px; color: var(--olive); margin-top: -6.504px; }
+.uh-job { align-items: flex-end; }
+.uh-cls .nm-t { font-size: 32.52px; }
+
+.udata { flex-direction: row; gap: 13.008px; flex-shrink: 0; height: 112.736px; padding: 8.672px 13.008px; }
+.ud-col { justify-content: center; gap: 4.336px; }
+.ud-col.id { width: 117.072px; }
+.ud-col.stats { width: 121.408px; }
+.ud-col.vit { flex: 1; gap: 8.672px; }
+.ud-el { flex-direction: row; align-items: center; gap: 6.504px; }
+.eldot { width: 13.008px; height: 13.008px; border: 2.168px solid var(--ink); border-radius: 2.168px; flex-shrink: 0; }
+.ud-elt { font-size: 23.848px; }
+.ud-al { font-family: "Silk"; font-size: 13.008px; color: var(--hp-d); }
+.ud-lv { flex-direction: row; align-items: baseline; gap: 8.672px; }
+.lab { font-family: "Silk"; font-size: 15.176px; color: var(--gold); text-shadow: 2.168px 2.168px 0 var(--ink); width: 43.36px; }
+.big { font-size: 28.184px; }
+.stat { flex-direction: row; align-items: baseline; gap: 6.504px; }
+.stat-l { font-family: "Silk"; font-size: 15.176px; width: 52.032px; }
+.stat-v { font-size: 30.352px; }
+.vital { gap: 2.168px; }
+.vrow { flex-direction: row; align-items: baseline; justify-content: space-between; }
+.vl { font-family: "Silk"; font-size: 15.176px; text-shadow: 2.168px 2.168px 0 var(--ink); }
+.vl.hp { color: var(--hp); }
+.vl.mp { color: var(--mp); }
+.vl.mp.sp { color: var(--sp); }
+.vn { font-size: 28.184px; }
+bar { height: 10.84px; background-color: var(--paper-l); border: 2.168px solid var(--ink); border-radius: 0; }
+bar > fill { background-color: var(--hp); }
+bar.mp > fill { background-color: var(--mp); }
+.vital.sp bar.mp > fill { background-color: var(--sp); }
+
+.ulow { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.half { flex: 1; min-width: 0; }
+/* ui-principle 7 (no twins): EQUIP. is tapped most, so it gets 3/5 of the row and TALENT 2/5 */
+.half.wide { flex: 3; }
+.half.narrow { flex: 2; }
+.glist, .slist { flex: 1; gap: 4.336px; }
+.grow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 6.504px; height: 47.696px; padding: 0; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 4.336px; }
+.grow:pressed { background-color: var(--paper-l); }
+.grow.empty { opacity: 0.45; }
+.gname .nm-t { font-size: 28.184px; }
+.srow { flex-direction: row; align-items: center; gap: 6.504px; height: 47.696px; }
+.srow.empty { opacity: 0.45; }
+.sdot { width: 13.008px; height: 13.008px; border: 2.168px solid var(--ink); border-radius: 6.504px; flex-shrink: 0; }
+.sdot.big { width: 21.68px; height: 21.68px; border-radius: 10.84px; }
+.sname { flex: 1; }
+.sname .nm-t { font-size: 28.184px; }
+.spow { font-size: 28.184px; width: 34.688px; text-align: right; }
+
+/* ---- ITEMS / SPELLS: the game's item list, with a detail window ------------------------------------------- */
+.kchips { flex-shrink: 0; }
+.kchips-l { flex-direction: row; gap: 6.504px; }
+.kchip { flex: 1; height: 52.032px; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 52.032px 52.032px;
+  border: 2.168px solid var(--olive); border-radius: 4.336px; box-shadow: 0 4.336px 0 var(--dim-d); }
+.kchip:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.kchip.on { background-color: var(--paper-l); background-image: none; border-color: var(--ink); box-shadow: none; transform: translate(0, 4.336px); }
+.kchip-i { width: 34.688px; height: 34.688px; }
+
+.split { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.list { flex: 1; min-width: 0; }
+.ilist { flex: 1; min-height: 0; overflow: auto; gap: 2.168px; }
+.irow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 6.504px; height: 45.528px; flex-shrink: 0; padding: 0 4.336px; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 4.336px; }
+.irow:pressed { background-color: var(--paper-l); }
+.irow.on { background-color: var(--paper-l); border: 2.168px solid var(--ink); }
+.iname { flex: 1; }
+.iname .nm-t { font-size: 28.184px; }
+.iphys { font-size: 28.184px; width: 39.024px; text-align: right; }
+.iown { font-size: 26.016px; width: 56.368px; text-align: right; color: var(--olive); }
+.iown.worn { color: var(--red); }
+.empty { flex: 1; align-items: center; justify-content: center; }
+.empty-t { font-size: 26.016px; color: var(--olive); }
+
+.dpane { width: 203.792px; flex-shrink: 0; gap: 4.336px; }
+.dtop { flex-direction: row; align-items: center; gap: 6.504px; min-height: 47.696px; }
+.dtop.grow { flex: 1; min-width: 0; }
+.dname { flex: 1; }
+.dname .nm-t { font-size: 28.184px; white-space: normal; }
+.dico { width: 43.36px; height: 43.36px; }
+.drow { flex-direction: row; align-items: baseline; gap: 6.504px; height: 23.848px; }
+.dl { font-family: "Silk"; font-size: 13.008px; color: var(--olive); width: 99.728px; }
+.dv { font-size: 26.016px; }
+.drow .eldot { align-self: center; }
+.dwho { font-size: 23.848px; white-space: normal; color: var(--ink-2); }
+
+/* ---- SUPPLY: icon slots with a count badge, no labels ---------------------------------------------------- */
+.pgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8.672px; padding-top: 4.336px; }
+.pslot { position: relative; height: 69.376px; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 52.032px 52.032px;
+  border: 2.168px solid var(--olive); border-radius: 4.336px; box-shadow: 0 4.336px 0 var(--dim-d); }
+.pslot:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.pslot.on { background-color: var(--paper-l); background-image: none; border-color: var(--ink); }
+.pico { width: 43.36px; height: 43.36px; background-color: transparent; border-width: 0; }
+.pico .ico-i { width: 34.688px; height: 34.688px; }
+.pbadge { position: absolute; right: 2.168px; bottom: 2.168px; height: 19.512px; padding: 0 2.168px; justify-content: center;
+  background-color: var(--ink); border-radius: 2.168px; }
+.pbadge-t { font-size: 19.512px; color: var(--paper-l); }
+
+/* ---- the tab bar: dimmed plates, the open one lit like the game's chosen slot ---------------------------------- */
+.tabbar { flex-direction: row; align-items: center; height: 56.368px; padding: 2.168px 8.672px 8.672px; gap: 6.504px; flex-shrink: 0; }
+.ntab { flex: 1; height: 41.192px; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 52.032px 52.032px;
+  border: 2.168px solid var(--olive); border-radius: 6.504px; box-shadow: 0 4.336px 0 var(--dim-d); }
+.ntab:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.ntab.on { background-color: var(--paper); background-image: url("assets/ui/paper.png"); border-color: var(--ink);
+  box-shadow: none; transform: translate(0, 4.336px); }
+.ntab-t { font-family: "Silk"; font-size: 15.176px; color: var(--olive); letter-spacing: 0.217px; }
+.ntab.on .ntab-t { color: var(--ink); }
+
+/* ---- waiting screen ---------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 368.56px; align-items: center; gap: 6.504px; padding: 17.344px 21.68px; }
+.w1 { font-size: 52.032px; }
+.w2 { font-size: 30.352px; color: var(--olive); margin-top: -8.672px; }
+.w3 { font-size: 23.848px; color: var(--ink-2); }
+.wait-open { height: 39.024px; padding: 0 26.016px; margin-top: 6.504px; justify-content: center; align-self: center;
+  background-color: var(--dim); border: 2.168px solid var(--ink); border-radius: 6.504px; box-shadow: 0 4.336px 0 var(--dim-d); }
+.wait-open:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.wait-open-t { font-family: "Silk"; font-size: 15.176px; }
+
+/* ---- MAP: the world map copied off the game's screen, 1:1 (one GBA pixel = 1 ap), nodes as the game's own sprites ---- */
+.mapwin { padding: 4.336px 6.504px 6.504px; }
+.wm-zoom { flex: 1; min-height: 0; overflow: hidden; align-items: center; justify-content: center; }
+.wm-stage { width: 485.632px; height: 346.88px; position: relative; flex-shrink: 0; border: 2.168px solid var(--ink); }
+.wm-img { position: absolute; left: 0; top: 0; width: 485.632px; height: 346.88px; }
+.wm-nodes { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* a node: the 8 x 8 sprite, inside a bigger tap target centred on it */
+.wnode { position: absolute; width: 34.688px; height: 34.688px; transform: translate(-8.672px, -8.672px); padding: 0; margin: 0;
+  align-items: center; justify-content: center; background-color: transparent; border-width: 0; border-radius: 6.504px; }
+.wnode-i { width: 17.344px; height: 17.344px; }
+.wnode.on { border: 2.168px solid var(--ink); background-color: #fff8d080; }
+.wm-note { width: 368.56px; white-space: normal; text-align: center; font-size: 26.016px; }
+.wm-sel .nm-t { font-size: 28.184px; }
+.mapwin .whead { height: 32.52px; margin-bottom: 2.168px; }

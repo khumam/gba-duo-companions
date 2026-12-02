@@ -296,6 +296,107 @@ sub-page). It is the best-feeling dual-screen companion we've seen; these patter
 - **Header status.** The Settings header shows the game and the battery (`EMERALD  76%`) at the right: one line,
   only on Settings.
 
+### 7. Game-window bento (Tactics Ogre, 2026-12-01)
+
+A status or detail page may be split into **2–4 windows of different sizes** on the quiet surface, when the game's own
+screen is built that way (a data sheet, a status screen). It looks like a bento box, but it isn't the usual bento grid:
+the windows are the game's own windows, and where each sits and how big it is comes from a real screen in `art/ref/`.
+The Tactics Ogre pack's UNIT page is the first worked example (the game's Data screen).
+
+```
+ Tactics Ogre UNIT page             a varied 3-block page              a varied 4-block page
+ +-----------------------------+    +------------------+----------+    +-------+---------------------+
+ | < name / No.      class   > |    |                  |  narrow  |    | tall  |  wide strip         |
+ +-----------------------------+    |   hero window    |  window  |    | side  +-----------+---------+
+ | elem  Lv/EXP | STR  | HP/MP |    |   (2/3 width)    +----------+    | window|  window   | small   |
+ +--------------+----+--+------+    |                  |  small   |    |       |  (wide)   |         |
+ | EQUIP.            | TALENT  |    +------------------+----------+    +-------+-----------+---------+
+ +-------------------+---------+
+```
+
+- **The layout comes from the game.** Copy each block's place and proportion from a reference screen. Never invent a
+  grid just to fill space.
+- **Vary the shapes (no twins).** Two neighbouring windows must not have the same size, either side by side or stacked:
+  split rows unevenly (about 3:2 or 2:1, never 1:1), pair a tall window with two stacked short ones (an L), or a full-width
+  strip with an uneven pair under it. When the game's screen has two equal halves, make the one that holds the
+  most-tapped content bigger (EQUIP. wider than TALENT; the list wider than its detail). Different heights in one row are
+  also fine; equal widths are allowed only when the heights differ.
+- **Hierarchy:** a full-width strip for identity (name, class, place, < > stepping), a band for the main numbers, then
+  1–2 lower windows for lists. The biggest window holds what is tapped most.
+- **One job per window**, named by the game's own tag style (`EQUIP.`, `TALENT`, `WAR FUNDS`): a label, not a sentence.
+- **Windows never nest.** Inside a window, rows are split by spacing or hairlines, never by boxes.
+- **Selection is light, not colour:** the chosen tile or tab is the lit version of the window, the rest dimmed. Any second
+  accent is only for alerts.
+- **Fixed rhythm:** one gap (3 ap), one edge and corner style, and window heights that fit whole rows, so nothing is cut mid-line.
+- **Not for every page.** List pages stay "two panes" (one list window + one detail window, also unequal widths). Use the
+  bento for status / detail / summary pages: a unit's data sheet, the hero's sheet, a trainer card, an army overview.
+
+- **Full windows.** Every window's content fills its shape: the value big (22-32 ap) and centred, with a second line of
+  real data where there's room (the code name's place in the list, "4 weapons, 18/19 stars", "LIFE 5 / 16"). A small
+  label in a corner above blank floor reads as unfinished (Mega Man Zero, 2026-12-01).
+
+#### 7b. A big window gets big content (2026-12-01)
+
+The bigger the window, the more it must hold: **scale the content to the box.** When a window is tall or wide, either
+raise the type (value 24-32 ap, the window's title line 19-21 ap) or add more real data from the game: a sprite of who it
+belongs to (the Felicity Bank's Persian beside the savings, the leader's sprite beside the rank), a total, the best /
+latest entry ("Best Azzurro Lv. 94"), a count of what's inside ("Members 1"). Mega Man Zero's STATUS page is the model:
+the portrait, CODE NAME with its place in the list, PLAY TIME with the weapon count under it. Look at every window in the
+render: if a third of it is empty floor, it isn't done. (Mystery Dungeon BASE, 2026-12-01: Bank and the rank window had a
+small number over blank space.)
+
+```
+ before                               after
+ +-------------------+--------+       +-------------------+---------+
+ |  (sprite)         | Money  |       | (sprite)  Leader  | Money   |
+ |                   | 0      |       |           Giallo  | 0       |
+ |  Lucario Rank     +--------+       |  Lucario Rank     +---------+
+ |  16025 pts        | Bank   |       |  16,025 pts       | Bank (P)|
+ |  [##########]     | 87910  |       |  [##########]     | 87,910  |
+ |                   |        |       |  Top rank         | Total.. |
+ +-------------------+--------+       +-------------------+---------+
+```
+
+#### 7c. No same-direction stacks of the same size (2026-12-01)
+
+Windows that follow each other **in one direction** must not repeat the same shape. Three full-width boxes stacked
+one under the other (a list, a description, an alert banner) read as a form, not a bento; so do three equal columns.
+- In a vertical stack, **break the rhythm**: turn one of the full-width boxes into an uneven pair side by side (the list
+  2 : the description 3), so the stack alternates strip / pair / strip.
+- If two boxes in a stack must keep the same direction, they **differ in the other dimension**: stacked full-width boxes
+  get clearly different heights (not 38 vs 34 ap, more like 1 : 2); side-by-side boxes get different widths (3 : 2, 2 : 1).
+- An alert banner counts: when it shows, it is one more full-width strip, so the boxes above it should be pairs.
+- Consecutive pairs mirror their weights (hero 5 : stats 4, then moves 2 : text 3) so the seams don't line up into a grid.
+
+```
+ before (Mystery Dungeon TEAM + alert)     after
+ +---------------+-----------+             +---------------+-----------+
+ | hero          | stats     |             | hero          | stats     |
+ +---------------+-----------+             +---------+-----+-----------+
+ | moves (2 x 2, full width) |             | moves   | move's text      |
+ +---------------------------+             | (list)  | (wider)          |
+ | move's text (full width)  |             |         |                  |
+ +---------------------------+             +---------+------------------+
+ | alert: Lucario Rank!      |             | alert: Lucario Rank!       |
+ +---------------------------+             +----------------------------+
+```
+
+### 8. The game's own sprites (2026-12-01)
+
+Every pack shows **graphics drawn from the player's ROM**: the hero's portrait or sprite, the party, items, weapons,
+icons, the map. They are what makes a companion look like *that* game and not a recoloured template; a page of text
+windows in the right colours is still generic. Pages without a single sprite from the game are not done.
+
+- **At least one real game graphic on every main page,** and the focal one on the hero / detail window: the selected
+  character's portrait, the equipped weapon's icon, the item's icon in its row, the rank badge.
+- **Drawn at runtime from the ROM** with `gfx.*` (or from VRAM / OAM while the game shows it), never shipped as PNGs.
+  Pixel-perfect, whole-number scale, the game's own palette.
+- **When the art is compressed in a format the engine can't read** (Mystery Dungeon's AT4PX portraits, RGBA palettes),
+  find out first and say so: decode it offline to prove it works, then add engine support (or read it from VRAM when the
+  game has it loaded) rather than leaving the pack without sprites. Drawn originals are a stopgap, and NOTES.md says so.
+- **Missing or not-yet-earned things** stay as a silhouette or `?` in the same slot (no spoilers), so the grid keeps
+  its shape.
+
 ### Checklist for a pack's polish pass
 
 1. Nav centred, plates >= 25 ap, labels readable at a glance; at most 5 page tabs + More + Settings; Settings in the nav.
@@ -304,5 +405,12 @@ sub-page). It is the best-feeling dual-screen companion we've seen; these patter
 4. Background calm; one accent colour for "current / equipped / alert".
 5. Clean is the default if the pack has it.
 5a. Empty states keep their slots / window and say what to do; spoilers behind HINT / ANSWER taps.
+5b. A bento page's windows are copied from a reference screen, don't nest, and no two neighbours share a size (no 1:1 twins);
+    every window is full (big centred value + a second line), none is a corner label over blank floor; a big window holds
+    big type or more real data (a sprite, a total, the best entry) in proportion to its size (7b).
+5d. No run of same-direction boxes with the same size: no stack of full-width boxes (list, text, alert) and no row of equal
+    columns; break it into uneven pairs, or vary the other dimension clearly (7c). Check the alert-banner state too.
+5c. Every main page shows at least one graphic drawn from the game (portrait, sprite, icon); drawn originals only as a
+    stopgap noted in NOTES.md.
 6. `skill/preview-pack.sh` with no warnings, every page next to the game's reference screens, overview regenerated
    (`tools/packkit/overview.sh`), then the Thor.

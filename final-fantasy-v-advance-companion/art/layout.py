@@ -118,12 +118,27 @@ items = box("page", [
 mtile = lambda pid, t, sub: button("mtile", [{"navigate": pid}], [text("mtile-t", t), text("mtile-s", sub)])
 more = box("page", [
     win("grow", [box("w-head", [text("lab", "More")]),
-                 box("mtiles", [mtile("status", "Status", "Stats, job level and EXP"), mtile("equip", "Equip", "Gear and battle commands")])]),
+                 box("mtiles", [mtile("status", "Status", "Stats, job level and EXP"), mtile("equip", "Equip", "Gear and battle commands"),
+                              mtile("map", "Map", "The world, and where you are")])]),
+    nav(),
+])
+
+# ---- Map: the overworld decoded from the ROM (worldmap.lua), pinch / + - to zoom, a dot for the party ----------------------
+zkey = lambda t, how: button("zkey", {"zoom": how, "state": "mapZoom"}, [text("zkey-t", t)])
+map_page = box("page", [
+    win("grow", [box("map-stage", [
+        box("mapwin", [img("mapimg", "$mapImg", visibleIf="$mapReady"),
+                       box("mdot", [], bindStyle={"left": "{dotLeft}", "top": "{dotTop}"}, visibleIf="$mapDot")],
+            zoom={"min": 1, "max": 6, "state": "mapZoom"}),
+        text("map-note", "{mapNote}", visibleIf="$mapWait"),
+        box("zoom-ctl", [zkey("-", "out"), zkey("+", "in")])])]),
+    win("info", [box("info-row", [text("lab", "World"), text("num", "{mapWorld}"), grow(), text("lab", "At"), text("num", "{mapPos}"),
+                                  text("lab live", "On map", visibleIf="$mapLive"), text("lab stale", "Last seen", visibleIf="$mapStale")])]),
     nav(),
 ])
 
 pages = [("party", party), ("status", status), ("equip", equip), ("jobs", jobs), ("abilities", abil), ("magic", magic), ("items", items),
-         ("more", more)]
+         ("more", more), ("map", map_page)]
 layout = box("main", [
     box("waiting", [win("wait", [text("w1", "FINAL FANTASY V"), text("w2", "Load a game: the menu appears once the party is on the map.")])],
         visibleIf="$waiting"),

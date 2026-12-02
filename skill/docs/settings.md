@@ -29,6 +29,10 @@ with the controller too: move with the D-pad, pick with A, go back with B.
   is one button, or the **hotkey button** plus a button. The hotkey button is none by
   default. While you hold it nothing reaches the game; a button it shares with a game
   button reaches the game when you let go. Exiting asks you first.
+- **Touch controller** (off by default) puts a translucent controller over the game: a D-pad
+  with diagonals, A, B, L, R, Start, Select and a menu button that opens the quick menu. Several
+  fingers at once, slide from one button to the next, and a short buzz on each press. The built-in
+  buttons keep working. It applies from the next game you start.
 - BACK always opens the quick menu, so you can't lock yourself out.
 
 ## Picture
@@ -46,12 +50,40 @@ These apply to every game. Shader and color correction can also be set for one g
   Also in the quick menu.
 - **Performance overlay**: Off, FPS, or FPS + CPU over the game.
 
+## Auto save and Auto load
+
+Two switches in Settings:
+
+- **Auto save**: leaving a game (quitting it, or the app going to the background) saves its state.
+- **Auto load**: opening a game picks up from its auto state. If there isn't one, the game starts as usual.
+
+The auto state shows in the quick menu's Save state and Load state lists as its own **Auto** entry after
+Slot 9, separate from your numbered slots. Both are skipped in hardcore mode.
+
+## Companion screen
+
+**Settings › Companion screen** picks what the second screen does while a game runs:
+
+- **Active** (default): the game's companion pack.
+- **Blank with art**: black, with the game's cartridge faded in the middle. Taps do nothing.
+- **Off**: the second screen is left to other apps, like a video.
+
+Blank and Off also turn off what a pack does to the game's picture, like [Wide view](/docs/wide-view).
+With one screen, the companion still opens over the game from the quick menu. The next game you
+start uses the new choice.
+
+While you're in the library, the second screen shows a **clock** with your game count, total playtime,
+the game you played last and the battery. Press **Y** on a game to bring up its companion packs there
+(see [Import companion packs](/docs/import-packs)); **B** goes back to the clock.
+
 ## Game settings
 
 In the library, press **X** on a game (or open its game settings) for the settings of
 that one game:
 
 - **Shader** and **Color correction**: follow the defaults above, or pick one for this game.
+- **Patch**: make a patched copy of the game from an IPS, UPS or BPS file (see
+  [Patch a game](/docs/games#patch-a-game)).
 - **Cover**: find one on SteamGridDB, use an image from your artwork folder, remove it,
   or **Reset to automatic** so a scrape can set it again.
 
@@ -139,7 +171,9 @@ When it's on:
 - Packs only change the game from your taps, a few bytes at a time, and only the
   game's work RAM: never the ROM or your save file directly.
 
-In the pack picker, packs that can do this are marked "can modify the game". A bad
+In the pack picker, packs that can do this are marked "can modify the game". Most packs that
+can also have a **GAME CHANGES** row on their settings page. It shows ALLOWED, DENIED, NOT ASKED, or
+OFF while this setting (or hardcore mode) keeps every pack out; tap it to be asked again. A bad
 change can crash a game or spoil a save, so only allow packs you trust.
 
 Pack makers: see [Changing the game](/docs/pages#changing-the-game).

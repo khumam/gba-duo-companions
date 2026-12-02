@@ -1,0 +1,219 @@
+/* Mega Man Battle Network 2 companion, 2026-12-01, built from the PET screens in art/ref/.
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the dark slate PET grid is the quiet surface, the slate bars and cream windows the structure, and
+   the PET's green cursor the one accent (chosen row, open tab, power pips). Orange only on the title-bar tag. */
+:root {
+  --ground: #313939; --grid: #4a5a63; --slate: #5a6b6b; --slate-l: #7b8c84;
+  --cream: #fff7ce; --cream-d: #efe7c6; --cream-l: #f7efce; --bar-t: #e7e7ad; --ink: #292929; --rule: #b5bdad;
+  --green: #21ad10; --green-l: #52ef21; --green-d: #184a10;
+  --orange: #f79400; --red: #ce5a39; --gold: #efde84;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--ink); }
+.grow { flex: 1; }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--ground); background-image: url("assets/ui/grid.png"); background-size: 34.688px 34.688px; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 0 6.504px 4.336px; gap: 6.504px; }
+
+/* the PET title bar: slate, cream lettering in the middle, an orange tag at the right like "PA.Memo" */
+.titlebar { flex-direction: row; align-items: center; height: 36.856px; margin: 0 -6.504px; padding: 0 8.672px; flex-shrink: 0;
+  background-color: var(--slate); border-bottom: 2.168px solid var(--ground); }
+.tb-side { width: 130.08px; flex-direction: row; }
+.tb-side.r { justify-content: flex-end; }
+.tb-t { flex: 1; text-align: center; font-size: 32.52px; color: var(--bar-t); text-shadow: 2.168px 2.168px 0 var(--ground); }
+.otag { height: 21.68px; padding: 0 8.672px; justify-content: center; background-color: var(--orange); border-radius: 2.168px; }
+.otag-t { font-size: 21.68px; color: var(--ink); }
+
+/* cream windows with a dark edge and a slate rim */
+.win { background-color: var(--cream); border: 2.168px solid var(--ground); border-radius: 4.336px; padding: 4.336px;
+  box-shadow: 0 0 0 0 transparent; }
+.win.fill { flex: 1; min-height: 0; }
+.wh { height: 21.68px; padding: 0 6.504px; justify-content: center; flex-shrink: 0; background-color: var(--slate); border-radius: 2.168px; }
+.wh.sub { margin-top: 6.504px; }
+.wh-t { font-size: 19.512px; color: var(--bar-t); letter-spacing: 0.867px; }
+.note { background-color: var(--cream); border: 2.168px solid var(--ground); border-radius: 4.336px; padding: 6.504px 10.84px; }
+.note-t { font-size: 23.848px; white-space: normal; line-height: 1.15; }
+.empty { flex: 1; align-items: center; justify-content: center; }
+
+/* ---- the list + card split (Folder, Library) ------------------------------------------------------------------ */
+.split { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.lcol { width: 173.44px; flex-shrink: 0; gap: 6.504px; }
+.list { flex: 1; min-width: 0; padding: 2.168px; }
+.rows { flex: 1; min-height: 0; overflow: auto; }
+
+.crow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 4.336px; height: 36.856px; flex-shrink: 0;
+  padding: 0 6.504px 0 0; margin: 0; background-color: var(--cream); border-width: 0; border-radius: 0; }
+.crow.odd { background-color: var(--cream-d); }
+.crow:pressed { background-color: var(--gold); }
+.crow.on { background-color: var(--cream-l); }
+.crow.unseen .r-name { color: var(--rule); }
+.cur { width: 17.344px; height: 17.344px; flex-shrink: 0; }
+.cur-i { width: 17.344px; height: 17.344px; }
+.ico { width: 34.688px; height: 34.688px; flex-shrink: 0; }
+.ico-i { width: 34.688px; height: 34.688px; }
+.r-no { font-size: 23.848px; width: 34.688px; text-align: right; color: var(--slate); flex-shrink: 0; }
+.r-name { flex: 1; font-size: 28.184px; overflow: hidden; }
+.r-el { width: 15.176px; height: 15.176px; border: 2.168px solid var(--ground); flex-shrink: 0; }
+.r-code { font-size: 28.184px; width: 17.344px; text-align: center; }
+.r-mb { font-size: 21.68px; width: 28.184px; text-align: right; color: var(--slate); }
+.r-stars { font-size: 23.848px; color: var(--red); width: 47.696px; }
+.r-cnt { font-size: 21.68px; width: 39.024px; text-align: right; color: var(--slate); }
+
+.fpick { flex-direction: row; gap: 6.504px; }
+.fbtn { flex: 1; height: 36.856px; flex-direction: row; align-items: center; justify-content: center; gap: 4.336px; padding: 0; margin: 0;
+  background-color: var(--cream-d); border: 2.168px solid var(--ground); border-radius: 4.336px; box-shadow: 0 2.168px 0 var(--slate); }
+.fbtn:pressed { box-shadow: none; transform: translate(0, 2.168px); }
+.fbtn.on { background-color: var(--cream); border-color: var(--green); }
+.fbtn-t { font-size: 26.016px; }
+.emark { width: 17.344px; height: 19.512px; justify-content: center; align-items: center; background-color: var(--orange); border: 2.168px solid var(--ground); }
+.emark-t { font-size: 17.344px; }
+
+.ccard { flex: 1; min-height: 0; gap: 6.504px; }
+.cwin { background-color: var(--ground); border: 2.168px solid var(--slate-l); border-radius: 4.336px; padding: 4.336px; align-items: center; gap: 2.168px; }
+.c-name { font-size: 26.016px; color: var(--cream); align-self: flex-start; }
+.c-pic { width: 138.752px; height: 121.408px; background-color: var(--slate); }
+.c-pic-i { width: 138.752px; height: 121.408px; }
+.c-row { flex-direction: row; align-items: center; gap: 6.504px; width: 138.752px; height: 23.848px; }
+.c-el { height: 19.512px; padding: 0 4.336px; justify-content: center; border: 2.168px solid var(--slate-l); }
+.c-el-t { font-size: 17.344px; color: var(--cream); }
+.c-code, .c-no { font-size: 23.848px; color: var(--cream); }
+.c-atk { font-size: 28.184px; color: var(--cream); }
+.c-desc { flex: 1; min-height: 0; }
+.c-desc .note-t { font-size: 21.68px; }
+.c-meta { flex-direction: row; align-items: center; gap: 6.504px; flex-shrink: 0; }
+.c-stars { font-size: 26.016px; color: var(--gold); }
+.c-mb, .c-pack { font-size: 21.68px; color: var(--bar-t); }
+
+/* ---- MegaMan ------------------------------------------------------------------------------------------------- */
+.mm { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.mm-l { width: 208.128px; gap: 6.504px; }
+.mm-r { flex: 1; gap: 6.504px; }
+.hpwin { height: 39.024px; justify-content: center; align-items: flex-end; padding: 0 10.84px; flex-shrink: 0;
+  background-color: var(--slate); border: 2.168px solid var(--green); border-radius: 2.168px; }
+.hp-t { font-size: 32.52px; color: var(--cream); }
+.stylewin { flex: 1; min-height: 0; gap: 4.336px; }
+.st-cur { flex-direction: row; align-items: baseline; gap: 4.336px; padding: 0 6.504px; }
+.st-name { font-size: 34.688px; }
+.st-ver { font-size: 21.68px; color: var(--slate); }
+.st-el { flex-direction: row; align-items: center; gap: 6.504px; padding: 0 6.504px; }
+.st-elt { font-size: 23.848px; }
+.st-list { gap: 2.168px; }
+.st-row { flex-direction: row; align-items: center; gap: 4.336px; height: 28.184px; }
+.st-n { font-size: 26.016px; }
+.st-v { font-size: 21.68px; color: var(--slate); }
+.pwwin { background-color: var(--slate); border: 2.168px solid var(--ground); border-radius: 4.336px; padding: 10.84px 13.008px; flex-shrink: 0; }
+.pws { gap: 8.672px; }
+.pw { flex-direction: row; align-items: center; gap: 6.504px; height: 28.184px; }
+.pw-dot { width: 4.336px; height: 4.336px; background-color: var(--slate-l); }
+.pw-l { font-size: 28.184px; color: var(--bar-t); width: 99.728px; text-align: right; text-shadow: 2.168px 2.168px 0 var(--ground); }
+.pips { flex-direction: row; gap: 2.168px; }
+.pip { width: 10.84px; height: 19.512px; border-radius: 4.336px; background-color: var(--ground); border: 2.168px solid var(--green-d); }
+.pip.on { background-color: var(--green-l); border-color: var(--green); }
+.netwin { flex: 1; gap: 6.504px; }
+.kv { flex-direction: row; justify-content: space-between; padding: 0 8.672px; }
+.k { font-size: 26.016px; color: var(--slate); }
+.v { font-size: 32.52px; }
+
+/* ---- Mail ------------------------------------------------------------------------------------------------------ */
+.mrows { flex: 1; min-height: 0; overflow: auto; }
+.mrow { flex-direction: row; align-items: center; height: 34.688px; flex-shrink: 0; padding: 0 13.008px; background-color: var(--cream); }
+.mrow.odd { background-color: var(--cream-d); }
+.m-from { width: 151.76px; font-size: 28.184px; }
+.m-subj { flex: 1; font-size: 28.184px; overflow: hidden; }
+
+/* ---- Key Items ------------------------------------------------------------------------------------------------- */
+.igrid, .subgrid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 6.504px; row-gap: 2.168px; }
+.igrid { flex: 1; min-height: 0; overflow: auto; }
+.subgrid { flex-shrink: 0; margin-bottom: 4.336px; }
+.irow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 4.336px; height: 32.52px; padding: 0 4.336px 0 0; margin: 0;
+  background-color: var(--cream-d); border-width: 0; border-radius: 2.168px; }
+.irow:pressed { background-color: var(--gold); }
+.irow.on { background-color: var(--cream-l); }
+.i-name { font-size: 26.016px; overflow: hidden; }
+.i-cnt { font-size: 26.016px; color: var(--slate); }
+.desc { height: 65.04px; flex-shrink: 0; justify-content: center; }
+
+/* ---- interactive bits (2026-12-01) ---- */
+.mrow { justify-content: flex-start; gap: 4.336px; margin: 0; border-width: 0; border-radius: 0; padding: 0 13.008px 0 4.336px; }
+.mrow:pressed { background-color: var(--gold); }
+.mrow.on { background-color: var(--cream-l); }
+.mhead { flex-shrink: 0; gap: 2.168px; }
+.mh-row { flex-direction: row; align-items: baseline; gap: 8.672px; }
+.mh-l { font-size: 19.512px; color: var(--slate); width: 52.032px; }
+.mh-v { font-size: 28.184px; }
+.mh-n { font-size: 21.68px; color: var(--slate); }
+.mh-s { font-size: 30.352px; }
+.desc { flex-direction: row; align-items: center; gap: 8.672px; }
+.usebtn { height: 39.024px; padding: 0 21.68px; justify-content: center; margin: 0; background-color: var(--green);
+  border: 2.168px solid var(--ground); border-radius: 4.336px; box-shadow: 0 4.336px 0 var(--green-d); }
+.usebtn:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.usebtn-t { font-size: 28.184px; color: var(--cream); text-shadow: 2.168px 2.168px 0 var(--green-d); }
+.id-full { font-size: 23.848px; color: var(--slate); }
+.alert { height: 34.688px; flex-shrink: 0; justify-content: center; padding: 0 13.008px; margin: 0 6.504px 4.336px;
+  background-color: var(--orange); border: 2.168px solid var(--ground); border-radius: 4.336px; }
+.alert:pressed { background-color: var(--gold); }
+.alert-t { font-size: 26.016px; }
+.setwin { padding: 8.672px 13.008px; }
+.setrow { flex-direction: row; align-items: center; gap: 13.008px; padding: 8.672px 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; border-bottom: 2.168px dashed var(--slate-l); }
+.setrow:pressed { background-color: var(--gold); }
+.set-text { flex: 1; min-width: 0; gap: 2.168px; }
+.set-l { font-size: 28.184px; }
+.set-c { font-size: 21.68px; white-space: normal; color: var(--slate); }
+.set-v { font-size: 28.184px; color: var(--orange); }
+
+/* ---- the tab bar: Battle Network 1's (user, 2026-12-01). The slate menu panel with an orange top edge, cream words, the
+   open page in yellow behind the green cursor; the cursor's space is kept on every tab so nothing moves ---- */
+.tabbar { flex-direction: row; align-items: center; justify-content: space-between; height: 54px; padding: 5px 8px 7px; gap: 2px; flex-shrink: 0;
+  background-color: #4a5a63; border-top: 4px solid #ef8452; }
+.ntab { flex-shrink: 0; height: 40px; padding: 0 4px; margin: 0; flex-direction: row; align-items: center; justify-content: center; gap: 3px;
+  background-color: transparent; border-width: 0; border-radius: 0; }
+.ntab:pressed { background-color: var(--ground); }
+.ncur { width: 10px; height: 12px; opacity: 0; }
+.ncur.on { opacity: 1; }
+.ntab-t { font-size: 23px; line-height: 26px; letter-spacing: 0; color: var(--cream); text-shadow: 1px 1px 0 var(--ink); }
+.ntab.on .ntab-t { color: #ffe000; }
+.ngear { width: 42px; height: 40px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: transparent;
+  border-width: 0; border-left: 2px solid #7b8c84; border-radius: 0; }
+.ngear:pressed, .ngear.on { background-color: #313939; }
+.ngear-i { width: 30px; height: 30px; image-rendering: auto; }
+
+/* ---- waiting screen ---------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 368.56px; background-color: var(--cream); border: 2.168px solid var(--ground); border-radius: 4.336px; overflow: hidden; }
+.wcard .titlebar { margin: 0; }
+.wbody { align-items: center; gap: 6.504px; padding: 17.344px 21.68px; }
+.w1 { font-size: 47.696px; color: var(--slate); }
+.w2 { font-size: 32.52px; margin-top: -8.672px; }
+.wait-open { height: 39.024px; padding: 0 30.352px; margin-top: 6.504px; justify-content: center; align-self: center;
+  background-color: var(--slate); border: 2.168px solid var(--ground); border-radius: 4.336px; box-shadow: 0 2.168px 0 var(--ground); }
+.wait-open:pressed { box-shadow: none; transform: translate(0, 2.168px); }
+.wait-open-t { font-size: 28.184px; color: var(--bar-t); }
+
+/* ---- MAP: the area from the game's own map data, the GBA screen's frame, a marker on Lan / MegaMan ---------------- */
+.map-win { flex: 1; min-height: 0; position: relative; margin: 6px; background-color: #182121; border: 2px solid #5a6b6b;
+  border-radius: 4px; }
+.map-zoom { flex: 1; min-height: 0; overflow: hidden; align-items: center; justify-content: center; }
+.map-stage { position: relative; flex-shrink: 0; }
+.map-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+.map-img.smooth { image-rendering: auto; }
+.map-view { position: absolute; border: 2px solid #fff7ce; border-radius: 2px; }
+.map-me { position: absolute; width: 18px; height: 18px; transform: translate(-9px, -9px); align-items: center; justify-content: center;
+  border-radius: 9px; background-color: #ef845288; }
+.map-me-dot { width: 9px; height: 9px; border-radius: 5px; background-color: #ffe000; border: 2px solid #292929; }
+.map-note { width: 300px; white-space: normal; text-align: center; font-size: 22px; color: #fff7ce; }
+.map-paused { position: absolute; left: 8px; top: 8px; height: 28px; padding: 0 10px; justify-content: center; background-color: #4a5a63;
+  border: 2px solid #ef8452; border-radius: 4px; }
+.map-paused-t { font-size: 18px; color: #fff7ce; }
+.map-keys { position: absolute; right: 8px; bottom: 8px; flex-direction: row; gap: 6px; }
+.map-key { width: 36px; height: 36px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: #4a5a63;
+  border: 2px solid #21ad10; border-radius: 4px; }
+.map-key:pressed { background-color: #21ad10; }
+.map-key-t { font-size: 28px; color: #fff7ce; }

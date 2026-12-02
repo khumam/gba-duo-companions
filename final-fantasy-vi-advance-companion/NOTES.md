@@ -81,3 +81,28 @@ Zip for release: manifest.json layout.json style.css main.lua item_names.lua ass
   0x08722D48 (+0xB4), with some longer European spellings.
 - Checked offline with the save loaded on the overworld in both ROMs: identical output on all nine pages. (Harness: on
   "Load this data?" the cursor starts on No: press Up, then A.)
+
+## Map page (2026-12-02, uncommitted, not device-tested)
+
+Page `map` behind More (MAP tile): the overworld, one pixel per world tile (256 x 256), a red dot for the party, pinch / drag and - / + zoom
+(`zoom` box + `mapZoom`, app 1.0.3+). `worldmap.lua` builds it; needs `gfx.decode` with byte strings (app 1.0.5+): on an older app the
+page says "needs a newer GBA Duo app" (pcall) and the dot / position still show. Set `recommendedAppVersion` at release.
+
+| What | Address (checked live on the **EU** ROM with the WoR save; USA assumed, see below) | Notes |
+|---|---|---|
+| World tiles | EWRAM `0x02010000`, 256 x 256 bytes, row-major | one metatile id per byte, **the whole world** (no zero bytes), found by matching the VRAM window's equality pattern against EWRAM |
+| Metatile table | EWRAM `0x02006F50`, 4 bytes per id | tile ids TL TR BL BR into BG2's 8bpp tiles |
+| Tiles / palette | VRAM `0x06004000` (BG2 character base 1, 64 B a tile), palette RAM `0x05000000` | BG2 = 8bpp affine 128 x 128 tiles, wrap-around: only a 64 x 64 world-tile window is in VRAM, that is why the whole world is read from EWRAM |
+| Party position | u16 `0x020000E0` (x), `0x020000E2` (y), world tiles | window origin was x 38, y 154 with the party at 70, 186; stepped right +1 / down +1 and checked |
+| Map id | u16 `0x02001F64`, low 9 bits (`0x2001` = World of Ruin) | 0 = World of Balance, 1 = World of Ruin (SNES layout) |
+| On the overworld | DISPCNT mode 1 + BG2 on, BG2CNT = 8bpp, size 3, char base 1 | town / battle screens fail this, so the picture is not rebuilt there |
+
+How the picture is made: average colour of each metatile id (16 sampled pixels per 8x8 tile, from VRAM + palette), median cut to 15 colours
+(index 0 is transparent in `gfx.decode`), then 4bpp tile data spread over about 16 ticks (peak 406k instructions of the 1M budget, `run.lua --ticks 20`).
+The picture is cached per world id; VRAM is overwritten inside towns, so the cache (and the last position) is what a town shows ("Last seen").
+Needs the party to walk the overworld once per app session before the map exists (the game's tiles are only in VRAM there).
+USA ROM: not run. A static check finds the literals `0x02010000`, `0x02006F50`, `0x020000E0`, `0x02001F64` and `0x020000E2` in both ROMs in almost the same numbers
+(149 / 150, 10 / 10, 93 / 89, 70 / 70, 36 / 36) with the USA code shifted by a constant -0x70, so the USA build most likely uses the same addresses.
+Not verified: World of Balance (same addresses assumed, no WoB state to check), airship flight, the town fallback, the device. The game's own
+minimap (OBJ sprites at tiles 512+, white town dots) is generated at run time and not in the ROM; town markers are not shown.
+Harness: `art/harness/base.steps` loads the player's save in the EU ROM onto the overworld.

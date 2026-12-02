@@ -1491,6 +1491,162 @@
               "text": "Stats and combat numbers"
              }
             ]
+           },
+           {
+            "type": "button",
+            "class": "tile",
+            "onClick": [
+             {
+              "navigate": "map"
+             }
+            ],
+            "children": [
+             {
+              "type": "text",
+              "class": "tile-t",
+              "text": "MAP"
+             },
+             {
+              "type": "text",
+              "class": "tile-s",
+              "text": "The world, and where you are"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "map",
+       "child": {
+        "type": "box",
+        "class": "page page-map",
+        "children": [
+         {
+          "type": "image",
+          "class": "win w-head",
+          "src": "asset:ui/win-240x20.png"
+         },
+         {
+          "type": "text",
+          "class": "head-title",
+          "text": "World map"
+         },
+         {
+          "type": "image",
+          "class": "win w-map",
+          "src": "asset:ui/win-156x158.png"
+         },
+         {
+          "type": "image",
+          "class": "win w-mapinfo",
+          "src": "asset:ui/win-80x158.png"
+         },
+         {
+          "type": "box",
+          "class": "mapwin",
+          "children": [
+           {
+            "type": "image",
+            "class": "mapimg",
+            "src": "$mapImg",
+            "visibleIf": "$mapReady"
+           },
+           {
+            "type": "box",
+            "class": "mdot",
+            "children": [],
+            "bindStyle": {
+             "left": "{dotLeft}",
+             "top": "{dotTop}"
+            },
+            "visibleIf": "$mapDot"
+           }
+          ],
+          "zoom": {
+           "min": 1,
+           "max": 6,
+           "state": "mapZoom"
+          }
+         },
+         {
+          "type": "text",
+          "class": "map-note",
+          "text": "{mapNote}",
+          "visibleIf": "$mapWait"
+         },
+         {
+          "type": "text",
+          "class": "lab mi-w-l",
+          "text": "World"
+         },
+         {
+          "type": "text",
+          "class": "mi-w",
+          "text": "{mapWorld}"
+         },
+         {
+          "type": "text",
+          "class": "lab mi-p-l",
+          "text": "Position"
+         },
+         {
+          "type": "text",
+          "class": "mi-p",
+          "text": "{mapPos}"
+         },
+         {
+          "type": "text",
+          "class": "mi-live",
+          "text": "On the map",
+          "visibleIf": "$mapLive"
+         },
+         {
+          "type": "text",
+          "class": "mi-stale",
+          "text": "Last seen",
+          "visibleIf": "$mapStale"
+         },
+         {
+          "type": "text",
+          "class": "mi-hint",
+          "text": "Pinch or tap + / - to zoom, drag to look around"
+         },
+         {
+          "type": "box",
+          "class": "zoom-ctl",
+          "children": [
+           {
+            "type": "button",
+            "class": "zkey",
+            "onClick": {
+             "zoom": "out",
+             "state": "mapZoom"
+            },
+            "children": [
+             {
+              "type": "text",
+              "class": "zkey-t",
+              "text": "-"
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "zkey",
+            "onClick": {
+             "zoom": "in",
+             "state": "mapZoom"
+            },
+            "children": [
+             {
+              "type": "text",
+              "class": "zkey-t",
+              "text": "+"
+             }
+            ]
            }
           ]
          }

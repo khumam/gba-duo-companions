@@ -418,3 +418,98 @@ do
     return out
   end
 end
+
+-- ---- MAP: the area Lan / MegaMan is in, drawn whole from the game's own map data (app 1.0.5) ---------------------
+-- Found 2026-12-01 with the harness (NOTES.md "Map"). Battle Network keeps the whole area's BG tilemaps in EWRAM: a map
+-- struct (u8 width, u8 height in tiles; +4 / +6 s16 camera tile, relative to the area's middle; +0xC u32 pointer to a
+-- block whose header +4 / +8 / +0xC are the offsets of three u16 tilemaps, width x height each). The field reads them
+-- into BG1-3 (tiles in VRAM at each BG's char base, BG palette RAM). The pack hands them to gfx.tilemap's `layers`,
+-- shrunk to at most 512 px, only while the field is on screen (BG1-3 control registers as in the field), so the PET's
+-- own screens never get drawn as a map. The camera follows Lan / MegaMan: the marker is the camera's middle.
+local MAP_STRUCT = 0x02009A50
+local MAP_LAYERS = { { 1, 1 }, { 2, 2 }, { 3, 3 } }   -- { tilemap 1-3 in the block, BG it is drawn on }, bottom first
+local MAP_FIELD = { [1] = 0x1D03, [2] = 0x3E02, [3] = 0x3F05 }   -- BG1-3 control registers in the field
+local MAP_BOXW, MAP_BOXH = 500, 310                     -- the map window's inside, in CSS px
+local mapLast = nil
+
+local function rgbHex(c) return string.format("#%02x%02x%02x", (c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3) end
+
+local function mapPage(out)
+  local s = MAP_STRUCT
+  local w, h, blk = mem.u8(s), mem.u8(s + 1), mem.u32(s + 0xC)
+  local ok = w >= 8 and h >= 8 and blk >= 0x02000000 and blk < 0x02040000
+  local offs = {}
+  if ok then
+    for k = 1, 3 do offs[k] = mem.u32(blk + 4 * k) end
+    ok = offs[2] - offs[1] == w * h * 2 and offs[3] - offs[2] == w * h * 2
+  end
+  local field = ok
+  if ok then
+    for _, l in ipairs(MAP_LAYERS) do
+      if mem.u16(0x04000008 + 2 * l[2]) ~= MAP_FIELD[l[2]] then field = false end
+    end
+  end
+  if field then
+    -- the PET's own screens reuse the BGs: the field is up only when BG2's buffer in IWRAM (0x03001000, 32 x 32)
+    -- holds a piece of the area's BG2 tilemap
+    local layer = mem.read(blk + offs[2], w * h * 2)
+    local seen = nil
+    for row = 4, 28, 6 do
+      local line = mem.read(0x03001000 + row * 64, 64)
+      for col = 0, 48, 16 do
+        local chunk = line:sub(col + 1, col + 16)
+        local distinct = {}
+        for i = 1, 16, 2 do distinct[chunk:sub(i, i + 1)] = true end
+        local n = 0
+        for _ in pairs(distinct) do n = n + 1 end
+        if n >= 3 then
+          local at = layer:find(chunk, 1, true)
+          seen = (at ~= nil and at % 2 == 1)
+          break
+        end
+      end
+      if seen ~= nil then break end
+    end
+    if seen == false then field = false end
+  end
+  if field then
+    local W, H = w * 8, h * 8
+    local scale = math.max(1, math.ceil(math.max(W, H) / 512))
+    local layers = {}
+    for _, l in ipairs(MAP_LAYERS) do
+      local cnt = mem.u16(0x04000008 + 2 * l[2])
+      layers[#layers + 1] = { tiles = 0x06000000 + ((cnt >> 2) & 3) * 0x4000, map = blk + offs[l[1]], stride = w }
+    end
+    local okd, img = pcall(gfx.tilemap, { width = W, height = H, scale = scale, palette = 0x05000000, layers = layers })
+    local k = math.min(MAP_BOXW / W, MAP_BOXH / H)
+    local cx, cy = mem.s16(s + 4), mem.s16(s + 6)
+    local px, py = (cx + w // 2) * 8, (cy + h // 2) * 8
+    mapLast = {
+      img = okd and img or nil, failed = not okd,
+      boxW = string.format("%.1f", W * k), boxH = string.format("%.1f", H * k),
+      backdrop = rgbHex(mem.u16(0x05000000)), smooth = scale > 1,
+      meX = string.format("%.2f", px * 100 / W), meY = string.format("%.2f", py * 100 / H),
+      vX = string.format("%.2f", (px - 120) * 100 / W), vY = string.format("%.2f", (py - 80) * 100 / H),
+      vW = string.format("%.2f", 240 * 100 / W), vH = string.format("%.2f", 160 * 100 / H),
+      size = w .. " x " .. h,
+    }
+  end
+  local m = mapLast
+  out.map = m or {}
+  out.hasMap = m ~= nil and m.img ~= nil
+  out.mapFailed = m ~= nil and m.failed
+  out.noMap = m == nil
+  out.mapPaused = m ~= nil and not field   -- the PET / a battle is on screen: the last map stays
+end
+
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.ready and ui and ui.page == "map" then
+      local okm, err = pcall(mapPage, out)
+      if not okm and log then log("map: " .. tostring(err)) end
+    end
+    return out
+  end
+end

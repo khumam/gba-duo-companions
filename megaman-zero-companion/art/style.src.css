@@ -1,85 +1,190 @@
-/*
- * Mega Man Zero companion: the game's pause windows. Page pictures come from art/game_ui.py (chamfered peach frames,
- * metal plates, black slots, green MAIN tab, L / R tabs); this file lays the live values over them. Lengths in art
- * pixels (`8ap`), expanded by art/css.py (1ap = 2.168dp). Edit this file, not style.css.
- */
+/* Mega Man Zero companion, rebuilt from scratch 2026-12-01 from the pause screen in art/ref/.
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the dark brown grid floor is the surface, the gold-edged windows and silver plates the structure,
+   and the pause screen's green highlight the one accent (open tab, chosen weapon, MAIN badge, life). */
 :root {
-  --bg: #160c0b; --peach: #e8a883; --peach-lt: #f1ccad; --peach-dk: #8d5f4e; --peach-dd: #5c3e33;
-  --white: #fffffb; --yellow: #e7cf6a; --red: #d95f6e; --green: #5cc454; --blue: #9ab8ff;
+  --floor: #291008; --grid: #3d200c; --brown: #523110; --brown-l: #7b5221; --gold: #ffbd42; --gold-d: #d69c31;
+  --gold-l: #ffde9c; --tan: #ad7329; --silver: #adb5bd; --silver-d: #8c8c8c; --silver-l: #fffff7; --navy: #00009c;
+  --white: #ffffff; --ink: #1a0a04; --green: #39d639; --green-d: #187318; --red: #d63131; --teal: #317363; --teal-l: #31bdad;
 }
-@font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen-Regular.ttf"); font-weight: 400; }
-@font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen-Bold.ttf"); font-weight: 700; }
 @font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
 
 image { image-rendering: pixelated; }
-text { white-space: nowrap; }
-#screen { width: 100%; height: 100%; overflow: hidden; background-color: var(--bg); font-family: "Silkscreen"; font-weight: 700; font-size: 8ap; color: var(--white); }
-.shell, .waiting { flex: 1; min-height: 0; }
-.waiting.gone { display: none; }
-.shell { display: none; }
-.shell.on { display: flex; }
-.pages { flex: 1; min-height: 0; }
-.page { position: relative; flex: 1; min-height: 0; background-color: var(--bg); background-repeat: no-repeat; background-size: 248ap 216ap; }
-.page-status { background-image: url("assets/ui/status.png"); }
-.page-elves { background-image: url("assets/ui/elf.png"); }
-.page-option { background-image: url("assets/ui/option.png"); }
-.page-waiting { background-image: url("assets/ui/option.png"); background-size: 0 0; }
-.page > text, .page > .cells, .page > .vcells, .page > .go, .page > .wide-btn, .page > image { position: absolute; }
-.gone { display: none; }
-.r { text-align: right; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); text-shadow: 1ap 1ap 0 var(--ink); }
+.grow { flex: 1; }
 
-.wait-big { text-align: center; font-size: 10ap; }
-.wait-small { text-align: center; font-family: "Jersey"; font-weight: 400; font-size: 12ap; color: var(--peach-lt); }
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--floor); background-image: url("assets/ui/grid.png"); background-size: 16ap 16ap; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 4ap 4ap 3ap; gap: 3ap; }
 
-/* plates and info panel (top of STATUS) */
-.plate { font-size: 9ap; color: var(--white); text-shadow: 1px 1px 0 #202536; }
-.plate.lives { color: var(--blue); }
-.plate.lvl { color: var(--peach-lt); }
-.k { font-size: 6ap; color: var(--peach); }
-.v { font-family: "Jersey"; font-weight: 400; font-size: 12ap; color: var(--white); }
-.tab-t { font-size: 7ap; color: var(--bg); }
-.tab-t.g { color: var(--white); text-shadow: 1px 1px 0 #1d4d1c; }
+/* the pause screen's window: dark fill, a gold edge with a darker gold inner line, square corners */
+.win { background-color: rgba(41, 16, 8, 0.88); border: 1ap solid var(--gold); border-radius: 0; padding: 3ap 4ap;
+  box-shadow: 0 0 0 0 transparent; }
+.k { font-family: "Silk"; font-size: 7ap; color: var(--gold-l); letter-spacing: 0.4ap; }
+.v { font-size: 22ap; }
+.v.big { font-size: 26ap; }
+.v.huge { font-size: 32ap; }
+.sub { font-size: 11ap; color: var(--silver); }
 
-/* LIFE gauge */
-.cells { flex-direction: row; gap: 1ap; }
-.cell { flex: 1; background-color: #3a2a24; }
-.cell.full { background-color: var(--yellow); }
-.vcells { flex-direction: column; gap: 1ap; }
-.vcells .cell { background-color: #2a1c18; }
-.vcells .cell.full { background-color: #f0e050; border-bottom: 1ap solid #50e070; }
-.lv { font-size: 6ap; color: var(--white); }
-.lv-r { font-size: 11ap; color: var(--red); }
-.wicon { image-rendering: pixelated; }
-.logo { image-rendering: pixelated; }
-.life-big { font-family: "Jersey"; font-weight: 400; font-size: 30ap; color: var(--yellow); }
-.life-of { font-family: "Jersey"; font-weight: 400; font-size: 13ap; color: var(--peach); }
-.life-num { font-size: 8ap; color: var(--white); }
+/* gold-edged capital plate (MAIN / SUB) and the silver name plates (ZERO x8, LEVEL S) */
+.glabel { height: 12ap; padding: 0 4ap; justify-content: center; background-color: var(--floor); border: 1ap solid var(--gold);
+  border-radius: 3ap; flex-shrink: 0; }
+.glabel-t { font-family: "Silk"; font-size: 6ap; color: var(--gold-l); }
+.plate { flex-direction: row; align-items: baseline; justify-content: space-between; height: 14ap; padding: 0 4ap; gap: 3ap;
+  background-color: var(--silver); border: 1ap solid var(--silver-l); border-bottom: 1ap solid var(--silver-d); }
+.plate-k { font-family: "Silk"; font-size: 6ap; color: var(--silver-l); text-shadow: 1ap 1ap 0 var(--silver-d); }
+.plate-v { font-size: 13ap; color: var(--navy); text-shadow: none; }
+.plate-v.big { font-size: 15ap; }
 
-/* weapons / slots */
-.slot-no { font-size: 6ap; color: var(--peach-dk); }
-.slot-name { font-family: "Jersey"; font-weight: 400; font-size: 11ap; color: var(--white); }
-.slot-name.main { font-size: 12ap; color: var(--white); }
-.wide-btn { align-items: center; justify-content: center; background-color: var(--green); border: 1ap solid #2d6b2c; border-radius: 2ap; }
-.wide-btn:pressed { background-color: #8fe088; }
-.wide-text { font-size: 7ap; color: var(--bg); }
-.rk { font-size: 6ap; color: var(--peach); }
-.rk-l { font-size: 5ap; color: var(--peach-dk); }
-.rk-v { font-family: "Jersey"; font-weight: 400; font-size: 11ap; color: var(--white); }
 
-/* elves */
-.elf-no { font-size: 6ap; color: var(--peach-dk); }
-.elf-name { font-family: "Jersey"; font-weight: 400; font-size: 12ap; color: var(--white); }
-.elf-desc { font-family: "Jersey"; font-weight: 400; font-size: 12ap; color: var(--peach-lt); white-space: normal; }
+/* the black icon slot */
+.slot { width: 20ap; height: 20ap; align-items: center; justify-content: center; background-color: #000000;
+  border: 1ap solid var(--brown-l); flex-shrink: 0; }
+.slot-i { width: 16ap; height: 16ap; }
+.slot.big { width: 36ap; height: 36ap; }
+.slot.big .slot-i { width: 32ap; height: 32ap; }
 
-/* option */
-.o-k { font-size: 6ap; color: var(--peach); }
-.o-v { font-family: "Jersey"; font-weight: 400; font-size: 11ap; color: var(--white); }
+/* the dark message bar at the bottom ("Your main weapon.") */
+.msgbar { height: 15ap; flex-shrink: 0; justify-content: center; padding: 0 5ap; background-color: var(--floor);
+  border-top: 1ap solid var(--gold); border-bottom: 1ap solid var(--gold-d); }
+.msgbar-t { font-size: 11ap; }
 
-/* bottom: message window + the game's L / R tabs */
-.msg { position: absolute; left: 10ap; top: 191ap; width: 228ap; font-family: "Jersey"; font-weight: 400; font-size: 14ap; color: var(--white); }
-.go { position: absolute; top: 166ap; height: 18ap; width: 94ap; flex-direction: row; align-items: center; gap: 4ap; padding: 0 8ap; background-color: #00000000; border: 0; border-radius: 0; }
-.go-l { left: 0; padding-top: 4ap; }
-.go-r { left: 154ap; padding-top: 4ap; }
-.go:pressed { background-color: #ffffff30; }
-.go-t { font-size: 7ap; color: var(--bg); }
-.go-k { font-size: 8ap; color: var(--white); background-color: var(--bg); padding: 1ap 3ap; }
+/* ---- STATUS: the bento ----------------------------------------------------------------------------------------- */
+.bento { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.col-l { width: 122ap; flex-shrink: 0; gap: 3ap; }
+.col-r { flex: 1; min-width: 0; gap: 3ap; }
+.hero { align-items: center; gap: 3ap; flex-shrink: 0; padding: 3ap; }
+.portrait { width: 112ap; height: 64ap; background-color: #000000; }
+.plates { width: 112ap; flex-direction: row; gap: 3ap; }
+.plate { flex: 2; }
+.plate.rank { flex: 3; }
+.equip { flex: 1; min-height: 0; justify-content: center; gap: 4ap; }
+.erow { flex-direction: row; align-items: center; gap: 4ap; }
+.erow .glabel { width: 32ap; }
+.ename { font-size: 11ap; flex: 1; white-space: normal; line-height: 1; }
+.code { height: 44ap; flex-shrink: 0; justify-content: center; gap: 1ap; }
+.codename { font-size: 17ap; color: var(--white); text-shadow: 1ap 1ap 0 var(--navy); }
+.timebox { flex: 1; min-height: 0; justify-content: center; gap: 1ap; }
+.crystal { height: 36ap; flex-shrink: 0; flex-direction: row; align-items: center; justify-content: space-between; }
+
+/* ---- ARSENAL --------------------------------------------------------------------------------------------------- */
+.split { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.wlist { flex: 1; min-width: 0; padding: 2ap; }
+.wrows { flex: 1; gap: 2ap; }
+.wrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 4ap; height: 30ap; padding: 0 3ap; margin: 0;
+  background-color: transparent; border: 1ap solid var(--brown); border-radius: 0; }
+.wrow:pressed { background-color: var(--brown); }
+.wrow.on { border-color: var(--green); background-color: rgba(57, 214, 57, 0.12); }
+.wrow.locked { opacity: 0.35; }
+.wtext { flex: 1; min-width: 0; gap: 2ap; }
+.wline { flex-direction: row; align-items: center; gap: 5ap; }
+.wname { font-size: 13ap; }
+.stars { flex-direction: row; gap: 2ap; }
+.star { width: 5ap; height: 5ap; border: 1ap solid #ff8c84; transform: rotate(45deg); }
+.star.on { background-color: #ff8c84; }
+.badge { height: 11ap; padding: 0 3ap; justify-content: center; border-radius: 2ap; }
+.badge.main { background-color: var(--green); }
+.badge.sub { background-color: var(--gold-d); }
+.badge-t { font-family: "Silk"; font-size: 5ap; color: var(--ink); text-shadow: none; }
+.wdetail { width: 88ap; flex-shrink: 0; align-items: center; justify-content: center; gap: 4ap; }
+.dname { font-size: 13ap; white-space: normal; text-align: center; }
+.dkind { font-size: 11ap; color: var(--gold-l); }
+.ebtn { width: 74ap; height: 18ap; justify-content: center; align-items: center; padding: 0; margin: 0; background-color: var(--floor);
+  border: 1ap solid var(--gold); border-radius: 3ap; box-shadow: 0 2ap 0 var(--gold-d); }
+.ebtn:pressed { background-color: var(--green-d); border-color: var(--green); box-shadow: none; transform: translate(0, 2ap); }
+.ebtn-t { font-family: "Silk"; font-size: 7ap; color: var(--gold-l); }
+
+/* ---- MISSION: the HUD life bar, tall, beside the run's numbers ---------------------------------------------------- */
+.lifebar { width: 40ap; flex-shrink: 0; align-items: center; gap: 2ap; }
+.segs { flex: 1; min-height: 0; justify-content: flex-end; gap: 1ap; }
+.seg { width: 16ap; height: 6ap; background-color: var(--brown); border: 1ap solid var(--ink); }
+.seg.on { background-color: var(--gold); }
+.seg.on.low { background-color: var(--red); }
+.col-r.wide { gap: 3ap; }
+.stagebox { height: 44ap; flex-shrink: 0; justify-content: center; gap: 2ap; }
+.mgrid { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.m3 { flex: 3; justify-content: center; }
+.m2 { flex: 2; justify-content: center; }
+.mstat { gap: 1ap; }
+.reset { margin: 0; align-items: center; }
+.reset:pressed { background-color: var(--brown); }
+
+/* ---- Settings ---------------------------------------------------------------------------------------------------- */
+.setwin { flex: 1; padding: 4ap 6ap; }
+.setrow { flex-direction: row; align-items: center; gap: 6ap; padding: 5ap 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; border-bottom: 1ap dashed var(--brown-l); }
+.setrow:pressed { background-color: var(--brown); }
+.set-text { flex: 1; min-width: 0; gap: 2ap; }
+.set-l { font-family: "Silk"; font-size: 7ap; color: var(--gold-l); }
+.set-c { font-size: 10ap; white-space: normal; color: var(--silver); }
+.set-v { font-size: 13ap; color: var(--green); }
+
+/* ---- alert + the tab bar: the pause screen's gold tabs along the bottom, the open one lit green ---------------------- */
+.alert { height: 18ap; flex-shrink: 0; justify-content: center; align-items: center; padding: 0; margin: 0 4ap 2ap; background-color: var(--green-d);
+  border: 1ap solid var(--green); }
+.alert:pressed { background-color: var(--green); }
+.alert-t { font-size: 12ap; }
+.tabbar { flex-direction: row; align-items: center; height: 24ap; padding: 2ap 4ap 4ap; gap: 3ap; flex-shrink: 0;
+  background-color: var(--floor); border-top: 1ap solid var(--gold-d); }
+.ntab { flex: 1; height: 17ap; justify-content: center; align-items: center; padding: 0; margin: 0; background-color: var(--brown);
+  border: 1ap solid var(--gold); border-radius: 0 6ap 0 6ap; }
+.ntab:pressed { background-color: var(--brown-l); }
+.ntab.on { background-color: var(--green-d); border-color: var(--green); }
+.ntab-t { font-family: "Silk"; font-size: 7ap; color: var(--gold-l); }
+.ntab.on .ntab-t { color: var(--white); }
+.ngear { width: 22ap; height: 17ap; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--brown);
+  border: 1ap solid var(--gold); border-radius: 0; }
+.ngear.on { background-color: var(--green-d); border-color: var(--green); }
+.ngear-i { width: 13ap; height: 13ap; image-rendering: auto; }
+
+/* ---- waiting --------------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 170ap; align-items: center; gap: 6ap; padding: 10ap; }
+.w1 { font-size: 12ap; }
+.wait-open { height: 17ap; padding: 0 14ap; justify-content: center; align-self: center; background-color: var(--green-d);
+  border: 1ap solid var(--green); border-radius: 0; }
+.wait-open-t { font-family: "Silk"; font-size: 7ap; }
+
+/* ---- fuller windows (2026-12-01): bigger values, centred, a second line of real data ------------------------------- */
+.equip { gap: 6ap; }
+.erow { align-items: center; gap: 5ap; }
+.slot.eq { width: 26ap; height: 26ap; }
+.slot.eq .slot-i { width: 22ap; height: 22ap; }
+.etext { flex: 1; min-width: 0; gap: 1ap; }
+.etext .glabel { align-self: flex-start; height: 10ap; }
+.ename { font-size: 13ap; white-space: nowrap; }
+.code { height: 52ap; }
+.codename { font-size: 24ap; }
+.timebox { gap: 2ap; }
+.crystal { height: 40ap; justify-content: flex-start; gap: 6ap; }
+.cicon { width: 24ap; height: 24ap; }
+.ctext { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+.wrows { gap: 3ap; }
+.wrow { flex: 1; height: auto; min-height: 30ap; }
+.wrow .slot { width: 26ap; height: 26ap; }
+.wrow .slot-i { width: 22ap; height: 22ap; }
+.wname { font-size: 15ap; }
+.star { width: 6ap; height: 6ap; }
+.stars.big { gap: 4ap; }
+.stars.big .star { width: 8ap; height: 8ap; }
+.slot.big { width: 44ap; height: 44ap; }
+.slot.big .slot-i { width: 36ap; height: 36ap; }
+.dname { font-size: 16ap; }
+.drole { font-family: "Silk"; font-size: 6ap; color: var(--green); }
+.stagebox { height: 50ap; flex-direction: row; align-items: center; justify-content: space-between; }
+.sttext { gap: 2ap; }
+.lives { align-items: flex-end; }
+.mstat { gap: 3ap; }
+.m3, .m2 { padding: 4ap 6ap; }
+.reset { gap: 3ap; }
+.rbtn { font-family: "Silk"; font-size: 8ap; color: var(--gold-l); }
+.eline { flex-direction: row; align-items: center; gap: 4ap; min-width: 0; }
+.etext .ename { font-size: 11ap; }
+.timebox .v.huge { font-size: 28ap; }
+.timebox .sub { font-size: 10ap; }
+.reset { flex-direction: column; justify-content: center; }

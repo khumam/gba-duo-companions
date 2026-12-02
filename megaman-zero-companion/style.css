@@ -1,166 +1,190 @@
-/*
- * Mega Man Zero companion: the game's pause windows. Page pictures come from art/game_ui.py (chamfered peach frames,
- * metal plates, black slots, green MAIN tab, L / R tabs); this file lays the live values over them. Lengths in art
- * pixels (`17.34px`), expanded by art/css.py (2.17px = 2.168dp). Edit this file, not style.css.
- */
+/* Mega Man Zero companion, rebuilt from scratch 2026-12-01 from the pause screen in art/ref/.
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the dark brown grid floor is the surface, the gold-edged windows and silver plates the structure,
+   and the pause screen's green highlight the one accent (open tab, chosen weapon, MAIN badge, life). */
 :root {
-  --bg: #160c0b; --peach: #e8a883; --peach-lt: #f1ccad; --peach-dk: #8d5f4e; --peach-dd: #5c3e33;
-  --white: #fffffb; --yellow: #e7cf6a; --red: #d95f6e; --green: #5cc454; --blue: #9ab8ff;
+  --floor: #291008; --grid: #3d200c; --brown: #523110; --brown-l: #7b5221; --gold: #ffbd42; --gold-d: #d69c31;
+  --gold-l: #ffde9c; --tan: #ad7329; --silver: #adb5bd; --silver-d: #8c8c8c; --silver-l: #fffff7; --navy: #00009c;
+  --white: #ffffff; --ink: #1a0a04; --green: #39d639; --green-d: #187318; --red: #d63131; --teal: #317363; --teal-l: #31bdad;
 }
-@font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen-Regular.ttf"); font-weight: 400; }
-@font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen-Bold.ttf"); font-weight: 700; }
 @font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
 
 image { image-rendering: pixelated; }
-text { white-space: nowrap; }
-#screen { width: 100%; height: 100%; overflow: hidden; background-color: var(--bg); font-family: "Silkscreen"; font-weight: 700; font-size: 17.34px; color: var(--white); }
-.shell, .waiting { flex: 1; min-height: 0; }
-.waiting.gone { display: none; }
-.shell { display: none; }
-.shell.on { display: flex; }
-.pages { flex: 1; min-height: 0; }
-.page { position: relative; flex: 1; min-height: 0; background-color: var(--bg); background-repeat: no-repeat; background-size: 537.66px 468.29px; }
-.page-status { background-image: url("assets/ui/status.png"); }
-.page-elves { background-image: url("assets/ui/elf.png"); }
-.page-option { background-image: url("assets/ui/option.png"); }
-.page-waiting { background-image: url("assets/ui/option.png"); background-size: 0 0; }
-.page > text, .page > .cells, .page > .vcells, .page > .go, .page > .wide-btn, .page > image { position: absolute; }
-.gone { display: none; }
-.r { text-align: right; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--ink); }
+.grow { flex: 1; }
 
-.wait-big { text-align: center; font-size: 21.68px; }
-.wait-small { text-align: center; font-family: "Jersey"; font-weight: 400; font-size: 26.02px; color: var(--peach-lt); }
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--floor); background-image: url("assets/ui/grid.png"); background-size: 34.688px 34.688px; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 8.672px 8.672px 6.504px; gap: 6.504px; }
 
-/* plates and info panel (top of STATUS) */
-.plate { font-size: 19.51px; color: var(--white); text-shadow: 1px 1px 0 #202536; }
-.plate.lives { color: var(--blue); }
-.plate.lvl { color: var(--peach-lt); }
-.k { font-size: 13.01px; color: var(--peach); }
-.v { font-family: "Jersey"; font-weight: 400; font-size: 26.02px; color: var(--white); }
-.tab-t { font-size: 15.18px; color: var(--bg); }
-.tab-t.g { color: var(--white); text-shadow: 1px 1px 0 #1d4d1c; }
+/* the pause screen's window: dark fill, a gold edge with a darker gold inner line, square corners */
+.win { background-color: rgba(41, 16, 8, 0.88); border: 2.168px solid var(--gold); border-radius: 0; padding: 6.504px 8.672px;
+  box-shadow: 0 0 0 0 transparent; }
+.k { font-family: "Silk"; font-size: 15.176px; color: var(--gold-l); letter-spacing: 0.867px; }
+.v { font-size: 47.696px; }
+.v.big { font-size: 56.368px; }
+.v.huge { font-size: 69.376px; }
+.sub { font-size: 23.848px; color: var(--silver); }
 
-/* LIFE gauge */
-.cells { flex-direction: row; gap: 2.17px; }
-.cell { flex: 1; background-color: #3a2a24; }
-.cell.full { background-color: var(--yellow); }
-.vcells { flex-direction: column; gap: 2.17px; }
-.vcells .cell { background-color: #2a1c18; }
-.vcells .cell.full { background-color: #f0e050; border-bottom: 2.17px solid #50e070; }
-.lv { font-size: 13.01px; color: var(--white); }
-.lv-r { font-size: 23.85px; color: var(--red); }
-.wicon { image-rendering: pixelated; }
-.logo { image-rendering: pixelated; }
-.life-big { font-family: "Jersey"; font-weight: 400; font-size: 65.04px; color: var(--yellow); }
-.life-of { font-family: "Jersey"; font-weight: 400; font-size: 28.18px; color: var(--peach); }
-.life-num { font-size: 17.34px; color: var(--white); }
+/* gold-edged capital plate (MAIN / SUB) and the silver name plates (ZERO x8, LEVEL S) */
+.glabel { height: 26.016px; padding: 0 8.672px; justify-content: center; background-color: var(--floor); border: 2.168px solid var(--gold);
+  border-radius: 6.504px; flex-shrink: 0; }
+.glabel-t { font-family: "Silk"; font-size: 13.008px; color: var(--gold-l); }
+.plate { flex-direction: row; align-items: baseline; justify-content: space-between; height: 30.352px; padding: 0 8.672px; gap: 6.504px;
+  background-color: var(--silver); border: 2.168px solid var(--silver-l); border-bottom: 2.168px solid var(--silver-d); }
+.plate-k { font-family: "Silk"; font-size: 13.008px; color: var(--silver-l); text-shadow: 2.168px 2.168px 0 var(--silver-d); }
+.plate-v { font-size: 28.184px; color: var(--navy); text-shadow: none; }
+.plate-v.big { font-size: 32.52px; }
 
-/* weapons / slots */
-.slot-no { font-size: 13.01px; color: var(--peach-dk); }
-.slot-name { font-family: "Jersey"; font-weight: 400; font-size: 23.85px; color: var(--white); }
-.slot-name.main { font-size: 26.02px; color: var(--white); }
-.wide-btn { align-items: center; justify-content: center; background-color: var(--green); border: 2.17px solid #2d6b2c; border-radius: 4.34px; }
-.wide-btn:pressed { background-color: #8fe088; }
-.wide-text { font-size: 15.18px; color: var(--bg); }
-.rk { font-size: 13.01px; color: var(--peach); }
-.rk-l { font-size: 10.84px; color: var(--peach-dk); }
-.rk-v { font-family: "Jersey"; font-weight: 400; font-size: 23.85px; color: var(--white); }
 
-/* elves */
-.elf-no { font-size: 13.01px; color: var(--peach-dk); }
-.elf-name { font-family: "Jersey"; font-weight: 400; font-size: 26.02px; color: var(--white); }
-.elf-desc { font-family: "Jersey"; font-weight: 400; font-size: 26.02px; color: var(--peach-lt); white-space: normal; }
+/* the black icon slot */
+.slot { width: 43.36px; height: 43.36px; align-items: center; justify-content: center; background-color: #000000;
+  border: 2.168px solid var(--brown-l); flex-shrink: 0; }
+.slot-i { width: 34.688px; height: 34.688px; }
+.slot.big { width: 78.048px; height: 78.048px; }
+.slot.big .slot-i { width: 69.376px; height: 69.376px; }
 
-/* option */
-.o-k { font-size: 13.01px; color: var(--peach); }
-.o-v { font-family: "Jersey"; font-weight: 400; font-size: 23.85px; color: var(--white); }
+/* the dark message bar at the bottom ("Your main weapon.") */
+.msgbar { height: 32.52px; flex-shrink: 0; justify-content: center; padding: 0 10.84px; background-color: var(--floor);
+  border-top: 2.168px solid var(--gold); border-bottom: 2.168px solid var(--gold-d); }
+.msgbar-t { font-size: 23.848px; }
 
-/* bottom: message window + the game's L / R tabs */
-.msg { position: absolute; left: 21.68px; top: 414.09px; width: 494.3px; font-family: "Jersey"; font-weight: 400; font-size: 30.35px; color: var(--white); }
-.go { position: absolute; top: 359.89px; height: 39.02px; width: 203.79px; flex-direction: row; align-items: center; gap: 8.67px; padding: 0 17.34px; background-color: #00000000; border: 0; border-radius: 0; }
-.go-l { left: 0; padding-top: 8.67px; }
-.go-r { left: 333.87px; padding-top: 8.67px; }
-.go:pressed { background-color: #ffffff30; }
-.go-t { font-size: 15.18px; color: var(--bg); }
-.go-k { font-size: 17.34px; color: var(--white); background-color: var(--bg); padding: 2.17px 6.5px; }
+/* ---- STATUS: the bento ----------------------------------------------------------------------------------------- */
+.bento { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.col-l { width: 264.496px; flex-shrink: 0; gap: 6.504px; }
+.col-r { flex: 1; min-width: 0; gap: 6.504px; }
+.hero { align-items: center; gap: 6.504px; flex-shrink: 0; padding: 6.504px; }
+.portrait { width: 242.816px; height: 138.752px; background-color: #000000; }
+.plates { width: 242.816px; flex-direction: row; gap: 6.504px; }
+.plate { flex: 2; }
+.plate.rank { flex: 3; }
+.equip { flex: 1; min-height: 0; justify-content: center; gap: 8.672px; }
+.erow { flex-direction: row; align-items: center; gap: 8.672px; }
+.erow .glabel { width: 69.376px; }
+.ename { font-size: 23.848px; flex: 1; white-space: normal; line-height: 1; }
+.code { height: 95.392px; flex-shrink: 0; justify-content: center; gap: 2.168px; }
+.codename { font-size: 36.856px; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--navy); }
+.timebox { flex: 1; min-height: 0; justify-content: center; gap: 2.168px; }
+.crystal { height: 78.048px; flex-shrink: 0; flex-direction: row; align-items: center; justify-content: space-between; }
 
-/* generated by layout.py */
-.p44_30_160_63 { left: 95.39px; top: 65.04px; width: 346.88px; height: 136.58px; }
-.p0_110_248_0 { left: 0px; top: 238.48px; width: 537.66px; }
-.p0_126_248_0 { left: 0px; top: 273.17px; width: 537.66px; }
-.p10_69_22_90 { left: 21.68px; top: 149.59px; width: 47.7px; height: 195.12px; }
-.p70_4_0_0 { left: 151.76px; top: 8.67px; }
-.p120_4_0_0 { left: 260.16px; top: 8.67px; }
-.p70_19_0_0 { left: 151.76px; top: 41.19px; }
-.p150_6_0_0 { left: 325.2px; top: 13.01px; }
-.p150_6_90_0 { left: 325.2px; top: 13.01px; width: 195.12px; }
-.p150_22_0_0 { left: 325.2px; top: 47.7px; }
-.p150_22_90_0 { left: 325.2px; top: 47.7px; width: 195.12px; }
-.p9_50_0_0 { left: 19.51px; top: 108.4px; }
-.p24_49_0_0 { left: 52.03px; top: 106.23px; }
-.p51_51_0_0 { left: 110.57px; top: 110.57px; }
-.p88_49_16_14 { left: 190.78px; top: 106.23px; width: 34.69px; height: 30.35px; }
-.p116_49_0_0 { left: 251.49px; top: 106.23px; }
-.p186_47_58_18 { left: 403.25px; top: 101.9px; width: 125.74px; height: 39.02px; }
-.p48_81_0_0 { left: 104.06px; top: 175.61px; }
-.p58_78_0_0 { left: 125.74px; top: 169.1px; }
-.p48_101_0_0 { left: 104.06px; top: 218.97px; }
-.p58_98_0_0 { left: 125.74px; top: 212.46px; }
-.p48_121_0_0 { left: 104.06px; top: 262.33px; }
-.p58_118_0_0 { left: 125.74px; top: 255.82px; }
-.p48_141_0_0 { left: 104.06px; top: 305.69px; }
-.p58_138_0_0 { left: 125.74px; top: 299.18px; }
-.p148_78_0_0 { left: 320.86px; top: 169.1px; }
-.p148_85_0_0 { left: 320.86px; top: 184.28px; }
-.p172_100_0_0 { left: 372.9px; top: 216.8px; }
-.p148_122_0_0 { left: 320.86px; top: 264.5px; }
-.p148_119_92_0 { left: 320.86px; top: 257.99px; width: 199.46px; }
-.p148_136_0_0 { left: 320.86px; top: 294.85px; }
-.p148_133_92_0 { left: 320.86px; top: 288.34px; width: 199.46px; }
-.p148_150_0_0 { left: 320.86px; top: 325.2px; }
-.p148_147_92_0 { left: 320.86px; top: 318.7px; width: 199.46px; }
-.p16_25_0_0 { left: 34.69px; top: 54.2px; }
-.p30_23_0_0 { left: 65.04px; top: 49.86px; }
-.p16_45_0_0 { left: 34.69px; top: 97.56px; }
-.p30_43_0_0 { left: 65.04px; top: 93.22px; }
-.p16_65_0_0 { left: 34.69px; top: 140.92px; }
-.p30_63_0_0 { left: 65.04px; top: 136.58px; }
-.p16_85_0_0 { left: 34.69px; top: 184.28px; }
-.p30_83_0_0 { left: 65.04px; top: 179.94px; }
-.p16_105_0_0 { left: 34.69px; top: 227.64px; }
-.p30_103_0_0 { left: 65.04px; top: 223.3px; }
-.p16_125_0_0 { left: 34.69px; top: 271px; }
-.p30_123_0_0 { left: 65.04px; top: 266.66px; }
-.p16_145_0_0 { left: 34.69px; top: 314.36px; }
-.p30_143_0_0 { left: 65.04px; top: 310.02px; }
-.p11_3_0_0 { left: 23.85px; top: 6.5px; }
-.p133_3_0_0 { left: 288.34px; top: 6.5px; }
-.p132_20_108_0 { left: 286.18px; top: 43.36px; width: 234.14px; }
-.p11_6_0_0 { left: 23.85px; top: 13.01px; }
-.p10_22_0_0 { left: 21.68px; top: 47.7px; }
-.p10_22_104_0 { left: 21.68px; top: 47.7px; width: 225.47px; }
-.p10_39_0_0 { left: 21.68px; top: 84.55px; }
-.p10_39_104_0 { left: 21.68px; top: 84.55px; width: 225.47px; }
-.p10_56_0_0 { left: 21.68px; top: 121.41px; }
-.p10_56_104_0 { left: 21.68px; top: 121.41px; width: 225.47px; }
-.p10_73_0_0 { left: 21.68px; top: 158.26px; }
-.p10_73_104_0 { left: 21.68px; top: 158.26px; width: 225.47px; }
-.p135_6_0_0 { left: 292.68px; top: 13.01px; }
-.p134_22_0_0 { left: 290.51px; top: 47.7px; }
-.p134_22_104_0 { left: 290.51px; top: 47.7px; width: 225.47px; }
-.p134_39_0_0 { left: 290.51px; top: 84.55px; }
-.p134_39_104_0 { left: 290.51px; top: 84.55px; width: 225.47px; }
-.p134_56_0_0 { left: 290.51px; top: 121.41px; }
-.p134_56_104_0 { left: 290.51px; top: 121.41px; width: 225.47px; }
-.p134_73_0_0 { left: 290.51px; top: 158.26px; }
-.p134_73_104_0 { left: 290.51px; top: 158.26px; width: 225.47px; }
-.p11_98_0_0 { left: 23.85px; top: 212.46px; }
-.p10_114_0_0 { left: 21.68px; top: 247.15px; }
-.p10_114_104_0 { left: 21.68px; top: 247.15px; width: 225.47px; }
-.p10_131_0_0 { left: 21.68px; top: 284.01px; }
-.p10_131_104_0 { left: 21.68px; top: 284.01px; width: 225.47px; }
-.p135_98_0_0 { left: 292.68px; top: 212.46px; }
-.p134_114_0_0 { left: 290.51px; top: 247.15px; }
-.p134_114_104_0 { left: 290.51px; top: 247.15px; width: 225.47px; }
-.p134_131_0_0 { left: 290.51px; top: 284.01px; }
-.p134_131_104_0 { left: 290.51px; top: 284.01px; width: 225.47px; }
+/* ---- ARSENAL --------------------------------------------------------------------------------------------------- */
+.split { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.wlist { flex: 1; min-width: 0; padding: 4.336px; }
+.wrows { flex: 1; gap: 4.336px; }
+.wrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8.672px; height: 65.04px; padding: 0 6.504px; margin: 0;
+  background-color: transparent; border: 2.168px solid var(--brown); border-radius: 0; }
+.wrow:pressed { background-color: var(--brown); }
+.wrow.on { border-color: var(--green); background-color: rgba(57, 214, 57, 0.12); }
+.wrow.locked { opacity: 0.35; }
+.wtext { flex: 1; min-width: 0; gap: 4.336px; }
+.wline { flex-direction: row; align-items: center; gap: 10.84px; }
+.wname { font-size: 28.184px; }
+.stars { flex-direction: row; gap: 4.336px; }
+.star { width: 10.84px; height: 10.84px; border: 2.168px solid #ff8c84; transform: rotate(45deg); }
+.star.on { background-color: #ff8c84; }
+.badge { height: 23.848px; padding: 0 6.504px; justify-content: center; border-radius: 4.336px; }
+.badge.main { background-color: var(--green); }
+.badge.sub { background-color: var(--gold-d); }
+.badge-t { font-family: "Silk"; font-size: 10.84px; color: var(--ink); text-shadow: none; }
+.wdetail { width: 190.784px; flex-shrink: 0; align-items: center; justify-content: center; gap: 8.672px; }
+.dname { font-size: 28.184px; white-space: normal; text-align: center; }
+.dkind { font-size: 23.848px; color: var(--gold-l); }
+.ebtn { width: 160.432px; height: 39.024px; justify-content: center; align-items: center; padding: 0; margin: 0; background-color: var(--floor);
+  border: 2.168px solid var(--gold); border-radius: 6.504px; box-shadow: 0 4.336px 0 var(--gold-d); }
+.ebtn:pressed { background-color: var(--green-d); border-color: var(--green); box-shadow: none; transform: translate(0, 4.336px); }
+.ebtn-t { font-family: "Silk"; font-size: 15.176px; color: var(--gold-l); }
+
+/* ---- MISSION: the HUD life bar, tall, beside the run's numbers ---------------------------------------------------- */
+.lifebar { width: 86.72px; flex-shrink: 0; align-items: center; gap: 4.336px; }
+.segs { flex: 1; min-height: 0; justify-content: flex-end; gap: 2.168px; }
+.seg { width: 34.688px; height: 13.008px; background-color: var(--brown); border: 2.168px solid var(--ink); }
+.seg.on { background-color: var(--gold); }
+.seg.on.low { background-color: var(--red); }
+.col-r.wide { gap: 6.504px; }
+.stagebox { height: 95.392px; flex-shrink: 0; justify-content: center; gap: 4.336px; }
+.mgrid { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.m3 { flex: 3; justify-content: center; }
+.m2 { flex: 2; justify-content: center; }
+.mstat { gap: 2.168px; }
+.reset { margin: 0; align-items: center; }
+.reset:pressed { background-color: var(--brown); }
+
+/* ---- Settings ---------------------------------------------------------------------------------------------------- */
+.setwin { flex: 1; padding: 8.672px 13.008px; }
+.setrow { flex-direction: row; align-items: center; gap: 13.008px; padding: 10.84px 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; border-bottom: 2.168px dashed var(--brown-l); }
+.setrow:pressed { background-color: var(--brown); }
+.set-text { flex: 1; min-width: 0; gap: 4.336px; }
+.set-l { font-family: "Silk"; font-size: 15.176px; color: var(--gold-l); }
+.set-c { font-size: 21.68px; white-space: normal; color: var(--silver); }
+.set-v { font-size: 28.184px; color: var(--green); }
+
+/* ---- alert + the tab bar: the pause screen's gold tabs along the bottom, the open one lit green ---------------------- */
+.alert { height: 39.024px; flex-shrink: 0; justify-content: center; align-items: center; padding: 0; margin: 0 8.672px 4.336px; background-color: var(--green-d);
+  border: 2.168px solid var(--green); }
+.alert:pressed { background-color: var(--green); }
+.alert-t { font-size: 26.016px; }
+.tabbar { flex-direction: row; align-items: center; height: 52.032px; padding: 4.336px 8.672px 8.672px; gap: 6.504px; flex-shrink: 0;
+  background-color: var(--floor); border-top: 2.168px solid var(--gold-d); }
+.ntab { flex: 1; height: 36.856px; justify-content: center; align-items: center; padding: 0; margin: 0; background-color: var(--brown);
+  border: 2.168px solid var(--gold); border-radius: 0 13.008px 0 13.008px; }
+.ntab:pressed { background-color: var(--brown-l); }
+.ntab.on { background-color: var(--green-d); border-color: var(--green); }
+.ntab-t { font-family: "Silk"; font-size: 15.176px; color: var(--gold-l); }
+.ntab.on .ntab-t { color: var(--white); }
+.ngear { width: 47.696px; height: 36.856px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--brown);
+  border: 2.168px solid var(--gold); border-radius: 0; }
+.ngear.on { background-color: var(--green-d); border-color: var(--green); }
+.ngear-i { width: 28.184px; height: 28.184px; image-rendering: auto; }
+
+/* ---- waiting --------------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 368.56px; align-items: center; gap: 13.008px; padding: 21.68px; }
+.w1 { font-size: 26.016px; }
+.wait-open { height: 36.856px; padding: 0 30.352px; justify-content: center; align-self: center; background-color: var(--green-d);
+  border: 2.168px solid var(--green); border-radius: 0; }
+.wait-open-t { font-family: "Silk"; font-size: 15.176px; }
+
+/* ---- fuller windows (2026-12-01): bigger values, centred, a second line of real data ------------------------------- */
+.equip { gap: 13.008px; }
+.erow { align-items: center; gap: 10.84px; }
+.slot.eq { width: 56.368px; height: 56.368px; }
+.slot.eq .slot-i { width: 47.696px; height: 47.696px; }
+.etext { flex: 1; min-width: 0; gap: 2.168px; }
+.etext .glabel { align-self: flex-start; height: 21.68px; }
+.ename { font-size: 28.184px; white-space: nowrap; }
+.code { height: 112.736px; }
+.codename { font-size: 52.032px; }
+.timebox { gap: 4.336px; }
+.crystal { height: 86.72px; justify-content: flex-start; gap: 13.008px; }
+.cicon { width: 52.032px; height: 52.032px; }
+.ctext { flex: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+.wrows { gap: 6.504px; }
+.wrow { flex: 1; height: auto; min-height: 65.04px; }
+.wrow .slot { width: 56.368px; height: 56.368px; }
+.wrow .slot-i { width: 47.696px; height: 47.696px; }
+.wname { font-size: 32.52px; }
+.star { width: 13.008px; height: 13.008px; }
+.stars.big { gap: 8.672px; }
+.stars.big .star { width: 17.344px; height: 17.344px; }
+.slot.big { width: 95.392px; height: 95.392px; }
+.slot.big .slot-i { width: 78.048px; height: 78.048px; }
+.dname { font-size: 34.688px; }
+.drole { font-family: "Silk"; font-size: 13.008px; color: var(--green); }
+.stagebox { height: 108.4px; flex-direction: row; align-items: center; justify-content: space-between; }
+.sttext { gap: 4.336px; }
+.lives { align-items: flex-end; }
+.mstat { gap: 6.504px; }
+.m3, .m2 { padding: 8.672px 13.008px; }
+.reset { gap: 6.504px; }
+.rbtn { font-family: "Silk"; font-size: 17.344px; color: var(--gold-l); }
+.eline { flex-direction: row; align-items: center; gap: 8.672px; min-width: 0; }
+.etext .ename { font-size: 23.848px; }
+.timebox .v.huge { font-size: 60.704px; }
+.timebox .sub { font-size: 21.68px; }
+.reset { flex-direction: column; justify-content: center; }

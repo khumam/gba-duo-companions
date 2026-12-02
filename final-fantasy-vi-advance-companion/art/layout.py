@@ -60,6 +60,7 @@ more = box("page page-more", [
         button("tile", [{"navigate": "relics"}], [text("tile-t", "RELICS"), text("tile-s", "Two relics per character")]),
         button("tile", [{"navigate": "formation"}], [text("tile-t", "FORMATION"), text("tile-s", "Swap who stands where")]),
         button("tile", [{"navigate": "status"}], [text("tile-t", "STATUS"), text("tile-s", "Stats and combat numbers")]),
+        button("tile", [{"navigate": "map"}], [text("tile-t", "MAP"), text("tile-s", "The world, and where you are")]),
     ])])
 
 # the party tabs on the character pages (tap a name to look at that character)
@@ -191,11 +192,28 @@ config = box("page page-config", [
     button("cperm", {"call": "writePermission", "args": ["toggle"]}, [text("lab clab", "Game changes"), text("cperm-v", "{_writePermLabel}")]),
     *nav(7)])
 
+# ---- map: the overworld drawn from the game's RAM (worldmap.lua), pinch / + - to zoom, a dot for the party -------
+def zoomkey(label, how):
+    return button("zkey", {"zoom": how, "state": "mapZoom"}, [text("zkey-t", label)])
+map_page = box("page page-map", [
+    win(240, 20, "w-head"), text("head-title", "World map"),
+    win(156, 158, "w-map"), win(80, 158, "w-mapinfo"),
+    box("mapwin", [
+        img("mapimg", "$mapImg", visibleIf="$mapReady"),
+        box("mdot", [], bindStyle={"left": "{dotLeft}", "top": "{dotTop}"}, visibleIf="$mapDot")],
+        zoom={"min": 1, "max": 6, "state": "mapZoom"}),
+    text("map-note", "{mapNote}", visibleIf="$mapWait"),
+    text("lab mi-w-l", "World"), text("mi-w", "{mapWorld}"),
+    text("lab mi-p-l", "Position"), text("mi-p", "{mapPos}"),
+    text("mi-live", "On the map", visibleIf="$mapLive"), text("mi-stale", "Last seen", visibleIf="$mapStale"),
+    text("mi-hint", "Pinch or tap + / - to zoom, drag to look around"),
+    box("zoom-ctl", [zoomkey("-", "out"), zoomkey("+", "in")])])
+
 waiting = box("page page-waiting", [
     win(240, 208, "w-wait"),
     text("wt-1", "FINAL FANTASY VI"), text("wt-2", "ADVANCE"), text("wt-3", "Load a game to see your party")])
 body = [("party", party), ("items", items), ("abilities", abilities), ("skills", skills), ("equip", equip),
-        ("relics", relics), ("status", status), ("formation", formation), ("config", config), ("more", more)]
+        ("relics", relics), ("status", status), ("formation", formation), ("config", config), ("more", more), ("map", map_page)]
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [{"type": "pages", "class": "stage", "initial": "party",

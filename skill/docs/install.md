@@ -25,22 +25,24 @@ If you have [adb](https://developer.android.com/tools/adb) set up and USB debugg
 turned on:
 
 ```sh
-adb install gbaduo-v0.1.11.apk
+adb install gbaduo-v1.0.4.apk
 ```
 
 Use `adb install -r` to replace an installed version.
 
 ## Updating
 
-GBA Duo doesn't check for updates. Download the newer APK from the
-[releases page](https://github.com/khumam/gba-duo/releases) and install it over the
-old one. **Your saves, save states and packs stay.**
+Tap **Settings › About › Check for updates**: if there's a newer release, **Download and install**
+puts it over the old one (see [Settings](/docs/settings#check-for-updates)). GBA Duo only checks when
+you tap. Or download the newer APK from the [releases page](https://github.com/khumam/gba-duo/releases)
+and install it over the old one. **Your saves, save states and packs stay.**
 
 ## Which screen?
 
 Open GBA Duo on either screen. The game plays on the screen you opened it on, and
 the companion takes the other one. On the AYN Thor that's usually the game on the top
-screen and the companion on the bottom.
+screen and the companion on the bottom. A pack drawn for one screen size is scaled evenly to fit the
+other, so it looks the same wherever it lands.
 
 ### One screen
 
@@ -48,7 +50,7 @@ On a handheld with a single screen there is nowhere else for the companion to go
 shows it **over the game**. It stays hidden until you call it up from the **Companion screen**
 entry in the [quick menu](/docs/games#the-quick-menu), or with the **Show or hide companion**
 [hotkey](/docs/settings#controller). The game pauses while it is up and the picture dims around
-it. It keeps the shape of the Thor's second screen, so a pack looks the same. It takes touch only,
+it. Packs are scaled evenly to fit, so a pack looks the same as on the Thor's second screen. It takes touch only,
 and **Back**, the hotkey, or a tap on the dimmed game hides it. Packs, [Wide view](/docs/wide-view)
 and Ambient work the same on one screen.
 

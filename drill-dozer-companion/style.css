@@ -1,0 +1,137 @@
+/* Drill Dozer companion, 2026-12-01, built from the Red Dozer Trailer screens in art/ref/.
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the orange ring backdrop is the surface, white / dark-red windows and the red / blue pills the structure,
+   and the game's blue tag the one accent (open tab, chosen treasure / stage / row). */
+:root {
+  --orange: #ffad18; --orange-d: #ff9c52; --peach: #ffd6ce; --red: #ce0800; --red-d: #941818; --red-l: #ff5252;
+  --wine: #a53142; --wine-l: #ff8c8c; --cream: #f7ffce; --white: #ffffff; --grey: #636363;
+  --green: #73ce63; --green-l: #adefa5; --tan: #c6a573;
+  --blue: #2973a5; --blue-m: #398cc6; --blue-l: #52adef; --sky: #84bdff; --sky-l: #ceefff; --purple: #63529c; --lilac: #c67bef;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--grey); }
+.grow { flex: 1; }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--orange); background-image: url("assets/ui/rings.png"); background-size: cover; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 6.504px 8.672px 6.504px; gap: 6.504px; }
+
+/* the blue title tag ("Equipment"), white letters with a dark edge */
+.top { flex-direction: row; align-items: center; height: 32.52px; flex-shrink: 0; }
+.btag { height: 32.52px; padding: 0 17.344px; justify-content: center; background-color: var(--blue-m); border: 2.168px solid var(--blue);
+  border-radius: 15.176px; box-shadow: 0 4.336px 0 var(--blue); }
+.btag-t { font-size: 28.184px; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--blue); }
+.count { font-size: 28.184px; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--red-d); }
+
+/* dark-red message window with cream text */
+.msg { height: 73.712px; flex-shrink: 0; justify-content: center; padding: 6.504px 15.176px; background-color: var(--wine);
+  border: 2.168px solid var(--wine-l); border-radius: 6.504px; }
+.msg-t { font-size: 23.848px; color: var(--cream); white-space: normal; line-height: 1.1; }
+.minfo { flex-direction: row; align-items: center; gap: 8.672px; }
+
+/* ---- Equipment: the bento ------------------------------------------------------------------------------------- */
+.bento { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.hero { width: 186.448px; flex-shrink: 0; align-items: center; justify-content: center; gap: 8.672px;
+  background-color: var(--red); border: 2.168px solid var(--red-d); border-radius: 13.008px; box-shadow: 0 4.336px 0 var(--red-d); }
+.jill { width: 138.752px; height: 138.752px; }
+.where { padding: 4.336px 10.84px; background-color: var(--lilac); border: 2.168px solid var(--white); border-radius: 4.336px; }
+.where-t { font-size: 21.68px; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--purple); }
+.bright { flex: 1; min-width: 0; gap: 6.504px; }
+.stats { flex: 1; min-height: 0; justify-content: center; gap: 4.336px; padding: 6.504px 8.672px; background-color: var(--peach);
+  border: 2.168px solid var(--white); border-radius: 13.008px; }
+.srow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 6.504px; height: 41.192px; padding: 0 4.336px; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 19.512px; }
+.srow:pressed { background-color: var(--white); }
+.srow.on { background-color: var(--white); }
+.lpill { width: 117.072px; height: 28.184px; justify-content: center; align-items: center; background-color: var(--red);
+  border: 2.168px solid var(--white); border-radius: 15.176px; flex-shrink: 0; }
+.lpill-t { font-size: 23.848px; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--red-d); }
+.sicon { width: 34.688px; height: 34.688px; flex-shrink: 0; }
+.vpill { flex: 1; height: 28.184px; justify-content: center; padding: 0 10.84px; background-color: var(--sky); border-radius: 4.336px; }
+.vpill-t { font-size: 26.016px; color: var(--white); text-shadow: 2.168px 2.168px 0 var(--blue); }
+.tpips { flex-direction: row; gap: 4.336px; padding-left: 169.104px; margin-top: -2.168px; }
+.tpip { width: 15.176px; height: 8.672px; background-color: var(--white); border: 2.168px solid var(--green); }
+.tpip.on { background-color: var(--green); }
+.pair { flex-direction: row; gap: 6.504px; height: 69.376px; flex-shrink: 0; }
+.cnt { flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; padding: 0 13.008px; margin: 0; background-color: var(--white); border: 2.168px solid var(--green);
+  border-radius: 8.672px; box-shadow: 0 4.336px 0 var(--green); }
+.cnt:pressed { box-shadow: none; transform: translate(0, 4.336px); }
+.cnt.wide { flex: 3; }
+.cnt.narrow { flex: 2; }
+.cnt-l { font-size: 19.512px; color: var(--grey); letter-spacing: 1.084px; }
+.cnt-v { font-size: 32.52px; color: var(--red); }
+.bchips { flex-direction: row; gap: 6.504px; }
+.bchip { height: 28.184px; padding: 0 8.672px; justify-content: center; border: 2.168px solid var(--wine-l); border-radius: 4.336px; opacity: 0.45; }
+.bchip.got { opacity: 1; }
+.bchip.on { background-color: var(--blue-m); border-color: var(--white); }
+.bchip-t { font-size: 23.848px; color: var(--cream); }
+
+/* ---- Treasures: a white list window with a green edge, and the chosen treasure big ------------------------------ */
+.tsplit { flex: 1; min-height: 0; flex-direction: row; gap: 6.504px; }
+.twin { flex: 1; min-width: 0; padding: 6.504px; background-color: var(--white); border: 4.336px solid var(--green); border-radius: 8.672px; }
+.tgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4.336px; }
+.ttile { position: relative; height: 78.048px; align-items: center; justify-content: center; padding: 0; margin: 0; background-color: var(--white);
+  border: 2.168px solid var(--green-l); border-radius: 6.504px; }
+.ttile:pressed { background-color: var(--green-l); }
+.ttile.on { background-color: var(--sky-l); border-color: var(--blue-m); }
+.tq { font-size: 43.36px; color: var(--green-l); }
+.tq.big { font-size: 95.392px; color: var(--red-l); }
+.tpic { width: 69.376px; height: 69.376px; }
+.tno { position: absolute; left: 2.168px; top: 2.168px; height: 17.344px; padding: 0 2.168px; justify-content: center; background-color: var(--orange);
+  border-radius: 2.168px; }
+.tno.big { position: relative; left: 0; top: 0; height: 26.016px; padding: 0 4.336px; }
+.tno-t { font-size: 17.344px; color: var(--white); }
+.tno.big .tno-t { font-size: 23.848px; }
+.tdetail { width: 177.776px; flex-shrink: 0; align-items: center; justify-content: center; gap: 8.672px; padding: 8.672px;
+  background-color: var(--red); border: 2.168px solid var(--red-d); border-radius: 13.008px; }
+.tbig { width: 138.752px; height: 138.752px; align-items: center; justify-content: center; }
+.tbig-i { width: 138.752px; height: 138.752px; }
+.tname { flex-direction: row; align-items: center; gap: 6.504px; }
+.tname-t { font-size: 26.016px; color: var(--white); white-space: normal; text-shadow: 2.168px 2.168px 0 var(--red-d); }
+
+/* ---- Map: the areas as the game names them, cleared ones flagged ----------------------------------------------- */
+.mwin { flex: 1; min-height: 0; padding: 6.504px; background-color: var(--white); border: 4.336px solid var(--green); border-radius: 8.672px; }
+.mrows { flex: 1; min-height: 0; overflow: auto; }
+.mrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10.84px; height: 34.688px; flex-shrink: 0; padding: 0 8.672px;
+  margin: 0; background-color: var(--white); border-width: 0; border-radius: 4.336px; }
+.mrow.odd { background-color: #f4fbf2; }
+.mrow:pressed { background-color: var(--green-l); }
+.mrow.on { background-color: var(--sky-l); }
+.m-area { width: 125.744px; font-size: 23.848px; color: var(--tan); }
+.mrow.secret .m-area { color: var(--lilac); }
+.m-place { font-size: 28.184px; color: var(--grey); }
+.mflag { height: 23.848px; padding: 0 6.504px; justify-content: center; background-color: var(--red); border-radius: 4.336px; }
+.mflag.todo { background-color: var(--green-l); }
+.mflag-t { font-size: 19.512px; color: var(--white); }
+
+/* ---- alerts and the tab bar ------------------------------------------------------------------------------------ */
+.alert { height: 34.688px; flex-shrink: 0; justify-content: center; padding: 0 13.008px; margin: 0 8.672px 4.336px;
+  background-color: var(--blue-m); border: 2.168px solid var(--white); border-radius: 17.344px; }
+.alert:pressed { background-color: var(--blue); }
+.alert-t { font-size: 26.016px; color: var(--white); }
+/* the trailer menu's pale-blue bar with purple words; the open page is the blue tag */
+.tabbar { flex-direction: row; align-items: center; height: 56.368px; padding: 6.504px 10.84px 10.84px; gap: 8.672px; flex-shrink: 0;
+  background-color: var(--sky-l); border-top: 4.336px solid var(--blue-m); }
+.ntab { flex: 1; height: 36.856px; justify-content: center; align-items: center; padding: 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 17.344px; }
+.ntab:pressed { background-color: var(--white); }
+.ntab.on { background-color: var(--blue-m); border: 2.168px solid var(--blue); box-shadow: 0 4.336px 0 var(--blue); }
+.ntab-t { font-size: 28.184px; color: var(--purple); }
+.ntab.on .ntab-t { color: var(--white); text-shadow: 2.168px 2.168px 0 var(--blue); }
+
+/* ---- waiting screen ---------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 368.56px; align-items: center; gap: 8.672px; padding: 17.344px 21.68px; background-color: var(--wine);
+  border: 2.168px solid var(--wine-l); border-radius: 8.672px; }
+.w1 { font-size: 52.032px; color: var(--orange); text-shadow: 2.168px 2.168px 0 var(--red-d); }
+.w2 { font-size: 23.848px; color: var(--cream); }
+.wait-open { height: 36.856px; padding: 0 30.352px; justify-content: center; align-self: center; background-color: var(--blue-m);
+  border: 2.168px solid var(--white); border-radius: 17.344px; }
+.wait-open:pressed { background-color: var(--blue); }
+.wait-open-t { font-size: 28.184px; color: var(--white); }

@@ -1,0 +1,1817 @@
+{
+ "type": "box",
+ "class": "main",
+ "children": [
+  {
+   "type": "box",
+   "class": "waiting",
+   "children": [
+    {
+     "type": "box",
+     "class": "win wait",
+     "children": [
+      {
+       "type": "box",
+       "class": "win-in",
+       "children": [
+        {
+         "type": "text",
+         "class": "w1",
+         "text": "FINAL FANTASY I & II"
+        },
+        {
+         "type": "text",
+         "class": "w2",
+         "text": "DAWN OF SOULS"
+        },
+        {
+         "type": "text",
+         "class": "w3",
+         "text": "Load a save in either game: the menu appears once the party is on the map."
+        },
+        {
+         "type": "button",
+         "class": "wait-open",
+         "onClick": [
+          {
+           "set": {
+            "openEarly": "1"
+           }
+          }
+         ],
+         "children": [
+          {
+           "type": "text",
+           "class": "wait-open-t",
+           "text": "OPEN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "visibleIf": "$waiting"
+  },
+  {
+   "type": "box",
+   "class": "ready",
+   "children": [
+    {
+     "type": "pages",
+     "class": "stage",
+     "state": "page",
+     "initial": "party",
+     "pages": [
+      {
+       "name": "party",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "win grow",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "list",
+              "class": "members",
+              "items": "$party",
+              "template": {
+               "type": "button",
+               "class": "mem",
+               "onClick": [
+                {
+                 "set": {
+                  "who": "{slot}"
+                 }
+                },
+                {
+                 "navigate": "status"
+                }
+               ],
+               "children": [
+                {
+                 "type": "box",
+                 "class": "spr-w",
+                 "children": [
+                  {
+                   "type": "image",
+                   "class": "spr",
+                   "src": "$spr"
+                  }
+                 ]
+                },
+                {
+                 "type": "box",
+                 "class": "m-l",
+                 "children": [
+                  {
+                   "type": "text",
+                   "class": "m-name",
+                   "text": "{name}"
+                  },
+                  {
+                   "type": "text",
+                   "class": "m-sub",
+                   "text": "{subLv}"
+                  }
+                 ]
+                },
+                {
+                 "type": "box",
+                 "class": "m-r",
+                 "children": [
+                  {
+                   "type": "box",
+                   "class": "bar-row",
+                   "children": [
+                    {
+                     "type": "text",
+                     "class": "lab bl",
+                     "text": "HP"
+                    },
+                    {
+                     "type": "box",
+                     "class": "bar hp",
+                     "children": [
+                      {
+                       "type": "box",
+                       "class": "bar-f",
+                       "children": [],
+                       "bindStyle": {
+                        "width": "{hpPct}"
+                       },
+                       "classIf": {
+                        "low": "$low"
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "type": "text",
+                     "class": "num bn",
+                     "text": "{hp}/{maxHp}",
+                     "classIf": {
+                      "low": "$low"
+                     }
+                    }
+                   ]
+                  },
+                  {
+                   "type": "box",
+                   "class": "bar-row",
+                   "children": [
+                    {
+                     "type": "text",
+                     "class": "lab bl",
+                     "text": "MP"
+                    },
+                    {
+                     "type": "box",
+                     "class": "bar mp",
+                     "children": [
+                      {
+                       "type": "box",
+                       "class": "bar-f",
+                       "children": [],
+                       "bindStyle": {
+                        "width": "{mpPct}"
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "type": "text",
+                     "class": "num bn",
+                     "text": "{mp}/{maxMp}"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ],
+               "classIf": {
+                "ko": "$ko"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "pair",
+          "children": [
+           {
+            "type": "box",
+            "class": "win gilwin",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "text",
+                "class": "lab",
+                "text": "Gil"
+               },
+               {
+                "type": "text",
+                "class": "hero",
+                "text": "{gil}"
+               },
+               {
+                "type": "box",
+                "class": "sub-row",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "lab",
+                  "text": "Party HP"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "num",
+                  "text": "{partyHp}"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "win timewin",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "text",
+                "class": "lab",
+                "text": "Time"
+               },
+               {
+                "type": "text",
+                "class": "hero",
+                "text": "{time}"
+               },
+               {
+                "type": "box",
+                "class": "sub-row",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "lab",
+                  "text": "Steps"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "num",
+                  "text": "{steps}"
+                 }
+                ],
+                "visibleIf": "$isFF2"
+               },
+               {
+                "type": "box",
+                "class": "sub-row",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "lab ttl",
+                  "text": "{title}"
+                 }
+                ],
+                "visibleIf": "$isFF1"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "status",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "win strip",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "box",
+              "class": "strip-row",
+              "children": [
+               {
+                "type": "button",
+                "class": "step",
+                "onClick": [
+                 {
+                  "set": {
+                   "who": "{prevWho}",
+                   "eq": "0"
+                  }
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "step-t",
+                  "text": "<"
+                 }
+                ]
+               },
+               {
+                "type": "box",
+                "class": "spr-w big",
+                "children": [
+                 {
+                  "type": "image",
+                  "class": "spr",
+                  "src": "$sel.spr"
+                 }
+                ]
+               },
+               {
+                "type": "box",
+                "class": "st-id",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "big",
+                  "text": "{sel.name}"
+                 },
+                 {
+                  "type": "box",
+                  "class": "id-row",
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "s-sub",
+                    "text": "{sel.sub}"
+                   },
+                   {
+                    "type": "text",
+                    "class": "s-lv",
+                    "text": "{sel.lvTxt}"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "type": "box",
+                "class": "grow",
+                "children": []
+               },
+               {
+                "type": "box",
+                "class": "st-hp",
+                "children": [
+                 {
+                  "type": "box",
+                  "class": "hp-row",
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "lab",
+                    "text": "HP"
+                   },
+                   {
+                    "type": "text",
+                    "class": "hp-big",
+                    "text": "{sel.hp}",
+                    "classIf": {
+                     "low": "$sel.low"
+                    }
+                   },
+                   {
+                    "type": "text",
+                    "class": "num dim",
+                    "text": "/{sel.maxHp}"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "box",
+                  "class": "hp-row",
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "lab",
+                    "text": "MP"
+                   },
+                   {
+                    "type": "text",
+                    "class": "num mp-v",
+                    "text": "{sel.mp}"
+                   },
+                   {
+                    "type": "text",
+                    "class": "num dim",
+                    "text": "/{sel.maxMp}"
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "step",
+                "onClick": [
+                 {
+                  "set": {
+                   "who": "{nextWho}",
+                   "eq": "0"
+                  }
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "step-t",
+                  "text": ">"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "bento",
+          "children": [
+           {
+            "type": "box",
+            "class": "b-left",
+            "children": [
+             {
+              "type": "box",
+              "class": "win grow attr",
+              "children": [
+               {
+                "type": "box",
+                "class": "win-in",
+                "children": [
+                 {
+                  "type": "box",
+                  "class": "w-head",
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "tag",
+                    "text": "ATTRIBUTES"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "list",
+                  "class": "statgrid",
+                  "items": "$stats",
+                  "template": {
+                   "type": "box",
+                   "class": "stat",
+                   "children": [
+                    {
+                     "type": "text",
+                     "class": "lab",
+                     "text": "{l}"
+                    },
+                    {
+                     "type": "text",
+                     "class": "stat-v",
+                     "text": "{v}"
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "box",
+              "class": "win expwin",
+              "children": [
+               {
+                "type": "box",
+                "class": "win-in",
+                "children": [
+                 {
+                  "type": "box",
+                  "class": "w-head",
+                  "children": [
+                   {
+                    "type": "text",
+                    "class": "tag",
+                    "text": "EXP"
+                   },
+                   {
+                    "type": "box",
+                    "class": "grow",
+                    "children": []
+                   },
+                   {
+                    "type": "text",
+                    "class": "lab",
+                    "text": "Next"
+                   },
+                   {
+                    "type": "text",
+                    "class": "num next",
+                    "text": "{sel.next}"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "text",
+                  "class": "exp-v",
+                  "text": "{sel.exp}"
+                 },
+                 {
+                  "type": "box",
+                  "class": "bar xp wide",
+                  "children": [
+                   {
+                    "type": "box",
+                    "class": "bar-f",
+                    "children": [],
+                    "bindStyle": {
+                     "width": "{sel.expPct}"
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "visibleIf": "$isFF1"
+           },
+           {
+            "type": "box",
+            "class": "b-left",
+            "children": [
+             {
+              "type": "box",
+              "class": "win grow attr",
+              "children": [
+               {
+                "type": "box",
+                "class": "win-in",
+                "children": [
+                 {
+                  "type": "box",
+                  "class": "w-head",
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "toggle",
+                    "onClick": [
+                     {
+                      "set": {
+                       "sview": "skills"
+                      }
+                     }
+                    ],
+                    "children": [
+                     {
+                      "type": "text",
+                      "class": "tag",
+                      "text": "SKILLS"
+                     }
+                    ],
+                    "classIf": {
+                     "on": "$showSkills"
+                    }
+                   },
+                   {
+                    "type": "button",
+                    "class": "toggle",
+                    "onClick": [
+                     {
+                      "set": {
+                       "sview": "stats"
+                      }
+                     }
+                    ],
+                    "children": [
+                     {
+                      "type": "text",
+                      "class": "tag",
+                      "text": "STATS"
+                     }
+                    ],
+                    "classIf": {
+                     "on": "$showStats"
+                    }
+                   }
+                  ]
+                 },
+                 {
+                  "type": "list",
+                  "class": "skills",
+                  "items": "$skills",
+                  "template": {
+                   "type": "box",
+                   "class": "sk",
+                   "children": [
+                    {
+                     "type": "text",
+                     "class": "sk-n",
+                     "text": "{name}"
+                    },
+                    {
+                     "type": "text",
+                     "class": "sk-lv",
+                     "text": "{lv}",
+                     "classIf": {
+                      "top": "$top"
+                     }
+                    },
+                    {
+                     "type": "box",
+                     "class": "bar xp",
+                     "children": [
+                      {
+                       "type": "box",
+                       "class": "bar-f",
+                       "children": [],
+                       "bindStyle": {
+                        "width": "{pct}"
+                       }
+                      }
+                     ]
+                    }
+                   ]
+                  },
+                  "visibleIf": "$showSkills"
+                 },
+                 {
+                  "type": "box",
+                  "class": "stats2",
+                  "children": [
+                   {
+                    "type": "list",
+                    "class": "statgrid2",
+                    "items": "$stats",
+                    "template": {
+                     "type": "box",
+                     "class": "st2",
+                     "children": [
+                      {
+                       "type": "text",
+                       "class": "lab",
+                       "text": "{l}"
+                      },
+                      {
+                       "type": "box",
+                       "class": "grow",
+                       "children": []
+                      },
+                      {
+                       "type": "text",
+                       "class": "num st2-v",
+                       "text": "{v}"
+                      }
+                     ]
+                    }
+                   },
+                   {
+                    "type": "list",
+                    "class": "combat",
+                    "items": "$combat",
+                    "template": {
+                     "type": "box",
+                     "class": "st2 cb",
+                     "children": [
+                      {
+                       "type": "text",
+                       "class": "lab",
+                       "text": "{l}"
+                      },
+                      {
+                       "type": "box",
+                       "class": "grow",
+                       "children": []
+                      },
+                      {
+                       "type": "text",
+                       "class": "num st2-v",
+                       "text": "{v}"
+                      }
+                     ]
+                    }
+                   }
+                  ],
+                  "visibleIf": "$showStats"
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "visibleIf": "$isFF2"
+           },
+           {
+            "type": "box",
+            "class": "win eqwin",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "box",
+                "class": "w-head",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "tag",
+                  "text": "EQUIPMENT"
+                 }
+                ]
+               },
+               {
+                "type": "list",
+                "class": "eqlist",
+                "items": "$equip",
+                "template": {
+                 "type": "button",
+                 "class": "g-row",
+                 "onClick": [
+                  {
+                   "set": {
+                    "eq": "{k}"
+                   }
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "box",
+                   "class": "hand-w",
+                   "children": [
+                    {
+                     "type": "image",
+                     "class": "hand",
+                     "src": "asset:ui/hand.png",
+                     "visibleIf": "$sel"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "text",
+                   "class": "lab g-l",
+                   "text": "{lab}"
+                  },
+                  {
+                   "type": "text",
+                   "class": "g-n",
+                   "text": "{name}",
+                   "classIf": {
+                    "empty": "$empty"
+                   }
+                  }
+                 ],
+                 "classIf": {
+                  "sel": "$sel"
+                 }
+                }
+               },
+               {
+                "type": "box",
+                "class": "eqdesc",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "d-desc",
+                  "text": "{eqDesc}"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "items",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "pair2",
+          "children": [
+           {
+            "type": "box",
+            "class": "win listwin",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "box",
+                "class": "w-head groups",
+                "children": [
+                 {
+                  "type": "list",
+                  "class": "grplist",
+                  "items": "$groups",
+                  "template": {
+                   "type": "button",
+                   "class": "grp",
+                   "onClick": [
+                    {
+                     "set": {
+                      "grp": "{g}",
+                      "item": "-1"
+                     }
+                    }
+                   ],
+                   "children": [
+                    {
+                     "type": "box",
+                     "class": "hand-w",
+                     "children": [
+                      {
+                       "type": "image",
+                       "class": "hand",
+                       "src": "asset:ui/hand.png",
+                       "visibleIf": "$on"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "text",
+                     "class": "grp-t",
+                     "text": "{label}"
+                    }
+                   ],
+                   "classIf": {
+                    "on": "$on"
+                   }
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "list",
+                "class": "itlist",
+                "items": "$items",
+                "template": {
+                 "type": "button",
+                 "class": "it",
+                 "onClick": [
+                  {
+                   "set": {
+                    "item": "{key}"
+                   }
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "box",
+                   "class": "hand-w",
+                   "children": [
+                    {
+                     "type": "image",
+                     "class": "hand",
+                     "src": "asset:ui/hand.png",
+                     "visibleIf": "$sel"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "text",
+                   "class": "it-n",
+                   "text": "{name}"
+                  },
+                  {
+                   "type": "box",
+                   "class": "grow",
+                   "children": []
+                  },
+                  {
+                   "type": "text",
+                   "class": "num it-q",
+                   "text": "{qtyTxt}"
+                  }
+                 ],
+                 "classIf": {
+                  "sel": "$sel"
+                 }
+                }
+               },
+               {
+                "type": "text",
+                "class": "empty",
+                "text": "Nothing here yet.",
+                "visibleIf": "$noItems"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "win detail",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "text",
+                "class": "d-name",
+                "text": "{selItem.name}"
+               },
+               {
+                "type": "box",
+                "class": "sub-row",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "lab",
+                  "text": "Total"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "num d-q",
+                  "text": "{selItem.qty}"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "class": "d-desc",
+                "text": "{selItem.desc}"
+               },
+               {
+                "type": "box",
+                "class": "grow",
+                "children": []
+               },
+               {
+                "type": "text",
+                "class": "lab d-tip",
+                "text": "Use on",
+                "visibleIf": "$selItem.single"
+               },
+               {
+                "type": "list",
+                "class": "targets",
+                "items": "$party",
+                "template": {
+                 "type": "button",
+                 "class": "tgt",
+                 "onClick": [
+                  {
+                   "call": "use",
+                   "args": [
+                    "{selItem.key}",
+                    "{slot}"
+                   ]
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "box",
+                   "class": "spr-w",
+                   "children": [
+                    {
+                     "type": "image",
+                     "class": "spr",
+                     "src": "$spr"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "text",
+                   "class": "tgt-hp",
+                   "text": "{hp}"
+                  },
+                  {
+                   "type": "box",
+                   "class": "bar hp",
+                   "children": [
+                    {
+                     "type": "box",
+                     "class": "bar-f",
+                     "children": [],
+                     "bindStyle": {
+                      "width": "{hpPct}"
+                     },
+                     "classIf": {
+                      "low": "$low"
+                     }
+                    }
+                   ]
+                  }
+                 ],
+                 "classIf": {
+                  "ko": "$ko"
+                 }
+                },
+                "visibleIf": "$selItem.single"
+               },
+               {
+                "type": "button",
+                "class": "usebtn",
+                "onClick": [
+                 {
+                  "call": "use",
+                  "args": [
+                   "{selItem.key}",
+                   "0"
+                  ]
+                 }
+                ],
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "use-t",
+                  "text": "USE ON PARTY"
+                 }
+                ],
+                "visibleIf": "$selItem.party"
+               },
+               {
+                "type": "box",
+                "class": "party-dim",
+                "children": [
+                 {
+                  "type": "list",
+                  "class": "targets dim",
+                  "items": "$party",
+                  "template": {
+                   "type": "box",
+                   "class": "tgt",
+                   "children": [
+                    {
+                     "type": "box",
+                     "class": "spr-w",
+                     "children": [
+                      {
+                       "type": "image",
+                       "class": "spr",
+                       "src": "$spr"
+                      }
+                     ]
+                    },
+                    {
+                     "type": "text",
+                     "class": "tgt-hp",
+                     "text": "{hp}"
+                    }
+                   ]
+                  }
+                 }
+                ],
+                "visibleIf": "$notUsable"
+               }
+              ]
+             }
+            ],
+            "visibleIf": "$selItem.has"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "magic",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "win mstrip",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "list",
+              "class": "mtabs",
+              "items": "$party",
+              "template": {
+               "type": "button",
+               "class": "mtab",
+               "onClick": [
+                {
+                 "set": {
+                  "who": "{slot}",
+                  "spell": "-1"
+                 }
+                }
+               ],
+               "children": [
+                {
+                 "type": "box",
+                 "class": "spr-w",
+                 "children": [
+                  {
+                   "type": "image",
+                   "class": "spr",
+                   "src": "$spr"
+                  }
+                 ]
+                },
+                {
+                 "type": "text",
+                 "class": "mt-n",
+                 "text": "{name}"
+                }
+               ],
+               "classIf": {
+                "sel": "$sel"
+               }
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "pair3",
+          "children": [
+           {
+            "type": "box",
+            "class": "win spwin",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "list",
+                "class": "lvrows",
+                "items": "$spellRows",
+                "template": {
+                 "type": "box",
+                 "class": "lvrow",
+                 "children": [
+                  {
+                   "type": "text",
+                   "class": "lab lv",
+                   "text": "{lv}"
+                  },
+                  {
+                   "type": "list",
+                   "class": "lvspells",
+                   "items": "$list",
+                   "template": {
+                    "type": "button",
+                    "class": "sp",
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": "{k}"
+                      }
+                     }
+                    ],
+                    "children": [
+                     {
+                      "type": "box",
+                      "class": "hand-w",
+                      "children": [
+                       {
+                        "type": "image",
+                        "class": "hand",
+                        "src": "asset:ui/hand.png",
+                        "visibleIf": "$sel"
+                       }
+                      ]
+                     },
+                     {
+                      "type": "text",
+                      "class": "sp-n",
+                      "text": "{name}",
+                      "classIf": {
+                       "black": "$black"
+                      }
+                     }
+                    ],
+                    "classIf": {
+                     "sel": "$sel"
+                    }
+                   }
+                  }
+                 ],
+                 "classIf": {
+                  "none": "$none"
+                 }
+                },
+                "visibleIf": "$isFF1"
+               },
+               {
+                "type": "list",
+                "class": "splist",
+                "items": "$spells",
+                "template": {
+                 "type": "button",
+                 "class": "sp2",
+                 "onClick": [
+                  {
+                   "set": {
+                    "spell": "{k}"
+                   }
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "box",
+                   "class": "hand-w",
+                   "children": [
+                    {
+                     "type": "image",
+                     "class": "hand",
+                     "src": "asset:ui/hand.png",
+                     "visibleIf": "$sel"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "text",
+                   "class": "sp-n",
+                   "text": "{name}"
+                  },
+                  {
+                   "type": "box",
+                   "class": "grow",
+                   "children": []
+                  },
+                  {
+                   "type": "text",
+                   "class": "num sp-lv",
+                   "text": "{lv}"
+                  },
+                  {
+                   "type": "box",
+                   "class": "bar xp",
+                   "children": [
+                    {
+                     "type": "box",
+                     "class": "bar-f",
+                     "children": [],
+                     "bindStyle": {
+                      "width": "{pct}"
+                     }
+                    }
+                   ]
+                  }
+                 ],
+                 "classIf": {
+                  "sel": "$sel"
+                 }
+                },
+                "visibleIf": "$isFF2"
+               },
+               {
+                "type": "text",
+                "class": "empty",
+                "text": "No magic learned yet.",
+                "visibleIf": "$noSpells"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "win spdetail",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "text",
+                "class": "d-name",
+                "text": "{spInfo.name}"
+               },
+               {
+                "type": "text",
+                "class": "s-lv",
+                "text": "{spInfo.lv}"
+               },
+               {
+                "type": "box",
+                "class": "spbar",
+                "children": [
+                 {
+                  "type": "box",
+                  "class": "bar xp wide",
+                  "children": [
+                   {
+                    "type": "box",
+                    "class": "bar-f",
+                    "children": [],
+                    "bindStyle": {
+                     "width": "{spInfo.pct}"
+                    }
+                   }
+                  ]
+                 }
+                ],
+                "visibleIf": "$isFF2"
+               },
+               {
+                "type": "text",
+                "class": "d-desc",
+                "text": "{spInfo.desc}"
+               }
+              ]
+             }
+            ],
+            "visibleIf": "$spInfo.has"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "words",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "pair4",
+          "children": [
+           {
+            "type": "box",
+            "class": "win wlist",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "box",
+                "class": "w-head",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "tag",
+                  "text": "KEYWORDS"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "num",
+                  "text": "{wordCount}"
+                 }
+                ]
+               },
+               {
+                "type": "list",
+                "class": "wl",
+                "items": "$words",
+                "template": {
+                 "type": "button",
+                 "class": "w",
+                 "onClick": [
+                  {
+                   "set": {
+                    "word": "{v}"
+                   }
+                  }
+                 ],
+                 "children": [
+                  {
+                   "type": "box",
+                   "class": "hand-w",
+                   "children": [
+                    {
+                     "type": "image",
+                     "class": "hand",
+                     "src": "asset:ui/hand.png",
+                     "visibleIf": "$sel"
+                    }
+                   ]
+                  },
+                  {
+                   "type": "text",
+                   "class": "w-n",
+                   "text": "{name}"
+                  }
+                 ],
+                 "classIf": {
+                  "sel": "$sel",
+                  "locked": "$locked"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "win wdetail",
+            "children": [
+             {
+              "type": "box",
+              "class": "win-in",
+              "children": [
+               {
+                "type": "box",
+                "class": "wd-top",
+                "children": [
+                 {
+                  "type": "box",
+                  "class": "spr-w big",
+                  "children": [
+                   {
+                    "type": "image",
+                    "class": "spr",
+                    "src": "$leaderSpr"
+                   }
+                  ]
+                 },
+                 {
+                  "type": "text",
+                  "class": "d-name",
+                  "text": "{wInfo.name}"
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "class": "d-desc wd",
+                "text": "{wInfo.desc}"
+               },
+               {
+                "type": "text",
+                "class": "empty",
+                "text": "Learn words by talking to people with the Learn command.",
+                "visibleIf": "$noWords"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "settings",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "win grow setwin",
+          "children": [
+           {
+            "type": "box",
+            "class": "win-in",
+            "children": [
+             {
+              "type": "box",
+              "class": "w-head",
+              "children": [
+               {
+                "type": "text",
+                "class": "tag",
+                "text": "CONFIGURE"
+               }
+              ]
+             },
+             {
+              "type": "button",
+              "class": "setrow",
+              "onClick": [
+               {
+                "call": "writePermission",
+                "args": [
+                 "toggle"
+                ]
+               }
+              ],
+              "children": [
+               {
+                "type": "box",
+                "class": "set-text",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "set-l",
+                  "text": "GAME CHANGES"
+                 },
+                 {
+                  "type": "text",
+                  "class": "set-c",
+                  "text": "Lets this pack use Potions, Ethers, Elixirs and Cottages from the Items page, as the game's Use command does."
+                 }
+                ]
+               },
+               {
+                "type": "text",
+                "class": "set-v",
+                "text": "{_writePermLabel}"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "class": "alert",
+     "onClick": [
+      {
+       "navigate": "items"
+      }
+     ],
+     "children": [
+      {
+       "type": "box",
+       "class": "alert-in",
+       "children": [
+        {
+         "type": "text",
+         "class": "alert-t",
+         "text": "{alertText}"
+        }
+       ]
+      }
+     ],
+     "visibleIf": "$hasAlert"
+    },
+    {
+     "type": "box",
+     "class": "navrow",
+     "children": [
+      {
+       "type": "box",
+       "class": "win cmdwin",
+       "children": [
+        {
+         "type": "box",
+         "class": "win-in",
+         "children": [
+          {
+           "type": "box",
+           "class": "tabrow",
+           "children": [
+            {
+             "type": "button",
+             "class": "ntab",
+             "onClick": [
+              {
+               "navigate": "party"
+              }
+             ],
+             "children": [
+              {
+               "type": "box",
+               "class": "hand-w",
+               "children": [
+                {
+                 "type": "image",
+                 "class": "hand",
+                 "src": "asset:ui/hand.png",
+                 "visibleIf": "$nav_party"
+                }
+               ]
+              },
+              {
+               "type": "text",
+               "class": "ntab-t",
+               "text": "PARTY"
+              }
+             ],
+             "classIf": {
+              "on": "$nav_party"
+             }
+            },
+            {
+             "type": "button",
+             "class": "ntab",
+             "onClick": [
+              {
+               "navigate": "status"
+              }
+             ],
+             "children": [
+              {
+               "type": "box",
+               "class": "hand-w",
+               "children": [
+                {
+                 "type": "image",
+                 "class": "hand",
+                 "src": "asset:ui/hand.png",
+                 "visibleIf": "$nav_status"
+                }
+               ]
+              },
+              {
+               "type": "text",
+               "class": "ntab-t",
+               "text": "STATUS"
+              }
+             ],
+             "classIf": {
+              "on": "$nav_status"
+             }
+            },
+            {
+             "type": "button",
+             "class": "ntab",
+             "onClick": [
+              {
+               "navigate": "items"
+              }
+             ],
+             "children": [
+              {
+               "type": "box",
+               "class": "hand-w",
+               "children": [
+                {
+                 "type": "image",
+                 "class": "hand",
+                 "src": "asset:ui/hand.png",
+                 "visibleIf": "$nav_items"
+                }
+               ]
+              },
+              {
+               "type": "text",
+               "class": "ntab-t",
+               "text": "ITEMS"
+              }
+             ],
+             "classIf": {
+              "on": "$nav_items"
+             }
+            },
+            {
+             "type": "button",
+             "class": "ntab",
+             "onClick": [
+              {
+               "navigate": "magic"
+              }
+             ],
+             "children": [
+              {
+               "type": "box",
+               "class": "hand-w",
+               "children": [
+                {
+                 "type": "image",
+                 "class": "hand",
+                 "src": "asset:ui/hand.png",
+                 "visibleIf": "$nav_magic"
+                }
+               ]
+              },
+              {
+               "type": "text",
+               "class": "ntab-t",
+               "text": "MAGIC"
+              }
+             ],
+             "classIf": {
+              "on": "$nav_magic"
+             }
+            },
+            {
+             "type": "button",
+             "class": "ntab",
+             "onClick": [
+              {
+               "navigate": "words"
+              }
+             ],
+             "children": [
+              {
+               "type": "box",
+               "class": "hand-w",
+               "children": [
+                {
+                 "type": "image",
+                 "class": "hand",
+                 "src": "asset:ui/hand.png",
+                 "visibleIf": "$nav_words"
+                }
+               ]
+              },
+              {
+               "type": "text",
+               "class": "ntab-t",
+               "text": "WORDS"
+              }
+             ],
+             "classIf": {
+              "on": "$nav_words"
+             },
+             "visibleIf": "$isFF2"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "gearwin",
+       "onClick": [
+        {
+         "navigate": "settings"
+        }
+       ],
+       "children": [
+        {
+         "type": "box",
+         "class": "gear-in",
+         "children": [
+          {
+           "type": "image",
+           "class": "gear",
+           "src": "asset:ui/gear.png"
+          }
+         ]
+        }
+       ],
+       "classIf": {
+        "on": "$nav_settings"
+       }
+      }
+     ]
+    }
+   ],
+   "visibleIf": "$ready"
+  }
+ ],
+ "id": "screen"
+}

@@ -7,6 +7,9 @@
 --   (any form) [--variant ID]: force game.variant instead of picking it from manifest.json like the app
 --   lua ../skill/tools/packkit/run.lua ROM DUMP --preview preview-data.json --states states.json [--ui k=v]
 --   lua ../skill/tools/packkit/run.lua ROM DUMP --act "useItem(41)" --act "equip(1, 3)" [--writes w.txt]
+--   --vram PREFIX: serve VRAM / palette RAM / OAM / I/O registers from play.py's vram:NAME files (packs that draw from VRAM).
+--   --ticks N: call update() N times per state (work a pack spreads over ticks); stderr gets each tick's cost in
+--   instructions the way the app counts them (Lua VM instructions + bytes mem.read returns), to check the 1M budget.
 --
 -- states.json: [ {"page": "status"}, {"page": "soul", "soulCat": 1}, ... ] - one update() per entry, merged into
 -- one snapshot so the preview kit can render every page; its "ui" set is taken from the last "set" key if present.
@@ -15,11 +18,16 @@
 local romPath, dumpPath = arg[1], arg[2]
 local function slurp(p) local f = assert(io.open(p, "rb")); local s = f:read("a"); f:close(); return s end
 local ROM, RAM = slurp(romPath), slurp(dumpPath)
+local VRAM, PRAM, IOR, OAMR = "", "", "", ""   -- --vram PREFIX (play.py vram:NAME -> NAME.vram / NAME.pal): VRAM and palette RAM
 local W, WR = {}, {}
 local function byte(a)
   if a >= 0x08000000 and a < 0x0A000000 then return ROM:byte(a - 0x08000000 + 1) or 0 end
   if a >= 0x03000000 and a < 0x03008000 then return W[a] or RAM:byte(a - 0x03000000 + 1) or 0 end
   if a >= 0x02000000 and a < 0x02040000 then return W[a] or RAM:byte(a - 0x02000000 + 0x8000 + 1) or 0 end
+  if a >= 0x06000000 and a < 0x06018000 then return VRAM:byte(a - 0x06000000 + 1) or 0 end
+  if a >= 0x05000000 and a < 0x05000400 then return PRAM:byte(a - 0x05000000 + 1) or 0 end
+  if a >= 0x04000000 and a < 0x04000060 then return IOR:byte(a - 0x04000000 + 1) or 0 end
+  if a >= 0x07000000 and a < 0x07000400 then return OAMR:byte(a - 0x07000000 + 1) or 0 end
   return 0
 end
 mem = {}
@@ -29,7 +37,15 @@ function mem.u16(a) return byte(a) | (byte(a + 1) << 8) end
 function mem.s16(a) local v = mem.u16(a); return v >= 32768 and v - 65536 or v end
 function mem.u32(a) return mem.u16(a) | (mem.u16(a + 2) << 16) end
 function mem.s32(a) local v = mem.u32(a); return v >= 0x80000000 and v - 0x100000000 or v end
-function mem.read(a, n) local t = {} for i = 0, n - 1 do t[#t + 1] = string.char(byte(a + i)) end return table.concat(t) end
+READ_BYTES = 0
+GFX_PAUSE = false   -- set while run.lua does work the app does in C (mem.read, gfx mock): not counted
+function mem.read(a, n)   -- one C call in the app, charged a byte apiece: timedUpdate counts READ_BYTES, not this loop
+  READ_BYTES = READ_BYTES + n
+  GFX_PAUSE = true
+  local t = {} for i = 0, n - 1 do t[#t + 1] = string.char(byte(a + i)) end
+  GFX_PAUSE = false
+  return table.concat(t)
+end
 local function rec(a, v, w)
   WR[#WR + 1] = string.format("wr:%08X=%X:%d", a, v, w)
   for i = 0, w - 1 do W[a + i] = (v >> (8 * i)) & 255 end
@@ -55,12 +71,62 @@ local function mockKey(fn, t)
   for _, k in ipairs(keys) do
     local v = t[k]
     if type(v) == "boolean" then v = v and 1 or 0 end
+    if type(v) == "string" then   -- tiles / palette given as bytes (app 1.0.5+): carried as hex for gfxmock.py
+      v = "hex:" .. v:gsub(".", function(c) return string.format("%02x", c:byte()) end)
+    end
     parts[#parts + 1] = k .. "=" .. tostring(v)
+  end
+  if type(t) == "table" and type(t.layers) == "table" then   -- gfx.tilemap layers: tiles,map,palette,stride,x,y,opaque;...
+    local ls = {}
+    for _, l in ipairs(t.layers) do
+      local function v(x)   -- an address, or bytes carried as hex
+        if type(x) == "string" then return "hex:" .. x:gsub(".", function(c) return string.format("%02x", c:byte()) end) end
+        return tostring(x)
+      end
+      ls[#ls + 1] = table.concat({ v(l.tiles), v(l.map), v(l.palette or t.palette or 0),
+        l.stride or t.stride or 32, l.x or 0, l.y or 0, (l.opaque == nil and (_ == 1 and t.opaque)) and 1 or (l.opaque and 1 or 0) }, ",")
+    end
+    parts[#parts + 1] = "layers=" .. table.concat(ls, ";")
+  end
+  if type(t) == "table" and type(t.parts) == "table" then   -- gfx.sprite: its parts as x,y,w,h,tile,bank,hflip,vflip;...
+    local ps = {}
+    for _, p in ipairs(t.parts) do
+      ps[#ps + 1] = table.concat({ p.x or 0, p.y or 0, p.w or 8, p.h or 8, p.tile or 0, p.bank or 0,
+        p.hflip and 1 or 0, p.vflip and 1 or 0 }, ",")
+    end
+    parts[#parts + 1] = "parts=" .. table.concat(ps, ";")
   end
   return "gfxmock:" .. fn .. "?" .. table.concat(parts, "&")
 end
-gfx = setmetatable({}, { __index = function(_, fn) return function(t) return mockKey(fn, t) end end })
-function lz77() return "" end
+gfx = setmetatable({}, { __index = function(_, fn) return function(t)
+  GFX_PAUSE = true
+  local k = mockKey(fn, t)
+  GFX_PAUSE = false
+  return k
+end end })
+-- lz77(addr): GBA BIOS LZ77 (type 0x10) from the ROM, as the app does it (returns the data as a string)
+function lz77(addr)
+  local function b(a) return byte(a) end
+  if b(addr) ~= 0x10 then error("lz77: no 0x10 header at " .. string.format("%08X", addr)) end
+  local size = b(addr + 1) | (b(addr + 2) << 8) | (b(addr + 3) << 16)
+  local out, p = {}, addr + 4
+  while #out < size do
+    local flags = b(p); p = p + 1
+    for bit = 7, 0, -1 do
+      if #out >= size then break end
+      if flags & (1 << bit) ~= 0 then
+        local x = (b(p) << 8) | b(p + 1); p = p + 2
+        local n, d = (x >> 12) + 3, (x & 0xFFF) + 1
+        for _ = 1, n do out[#out + 1] = out[#out - d + 1] end
+      else
+        out[#out + 1] = b(p); p = p + 1
+      end
+    end
+  end
+  local s = {}
+  for i = 1, size do s[i] = string.char(out[i]) end
+  return table.concat(s)
+end
 -- `game`, like the app: read from the ROM header; crc32 only computed if the script asks for it (pure Lua, slow).
 local function headerText(off, n) return (ROM:sub(off + 1, off + n):gsub("%z.*", ""):gsub("%s+$", "")) end
 local function crc32(s)
@@ -164,7 +230,7 @@ local function readStates(path)
   return out
 end
 
-local page, extra, preview, states, acts, writes = nil, {}, nil, nil, {}, nil
+local page, extra, preview, states, acts, writes, ticks = nil, {}, nil, nil, {}, nil, 1
 local i = 3
 while arg[i] do
   local a, b = arg[i], arg[i + 1]
@@ -173,8 +239,30 @@ while arg[i] do
   elseif a == "--preview" then preview = b
   elseif a == "--states" then states = b
   elseif a == "--act" then acts[#acts + 1] = b
-  elseif a == "--writes" then writes = b end
+  elseif a == "--writes" then writes = b
+  elseif a == "--ticks" then ticks = tonumber(b)
+  elseif a == "--vram" then
+    VRAM, PRAM = slurp(b .. ".vram"), slurp(b .. ".pal")
+    local f = io.open(b .. ".io", "rb"); if f then IOR = f:read("a"); f:close() end
+    f = io.open(b .. ".oam", "rb"); if f then OAMR = f:read("a"); f:close() end
+  end
   i = i + 2
+end
+
+-- update() [ticks] times; the cost of each tick (VM instructions, counted in steps of 100, + bytes read) to stderr
+function timedUpdate(ui)
+  local r
+  for t = 1, ticks do
+    local count = 0
+    READ_BYTES = 0
+    debug.sethook(function() if not GFX_PAUSE then count = count + 100 end end, "", 100)
+    r = update(ui)
+    debug.sethook()
+    if ticks > 1 or os.getenv("RUN_COST") then
+      io.stderr:write(string.format("tick %d: ~%d instructions\n", t, count + READ_BYTES))
+    end
+  end
+  return r
 end
 
 if #acts > 0 then
@@ -190,7 +278,7 @@ elseif preview then
   local list = states and readStates(states) or { { page = "status" } }
   for _, ui in ipairs(list) do
     for k, v in pairs(extra) do ui[k] = v end
-    for k, v in pairs(update(ui)) do merged[k] = v end
+    for k, v in pairs(timedUpdate(ui)) do merged[k] = v end
   end
   merged.ui = { set = extra }
   local f = assert(io.open(preview, "w")); f:write(json(merged), "\n"); f:close()
@@ -198,5 +286,5 @@ elseif preview then
 else
   local ui = { page = page }
   for k, v in pairs(extra) do ui[k] = v end
-  print(json(update(ui)))
+  print(json(timedUpdate(ui)))
 end
