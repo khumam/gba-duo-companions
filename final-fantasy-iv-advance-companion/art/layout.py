@@ -84,7 +84,7 @@ items = box("page", [
 
 pages = [("party", party), ("status", status), ("equip", equip), ("items", items)]
 layout = box("main", [
-    box("waiting", [win("wait", [text("w1", "FINAL FANTASY IV"), text("w2", "Load a game: the menu appears once the party is on the map.")])],
+    box("waiting", [win("wait", [text("w1", "FINAL FANTASY IV"), text("w2", "GBA Duo companion pack")])],
         visibleIf="$waiting"),
     box("ready", [{"type": "pages", "class": "stage", "state": "page", "initial": "party", "pages": [{"name": n, "child": c} for n, c in pages]}],
         visibleIf="$ready"),

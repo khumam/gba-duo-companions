@@ -368,7 +368,7 @@ const layout = box(
       box("boot", [
         img("boot-emblem", "$logo", { visibleIf: "$hasLogo" }),
         text("boot-title", "THE MINISH CAP", { visibleIf: "$noLogo" }),
-        box("boot-pill", [text("boot-pill-text", "GBADUO COMPANION PACK")]),
+        box("boot-pill", [text("boot-pill-text", "GBA Duo companion pack")]),
       ]),
     ], { visibleIf: "$waiting" }),
     box("shell", [

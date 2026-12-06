@@ -134,7 +134,7 @@ world = page("map", [
 
 waiting = box("page page-waiting", [
     text("w-1", "A LINK TO THE PAST"), text("w-2", "COMPANION"),
-    text("w-3", "Load a file to see Link's items."),
+    text("w-3", "GBA Duo companion pack"),
     text("w-4", "This pack reads the USA (AZLE) and Europe (AZLP) cartridges.", visibleIf="$wrongRom"),
 ])
 

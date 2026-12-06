@@ -17,10 +17,11 @@ New here? These three pages get you from download to playing with a companion:
 2. [Add your games](/docs/games): point GBA Duo at the folders where you keep your ROMs.
 3. [Import companion packs](/docs/import-packs): give a game its bottom-screen companion.
 
-Then, in [Settings](/docs/settings): remap the controller, tune the picture, find covers,
+Then, in [Settings](/docs/settings): remap the controller or turn on the touch controller, tune the picture, find covers,
 keep your saves in a folder you choose, earn RetroAchievements, and decide whether packs may
 change your games. For games whose pack supports it, [Wide view](/docs/wide-view) paints the
-world around the picture (wider, or XL), and **Ambient** can give it a fuller look.
+world around the picture (wider, or XL), and **Ambient** can give it a fuller look. ROM hacks and
+translations can be [patched in](/docs/games#patch-a-game) from IPS, UPS and BPS files.
 
 ## Making packs
 

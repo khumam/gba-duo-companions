@@ -159,6 +159,12 @@ return { icon = icon }  -- layout: { "type": "image", "src": "$icon" }
 ```
 
 - Only `bpp = 4` is supported. Palette index 0 is transparent.
+- `tiles` and `palette` can also be **Lua strings of the bytes** (app 1.0.5 or newer): raw 4bpp tiles, and 32 bytes
+  of BGR555 colours per palette bank. Use them for art the game keeps in a format the app doesn't read (Mystery
+  Dungeon's AT4PX portraits, RGBA palettes): unpack it in Lua, then draw it. `gfx.sprite` takes strings the same way
+  (a tile past the end of the string is blank), and so does `gfx.tilemap` for `tiles`, `map` and `palette` (a cell
+  past the end of the map string is tile 0, a bank past the end of the palette string is black). The bytes are part
+  of the cache key; `lz77` needs an address. Older apps raise an error, so call it in `pcall` and fall back.
 
 ### `gfx.tilemap`
 
@@ -176,6 +182,12 @@ local map = gfx.tilemap({
   lz77 = false,              -- true: tiles and map are both LZ77-compressed
 })
 ```
+
+With `layers` (app 1.0.5 or newer), `gfx.tilemap` composes several BG layers, bottom first, into one picture shrunk by
+`scale` (1-8; `width` / `height` are map pixels up to 4096, the picture at most 512 x 512): a whole area as a map. Each
+layer is `{ tiles, map, palette, stride, x, y, opaque }` (palette, stride and the bottom layer's opaque default to the
+call's). A map in RAM is part of the key; tiles and palette by address are not (animated tiles don't redraw it), so
+draw it while the area is on screen. The Battle Network packs' Map pages use it.
 
 ### `gfx.sprite`
 

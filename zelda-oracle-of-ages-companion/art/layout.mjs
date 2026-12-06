@@ -145,7 +145,7 @@ function prefixed(node, extra = {}) {
 }
 
 const layout = box("screen", [
-  box("waiting", [box("wait", [text("wait-title", "ORACLE OF AGES"), text("wait-sub", "{waitSub}")])], { visibleIf: "$waiting" }),
+  box("waiting", [box("wait", [text("wait-title", "ORACLE OF AGES"), text("wait-sub", "GBA Duo companion pack")])], { visibleIf: "$waiting" }),
   box("shell", [
     box("pages-wrap", [pages]),
     box("pillar pillar-l", []),

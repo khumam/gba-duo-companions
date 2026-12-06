@@ -14,9 +14,9 @@ with a ring spine and ruled lines, leather belts with a gold buckle (solid tan a
 (flex layout, dp units; borders and gaps are whole art pixels of 2.168 dp). Dark ink numbers on light rows, yellow only on dark surfaces (contrast).
 Pages, cycled by the nav: Passports, Bros. Info, Items (Items / Beans tabs), Battle. Tap a passport to open its Bros. Info; the two round portraits on Bros. Info switch brother.
 
-**Battle page (layout only):** enemy cards (letter badge, HP bar, HP), the selected enemy's sheet (HP / POW / DEF / SPD + a hint), the two brothers with HP / BP bars,
-the info bar. Tapping an enemy sets `ui.foe`, tapping a brother sets `ui.who`; Lua returns `inBattle` / `noBattle`, `foes[]` (idx, name, n, hp, maxHp, hpPct, sel, down),
-`foe`, `whoMario` / `whoLuigi`, `battleText`. **`main.lua` does not read a battle yet** (enemy addresses not found): it always reports `noBattle`. `preview-data.json` has a sample fight.
+**Battle page:** enemy cards show live HP and the selected enemy's live LV / DEF / SPD. Tapping an enemy sets
+`ui.foe`; tapping a brother sets `ui.who`. The pack selects Battle on entry and restores the previous page when
+the player is still on Battle at exit.
 Only the brothers' portraits are pictures (`assets/gfx`: `mario.png` / `luigi.png` 26 x 38 and `round_*.png` 66 x 72, cut from the game's own menu).
 README credits + disclaimer cover those. Font: Jersey 10.
 
@@ -54,28 +54,29 @@ Nothing to build: edit `layout.json` / `style.css` and preview with
 Zip for release: manifest.json layout.json style.css main.lua assets.
 
 
-## Battle (read live; found 2026-11-13 by diffing device states of a Goomba fight and the opening Bowser fight)
+## Battle (A88E and A88P)
 
-The fight lives in 8 battler slots of 0x130 bytes; IWRAM 0x03003FA4 holds a pointer to each of them (8 pointers in a row),
-because they sit at a different EWRAM address every battle (0x0200A56C for Mario in the Goomba fight, 0x0200A20C in the
-Bowser fight) - never read a fixed address. Slots 0-5 are the enemies, 6 is Mario, 7 is Luigi; an empty slot is zeros
-(Luigi's is empty in the Bowser fight). Inside a slot, from +0xF4:
+IWRAM `0x03000FDC` holds the low 16 bits of the live battler array address in EWRAM. It reads zero in the field.
+The screen registers may change during combat, so the pack uses this address to follow the encounter.
+The array has eight records of 0x130 bytes, with foes in slots 0–5, Mario in 6, and Luigi in 7.
 
 | Offset | What |
 |---|---|
-| +0xF4 | header word: 0x0106 Mario, 0x0107 Luigi, 0x63nn an enemy (nn = its slot) |
-| +0xF6 / +0xF8 | HP / max HP (bros and enemies; enemies checked: Goomba 4/4 -> 2/4 after Mario's hit, Bowser 5006) |
-| +0xFC / +0xFE | BP / max BP (bros) |
-| +0x102 / +0x104 / +0x106 / +0x108 | POW / DEF / SPEED / STACHE (bros; same numbers as the stat block) |
-| +0xEC | an enemy's type id: Goomba 12, Bowser 85 |
+| +0xEC | Enemy type ID (u16) |
+| +0xF4 / +0xF5 | Slot index / level (u8 each) |
+| +0xF6 / +0xF8 | Current / max HP (u16, the raw counter can include 5000 for scripted bosses) |
+| +0xFC / +0xFE | Current / max BP for the brothers |
+| +0x102 / +0x108 | POW / STACHE for the brothers |
+| +0x104 / +0x106 | Live DEF / SPD (u16, including enemies with SPD above 255) |
 
-The stat block at 0x02004840 only updates after the fight, so the battle slots give the live HP/BP.
-**Detecting a battle:** the screen must be in the battle layout (BG0CNT 0x04000008 = 0x5A03 and BG2CNT 0x0400000C = 0x1E04,
-the same in the Goomba and Bowser fights, different in the field and menus) and Mario's slot must be filled; the slots
-are not cleared when the fight ends, so the screen is the end-of-fight signal.
-**Enemy names are not mapped.** The ROM has an English enemy-name list (0x0021B380 on, Goomba first, Bowser the 66th) but the
-battle ids do not match its order (Goomba 12 vs entry 0, Bowser 85 vs entry 65), so only the two ids seen are named;
-other enemies show "Enemy #id". Enemy POW / DEF / SPEED are not read.
+Names use the English pointer chain from the 44-byte enemy table records at `0x08500A9C` (US)
+and `0x0850246C` (EU). All 189 IDs resolve, including the literal `????` entries. Enemy attack power
+varies by move, so the detail panel shows the enemy's level.
+Checked Cackletta, Piranha Bean, Fawful, and Bowletta with local US battle snapshots and Bowletta in EU.
+The transition and solo-brother cases were also exercised by replaying those RAM snapshots.
+
+References: [MUGG's battle viewer](https://tasvideos.org/HomePages/MUGG/MLSSLuaScript) and
+[jdaster64's battle struct findings](https://tasvideos.org/Forum/Topics/17444?CurrentPage=17&Highlight=387946&PageSize=25&Sort=CreateTimestamp).
 
 ## Europe (A88P) support (2026-11-30, not device-tested)
 - "Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It)". The USA save (MLSS.SAV, Lv 40, Bowser's Castle) loads in it.

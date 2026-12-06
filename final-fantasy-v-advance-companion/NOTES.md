@@ -36,3 +36,22 @@ From samurai goroh's FFVA RAM guide v2.3 (erick.guillen.com.mx/Codes), each chec
 - No character art (the menu shows the job sprite, 26 x 5 combinations).
 - Job, Ability and Magic pages rely on the guide's addresses: not checked on the game's own screens.
 - probe() checks the US text bytes; Europe passes on the game code only.
+
+## Map page (2026-12-02, uncommitted, not device-tested, USA only)
+Page `map` behind More (MAP tile): World 1 / 2 / 3 as a 256 x 256 picture (one pixel per world tile), a red dot for the party, pinch / drag and - / + zoom (app 1.0.3+; the picture
+needs `gfx.decode` byte strings, app 1.0.5+, else the page says so). `worldmap.lua` builds it over ~16 ticks (peak 456k instructions of 1M), caches it per world, keeps it in towns / battles.
+Only BZ5E: the ROM addresses below are USA; the Europe ROM shows "made for the USA version" (RAM would be US - 0x24C, ROM block addresses not looked up).
+
+| What | Address (USA) | Notes |
+|---|---|---|
+| Video | mode 2, BG2 = 8bpp affine 64 x 64 tiles at screenblock 28 (VRAM 0xE000), char base 0, wrap | the window: 32 x 32 metatiles of 2 x 2 tiles |
+| World blocks | ROM pointer table `0x0812935C` (indexed by map): `0x08279BAC`, `0x08280EA8`, `0x0828760C` = the three worlds (entries 3, 4 are other maps) | 257 u16 row offsets from the block start, then per row (id, last column) pairs: the run of `id` goes up to and including column `last` (cumulative). Every row = 256 cells |
+| Row decoder | Thumb `0x0802DA1C`; writes rows into the band | the band = EWRAM `0x02009700`, 32 rows x 256 bytes (row & 31), rotated horizontally (band column i = world column (i + 218) mod 256 in the test) |
+| Patches | ROM `0x08127BAC` + 2 x idx = record count (u16); record pointers in EWRAM `0x020008CC` + 4 x idx; 8-byte records: row, x, count, event flag (+0xD0), ROM pointer to ids | gated by event flags; **not applied** by the pack (a few cells) |
+| Metatile sheet | EWRAM `0x0200FE0C`, 32 u16 per row, 2 KB: id n at column n & 15, row n >> 4, entries TL TR (row 2k), BL BR (+32 u16) | expander at Thumb `0x0802DB4C` (stores `0x0802DBAC`..). Checked: all 68 ids of the window match. EWRAM `0x0200F12C` is only the row staging buffer the expander writes |
+| Party tile | bytes `0x0200E2B2` (x), `0x0200E2B3` (y) | x moved 157 -> 160 -> 163 by walking right; y 150 (blocked down) |
+| Which world | not found in RAM: the pack compares the band row of the party's row with each world's decoded row (rotation 218 first, then all) | |
+
+Colours: average of 16 sample pixels per tile from VRAM + palette, median cut to 15, like the FFVI pack. Needs the party to be on the overworld once per app session.
+Not verified: worlds 2 and 3 (only World 1 was reachable in a new game; their blocks decode to 256-cell rows and the band rotation may differ), the Europe ROM, the town fallback, vehicles,
+the device. Patches and the other two block entries are not drawn. Harness: `art/harness/us-field.steps`; `art/harness/aff.py` draws the VRAM window.

@@ -25,10 +25,23 @@ A pack has to describe the game's world, so it only works where a pack does:
 | Pokémon FireRed and LeafGreen (US) | all FireRed and LeafGreen packs | v0.1.9 |
 | The Legend of Zelda: The Minish Cap | Minish Cap companion | v0.1.10 |
 | Golden Sun (US) | Golden Sun companion | v0.1.11 |
-| Pokémon Emerald (US) | Emerald companion | v0.1.12 |
+| Pokémon Emerald, Ruby and Sapphire (US) | Emerald, Ruby and Sapphire companions | v0.1.12 |
+| Pokémon Light Platinum and Unbound | Light Platinum and Unbound companions | v0.1.15 |
+| Dragon Ball Z: The Legacy of Goku II (US) | Legacy of Goku II companion | v0.1.15 |
+| Golden Sun: The Lost Age (US) | Lost Age companion | v0.1.15 |
+| Mega Man Zero (US) | Mega Man Zero companion | v0.1.15 |
+| Summon Night: Swordcraft Story (US) | Swordcraft Story companion (community) | v0.1.15 |
+| Pokémon Monomyth | Monomyth companion | v1.0.3 |
 
 Packs are made against one release of a game, so a different region or a ROM hack may not
-line up. When that happens nothing breaks: the margins just stay black.
+line up. When that happens nothing breaks: the margins just stay black. A pack that knows it
+can't read your copy says so on the companion screen and keeps Wide view off for it.
+
+## Where to switch it
+
+Most packs have a **WIDE VIEW** row on their **Settings** page, opened from the gear (⚙) on the
+pack's tab bar. The Dragon Ball Z pack keeps it on
+its **Options** page (tap **WIDE VIEW** to step through OFF, ON and XL).
 
 ## What you'll see
 
@@ -38,6 +51,11 @@ line up. When that happens nothing breaks: the margins just stay black.
   dots for people, red for trainers, yellow for items and cyan for doors, hidden once an item
   is picked up or a trainer is beaten. The Minish Cap and Golden Sun draw nearby enemies and
   people as their real sprites as they walk toward the picture.
+- **The map's edge.** Where the map ends, the wide picture stops scrolling and the game's picture slides
+  toward that edge, so you never see empty space past the map. A room smaller than the picture stays
+  centred with black around it. The Dragon Ball Z pack does this, as do the Pokémon packs and Golden Sun.
+- **Sprites that stick out.** The Dragon Ball Z pack draws a character, enemy or object that is cut off by the
+  edge of the game's picture whole, out into the margin, using the game's own sprite.
 - Menus, battles and screens the pack doesn't describe keep black margins.
 - GBA Duo checks every frame that the pack's description matches what the game drew. If it
   stops matching, for example while the game fades or changes screen, the margins hide

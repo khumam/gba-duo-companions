@@ -490,7 +490,7 @@ const layout = box("screen-root", [
     box("boot", [
       text("boot-title", "POKEMON"),
       text("boot-sub", `${GAME} LINK`),
-      box("boot-pill", [text("boot-pill-text", "GBADUO COMPANION PACK")]),
+      box("boot-pill", [text("boot-pill-text", "GBA Duo companion pack")]),
     ]),
   ], { visibleIf: "$waiting" }),
   box("shell", [

@@ -1,0 +1,287 @@
+/* Pokémon Mystery Dungeon: Red Rescue Team companion, from the game's menus in art/ref/ (2026-12-01).
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the base's dark red floor is the surface, the navy windows with pink frames the structure, cyan (the
+   game's colour for numbers) the one accent: the open tab, the chosen row, the points. Yellow = types, green = moves
+   and the Toolbox, as in the game. */
+:root {
+  --floor: #4a1810; --floor-d: #2e0c08; --brick: #5a1010; --navy: #214a6b; --navy-d: #163650; --navy-l: #2f6390;
+  --pink: #ff73c6; --pink-l: #ffc6ff; --pink-d: #a53173; --ink: #000000; --white: #ffffff; --cyan: #00ffff;
+  --yellow: #ffff00; --green: #5aff5a; --green-l: #a5ffad; --green-d: #10c618; --orange: #ff845a; --grey: #adc6e7;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); }
+.grow { flex: 1; }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--floor); }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 3ap 4ap 3ap; gap: 3ap; }
+
+/* the game's window: navy, a rounded pink frame with a black edge */
+.win { background-color: var(--navy); border: 2ap solid var(--pink); border-radius: 4ap; padding: 3ap 5ap;
+  box-shadow: 0 0 0 1ap var(--ink); }
+.k { font-size: 10ap; color: var(--pink-l); }
+.v { font-size: 15ap; }
+.v.big, .big { font-size: 19ap; }
+.cyan { color: var(--cyan); }
+
+/* the title tab that sits on a window ("Leoni", "Mosse di Giallo") */
+.top { flex-direction: row; align-items: flex-end; height: 15ap; flex-shrink: 0; gap: 4ap; }
+.ttab { height: 15ap; padding: 0 8ap; justify-content: center; background-color: var(--navy); border: 2ap solid var(--pink);
+  border-radius: 4ap 4ap 0 0; border-bottom-width: 0; }
+.ttab-t { font-size: 12ap; }
+.count { font-size: 13ap; color: var(--cyan); margin-bottom: 1ap; }
+
+/* the message window along the bottom */
+.msg { height: 38ap; flex-shrink: 0; justify-content: center; padding: 3ap 7ap; }
+.msg-t { font-size: 11ap; white-space: normal; line-height: 1.05; }
+.msg-t.small { font-size: 10ap; }
+
+/* ---- TEAM: chips, the hero + stats pair, the moves, the move's text ------------------------------------------------- */
+.chips { flex-direction: row; gap: 3ap; }
+.chip { flex-direction: row; align-items: center; gap: 2ap; height: 14ap; padding: 0 5ap; margin: 0; background-color: var(--navy);
+  border: 1ap solid var(--pink-d); border-radius: 3ap; }
+.chip.on { border-color: var(--cyan); }
+.chip:pressed { background-color: var(--navy-l); }
+.chip-cur { width: 5ap; height: 7ap; }
+.chip-t { font-size: 11ap; }
+.chip.on .chip-t { color: var(--cyan); }
+
+.bento { flex: 1; min-height: 0; flex-direction: row; gap: 4ap; }
+.hero { flex: 5; min-width: 0; flex-direction: row; align-items: center; gap: 5ap; padding: 3ap 4ap; }
+.face { width: 44ap; height: 44ap; flex-shrink: 0; align-items: center; justify-content: center; background-color: var(--navy-d);
+  border: 2ap solid var(--pink-l); border-radius: 2ap; }
+.face-i { width: 40ap; height: 40ap; }
+.body-i { width: 48ap; height: 40ap; }
+.htext { flex: 1; min-width: 0; gap: 1ap; justify-content: center; }
+.hname { flex-direction: row; align-items: baseline; }
+.nick { font-size: 17ap; color: var(--cyan); }
+.lv { font-size: 14ap; }
+.species { font-size: 12ap; color: var(--pink-l); }
+.types { flex-direction: row; gap: 2ap; }
+.type { height: 13ap; flex-shrink: 0; padding: 0 2ap; justify-content: center; background-color: var(--navy-d); border: 1ap solid var(--c);
+  border-radius: 2ap; }
+.type-t { font-size: 10ap; flex-shrink: 0; color: var(--yellow); }
+.held { flex-direction: row; align-items: baseline; gap: 4ap; }
+.held-v { font-size: 12ap; }
+.held-v.has { color: var(--green); }
+.stats { flex: 4; min-width: 0; justify-content: center; gap: 0; padding: 3ap 6ap; }
+.kv { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 4ap; }
+.stats .k { font-size: 10ap; }
+.kv .v { font-size: 13ap; }
+.moves { height: 44ap; flex-shrink: 0; padding: 3ap 4ap; }
+.mvgrid { flex: 1; flex-direction: row; flex-wrap: wrap; gap: 2ap 4ap; }
+.mv { width: 49%; height: 16ap; flex-direction: row; align-items: center; gap: 3ap; padding: 0 4ap; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 2ap; }
+.mv:pressed { background-color: var(--navy-l); }
+.mv.on { background-color: var(--navy-d); }
+.mv-cur { width: 5ap; height: 7ap; }
+.mv-t { font-size: 13ap; color: var(--green); }
+.mv.linked .mv-t { text-decoration: underline; }
+
+/* ---- FRIENDS: a friend area, each recruit as its dungeon sprite ------------------------------------------------- */
+.flist { flex: 1; min-height: 0; padding: 3ap 3ap; }
+.fscroll { flex: 1; min-height: 0; overflow: auto; }
+.fgrid { flex-direction: row; flex-wrap: wrap; gap: 3ap; }
+.ftile { width: 74ap; height: 58ap; flex-direction: column; align-items: center; gap: 0; padding: 1ap 3ap 2ap; margin: 0; background-color: var(--navy-d);
+  border: 1ap solid var(--navy-l); border-radius: 3ap; position: relative; }
+.ftile:pressed { background-color: var(--navy-l); }
+.ftile.on { border-color: var(--cyan); }
+.f-spr { width: 48ap; height: 32ap; align-items: center; justify-content: center; }
+.f-img { width: 48ap; height: 32ap; }
+.f-line { flex-direction: row; align-items: center; gap: 2ap; align-self: stretch; }
+.f-cur { width: 5ap; height: 7ap; }
+.f-name { font-size: 12ap; }
+.ftile.on .f-name { color: var(--cyan); }
+.f-sp { font-size: 9ap; color: var(--pink-l); }
+.f-lv { font-size: 11ap; color: var(--cyan); }
+.f-team { position: absolute; top: 2ap; right: 2ap; height: 10ap; width: 10ap; align-items: center; justify-content: center;
+  background-color: var(--pink-d); border-radius: 2ap; }
+.f-team-t { font-family: "Silk"; font-size: 5ap; }
+
+/* ---- ITEMS: the green Toolbox beside the pink Storage, 2 : 3 ----------------------------------------------------------- */
+.isplit { flex: 1; min-height: 0; flex-direction: row; gap: 4ap; }
+.icol { min-width: 0; }
+.icol.narrow { flex: 2; }
+.icol.wide { flex: 3; }
+.tool, .store { flex: 1; min-height: 0; padding: 2ap 3ap; }
+.tool { border-color: var(--green); }
+.icol.narrow .ttab { border-color: var(--green); }
+.iscroll { flex: 1; min-height: 0; overflow: auto; }
+.foot { font-size: 11ap; color: var(--cyan); align-self: flex-end; }
+.irow { flex-direction: row; align-items: center; gap: 3ap; height: 15ap; padding: 0 3ap; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 2ap; flex-shrink: 0; }
+.irow:pressed { background-color: var(--navy-l); }
+.irow.on { background-color: var(--navy-d); }
+.i-cur { width: 5ap; height: 7ap; }
+.i-name { font-size: 12ap; }
+.irow.on .i-name { color: var(--cyan); }
+.i-q { font-size: 12ap; color: var(--cyan); }
+.empty { font-size: 13ap; color: var(--pink-l); align-self: center; margin-top: 8ap; }
+.ihead { flex-direction: row; align-items: center; gap: 4ap; }
+.iname { font-size: 13ap; color: var(--cyan); }
+.ibtn { height: 14ap; padding: 0 7ap; margin: 0; justify-content: center; background-color: var(--navy-d); border: 1ap solid var(--cyan);
+  border-radius: 3ap; }
+.ibtn:pressed { background-color: var(--cyan); }
+.ibtn-t { font-family: "Silk"; font-size: 6ap; color: var(--cyan); }
+.ibtn:pressed .ibtn-t { color: var(--navy); }
+.note { font-size: 10ap; color: var(--orange); }
+.items .msg { height: 60ap; justify-content: flex-start; gap: 1ap; }
+
+/* ---- BASE: rank window big, money / bank / friends stacked, jobs + time uneven --------------------------------------- */
+.bcol { min-width: 0; gap: 4ap; }
+.bcol.wide { flex: 3; }
+.bcol.narrow { flex: 2; }
+.rank { flex: 1; min-height: 0; justify-content: center; gap: 2ap; }
+.rname { font-size: 17ap; color: var(--yellow); }
+.rpts { flex-direction: row; align-items: baseline; gap: 3ap; }
+.unit { font-size: 12ap; }
+.rsegs { flex-direction: row; gap: 2ap; }
+.rseg { flex: 1; height: 7ap; background-color: var(--navy-d); border: 1ap solid var(--ink); }
+.rseg.on { background-color: var(--cyan); }
+.rnext { font-size: 11ap; color: var(--pink-l); }
+.brow { height: 40ap; flex-shrink: 0; flex-direction: row; gap: 4ap; }
+.jobs { flex: 2; justify-content: center; }
+.ptime { flex: 3; justify-content: center; }
+.money { height: 38ap; flex-shrink: 0; justify-content: center; }
+.bank { flex: 1; min-height: 0; justify-content: center; }
+.recs { height: 34ap; flex-shrink: 0; margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; }
+.recs:pressed { background-color: var(--navy-l); }
+
+/* ---- Settings ---------------------------------------------------------------------------------------------------- */
+.setwin { flex: 1; padding: 4ap 7ap; }
+.setrow { flex-direction: row; align-items: center; gap: 6ap; padding: 5ap 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; border-bottom: 1ap solid var(--pink-d); }
+.setrow:pressed { background-color: var(--navy-l); }
+.set-text { flex: 1; min-width: 0; gap: 2ap; }
+.set-l { font-family: "Silk"; font-size: 7ap; color: var(--pink-l); }
+.set-c { font-size: 11ap; white-space: normal; }
+.set-v { font-size: 14ap; color: var(--cyan); }
+
+/* ---- alert + the tab bar: the base menu laid along the bottom ---------------------------------------------------- */
+.alert { height: 18ap; flex-shrink: 0; justify-content: center; align-items: center; padding: 0; margin: 0 4ap 3ap;
+  background-color: var(--navy); border: 2ap solid var(--cyan); border-radius: 4ap; font-family: "Jersey"; }
+.alert:pressed { background-color: var(--navy-l); }
+.alert-t { font-size: 13ap; color: var(--cyan); }
+.tabbar { flex-direction: row; align-items: center; justify-content: space-between; height: 24ap; margin: 0 3ap 3ap; padding: 0 4ap; gap: 2ap; flex-shrink: 0;
+  background-color: var(--navy); border: 2ap solid var(--pink); border-radius: 4ap; box-shadow: 0 0 0 1ap var(--ink); }
+.ntab { height: 18ap; flex-shrink: 0; flex-direction: row; justify-content: center; align-items: center; gap: 2ap; padding: 0 2ap; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 3ap; }
+.ntab:pressed { background-color: var(--navy-l); }
+.ntab-cur { width: 5ap; height: 7ap; opacity: 0; }   /* always there, so the tabs keep their places */
+.ntab.on .ntab-cur { opacity: 1; }
+.ntab-t { font-size: 11ap; flex-shrink: 0; }
+.ntab.on .ntab-t { color: var(--cyan); }
+.ngear { width: 22ap; height: 18ap; flex-shrink: 0; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: transparent;
+  border-width: 0; border-radius: 3ap; }
+.ngear:pressed, .ngear.on { background-color: var(--navy-d); }
+.ngear-i { width: 13ap; height: 13ap; image-rendering: auto; }
+
+/* ---- waiting --------------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 190ap; align-items: center; gap: 6ap; padding: 10ap; }
+.wcard .ttab { border-bottom-width: 2ap; border-radius: 4ap; }
+.w1 { font-size: 15ap; color: var(--cyan); }
+.w2 { font-size: 12ap; white-space: normal; text-align: center; }
+.wait-open { height: 17ap; padding: 0 14ap; justify-content: center; align-self: center; background-color: var(--navy-d);
+  border: 1ap solid var(--cyan); border-radius: 3ap; }
+.wait-open-t { font-family: "Silk"; font-size: 7ap; color: var(--cyan); }
+
+/* TEAM keeps its windows' sizes when the alert banner takes room; the message window gives way */
+.tbento { flex-direction: row; gap: 4ap; height: 66ap; flex-shrink: 0; }
+.team .msg { flex: 1; height: auto; min-height: 22ap; }
+.kv { height: 11ap; }
+
+/* the game's sprites beside the words: Kangaskhan on Storage, the team on the rank window */
+.keeper { flex-direction: row; align-items: center; gap: 4ap; height: 34ap; flex-shrink: 0; border-bottom: 1ap solid var(--pink-d); }
+.keeper-i { width: 48ap; height: 40ap; }
+.keeper-t { font-size: 12ap; color: var(--pink-l); }
+.crew { flex-direction: row; gap: 2ap; }
+.crew-i { width: 64ap; height: 48ap; }
+
+/* ---- MAP: the world map from the ROM, or the floor being explored; World / Dungeon pills on the title row ---------- */
+.mtab { flex-direction: row; align-items: center; gap: 5ap; }
+.mfloor { font-size: 12ap; color: var(--yellow); }
+.mseg { flex-direction: row; gap: 2ap; margin-bottom: 1ap; }
+.mpill { height: 14ap; padding: 0 6ap; margin: 0; justify-content: center; background-color: var(--navy-d); border: 1ap solid var(--pink-d);
+  border-radius: 3ap; }
+.mpill:pressed { background-color: var(--navy-l); }
+.mpill.on { border-color: var(--cyan); }
+.mpill-t { font-size: 11ap; }
+.mpill.on .mpill-t { color: var(--cyan); }
+.mapwin { flex: 1; min-height: 0; padding: 2ap; position: relative; background-color: var(--navy-d); }
+.mzoom { flex: 1; min-height: 0; overflow: hidden; align-items: center; justify-content: center; }
+.mview { flex: 1; align-self: stretch; align-items: center; justify-content: center; }
+.mnote { font-size: 12ap; color: var(--pink-l); }
+.mnote.wrap { width: 170ap; white-space: normal; text-align: center; }
+/* world: 480 x 320 at 2 device px a pixel (0.4 ap), four quarters of two layers each */
+.wstage { width: 192ap; height: 128ap; position: relative; flex-shrink: 0; border: 1ap solid var(--ink); }
+.wq { position: absolute; width: 96ap; height: 64ap; }
+.q1 { left: 0; top: 0; }
+.q2 { left: 96ap; top: 0; }
+.q3 { left: 0; top: 64ap; }
+.q4 { left: 96ap; top: 64ap; }
+.wq-i { position: absolute; left: 0; top: 0; width: 96ap; height: 64ap; }
+.wdots, .fmarks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.wdot { position: absolute; width: 12ap; height: 12ap; transform: translate(-6ap, -6ap); padding: 0; margin: 0; align-items: center;
+  justify-content: center; background-color: transparent; border-width: 0; }
+.wdot-i { width: 5ap; height: 5ap; border-radius: 3ap; background-color: var(--yellow); border: 1ap solid var(--ink); }
+.wdot.job .wdot-i { background-color: var(--cyan); }
+.wdot.on .wdot-i, .wdot.here .wdot-i { width: 7ap; height: 7ap; border-radius: 4ap; background-color: #ff3a3a; border-color: var(--white); }
+/* dungeon: 56 x 32 cells of 4 px at 1 ap a pixel; the floor picture is drawn in Lua */
+.dstage { width: 224ap; height: 128ap; position: relative; flex-shrink: 0; border: 1ap solid var(--navy-l); }
+.floor-i { position: absolute; left: 0; top: 0; width: 224ap; height: 128ap; }
+.fmark { position: absolute; width: 4ap; height: 4ap; transform: translate(-2ap, -2ap); border-radius: 2ap; background-color: var(--cyan);
+  border: 1ap solid var(--ink); }
+.fmark.team { background-color: var(--white); }
+.fmark.foe { background-color: #ff3a3a; }
+.fmark.trap { width: 3ap; height: 3ap; transform: translate(-1.5ap, -1.5ap); border-radius: 0; border-width: 0; background-color: var(--green-l); }
+/* the leader: its dungeon sprite, feet on the spot */
+.me { position: absolute; width: 19.2ap; height: 19.2ap; transform: translate(-9.6ap, -16.8ap); align-items: center; justify-content: flex-end; }
+.me-i { width: 19.2ap; height: 19.2ap; }
+.me-dot { width: 6ap; height: 6ap; margin-bottom: 1ap; border-radius: 3ap; background-color: var(--white); border: 1ap solid var(--ink); }
+.minfo { position: absolute; left: 4ap; bottom: 4ap; height: 16ap; padding: 0 5ap; flex-direction: row; align-items: center; gap: 6ap;
+  background-color: var(--navy); border: 1ap solid var(--pink-d); border-radius: 3ap; }
+.minfo-t { font-size: 11ap; }
+.minfo-t.stairs { color: var(--grey); }
+.minfo-t.stairs.found { color: var(--green); }
+.mkey { flex-direction: row; align-items: center; gap: 3ap; }
+.mk-dot { width: 5ap; height: 5ap; border-radius: 3ap; border: 1ap solid var(--ink); background-color: var(--yellow); }
+.mk-dot.k2 { background-color: var(--cyan); }
+.minfo.dun .mk-dot { background-color: var(--cyan); }
+.minfo.dun .mk-dot.k2 { background-color: #ff3a3a; }
+.zkeys { position: absolute; right: 4ap; bottom: 4ap; flex-direction: row; gap: 3ap; }
+.zkey { width: 16ap; height: 16ap; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--navy);
+  border: 1ap solid var(--cyan); border-radius: 3ap; }
+.zkey:pressed { background-color: var(--cyan); }
+.zkey-t { font-size: 14ap; color: var(--cyan); }
+.zkey:pressed .zkey-t { color: var(--navy); }
+
+/* ---- 2026-12-01 polish (ui-principle 7b / 7c): BASE windows filled, TEAM's moves beside their text ---------------- */
+.huge { font-size: 24ap; }
+.sub { font-size: 10ap; color: var(--pink-l); }
+.money { height: 34ap; }
+.jobs, .ptime { justify-content: center; }
+.brow { height: 46ap; }
+.bank { justify-content: flex-end; gap: 1ap; position: relative; padding-bottom: 5ap; }
+.banker { position: absolute; right: 2ap; top: 2ap; width: 48ap; height: 40ap; }
+.banker-i { width: 48ap; height: 40ap; }
+.recs { height: 46ap; align-items: stretch; }
+.recs-top { flex-direction: row; align-items: baseline; }
+.trow { flex: 1; min-height: 0; flex-direction: row; gap: 4ap; }
+.trow .moves { flex: 2; height: auto; min-width: 0; }
+.trow .mvgrid { flex-direction: column; flex-wrap: nowrap; gap: 1ap; }
+.trow .mv { width: 100%; }
+.trow .msg { flex: 3; height: auto; min-width: 0; justify-content: flex-start; padding-top: 5ap; }
+.team .trow .msg-t { font-size: 12ap; }
+.crew-row { flex-direction: row; align-items: center; gap: 8ap; }
+.crew-t { flex: 1; min-width: 0; gap: 1ap; }
+.cname { font-size: 19ap; color: var(--cyan); }
+.rank .rname { font-size: 21ap; }
+.rank .rpts .big { font-size: 24ap; }

@@ -190,7 +190,7 @@ navrow = lambda p, label, flag: button("nrow", [{"navigate": p}], [box("hand-w",
                                        classIf={"on": "$" + flag})
 pages = [("status", status), ("equip", equip), ("items", items), ("book", book), ("relics", relics), ("map", cmap), ("config", config)]
 waiting = box("wait", [img("wait-img", "asset:game/portrait-juste.png"), text("wait-1", "Harmony of Dissonance"), text("wait-2", "COMPANION"),
-                       text("wait-3", "Load a save to see Juste's relics."), text("wait-4", "This pack reads the USA (ACHE) and Europe (ACHP) cartridges.", visibleIf="$wrongRom")])
+                       text("wait-3", "GBA Duo companion pack"), text("wait-4", "This pack reads the USA (ACHE) and Europe (ACHP) cartridges.", visibleIf="$wrongRom")])
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [

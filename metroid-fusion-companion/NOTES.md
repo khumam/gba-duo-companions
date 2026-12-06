@@ -52,8 +52,8 @@ Checked on the Thor (US, early Main Deck save, 2026-10-30): all five pages with 
 screen with the real logo, hatches L1-L4 locked (level 0), mission step 9 of 109.
 
 Not checked on a device yet: boss rows and security levels past the first data rooms, downloaded-map flags
-(read as bit n = area n), EU/JP (the decomp and the wiki describe the US build; the manifest also matches
-`AMTP` and `AMTJ`, but the ROM art offsets are US only).
+(read as bit n = area n), and the European release. The USA and European ROMs are supported.
+The Japanese ROM is outside the manifest because its graphics mapping has not been verified.
 
 ## Bottom nav (not versioned yet, previewed only)
 

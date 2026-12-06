@@ -12,8 +12,33 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+BOX_TRIM = {
+    "hdr": "olive", "menu": "slate", "pane": "slate", "jpane": "slate",
+    "chead": "slate", "wcard": "slate",
+}
+BUTTON_TRIM = {
+    "step": "sand", "go": "sand", "ntab": "sand", "wait-open": "sand", "chip sort": "sand",
+    "chip": "teal", "tile": "teal", "rtile": "teal", "job": "teal", "mtile": "slate",
+}
+
+
+def frame(cls, children, variants):
+    first = cls.split()[0]
+    kind = variants.get(cls) or variants.get(first)
+    if kind is None:
+        return cls, list(children)
+    # The neutral rails stretch with the view; only the four 4×4 corners sample the atlas.
+    chrome = {"type": "box", "class": "px-chrome", "children": [
+        {"type": "box", "class": "px-horizontal"},
+        {"type": "box", "class": "px-vertical"},
+        *({"type": "box", "class": f"px-corner {corner}"} for corner in ("nw", "ne", "sw", "se")),
+    ]}
+    return f"{cls} pixel-surface px-{kind}", [chrome, *children]
+
+
 def box(cls, children=(), **kw):
-    n = {"type": "box", "class": cls, "children": list(children)}
+    cls, children = frame(cls, children, BOX_TRIM)
+    n = {"type": "box", "class": cls, "children": children}
     n.update(kw)
     return n
 
@@ -25,7 +50,8 @@ def text(cls, t, **kw):
 
 
 def button(cls, children, on_click, **kw):
-    n = {"type": "button", "class": cls, "onClick": on_click, "children": list(children)}
+    cls, children = frame(cls, children, BUTTON_TRIM)
+    n = {"type": "button", "class": cls, "onClick": on_click, "children": children}
     n.update(kw)
     return n
 
@@ -234,9 +260,8 @@ BUILD = {"clan": page_party, "unit": page_status, "skills": page_abilities, "job
          "more": lambda: page_more()}
 
 
-# The tab bar (ui-principle 2026-12-01): five of the game's tan plates and More. The open page's plate is gold and sits
-# pressed down (no shadow), as the game marks its chosen command; the others stay tan. Battle has a tab: it fills in by
-# itself while a fight runs. Ranks, VS and Clan sit on More.
+# The tab bar (ui-principle 2026-12-01): five of the game's tan plates and More. The open page's plate is gold. Battle fills in
+# while a fight runs. Ranks, VS and Clan sit on More.
 TABS = [("clan", "PARTY"), ("unit", "STATUS"), ("skills", "ABILITY"), ("jobs", "JOBS"), ("battle", "BATTLE")]
 MORE = [("top", "RANKS", "Who leads each stat"), ("compare", "VS", "Two units side by side"), ("stats", "CLAN", "Races, levels, averages")]
 
@@ -259,7 +284,7 @@ def waiting():
         box("wcard", [
             box("mhd", [text("mhd-t", "FINAL FANTASY")]),
             text("w2", "TACTICS ADVANCE"),
-            text("w3", "GBADUO Companion Pack"),
+            text("w3", "GBA Duo companion pack"),
             button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
         ]),
     ])], visibleIf="$waiting")

@@ -5,10 +5,18 @@
 - **Pixel pass:** flat fills in the game's blue and pink (no gradients), square corners, hard 3 px shadow under the windows,
   one font (Jersey 10) at 20 px and up (the wide Silkscreen font is gone).
 - **Djinn page:** a one-line header; every column ends in FOUND n/7 and SET / STBY counts (read from the same holder and Set
-  masks as before, so they inherit the unverified Djinn bit order). Summons are not shown: their requirements are not in the pack.
+  masks as before, so they use the Djinn bit order verified below). Summons are not shown: their requirements are not in the pack.
 - **Previews:** `art/make_preview_data.lua [page [out.json]]` runs `update()` on fake RAM and writes `preview-data.json`
   (the page sets the nav highlight). The Maps page can't render in the preview (no map data), it shows "No map here".
   Not checked on a device.
+
+## Inventory and Djinn lookup
+
+On AGSE, the low nine bits of each inventory word resolve in the cartridge's English Huffman bank
+(block pointers at `0x080736B8`, first item message 387). Checked all 191 named item IDs. Older
+supported region codes use the bundled item table. Djinn names match all 28 entries in ROM order.
+Ownership comes from each party member's masks at `+0xF8`, with Set flags at `+0x108`.
+See [Golden Sun text format research](https://github.com/Penrim/Project-Golden-Singularity/blob/main/tools/gstext.py).
 
 ## 0.4.0, margin markers (`game.lua`)
 
@@ -28,3 +36,13 @@ NPCs and other actors that straddle the frame's edge are drawn in the Wide view'
   interiors (no Wide view there), other language ROMs, which actors are NPCs versus objects. A test that went wrong: caching a
   picture and drawing it later produced garbled tiles.
 - **To do.** Real sprites for actors that never touched the screen need the compressed sprite art decoded from the ROM.
+
+
+### Fresh game
+
+The live membership and active-party flags at `0x02000040` and
+`0x02000044` are available before the order list is written. Once
+the field actor has a world position, valid character stats open the
+Party page automatically. The preloaded names at the title or naming
+screen are insufficient. A populated order list preserves party order
+for continuing games.

@@ -202,7 +202,7 @@ network = box("page page-network", [
     nav(5)])
 
 waiting = box("waiting", [box("wait-card", [
-    text("wait-title", "MEGA MAN"), text("wait-sub", "BATTLE NETWORK"), text("wait-line", "Load your save to jog Lan's PET")])],
+    text("wait-title", "MEGA MAN"), text("wait-sub", "BATTLE NETWORK"), text("wait-line", "GBA Duo companion pack")])],
     visibleIf="$waiting")
 
 settings = box("page page-settings", [

@@ -1,0 +1,86 @@
+# Mega Man Battle Network 3 Blue companion: notes
+
+v0.1.0, 2026-12-01. USA (A3XE) and Europe (A3XP): every ROM table sits at the same address in both, and the USA save on
+the Europe ROM gives byte-identical RAM and pack output. Built from `ROMs/Mega Man Battle Network 3 - Blue Version (USA)
+(Wii U Virtual Console).sav` (7 stars: HP 1000, AquaCust, 39 mails, 43 key items). The Europe .sav in ROMs is an empty
+file (the game starts a new one). **Not device-tested.** One write action (subchip use) behind GAME CHANGES (`memory-write`), so there is a Settings gear.
+
+Build: `python3 art/ui.py && python3 art/layout.py && python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .`
+Style reference: `art/ref/`.
+
+## Harness
+
+`play.py --rom us.gba --save us.sav  w600 st w200 a w600` reaches the field (Undernet 7). START opens the PET; `d` x n + `a`
+(Chipfolr 0, SubChip 1, Library 2, MegaMan 3, E-mail 4, Key Item 5, Comm. 6). Comm. asks to save first: don't.
+
+## RAM (save block 1:1 from 0x02000000)
+
+| Address | What | Proven by |
+|---|---|---|
+| `0x02001E00` | "ROCKMANEXE3 20021002" | ready check |
+| `0x02000330` | Library seen bits, MSB first | zeroing 0x02000300-7F -> "0/0"; byte 0x330 = 0x7F (id 0 MegaBstr unseen) |
+| `0x02001410` / `0x02001500` / `0x02001488` | Fldr1 / Fldr2 / ApprFldr: 30 x (u16 id, u16 code) | match all three Folder screens |
+| `0x02001881` | style: type<<3 \| element; name = item 128 + 5*type + element | write 0x11 -> ElecCust on screen |
+| `0x020018A0/A2` | HP / max | 1000/1000 |
+| `0x020018F4` / `0x020018F8` | Zenny / BugFrags (u32) | 14870 / 16 |
+| `0x020019C0 + id` | item counts: key items 0-95 (43 = the screen's "/43"), HPMemory 96 (45), RegUP 98-100, SubMem 101 (= subchip limit 8), subchips 112-117 (8 each) | Key Item, SubChip screens |
+| `0x020051A0` | received mail ids, oldest first, 0x80 = end | newest 36 "Custom Style", numbered 39 like the screen |
+
+## ROM
+
+| Address | What |
+|---|---|
+| `0x08011514` | chips, 32 bytes: +2 element, +5 rarity, +6 MB, +8 attack, +10 Library No., +16 icon, +20 picture, +24 palette |
+| `0x087043EC` / `0x08704E14` | chip names ids 0-255 / 256+ |
+| `0x087052F4` / `0x08707660` | chip descriptions |
+| `0x08711CAC` | item names (key items, subchips, styles) |
+| `0x087E8BAC` | LZ77 mail headers: per mail id four fields (from, to, subject, next list sender) |
+| `0x086A65D4` | chip icon palette |
+| charset | space 00, digits 01-0A, A-Z 0B-24, a-z 25-3E, 3F -, 42 :, 43 +, 47 !, 48 ?, 4B ,, 4D ., 50 ', 58-5B V2-V5, 61 pad |
+
+## Interactive (2026-12-01)
+
+- Folder: Fldr1 / Fldr2 / ApprFldr switch; tap a chip -> card with picture, code, attack, element, description.
+- Library: tap a seen chip -> its card (unseen ones stay `?`).
+- E-mail: tap a mail -> HEADER window with From / To / Subject (from the LZ77 header block).
+- Key Item: tap any key item or subchip -> its text from the game's own Key Item / SubChip screens (LZ77 `0x08712318`;
+  the text starts after the entry's last `F7 xx` or `EE 02 xx xx` layout code). MiniEnrg / FullEnrg get a USE button
+  while HP is below max: HP +50 / max, count - 1 (writes `0x020018A0` u16 and `0x020019C0 + id`). Replayed in the harness:
+  FullEnrg at HP 500 -> SubChip screen shows 1000/1000 and FullEnrg x7; MiniEnrg at 500 -> 550, x7.
+  Not checked inside a battle (the battle keeps its own HP copy); use it on the field / in the PET.
+- Alerts: a yellow banner above the tab bar for a new mail ("New mail from Dad: ...") or newly seen chip data; tap opens
+  E-mail / Library. Ignored on the first tick and when more than two arrive at once (loading a save).
+- Settings (gear): GAME CHANGES (the app's `writePermission`).
+
+## Not done / open
+
+- Equipped folder: equipping Fldr2 in the game changed nothing in the save block diff (the "EQUIPPED" tag isn't shown).
+- Pack counts: the 18-byte pack records exist (sum 925 = "Chips held"), but their base couldn't be pinned (code letters per
+  chip unknown), so no owned counts / Chips held.
+- MegaBuster levels (built from the Navi Customizer when the screen opens), style version (LV2), NaviCust programs.
+- Library is one list by Library No. (the game splits Standard / Mega / Giga); key item and mail texts (LZ77 / scripts).
+- Device test on the Thor.
+
+## Map (2026-12-01, needs app 1.0.5)
+
+A MAP page: the whole area Lan / MegaMan is in, from the game's own map data, the GBA screen's frame and a marker,
+pinch / - + zoom (1-4x). Battle Network's field engine (same code in BN1-3, traced in the harness: the routine that
+fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
+
+| Address | What |
+|---|---|
+| `0x0200C700` | map struct: u8 width, u8 height (tiles), +4 / +6 s16 camera tile relative to the area's middle, +8 ROM pointer (per area), +0xC pointer to the tilemap block |
+| block +4 / +8 / +0xC | u32 offsets of three u16 tilemaps, width x height each (entries exactly as the BG wants them) |
+| BG1-3 control | `1d03 3e02 3f05` in the field (char base from each), tiles in VRAM, BG palette RAM |
+
+- Area seen: 144 x 120 (Undernet 7); tilemaps 2 and 3 -> BG2, BG3 (tilemap 1 is not drawn). Camera middle in map pixels = ((camX + width / 2) x 8, (camY + height / 2) x 8); the
+  camera follows Lan / MegaMan, so that is the marker (the frame is the 240 x 160 screen around it).
+- Drawn with `gfx.tilemap{ layers = ..., scale = n }` (app change 2026-12-01: layered + shrunk tilemaps, up to 512 px
+  out), scale = the smallest that fits 512. Only while BG2's IWRAM buffer holds a piece of the area's BG2 tilemap: the
+  PET's menu overlay passes (field tiles stay), its sub-screens (Folder...) and battles don't, and the page keeps the last
+  map with a "PET open" tag.
+- Cost (run.lua --ticks): ~0.13M instructions a tick on the page (reading the BG2 tilemap for the check); first draw +
+  ~0.37M charged by the app.
+- Regions: USA and Europe (US save on both).
+- Place names: names exist: u16 offset table at ROM 0x087CB3F0, 243 entries; area 0x02001884 / sub-area 0x02001885 (0x94, 6 = "Undernet 7", entry 220 + 6; net areas look like 200 + 5 x (area - 0x90) + sub); the real-world / homepage mapping is in code (the PET prints entry 0xF0, a script fed with area + sub-area), not mapped yet.
+- Not device-tested; areas checked: the one the save stands in, plus a PET overlay and the Folder screen.

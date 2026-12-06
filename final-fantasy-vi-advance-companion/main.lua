@@ -413,12 +413,26 @@ end
 -- ---- tab bar state (2026-11-30): light the open page's tab; pages behind More light More, Config lights the gear --
 do
   local realUpdate = update
-  local UNDER = { relics = "more", formation = "more", status = "more", more = "more", config = "config" }
+  local UNDER = { relics = "more", formation = "more", status = "more", map = "more", more = "more", config = "config" }
   function update(ui)
     local out = realUpdate(ui)
     if type(out) == "table" then
       local page = (ui and ui.page) or "party"
       out["nav_" .. (UNDER[page] or page)] = true
+    end
+    return out
+  end
+end
+
+
+-- ---- Map page (2026-12-02): the overworld drawn from the game's own RAM, see worldmap.lua ---------------------------
+do
+  local realUpdate = update
+  local wm = pack.require("worldmap")
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.ready and not out.notReady then
+      for k, v in pairs(wm.update(ui)) do out[k] = v end
     end
     return out
   end

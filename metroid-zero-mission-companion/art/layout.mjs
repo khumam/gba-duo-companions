@@ -181,9 +181,8 @@ const layout = box("screen-root", [
       box("boot", [
         box("boot-logo", [img("logo-top", "$logoTop"), img("logo-body", "$logo")], { visibleIf: "$hasLogo" }),
         box("boot-plate", [text("boot-title", "ZERO MISSION")], { visibleIf: "$noLogo" }),
-        text("boot-sub", "Load a save to wake the visor."),
+        text("boot-sub", "GBA Duo companion pack"),
       ]),
-      box("strip", [text("strip-text", "Waiting for a loaded save.")]),
     ]),
   ], { visibleIf: "$waiting" }),
   box("shell", [

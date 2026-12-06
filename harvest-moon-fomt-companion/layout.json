@@ -1,1680 +1,3046 @@
 {
- "type": "box",
- "class": "screen",
- "children": [
-  {
-   "type": "box",
-   "class": "win waiting",
-   "visibleIf": "$waiting",
-   "children": [
+  "type": "box",
+  "class": "screen",
+  "children": [
     {
-     "type": "text",
-     "class": "w-title",
-     "text": "Harvest Moon"
-    },
-    {
-     "type": "text",
-     "class": "w-sub",
-     "text": "Friends of Mineral Town"
-    },
-    {
-     "type": "text",
-     "class": "w-hint",
-     "text": "Load your farm to begin"
-    },
-    {
-     "type": "button",
-     "class": "wait-open",
-     "onClick": [
-      {
-       "set": {
-        "openEarly": "1"
-       }
-      }
-     ],
-     "children": [
-      {
-       "type": "text",
-       "class": "w-title wait-open-t",
-       "text": "OPEN"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "type": "box",
-   "class": "main",
-   "visibleIf": "$ready",
-   "children": [
-    {
-     "type": "pages",
-     "class": "stage",
-     "state": "page",
-     "initial": "farm",
-     "pages": [
-      {
-       "name": "farm",
-       "child": {
-        "type": "box",
-        "class": "page",
-        "children": [
-         {
+      "type": "box",
+      "class": "waiting",
+      "children": [
+        {
           "type": "box",
-          "class": "bar",
+          "class": "wt",
           "children": [
-           {
-            "type": "text",
-            "class": "bar-title",
-            "text": "{farm} Property"
-           },
-           {
-            "type": "text",
-            "class": "bar-right",
-            "text": "{season} {day}  {weekday}  {clock}",
-            "visibleIf": "$hasClock"
-           }
+            {
+              "type": "box",
+              "class": "wt-box",
+              "children": [
+                {
+                  "type": "text",
+                  "class": "wt-title",
+                  "text": "HARVEST MOON: FRIENDS OF MINERAL TOWN"
+                },
+                {
+                  "type": "text",
+                  "class": "wt-sub",
+                  "text": "GBA Duo companion pack"
+                }
+              ]
+            }
           ]
-         },
-         {
-          "type": "text",
-          "class": "note",
-          "text": "Clock, family and weather are sample values (not live yet)",
-          "visibleIf": "$isSample"
-         },
-         {
-          "type": "box",
-          "class": "scroll",
-          "children": [
-           {
-            "type": "row",
-            "class": "topline",
-            "children": [
-             {
-              "type": "box",
-              "class": "win gold-win",
-              "children": [
-               {
-                "type": "row",
-                "class": "gold-row",
-                "children": [
-                 {
-                  "type": "image",
-                  "class": "coin",
-                  "src": "$coinIcon"
-                 },
-                 {
-                  "type": "text",
-                  "class": "gold",
-                  "text": "{gold}G"
-                 }
-                ]
-               },
-               {
-                "type": "text",
-                "class": "dim",
-                "text": "{player}  -  {weather}",
-                "visibleIf": "$hasClock"
-               }
-              ]
-             },
-             {
-              "type": "box",
-              "class": "gold-col",
-              "children": [
-               {
+        }
+      ],
+      "visibleIf": "$waiting"
+    },
+    {
+      "type": "box",
+      "class": "main",
+      "children": [
+        {
+          "type": "pages",
+          "class": "stage",
+          "state": "page",
+          "initial": "farm",
+          "pages": [
+            {
+              "name": "farm",
+              "child": {
                 "type": "box",
-                "class": "btn",
-                "onClick": {
-                 "call": "addGold",
-                 "args": [
-                  1000
-                 ]
-                },
+                "class": "page",
                 "children": [
-                 {
-                  "type": "text",
-                  "class": "btn-t",
-                  "text": "+1000G"
-                 }
-                ]
-               },
-               {
-                "type": "box",
-                "class": "btn",
-                "onClick": {
-                 "call": "addGold",
-                 "args": [
-                  10000
-                 ]
-                },
-                "children": [
-                 {
-                  "type": "text",
-                  "class": "btn-t",
-                  "text": "+10000G"
-                 }
-                ]
-               }
-              ]
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "win",
-            "children": [
-             {
-              "type": "text",
-              "class": "sec",
-              "text": "Family"
-             },
-             {
-              "type": "list",
-              "class": "family",
-              "items": "$family",
-              "template": {
-               "type": "box",
-               "class": "fam",
-               "children": [
-                {
-                 "type": "image",
-                 "class": "fam-icon",
-                 "src": "$icon"
-                },
-                {
-                 "type": "box",
-                 "class": "fam-main",
-                 "children": [
                   {
-                   "type": "row",
-                   "class": "fam-top",
-                   "children": [
-                    {
-                     "type": "text",
-                     "class": "fam-name",
-                     "text": "{name}"
-                    },
-                    {
-                     "type": "text",
-                     "class": "fam-role",
-                     "text": "{role}"
-                    },
-                    {
-                     "type": "image",
-                     "class": "crown",
-                     "src": "asset:ui/crown.png",
-                     "visibleIf": "$crown"
-                    }
-                   ]
+                    "type": "row",
+                    "class": "header",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "heading",
+                        "text": "Farm"
+                      },
+                      {
+                        "type": "text",
+                        "class": "brand",
+                        "text": "Mineral Town"
+                      }
+                    ]
                   },
                   {
-                   "type": "list",
-                   "class": "hrow",
-                   "items": "$heartRow",
-                   "template": {
+                    "type": "box",
+                    "class": "farm-body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "paper-panel farm-wallet pixel-surface px-paper",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "section-title",
+                            "text": "{farm} Property"
+                          },
+                          {
+                            "type": "text",
+                            "class": "secondary",
+                            "text": "{player}"
+                          },
+                          {
+                            "type": "row",
+                            "class": "money",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "coin",
+                                "src": "$coinIcon"
+                              },
+                              {
+                                "type": "text",
+                                "class": "balance",
+                                "text": "{gold}G"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "farm-stat",
+                            "onClick": {
+                              "navigate": "barn"
+                            },
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "row-icon",
+                                "src": "asset:ui/barn.png"
+                              },
+                              {
+                                "type": "text",
+                                "class": "row-name",
+                                "text": "Animals"
+                              },
+                              {
+                                "type": "text",
+                                "class": "value",
+                                "text": "{chickenCount} + {barnCount}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "farm-stat",
+                            "onClick": {
+                              "navigate": "memo"
+                            },
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "row-icon",
+                                "src": "asset:ui/crate.png"
+                              },
+                              {
+                                "type": "text",
+                                "class": "row-name",
+                                "text": "Kinds shipped"
+                              },
+                              {
+                                "type": "text",
+                                "class": "value",
+                                "text": "{shipKinds}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "farm-stat",
+                            "onClick": {
+                              "navigate": "barn"
+                            },
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "row-icon",
+                                "src": "asset:ui/chicken.png"
+                              },
+                              {
+                                "type": "text",
+                                "class": "row-name",
+                                "text": "Sick"
+                              },
+                              {
+                                "type": "text",
+                                "class": "value",
+                                "text": "{sickCount}"
+                              }
+                            ],
+                            "visibleIf": "$hasSick"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "paper-panel farm-family pixel-surface px-paper",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "section-title",
+                            "text": "Family"
+                          },
+                          {
+                            "type": "row",
+                            "class": "calendar",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "calendar-date",
+                                "text": "{season} {day} · {weekday}",
+                                "visibleIf": "$hasClock"
+                              },
+                              {
+                                "type": "text",
+                                "class": "value",
+                                "text": "{clock}",
+                                "visibleIf": "$hasClock"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "weather",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "secondary",
+                                "text": "{weather}",
+                                "visibleIf": "$hasClock"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "list",
+                            "class": "family",
+                            "items": "$family",
+                            "template": {
+                              "type": "row",
+                              "class": "family-row",
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "family-icon",
+                                  "src": "$icon"
+                                },
+                                {
+                                  "type": "box",
+                                  "class": "row-copy",
+                                  "children": [
+                                    {
+                                      "type": "row",
+                                      "class": "family-heading",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "class": "row-name",
+                                          "text": "{name}"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "class": "secondary",
+                                          "text": "{role}"
+                                        },
+                                        {
+                                          "type": "image",
+                                          "class": "crown",
+                                          "src": "asset:ui/crown.png",
+                                          "visibleIf": "$crown"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "list",
+                                      "class": "hearts",
+                                      "items": "$heartRow",
+                                      "template": {
+                                        "type": "image",
+                                        "class": "heart",
+                                        "src": "$src"
+                                      },
+                                      "visibleIf": "$hasHearts"
+                                    },
+                                    {
+                                      "type": "list",
+                                      "class": "hearts",
+                                      "items": "$berryRow",
+                                      "template": {
+                                        "type": "image",
+                                        "class": "heart",
+                                        "src": "$src"
+                                      },
+                                      "visibleIf": "$hasBerries"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "text",
+                    "class": "secondary",
+                    "text": "Farm data appears once the game starts.",
+                    "visibleIf": "$noSave"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "ruck",
+              "child": {
+                "type": "box",
+                "class": "page",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "header",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "heading",
+                        "text": "Rucksack"
+                      },
+                      {
+                        "type": "text",
+                        "class": "brand",
+                        "text": "Mineral Town"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "inventory",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "paper-panel tool-panel pixel-surface px-paper",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "section-title",
+                            "text": "Tools"
+                          },
+                          {
+                            "type": "row",
+                            "class": "equipped-tool",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "slot-icon",
+                                "src": "$equipped.icon"
+                              },
+                              {
+                                "type": "box",
+                                "class": "row-copy",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "secondary",
+                                    "text": "Equipped"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "row-name",
+                                    "text": "{equippedName}"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "list",
+                            "class": "inventory-grid",
+                            "items": "$tools",
+                            "template": {
+                              "type": "button",
+                              "class": "slot pixel-surface px-leaf",
+                              "onClick": {
+                                "set": {
+                                  "toolSlot": "{slot}",
+                                  "toolNote": ""
+                                }
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "class": "px-chrome",
+                                  "children": [
+                                    {
+                                      "type": "box",
+                                      "class": "px-vertical"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-horizontal"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner nw"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner ne"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner sw"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner se"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "image",
+                                  "class": "slot-icon",
+                                  "src": "$icon"
+                                }
+                              ],
+                              "classIf": {
+                                "empty": "$empty"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "paper-panel item-panel pixel-surface px-paper",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "section-title",
+                            "text": "Items"
+                          },
+                          {
+                            "type": "list",
+                            "class": "inventory-grid",
+                            "items": "$itemGrid",
+                            "template": {
+                              "type": "button",
+                              "class": "slot pixel-surface px-leaf",
+                              "onClick": {
+                                "set": {
+                                  "tool": "{name}"
+                                }
+                              },
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "class": "px-chrome",
+                                  "children": [
+                                    {
+                                      "type": "box",
+                                      "class": "px-vertical"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-horizontal"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner nw"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner ne"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner sw"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "px-corner se"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "image",
+                                  "class": "slot-icon",
+                                  "src": "$icon"
+                                }
+                              ],
+                              "classIf": {
+                                "empty": "$empty"
+                              }
+                            },
+                            "visibleIf": "$hasItems"
+                          },
+                          {
+                            "type": "text",
+                            "class": "secondary pack-empty",
+                            "text": "No items",
+                            "visibleIf": "$noItems"
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "text",
+                    "class": "secondary",
+                    "text": "Farm data appears once the game starts.",
+                    "visibleIf": "$noSave"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "barn",
+              "child": {
+                "type": "box",
+                "class": "page",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "header",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "heading",
+                        "text": "Livestock"
+                      },
+                      {
+                        "type": "text",
+                        "class": "brand",
+                        "text": "Mineral Town"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "pills",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "barnTab": "chickens"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Chickens"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tbChickens"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "barnTab": "cattle"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Cattle"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tbCattle"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "barnTab": "sheep"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Sheep"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tbSheep"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "barnTab": "sprites"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Sprites"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tbSprites"
+                        }
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "box",
+                    "class": "paper-panel ledger pixel-surface px-paper",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "px-chrome",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-vertical"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-horizontal"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner nw"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner ne"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner sw"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner se"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "ledger-scroll",
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "animal-list",
+                            "items": "$chickens",
+                            "template": {
+                              "type": "button",
+                              "class": "animal-row",
+                              "onClick": {
+                                "set": {
+                                  "animal": "{idx}",
+                                  "kind": "coop",
+                                  "note": ""
+                                }
+                              },
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "animal-icon",
+                                  "src": "$icon"
+                                },
+                                {
+                                  "type": "box",
+                                  "class": "row-copy",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "list",
+                                      "class": "hearts",
+                                      "items": "$heartRow",
+                                      "template": {
+                                        "type": "image",
+                                        "class": "heart",
+                                        "src": "$src"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "health",
+                                  "text": "{health}",
+                                  "classIf": {
+                                    "sick": "$sick"
+                                  }
+                                }
+                              ]
+                            },
+                            "visibleIf": "$tbChickens"
+                          },
+                          {
+                            "type": "list",
+                            "class": "animal-list",
+                            "items": "$cattle",
+                            "template": {
+                              "type": "button",
+                              "class": "animal-row",
+                              "onClick": {
+                                "set": {
+                                  "animal": "{idx}",
+                                  "kind": "barn",
+                                  "note": ""
+                                }
+                              },
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "animal-icon",
+                                  "src": "$icon"
+                                },
+                                {
+                                  "type": "box",
+                                  "class": "row-copy",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "list",
+                                      "class": "hearts",
+                                      "items": "$heartRow",
+                                      "template": {
+                                        "type": "image",
+                                        "class": "heart",
+                                        "src": "$src"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "health",
+                                  "text": "{health}",
+                                  "classIf": {
+                                    "sick": "$sick"
+                                  }
+                                }
+                              ]
+                            },
+                            "visibleIf": "$tbCattle"
+                          },
+                          {
+                            "type": "list",
+                            "class": "animal-list",
+                            "items": "$sheep",
+                            "template": {
+                              "type": "button",
+                              "class": "animal-row",
+                              "onClick": {
+                                "set": {
+                                  "animal": "{idx}",
+                                  "kind": "barn",
+                                  "note": ""
+                                }
+                              },
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "animal-icon",
+                                  "src": "$icon"
+                                },
+                                {
+                                  "type": "box",
+                                  "class": "row-copy",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "list",
+                                      "class": "hearts",
+                                      "items": "$heartRow",
+                                      "template": {
+                                        "type": "image",
+                                        "class": "heart",
+                                        "src": "$src"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "health",
+                                  "text": "{health}",
+                                  "classIf": {
+                                    "sick": "$sick"
+                                  }
+                                }
+                              ]
+                            },
+                            "visibleIf": "$tbSheep"
+                          },
+                          {
+                            "type": "list",
+                            "class": "animal-list",
+                            "items": "$sprites",
+                            "template": {
+                              "type": "row",
+                              "class": "animal-row sprite-row",
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "animal-icon",
+                                  "src": "$icon"
+                                },
+                                {
+                                  "type": "box",
+                                  "class": "row-copy",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "list",
+                                      "class": "hearts",
+                                      "items": "$heartRow",
+                                      "template": {
+                                        "type": "image",
+                                        "class": "heart",
+                                        "src": "$src"
+                                      }
+                                    },
+                                    {
+                                      "type": "row",
+                                      "class": "work",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "class": "secondary",
+                                          "text": "{job}"
+                                        },
+                                        {
+                                          "type": "bar",
+                                          "class": "meter",
+                                          "value": "$b1",
+                                          "max": 1
+                                        },
+                                        {
+                                          "type": "bar",
+                                          "class": "meter",
+                                          "value": "$b2",
+                                          "max": 1
+                                        },
+                                        {
+                                          "type": "bar",
+                                          "class": "meter",
+                                          "value": "$b3",
+                                          "max": 1
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "health",
+                                  "text": "{state}"
+                                }
+                              ]
+                            },
+                            "visibleIf": "$tbSprites"
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "text",
+                    "class": "secondary",
+                    "text": "Farm data appears once the game starts.",
+                    "visibleIf": "$noSave"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "maps",
+              "child": {
+                "type": "box",
+                "class": "page",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "header",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "heading",
+                        "text": "Maps"
+                      },
+                      {
+                        "type": "text",
+                        "class": "brand",
+                        "text": "Mineral Town"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "pills",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "mapTab": "town"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Town"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$mpTown"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "mapTab": "farm"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Farm"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$mpFarm"
+                        }
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "box",
+                    "class": "map-content",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "paper-panel map-frame town-frame pixel-surface px-paper",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "map-viewport",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "map-view town-view",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "class": "map-image",
+                                    "src": "asset:ui/map-world.png"
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "marker",
+                                    "src": "$mkDog",
+                                    "visibleIf": "$dogOnTown",
+                                    "bindStyle": {
+                                      "left": "{dogX}%",
+                                      "top": "{dogY}%"
+                                    }
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "marker",
+                                    "src": "$mkHorse",
+                                    "visibleIf": "$horseOnTown",
+                                    "bindStyle": {
+                                      "left": "{horseX}%",
+                                      "top": "{horseY}%"
+                                    }
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "marker",
+                                    "src": "$mkPlayer",
+                                    "visibleIf": "$playerOnTown",
+                                    "bindStyle": {
+                                      "left": "{playerX}%",
+                                      "top": "{playerY}%"
+                                    }
+                                  }
+                                ],
+                                "zoom": {
+                                  "min": 1,
+                                  "max": 4,
+                                  "state": "mapZoom"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "key location pixel-surface px-key",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-chrome",
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "px-vertical"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-horizontal"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner nw"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner ne"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner sw"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner se"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "location-label",
+                                "text": "{where}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "zoom-controls",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "key zoom-key pixel-surface px-key",
+                                "onClick": {
+                                  "zoom": "out",
+                                  "state": "mapZoom"
+                                },
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "px-chrome",
+                                    "children": [
+                                      {
+                                        "type": "box",
+                                        "class": "px-vertical"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-horizontal"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner nw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner ne"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner sw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner se"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "zoom-symbol",
+                                    "src": "asset:ui/zoom-out.png"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "key zoom-key pixel-surface px-key",
+                                "onClick": {
+                                  "zoom": "in",
+                                  "state": "mapZoom"
+                                },
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "px-chrome",
+                                    "children": [
+                                      {
+                                        "type": "box",
+                                        "class": "px-vertical"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-horizontal"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner nw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner ne"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner sw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner se"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "zoom-symbol",
+                                    "src": "asset:ui/zoom-in.png"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "legend",
+                        "children": [
+                          {
+                            "type": "row",
+                            "class": "legend-entry",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "legend-icon",
+                                "src": "$mkPlayer"
+                              },
+                              {
+                                "type": "text",
+                                "class": "secondary",
+                                "text": "You"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "legend-entry",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "legend-icon",
+                                "src": "$mkDog"
+                              },
+                              {
+                                "type": "text",
+                                "class": "secondary",
+                                "text": "{dogName}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "legend-entry",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "legend-icon",
+                                "src": "$mkHorse"
+                              },
+                              {
+                                "type": "text",
+                                "class": "secondary",
+                                "text": "{horseName}"
+                              }
+                            ],
+                            "visibleIf": "$hasHorse"
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$mpTown"
+                  },
+                  {
+                    "type": "box",
+                    "class": "map-content",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "paper-panel map-frame farm-frame pixel-surface px-paper",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "map-viewport",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "map-view farm-view",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "class": "map-image",
+                                    "src": "$farmMap"
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "marker",
+                                    "src": "$mkDog",
+                                    "visibleIf": "$dogOnFarm",
+                                    "bindStyle": {
+                                      "left": "{dogFarmX}%",
+                                      "top": "{dogFarmY}%"
+                                    }
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "marker",
+                                    "src": "$mkHorse",
+                                    "visibleIf": "$horseOnFarm",
+                                    "bindStyle": {
+                                      "left": "{horseFarmX}%",
+                                      "top": "{horseFarmY}%"
+                                    }
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "marker",
+                                    "src": "$mkPlayer",
+                                    "visibleIf": "$playerOnFarm",
+                                    "bindStyle": {
+                                      "left": "{playerFarmX}%",
+                                      "top": "{playerFarmY}%"
+                                    }
+                                  }
+                                ],
+                                "zoom": {
+                                  "min": 1,
+                                  "max": 4,
+                                  "state": "farmZoom"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "key location pixel-surface px-key",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-chrome",
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "px-vertical"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-horizontal"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner nw"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner ne"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner sw"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "px-corner se"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "location-label",
+                                "text": "Farm"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "zoom-controls",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "key zoom-key pixel-surface px-key",
+                                "onClick": {
+                                  "zoom": "out",
+                                  "state": "farmZoom"
+                                },
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "px-chrome",
+                                    "children": [
+                                      {
+                                        "type": "box",
+                                        "class": "px-vertical"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-horizontal"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner nw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner ne"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner sw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner se"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "zoom-symbol",
+                                    "src": "asset:ui/zoom-out.png"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "class": "key zoom-key pixel-surface px-key",
+                                "onClick": {
+                                  "zoom": "in",
+                                  "state": "farmZoom"
+                                },
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "px-chrome",
+                                    "children": [
+                                      {
+                                        "type": "box",
+                                        "class": "px-vertical"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-horizontal"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner nw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner ne"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner sw"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "px-corner se"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "image",
+                                    "class": "zoom-symbol",
+                                    "src": "asset:ui/zoom-in.png"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$mpFarm"
+                  },
+                  {
+                    "type": "text",
+                    "class": "secondary",
+                    "text": "Farm data appears once the game starts.",
+                    "visibleIf": "$noSave"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "memo",
+              "child": {
+                "type": "box",
+                "class": "page",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "header",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "heading",
+                        "text": "Memo"
+                      },
+                      {
+                        "type": "text",
+                        "class": "brand",
+                        "text": "Mineral Town"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "pills",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "memoTab": "ship"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Shipped"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tmShip"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "memoTab": "fish"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Fishing"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tmFish"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "key pill pixel-surface px-key",
+                        "onClick": {
+                          "set": {
+                            "memoTab": "rec"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-chrome",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "px-vertical"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-horizontal"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner nw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner ne"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner sw"
+                              },
+                              {
+                                "type": "box",
+                                "class": "px-corner se"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "key-label",
+                            "text": "Records"
+                          }
+                        ],
+                        "classIf": {
+                          "on": "$tmRec"
+                        }
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "box",
+                    "class": "paper-panel ledger pixel-surface px-paper",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "px-chrome",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-vertical"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-horizontal"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner nw"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner ne"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner sw"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner se"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "ledger-scroll",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "records",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "section-title",
+                                "text": "Number shipped"
+                              },
+                              {
+                                "type": "text",
+                                "class": "secondary",
+                                "text": "Nothing shipped yet.",
+                                "visibleIf": "$noShipped"
+                              },
+                              {
+                                "type": "list",
+                                "class": "memo-list",
+                                "items": "$shipped",
+                                "template": {
+                                  "type": "row",
+                                  "class": "memo-row",
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "class": "row-icon",
+                                      "src": "$icon"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "row-copy",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "class": "row-name",
+                                          "text": "{name}"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "class": "secondary",
+                                          "text": "{group}"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "value",
+                                      "text": "{count}"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "visibleIf": "$tmShip"
+                          },
+                          {
+                            "type": "box",
+                            "class": "records",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "secondary",
+                                "text": "No fishing catches yet.",
+                                "visibleIf": "$noFishing"
+                              },
+                              {
+                                "type": "list",
+                                "class": "memo-list",
+                                "items": "$fishing",
+                                "template": {
+                                  "type": "row",
+                                  "class": "memo-row",
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "class": "row-icon",
+                                      "src": "asset:ui/fish.png"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "row-copy",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "class": "row-name",
+                                          "text": "{name}"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "class": "secondary",
+                                          "text": "{description}"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "value",
+                                      "text": "{count}"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "visibleIf": "$tmFish"
+                          },
+                          {
+                            "type": "box",
+                            "class": "records",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "section-title",
+                                "text": "Mini-game records"
+                              },
+                              {
+                                "type": "list",
+                                "class": "memo-list",
+                                "items": "$records",
+                                "template": {
+                                  "type": "row",
+                                  "class": "record-row",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "value",
+                                      "text": "{value}"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "text",
+                                "class": "section-title records-heading",
+                                "text": "Income / expenses"
+                              },
+                              {
+                                "type": "list",
+                                "class": "memo-list",
+                                "items": "$income",
+                                "template": {
+                                  "type": "row",
+                                  "class": "record-row",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "value",
+                                      "text": "{value}"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "visibleIf": "$tmRec"
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$hasSave"
+                  },
+                  {
+                    "type": "text",
+                    "class": "secondary",
+                    "text": "Farm data appears once the game starts.",
+                    "visibleIf": "$noSave"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "settings",
+              "child": {
+                "type": "box",
+                "class": "page",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "header",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "heading",
+                        "text": "Settings"
+                      },
+                      {
+                        "type": "text",
+                        "class": "brand",
+                        "text": "Mineral Town"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "paper-panel settings-panel pixel-surface px-paper",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "px-chrome",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "px-vertical"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-horizontal"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner nw"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner ne"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner sw"
+                          },
+                          {
+                            "type": "box",
+                            "class": "px-corner se"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "settings-option",
+                        "onClick": {
+                          "call": "writePermission",
+                          "args": [
+                            "toggle"
+                          ]
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "row-copy",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "section-title",
+                                "text": "Game Changes"
+                              },
+                              {
+                                "type": "text",
+                                "class": "secondary setting-copy",
+                                "text": "Allow tool changes, animal cures and max hearts."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "value",
+                            "text": "{_writePermLabel}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "class": "nav",
+          "children": [
+            {
+              "type": "button",
+              "class": "key nav-btn pixel-surface px-key",
+              "onClick": {
+                "navigate": "farm"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "key-label",
+                  "text": "Farm"
+                }
+              ],
+              "classIf": {
+                "on": "$navFarm"
+              }
+            },
+            {
+              "type": "button",
+              "class": "key nav-btn pixel-surface px-key",
+              "onClick": {
+                "navigate": "ruck"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "key-label",
+                  "text": "Pack"
+                }
+              ],
+              "classIf": {
+                "on": "$navRuck"
+              }
+            },
+            {
+              "type": "button",
+              "class": "key nav-btn pixel-surface px-key",
+              "onClick": {
+                "navigate": "barn"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "key-label",
+                  "text": "Barn"
+                }
+              ],
+              "classIf": {
+                "on": "$navBarn"
+              }
+            },
+            {
+              "type": "button",
+              "class": "key nav-btn pixel-surface px-key",
+              "onClick": {
+                "navigate": "maps"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "key-label",
+                  "text": "Maps"
+                }
+              ],
+              "classIf": {
+                "on": "$navMaps"
+              }
+            },
+            {
+              "type": "button",
+              "class": "key nav-btn pixel-surface px-key",
+              "onClick": {
+                "navigate": "memo"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "key-label",
+                  "text": "Memo"
+                }
+              ],
+              "classIf": {
+                "on": "$navMemo"
+              }
+            },
+            {
+              "type": "button",
+              "class": "key nav-gear pixel-surface px-key",
+              "onClick": {
+                "navigate": "settings"
+              },
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "image",
+                  "class": "gear",
+                  "src": "asset:ui/gear.png"
+                }
+              ],
+              "classIf": {
+                "on": "$navSettings"
+              }
+            }
+          ]
+        },
+        {
+          "type": "box",
+          "class": "sheet",
+          "children": [
+            {
+              "type": "box",
+              "class": "paper-panel detail-sheet pixel-surface px-paper",
+              "children": [
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "detail-title",
+                  "text": "{dName}"
+                },
+                {
+                  "type": "row",
+                  "class": "detail-status",
+                  "children": [
+                    {
+                      "type": "text",
+                      "class": "health",
+                      "text": "{dHealth}",
+                      "classIf": {
+                        "sick": "$dSick"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "class": "value",
+                      "text": "{dHearts} hearts"
+                    }
+                  ]
+                },
+                {
+                  "type": "list",
+                  "class": "hearts detail-hearts",
+                  "items": "$dRow",
+                  "template": {
                     "type": "image",
                     "class": "heart",
                     "src": "$src"
-                   },
-                   "visibleIf": "$hasHearts"
-                  },
-                  {
-                   "type": "list",
-                   "class": "hrow",
-                   "items": "$berryRow",
-                   "visibleIf": "$hasBerries",
-                   "template": {
-                    "type": "image",
-                    "class": "berry",
-                    "src": "$src"
-                   }
                   }
-                 ]
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "row",
-            "class": "tiles",
-            "children": [
-             {
-              "type": "box",
-              "class": "win tile",
-              "onClick": {
-               "navigate": "barn"
-              },
-              "children": [
-               {
-                "type": "image",
-                "class": "tile-icon",
-                "src": "asset:ui/barn.png"
-               },
-               {
-                "type": "text",
-                "class": "tile-big",
-                "text": "{chickenCount} + {barnCount}"
-               },
-               {
-                "type": "text",
-                "class": "tile-sm",
-                "text": "animals"
-               }
-              ]
-             },
-             {
-              "type": "box",
-              "class": "win tile",
-              "onClick": {
-               "navigate": "memo"
-              },
-              "children": [
-               {
-                "type": "image",
-                "class": "tile-icon",
-                "src": "asset:ui/crate.png"
-               },
-               {
-                "type": "text",
-                "class": "tile-big",
-                "text": "{shipKinds}"
-               },
-               {
-                "type": "text",
-                "class": "tile-sm",
-                "text": "kinds shipped"
-               }
-              ]
-             },
-             {
-              "type": "box",
-              "class": "win tile alert-tile",
-              "visibleIf": "$hasSick",
-              "onClick": {
-               "navigate": "barn"
-              },
-              "children": [
-               {
-                "type": "text",
-                "class": "tile-big",
-                "text": "{sickCount}"
-               },
-               {
-                "type": "text",
-                "class": "tile-sm",
-                "text": "sick - tap"
-               }
-              ]
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      },
-      {
-       "name": "ruck",
-       "child": {
-        "type": "box",
-        "class": "page",
-        "children": [
-         {
-          "type": "box",
-          "class": "bar",
-          "children": [
-           {
-            "type": "text",
-            "class": "bar-title",
-            "text": "Rucksack"
-           }
-          ]
-         },
-         {
-          "type": "box",
-          "class": "scroll",
-          "children": [
-           {
-            "type": "box",
-            "class": "win",
-            "children": [
-             {
-              "type": "text",
-              "class": "sec",
-              "text": "Tools"
-             },
-             {
-              "type": "list",
-              "class": "grid",
-              "items": "$tools",
-              "template": {
-               "type": "box",
-               "class": "slot",
-               "classIf": {
-                "empty": "$empty"
-               },
-               "onClick": {
-                "set": {
-                 "tool": "{name}"
-                }
-               },
-               "children": [
-                {
-                 "type": "image",
-                 "class": "slot-icon",
-                 "src": "$icon"
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "win",
-            "children": [
-             {
-              "type": "text",
-              "class": "sec",
-              "text": "Items"
-             },
-             {
-              "type": "list",
-              "class": "grid",
-              "items": "$itemGrid",
-              "template": {
-               "type": "box",
-               "class": "slot",
-               "classIf": {
-                "empty": "$empty"
-               },
-               "onClick": {
-                "set": {
-                 "tool": "{name}"
-                }
-               },
-               "children": [
-                {
-                 "type": "image",
-                 "class": "slot-icon",
-                 "src": "$icon"
-                }
-               ]
-              }
-             },
-             {
-              "type": "text",
-              "class": "dim",
-              "text": "Rucksack items: empty",
-              "visibleIf": "$noItems"
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      },
-      {
-       "name": "barn",
-       "child": {
-        "type": "box",
-        "class": "page",
-        "children": [
-         {
-          "type": "box",
-          "class": "bar",
-          "children": [
-           {
-            "type": "text",
-            "class": "bar-title",
-            "text": "Livestock"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "note",
-          "text": "Sprites tab shows sample values (not live yet)",
-          "visibleIf": "$tbSprites"
-         },
-         {
-          "type": "row",
-          "class": "pills",
-          "children": [
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tbChickens"
-            },
-            "onClick": {
-             "set": {
-              "barnTab": "chickens"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Chickens"
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tbCattle"
-            },
-            "onClick": {
-             "set": {
-              "barnTab": "cattle"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Cattle"
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tbSheep"
-            },
-            "onClick": {
-             "set": {
-              "barnTab": "sheep"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Sheep"
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tbSprites"
-            },
-            "onClick": {
-             "set": {
-              "barnTab": "sprites"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Sprites"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "box",
-          "class": "scroll",
-          "children": [
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tbChickens",
-            "children": [
-             {
-              "type": "list",
-              "class": "clist",
-              "items": "$chickens",
-              "template": {
-               "type": "box",
-               "class": "win crow",
-               "classIf": {
-                "sick": "$sick"
-               },
-               "onClick": {
-                "set": {
-                 "animal": "{idx}",
-                 "kind": "coop",
-                 "note": ""
-                }
-               },
-               "children": [
-                {
-                 "type": "row",
-                 "class": "crow-top",
-                 "children": [
-                  {
-                   "type": "image",
-                   "class": "chick",
-                   "src": "$icon"
-                  },
-                  {
-                   "type": "text",
-                   "class": "cname",
-                   "text": "{name}"
-                  },
-                  {
-                   "type": "text",
-                   "class": "chealth",
-                   "text": "{health}",
-                   "classIf": {
-                    "sick": "$sick"
-                   }
-                  }
-                 ]
                 },
                 {
-                 "type": "list",
-                 "class": "hrow",
-                 "items": "$heartRow",
-                 "template": {
-                  "type": "image",
-                  "class": "heart",
-                  "src": "$src"
-                 }
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tbCattle",
-            "children": [
-             {
-              "type": "list",
-              "class": "clist",
-              "items": "$cattle",
-              "template": {
-               "type": "box",
-               "class": "win crow",
-               "classIf": {
-                "sick": "$sick"
-               },
-               "onClick": {
-                "set": {
-                 "animal": "{idx}",
-                 "kind": "barn",
-                 "note": ""
-                }
-               },
-               "children": [
-                {
-                 "type": "row",
-                 "class": "crow-top",
-                 "children": [
-                  {
-                   "type": "image",
-                   "class": "chick",
-                   "src": "$icon"
-                  },
-                  {
-                   "type": "text",
-                   "class": "cname",
-                   "text": "{name}"
-                  },
-                  {
-                   "type": "text",
-                   "class": "chealth",
-                   "text": "{health}",
-                   "classIf": {
-                    "sick": "$sick"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "type": "list",
-                 "class": "hrow",
-                 "items": "$heartRow",
-                 "template": {
-                  "type": "image",
-                  "class": "heart",
-                  "src": "$src"
-                 }
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tbSheep",
-            "children": [
-             {
-              "type": "list",
-              "class": "clist",
-              "items": "$sheep",
-              "template": {
-               "type": "box",
-               "class": "win crow",
-               "classIf": {
-                "sick": "$sick"
-               },
-               "onClick": {
-                "set": {
-                 "animal": "{idx}",
-                 "kind": "barn",
-                 "note": ""
-                }
-               },
-               "children": [
-                {
-                 "type": "row",
-                 "class": "crow-top",
-                 "children": [
-                  {
-                   "type": "image",
-                   "class": "chick",
-                   "src": "$icon"
-                  },
-                  {
-                   "type": "text",
-                   "class": "cname",
-                   "text": "{name}"
-                  },
-                  {
-                   "type": "text",
-                   "class": "chealth",
-                   "text": "{health}",
-                   "classIf": {
-                    "sick": "$sick"
-                   }
-                  }
-                 ]
-                },
-                {
-                 "type": "list",
-                 "class": "hrow",
-                 "items": "$heartRow",
-                 "template": {
-                  "type": "image",
-                  "class": "heart",
-                  "src": "$src"
-                 }
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tbSprites",
-            "children": [
-             {
-              "type": "list",
-              "class": "clist",
-              "items": "$sprites",
-              "template": {
-               "type": "box",
-               "class": "win crow",
-               "children": [
-                {
-                 "type": "row",
-                 "class": "crow-top",
-                 "children": [
-                  {
-                   "type": "image",
-                   "class": "chick",
-                   "src": "$icon"
-                  },
-                  {
-                   "type": "text",
-                   "class": "cname",
-                   "text": "{name}"
-                  },
-                  {
-                   "type": "text",
-                   "class": "chealth",
-                   "text": "{state}"
-                  }
-                 ]
-                },
-                {
-                 "type": "list",
-                 "class": "hrow",
-                 "items": "$heartRow",
-                 "template": {
-                  "type": "image",
-                  "class": "heart",
-                  "src": "$src"
-                 }
-                },
-                {
-                 "type": "row",
-                 "class": "bars",
-                 "children": [
-                  {
-                   "type": "text",
-                   "class": "bar-l",
-                   "text": "{job}"
-                  },
-                  {
-                   "type": "bar",
-                   "class": "meter",
-                   "value": "$b1",
-                   "max": 1
-                  },
-                  {
-                   "type": "bar",
-                   "class": "meter m2",
-                   "value": "$b2",
-                   "max": 1
-                  },
-                  {
-                   "type": "bar",
-                   "class": "meter m3",
-                   "value": "$b3",
-                   "max": 1
-                  }
-                 ]
-                }
-               ]
-              }
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      },
-      {
-       "name": "maps",
-       "child": {
-        "type": "box",
-        "class": "page",
-        "children": [
-         {
-          "type": "box",
-          "class": "bar",
-          "children": [
-           {
-            "type": "text",
-            "class": "bar-title",
-            "text": "Maps"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "note",
-          "text": "Marker positions are sample values (not live yet)",
-          "visibleIf": "$isSample"
-         },
-         {
-          "type": "row",
-          "class": "pills",
-          "children": [
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$mpTown"
-            },
-            "onClick": {
-             "set": {
-              "mapTab": "town"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Town"
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$mpFarm"
-            },
-            "onClick": {
-             "set": {
-              "mapTab": "farm"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Farm"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "box",
-          "class": "tabbody",
-          "visibleIf": "$mpTown",
-          "children": [
-           {
-            "type": "box",
-            "class": "win map-win",
-            "children": [
-             {
-              "type": "box",
-              "class": "map-zw",
-              "children": [
-               {
-                "type": "box",
-                "class": "map-view",
-                "zoom": {
-                 "min": 1,
-                 "max": 4,
-                 "state": "mapZoom"
-                },
-                "children": [
-                 {
-                  "type": "image",
-                  "class": "map-img",
-                  "src": "asset:ui/map-world.png"
-                 },
-                 {
-                  "type": "image",
-                  "class": "mk",
-                  "src": "$mkDog",
-                  "bindStyle": {
-                   "left": "{dogX}%",
-                   "top": "{dogY}%"
-                  }
-                 },
-                 {
-                  "type": "image",
-                  "class": "mk",
-                  "src": "$mkHorse",
-                  "bindStyle": {
-                   "left": "{horseX}%",
-                   "top": "{horseY}%"
-                  }
-                 },
-                 {
-                  "type": "image",
-                  "class": "mk mk-me",
-                  "src": "$mkPlayer",
-                  "bindStyle": {
-                   "left": "{playerX}%",
-                   "top": "{playerY}%"
-                  }
-                 }
-                ]
-               },
-               {
-                "type": "box",
-                "class": "zoom-ctl",
-                "children": [
-                 {
-                  "type": "box",
-                  "class": "zoom-key",
-                  "onClick": {
-                   "zoom": "out",
-                   "state": "mapZoom"
-                  },
+                  "type": "row",
+                  "class": "detail-actions",
                   "children": [
-                   {
-                    "type": "text",
-                    "class": "btn-t",
-                    "text": "-"
-                   }
+                    {
+                      "type": "button",
+                      "class": "key pixel-surface px-key",
+                      "onClick": {
+                        "call": "heal",
+                        "args": [
+                          "{ui.kind}",
+                          "{ui.animal}"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "px-chrome",
+                          "children": [
+                            {
+                              "type": "box",
+                              "class": "px-vertical"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-horizontal"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner nw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner ne"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner sw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner se"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "class": "key-label",
+                          "text": "Cure"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "class": "key pixel-surface px-key",
+                      "onClick": {
+                        "call": "maxHearts",
+                        "args": [
+                          "{ui.kind}",
+                          "{ui.animal}"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "px-chrome",
+                          "children": [
+                            {
+                              "type": "box",
+                              "class": "px-vertical"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-horizontal"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner nw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner ne"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner sw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner se"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "class": "key-label",
+                          "text": "Max Hearts"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "class": "key pixel-surface px-key",
+                      "onClick": {
+                        "set": {
+                          "animal": false
+                        }
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "px-chrome",
+                          "children": [
+                            {
+                              "type": "box",
+                              "class": "px-vertical"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-horizontal"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner nw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner ne"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner sw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner se"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "class": "key-label",
+                          "text": "Close"
+                        }
+                      ]
+                    }
                   ]
-                 },
-                 {
+                },
+                {
+                  "type": "text",
+                  "class": "secondary",
+                  "text": "{ui.note}",
+                  "visibleIf": "$ui.note"
+                }
+              ]
+            }
+          ],
+          "visibleIf": "$dName"
+        },
+        {
+          "type": "box",
+          "class": "sheet",
+          "children": [
+            {
+              "type": "box",
+              "class": "paper-panel detail-sheet pixel-surface px-paper",
+              "children": [
+                {
                   "type": "box",
-                  "class": "zoom-key",
-                  "onClick": {
-                   "zoom": "in",
-                   "state": "mapZoom"
-                  },
+                  "class": "px-chrome",
                   "children": [
-                   {
-                    "type": "text",
-                    "class": "btn-t",
-                    "text": "+"
-                   }
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
                   ]
-                 }
-                ]
-               }
-              ]
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "win",
-            "children": [
-             {
-              "type": "row",
-              "class": "where",
-              "children": [
-               {
-                "type": "image",
-                "class": "chick",
-                "src": "asset:ui/pawn.png"
-               },
-               {
-                "type": "text",
-                "class": "val",
-                "text": "{where}"
-               }
-              ]
-             }
-            ]
-           },
-           {
-            "type": "row",
-            "class": "legend",
-            "children": [
-             {
-              "type": "row",
-              "class": "leg",
-              "children": [
-               {
-                "type": "image",
-                "class": "leg-i",
-                "src": "$mkPlayer"
-               },
-               {
-                "type": "text",
-                "class": "leg-t",
-                "text": "You"
-               }
-              ]
-             },
-             {
-              "type": "row",
-              "class": "leg",
-              "children": [
-               {
-                "type": "image",
-                "class": "leg-i",
-                "src": "$mkDog"
-               },
-               {
-                "type": "text",
-                "class": "leg-t",
-                "text": "Spunky"
-               }
-              ]
-             },
-             {
-              "type": "row",
-              "class": "leg",
-              "children": [
-               {
-                "type": "image",
-                "class": "leg-i",
-                "src": "$mkHorse"
-               },
-               {
-                "type": "text",
-                "class": "leg-t",
-                "text": "Speedy"
-               }
-              ]
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "box",
-          "class": "tabbody",
-          "visibleIf": "$mpFarm",
-          "children": [
-           {
-            "type": "box",
-            "class": "scroll",
-            "children": [
-             {
-              "type": "box",
-              "class": "win map-win",
-              "children": [
-               {
-                "type": "box",
-                "class": "farm-view",
-                "children": [
-                 {
-                  "type": "image",
-                  "class": "farm-img",
-                  "src": "asset:ui/map-farm.png"
-                 },
-                 {
-                  "type": "image",
-                  "class": "mk mk-me",
-                  "src": "$mkPlayer",
-                  "bindStyle": {
-                   "left": "{farmX}%",
-                   "top": "{farmY}%"
-                  }
-                 }
-                ]
-               }
-              ]
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      },
-      {
-       "name": "memo",
-       "child": {
-        "type": "box",
-        "class": "page",
-        "children": [
-         {
-          "type": "box",
-          "class": "bar",
-          "children": [
-           {
-            "type": "text",
-            "class": "bar-title",
-            "text": "Memo"
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "note",
-          "text": "Fishing and records are sample values (not live yet)",
-          "visibleIf": "$tmOther"
-         },
-         {
-          "type": "row",
-          "class": "pills",
-          "children": [
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tmShip"
-            },
-            "onClick": {
-             "set": {
-              "memoTab": "ship"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Shipped"
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tmFish"
-            },
-            "onClick": {
-             "set": {
-              "memoTab": "fish"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Fishing"
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "pill",
-            "classIf": {
-             "on": "$tmRec"
-            },
-            "onClick": {
-             "set": {
-              "memoTab": "rec"
-             }
-            },
-            "children": [
-             {
-              "type": "text",
-              "class": "pill-t",
-              "text": "Records"
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "type": "text",
-          "class": "dim pad",
-          "text": "Nothing shipped yet",
-          "visibleIf": "$noShipped"
-         },
-         {
-          "type": "box",
-          "class": "scroll",
-          "children": [
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tmShip",
-            "children": [
-             {
-              "type": "list",
-              "class": "slist",
-              "items": "$shipped",
-              "template": {
-               "type": "box",
-               "class": "win srow",
-               "children": [
-                {
-                 "type": "image",
-                 "class": "chick",
-                 "src": "$icon"
                 },
                 {
-                 "type": "box",
-                 "class": "sname-col",
-                 "children": [
-                  {
-                   "type": "text",
-                   "class": "sname",
-                   "text": "{name}"
-                  },
-                  {
-                   "type": "text",
-                   "class": "sgroup",
-                   "text": "{group}"
-                  }
-                 ]
+                  "type": "text",
+                  "class": "detail-title",
+                  "text": "{toolChoice.name}"
                 },
                 {
-                 "type": "text",
-                 "class": "scount",
-                 "text": "{count}"
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tmFish",
-            "children": [
-             {
-              "type": "list",
-              "class": "slist",
-              "items": "$fishing",
-              "template": {
-               "type": "box",
-               "class": "win srow",
-               "children": [
-                {
-                 "type": "image",
-                 "class": "chick",
-                 "src": "asset:ui/fish.png"
-                },
-                {
-                 "type": "box",
-                 "class": "sname-col",
-                 "children": [
-                  {
-                   "type": "text",
-                   "class": "sname",
-                   "text": "{name}"
-                  },
-                  {
-                   "type": "text",
-                   "class": "sgroup",
-                   "text": "Largest {size}"
-                  }
-                 ]
-                },
-                {
-                 "type": "text",
-                 "class": "scount",
-                 "text": "{count}"
-                }
-               ]
-              }
-             }
-            ]
-           },
-           {
-            "type": "box",
-            "class": "tabbody",
-            "visibleIf": "$tmRec",
-            "children": [
-             {
-              "type": "box",
-              "class": "win",
-              "children": [
-               {
-                "type": "text",
-                "class": "sec",
-                "text": "Mini-game records"
-               },
-               {
-                "type": "list",
-                "class": "slist",
-                "items": "$records",
-                "template": {
-                 "type": "box",
-                 "class": "win srow",
-                 "children": [
-                  {
-                   "type": "box",
-                   "class": "sname-col",
-                   "children": [
+                  "type": "row",
+                  "class": "detail-actions",
+                  "children": [
                     {
-                     "type": "text",
-                     "class": "sname",
-                     "text": "{name}"
-                    }
-                   ]
-                  },
-                  {
-                   "type": "text",
-                   "class": "scount",
-                   "text": "{value}"
-                  }
-                 ]
-                }
-               }
-              ]
-             },
-             {
-              "type": "box",
-              "class": "win",
-              "children": [
-               {
-                "type": "text",
-                "class": "sec",
-                "text": "Income / expenses"
-               },
-               {
-                "type": "list",
-                "class": "slist",
-                "items": "$income",
-                "template": {
-                 "type": "box",
-                 "class": "win srow",
-                 "children": [
-                  {
-                   "type": "box",
-                   "class": "sname-col",
-                   "children": [
+                      "type": "button",
+                      "class": "key pixel-surface px-key",
+                      "onClick": {
+                        "call": "equipTool",
+                        "args": [
+                          "{toolChoice.slot}",
+                          "{toolChoice.stack}"
+                        ]
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "px-chrome",
+                          "children": [
+                            {
+                              "type": "box",
+                              "class": "px-vertical"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-horizontal"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner nw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner ne"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner sw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner se"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "class": "key-label",
+                          "text": "Equip"
+                        }
+                      ]
+                    },
                     {
-                     "type": "text",
-                     "class": "sname",
-                     "text": "{name}"
+                      "type": "button",
+                      "class": "key pixel-surface px-key",
+                      "onClick": {
+                        "set": {
+                          "toolSlot": false,
+                          "toolNote": ""
+                        }
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "px-chrome",
+                          "children": [
+                            {
+                              "type": "box",
+                              "class": "px-vertical"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-horizontal"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner nw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner ne"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner sw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner se"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "class": "key-label",
+                          "text": "Close"
+                        }
+                      ]
                     }
-                   ]
-                  },
-                  {
-                   "type": "text",
-                   "class": "scount",
-                   "text": "{value}"
-                  }
-                 ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "secondary",
+                  "text": "{ui.toolNote}",
+                  "visibleIf": "$ui.toolNote"
                 }
-               }
               ]
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      },
-      {
-       "name": "settings",
-       "child": {
-        "type": "box",
-        "class": "page",
-        "children": [
-         {
+            }
+          ],
+          "visibleIf": "$hasToolChoice"
+        },
+        {
           "type": "box",
-          "class": "bar",
+          "class": "sheet",
           "children": [
-           {
-            "type": "text",
-            "class": "bar-title",
-            "text": "Settings"
-           }
-          ]
-         },
-         {
-          "type": "box",
-          "class": "win",
-          "children": [
-           {
-            "type": "text",
-            "class": "sec",
-            "text": "Game"
-           },
-           {
-            "type": "box",
-            "class": "srow-set",
-            "onClick": {
-             "call": "writePermission",
-             "args": [
-              "toggle"
-             ]
-            },
-            "children": [
-             {
+            {
               "type": "box",
-              "class": "stext",
+              "class": "paper-panel detail-sheet pixel-surface px-paper",
               "children": [
-               {
-                "type": "text",
-                "class": "sl",
-                "text": "GAME CHANGES"
-               },
-               {
-                "type": "text",
-                "class": "sc",
-                "text": "Lets this pack add gold and cure or befriend animals in your game."
-               }
+                {
+                  "type": "box",
+                  "class": "px-chrome",
+                  "children": [
+                    {
+                      "type": "box",
+                      "class": "px-vertical"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-horizontal"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner nw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner ne"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner sw"
+                    },
+                    {
+                      "type": "box",
+                      "class": "px-corner se"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "class": "detail-title",
+                  "text": "{ui.tool}"
+                },
+                {
+                  "type": "row",
+                  "class": "detail-actions",
+                  "children": [
+                    {
+                      "type": "button",
+                      "class": "key pixel-surface px-key",
+                      "onClick": {
+                        "set": {
+                          "tool": false
+                        }
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "px-chrome",
+                          "children": [
+                            {
+                              "type": "box",
+                              "class": "px-vertical"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-horizontal"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner nw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner ne"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner sw"
+                            },
+                            {
+                              "type": "box",
+                              "class": "px-corner se"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "class": "key-label",
+                          "text": "Close"
+                        }
+                      ]
+                    }
+                  ]
+                }
               ]
-             },
-             {
-              "type": "text",
-              "class": "sv",
-              "text": "{_writePermLabel}"
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "box",
-     "class": "sheet",
-     "visibleIf": "$dName",
-     "children": [
-      {
-       "type": "box",
-       "class": "win pop",
-       "children": [
-        {
-         "type": "text",
-         "class": "pop-name",
-         "text": "{dName}"
-        },
-        {
-         "type": "text",
-         "class": "val",
-         "text": "{dHealth}  -  {dHearts} hearts"
-        },
-        {
-         "type": "list",
-         "class": "hrow big",
-         "items": "$dRow",
-         "template": {
-          "type": "image",
-          "class": "heart",
-          "src": "$src"
-         }
-        },
-        {
-         "type": "row",
-         "class": "pop-btns",
-         "children": [
-          {
-           "type": "box",
-           "class": "btn",
-           "onClick": {
-            "call": "heal",
-            "args": [
-             "{ui.kind}",
-             "{ui.animal}"
-            ]
-           },
-           "children": [
-            {
-             "type": "text",
-             "class": "btn-t",
-             "text": "CURE"
             }
-           ]
-          },
-          {
-           "type": "box",
-           "class": "btn",
-           "onClick": {
-            "call": "maxHearts",
-            "args": [
-             "{ui.kind}",
-             "{ui.animal}"
-            ]
-           },
-           "children": [
-            {
-             "type": "text",
-             "class": "btn-t",
-             "text": "MAX HEARTS"
-            }
-           ]
-          },
-          {
-           "type": "box",
-           "class": "btn",
-           "onClick": {
-            "set": {
-             "animal": false
-            }
-           },
-           "children": [
-            {
-             "type": "text",
-             "class": "btn-t",
-             "text": "CLOSE"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "type": "text",
-         "class": "dim",
-         "text": "{ui.note}",
-         "visibleIf": "$ui.note"
+          ],
+          "visibleIf": "$ui.tool"
         }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "box",
-     "class": "sheet",
-     "visibleIf": "$ui.tool",
-     "children": [
-      {
-       "type": "box",
-       "class": "win pop",
-       "children": [
-        {
-         "type": "text",
-         "class": "pop-name",
-         "text": "{ui.tool}"
-        },
-        {
-         "type": "row",
-         "class": "pop-btns",
-         "children": [
-          {
-           "type": "box",
-           "class": "btn",
-           "onClick": {
-            "set": {
-             "tool": false
-            }
-           },
-           "children": [
-            {
-             "type": "text",
-             "class": "btn-t",
-             "text": "CLOSE"
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "type": "row",
-     "class": "nav",
-     "children": [
-      {
-       "type": "button",
-       "class": "nav-btn",
-       "classIf": {
-        "on": "$navFarm"
-       },
-       "onClick": [
-        {
-         "navigate": "farm"
-        }
-       ],
-       "children": [
-        {
-         "type": "text",
-         "class": "nav-text",
-         "text": "Farm"
-        }
-       ]
-      },
-      {
-       "type": "button",
-       "class": "nav-btn",
-       "classIf": {
-        "on": "$navRuck"
-       },
-       "onClick": [
-        {
-         "navigate": "ruck"
-        }
-       ],
-       "children": [
-        {
-         "type": "text",
-         "class": "nav-text",
-         "text": "Pack"
-        }
-       ]
-      },
-      {
-       "type": "button",
-       "class": "nav-btn",
-       "classIf": {
-        "on": "$navBarn"
-       },
-       "onClick": [
-        {
-         "navigate": "barn"
-        }
-       ],
-       "children": [
-        {
-         "type": "text",
-         "class": "nav-text",
-         "text": "Barn"
-        }
-       ]
-      },
-      {
-       "type": "button",
-       "class": "nav-btn",
-       "classIf": {
-        "on": "$navMaps"
-       },
-       "onClick": [
-        {
-         "navigate": "maps"
-        }
-       ],
-       "children": [
-        {
-         "type": "text",
-         "class": "nav-text",
-         "text": "Maps"
-        }
-       ]
-      },
-      {
-       "type": "button",
-       "class": "nav-btn",
-       "classIf": {
-        "on": "$navMemo"
-       },
-       "onClick": [
-        {
-         "navigate": "memo"
-        }
-       ],
-       "children": [
-        {
-         "type": "text",
-         "class": "nav-text",
-         "text": "Memo"
-        }
-       ]
-      },
-      {
-       "type": "button",
-       "class": "nav-gear",
-       "classIf": {
-        "on": "$navSettings"
-       },
-       "onClick": [
-        {
-         "navigate": "settings"
-        }
-       ],
-       "children": [
-        {
-         "type": "image",
-         "class": "gear-i",
-         "src": "asset:ui/gear.png"
-        }
-       ]
-      }
-     ]
+      ],
+      "visibleIf": "$ready"
     }
-   ]
-  }
- ]
+  ]
 }

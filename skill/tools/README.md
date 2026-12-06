@@ -8,14 +8,14 @@ Everything used to research and build the Castlevania, Zelda: A Link to the Past
 | Tool | Does |
 |---|---|
 | `harness/build.sh OUT` | Builds `gba-harness` (below) against the app repo's mGBA (`GBADUO_APP_DIR`, default `../gbaduo`) |
-| `harness/play.py` | Plays the game headless from short steps (`st a w60 x5d hold:80:200 shot:pause dump:pause wr:0201327A=64:2 rd:... vram:items`), loading a `.sav` copy (the original is never written). Screenshots land as 3x PNGs |
+| `harness/play.py` | Plays the game headless from short steps (`st a w60 x5d hold:80:200 shot:pause dump:pause wr:0201327A=64:2 rd:... vram:items raw:watch_03001000_03001800 raw:wdump`), loading a `.sav` copy (the original is never written). Screenshots land as 3x PNGs; `vram:` also saves the I/O registers (`.io`); `raw:` output goes to OUT/log.txt |
 | `harness/sheet.py` | Tiles many screenshots into one contact sheet (`--crop x,y,w,h` in GBA px) |
 | `harness/ramdiff.py` | `diff` / `diff3` between dumps, `hex` around an address, `find` values (`u16:1484`, `bytes:cc053205`) |
 | `harness/textfind.py` | Finds non-ASCII text: `pattern` search (repeated letters), 8- or 16-bit; `relative` for shifted tables |
 | `harness/gfxfind.py` | Which ROM data the screen's tiles come from (raw or LZ77), draws VRAM banks, LZ77 blocks and 8bpp affine maps |
 | `harness/lz77.py` | Strict GBA LZ77 decoder used by gfxfind (good for scanning a ROM) |
-| `packkit/run.lua` | Runs a pack's `main.lua` offline over ROM + dump: print `update()`, write `preview-data.json` from a states list, call `actions` and list their writes (`--writes w.txt`, replay with `play.py ... @w.txt`) |
-| `packkit/gfxmock.py ROM preview-data.json` | Draws the `gfx.decode` calls run.lua recorded into `assets/_preview/*.png` and points the preview data at them, so previews show the ROM's real portraits / icons (keep `assets/_preview` out of the zip) |
+| `packkit/run.lua` | Runs a pack's `main.lua` offline over ROM + dump: print `update()`, write `preview-data.json` from a states list, call `actions` and list their writes (`--writes w.txt`, replay with `play.py ... @w.txt`); `--ticks N` repeats update() and prints each tick's instruction cost (for work spread over ticks, and the 1M budget) |
+| `packkit/gfxmock.py ROM preview-data.json` | Draws the `gfx.decode`, `gfx.sprite` (parts) and `gfx.tilemap` calls run.lua recorded into `assets/_preview/*.png` and points the preview data at them, so previews show the ROM's real portraits / icons (keep `assets/_preview` out of the zip) |
 | `packkit/css.py PACK` | `art/style.src.css` (in `ap`) -> `style.css` |
 | `packkit/overview.sh PACK pages` | Real-engine renders of the pages -> `overview/<pack-id>-overview.png` |
 

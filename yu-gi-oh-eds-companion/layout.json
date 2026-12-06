@@ -1,0 +1,2453 @@
+{
+  "type": "column",
+  "class": "shell",
+  "children": [
+    {
+      "type": "column",
+      "class": "masthead",
+      "children": [
+        {
+          "type": "text",
+          "text": "YU-GI-OH!",
+          "class": "eyebrow"
+        },
+        {
+          "type": "text",
+          "text": "The Eternal Duelist Soul",
+          "class": "title"
+        }
+      ]
+    },
+    {
+      "type": "column",
+      "visibleIf": "$ready",
+      "class": "running",
+      "children": [
+        {
+          "type": "pages",
+          "initial": "cards",
+          "pages": [
+            {
+              "name": "cards",
+              "child": {
+                "type": "column",
+                "class": "page catalogue",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "scopes",
+                    "children": [
+                      {
+                        "type": "column",
+                        "onClick": {
+                          "set": {
+                            "scope": 1,
+                            "cardPage": 1,
+                            "card": 0
+                          }
+                        },
+                        "classIf": {
+                          "chosen": "$scopeTrunk"
+                        },
+                        "class": "scope",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Trunk",
+                            "class": "scope-label"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{trunk}",
+                            "class": "scope-value"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "onClick": {
+                          "set": {
+                            "scope": 2,
+                            "cardPage": 1,
+                            "card": 0
+                          }
+                        },
+                        "classIf": {
+                          "chosen": "$scopeMain"
+                        },
+                        "class": "scope",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Main",
+                            "class": "scope-label"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{main}",
+                            "class": "scope-value"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "onClick": {
+                          "set": {
+                            "scope": 3,
+                            "cardPage": 1,
+                            "card": 0
+                          }
+                        },
+                        "classIf": {
+                          "chosen": "$scopeSide"
+                        },
+                        "class": "scope",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Side",
+                            "class": "scope-label"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{side}",
+                            "class": "scope-value"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "onClick": {
+                          "set": {
+                            "scope": 4,
+                            "cardPage": 1,
+                            "card": 0
+                          }
+                        },
+                        "classIf": {
+                          "chosen": "$scopeFusion"
+                        },
+                        "class": "scope",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Fusion",
+                            "class": "scope-label"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{fusion}",
+                            "class": "scope-value"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "catalogue-panes",
+                    "children": [
+                      {
+                        "type": "column",
+                        "class": "picker",
+                        "children": [
+                          {
+                            "type": "input",
+                            "state": "query",
+                            "placeholder": "Search cards",
+                            "maxLength": 40,
+                            "onSubmit": {
+                              "set": {
+                                "cardPage": 1,
+                                "card": 0
+                              }
+                            },
+                            "class": "search"
+                          },
+                          {
+                            "type": "box",
+                            "class": "catalogue-scroll scroll",
+                            "children": [
+                              {
+                                "type": "list",
+                                "items": "$cards",
+                                "template": {
+                                  "type": "row",
+                                  "onClick": {
+                                    "set": {
+                                      "card": "{id}"
+                                    }
+                                  },
+                                  "classIf": {
+                                    "chosen": "{selected}"
+                                  },
+                                  "class": "catalogue-row",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "text": "{name}",
+                                      "class": "row-title"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{qty}",
+                                      "class": "quantity"
+                                    }
+                                  ]
+                                },
+                                "class": "catalogue-list"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{cardMessage}",
+                                "visibleIf": "$emptyCards",
+                                "class": "empty-line"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "pager",
+                            "children": [
+                              {
+                                "type": "button",
+                                "text": "Prev",
+                                "onClick": {
+                                  "set": {
+                                    "cardPage": "{prevCardPage}",
+                                    "cardPageQuery": "{cardQuery}",
+                                    "card": 0
+                                  }
+                                },
+                                "classIf": {
+                                  "available": "$hasPrevious"
+                                },
+                                "class": "page-key"
+                              },
+                              {
+                                "type": "column",
+                                "class": "results",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{cardPage}",
+                                    "class": "caption"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "{result}",
+                                    "class": "caption"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "button",
+                                "text": "Next",
+                                "onClick": {
+                                  "set": {
+                                    "cardPage": "{nextCardPage}",
+                                    "cardPageQuery": "{cardQuery}",
+                                    "card": 0
+                                  }
+                                },
+                                "classIf": {
+                                  "available": "$hasNext"
+                                },
+                                "class": "page-key"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "card-display",
+                        "children": [
+                          {
+                            "type": "column",
+                            "visibleIf": "$hasCard",
+                            "class": "detail",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "{card.name}",
+                                "class": "card-name"
+                              },
+                              {
+                                "type": "row",
+                                "class": "card-facts",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{card.kind}  {card.attribute}",
+                                    "class": "card-type"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "{card.level}",
+                                    "visibleIf": "$card.monster",
+                                    "class": "card-level"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "box",
+                                "class": "art-slot",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "src": "$card.art",
+                                    "class": "card-art"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "row",
+                                "visibleIf": "$card.monster",
+                                "class": "card-stats",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "ATK {card.atk}",
+                                    "class": "card-stat"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "DEF {card.def}",
+                                    "class": "card-stat"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "row",
+                                "class": "stock-strip",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "Trunk {card.trunk}  ·  Main {card.main}",
+                                    "class": "stock-line"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "Side {card.side}  ·  Fusion {card.fusion}",
+                                    "class": "stock-line"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "box",
+                                "class": "card-copy",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{card.description}",
+                                    "class": "body"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "visibleIf": "$emptyCards",
+                            "class": "empty-selection",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "Choose a card",
+                                "class": "section-title"
+                              },
+                              {
+                                "type": "text",
+                                "text": "Card art, stats and effects appear here.",
+                                "class": "empty-detail"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "battle",
+              "child": {
+                "type": "column",
+                "class": "page duel",
+                "children": [
+                  {
+                    "type": "column",
+                    "class": "active-duel",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "duel-score",
+                        "children": [
+                          {
+                            "type": "column",
+                            "class": "vitals player",
+                            "children": [
+                              {
+                                "type": "row",
+                                "class": "vitals-line",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "YOU",
+                                    "class": "vitals-label"
+                                  },
+                                  {
+                                    "type": "row",
+                                    "classIf": {
+                                      "low": "$lowLp"
+                                    },
+                                    "class": "lp-line",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "text": "{duel.lp}",
+                                        "class": "lp"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": "LP",
+                                        "class": "lp-unit"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": "{duel.handSize} in hand   ·   {duel.deck} in deck",
+                                "class": "duel-count"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "class": "vitals opponent",
+                            "children": [
+                              {
+                                "type": "row",
+                                "class": "vitals-line",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "OPPONENT",
+                                    "class": "vitals-label"
+                                  },
+                                  {
+                                    "type": "row",
+                                    "classIf": {
+                                      "low": "$lowOpponentLp"
+                                    },
+                                    "class": "lp-line",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "text": "{duel.opponentLp}",
+                                        "class": "lp"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": "LP",
+                                        "class": "lp-unit"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": "{duel.opponentHand} in hand   ·   {duel.opponentDeck} in deck",
+                                "class": "duel-count"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "duel-detail",
+                        "children": [
+                          {
+                            "type": "column",
+                            "class": "hand-list",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "Your hand",
+                                "class": "section-title"
+                              },
+                              {
+                                "type": "box",
+                                "class": "hand-scroll scroll",
+                                "children": [
+                                  {
+                                    "type": "list",
+                                    "items": "$handCards",
+                                    "template": {
+                                      "type": "row",
+                                      "onClick": {
+                                        "set": {
+                                          "handSlot": "{slot}"
+                                        }
+                                      },
+                                      "classIf": {
+                                        "chosen": "{selected}"
+                                      },
+                                      "class": "catalogue-row",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "text": "{slot}",
+                                          "class": "hand-index"
+                                        },
+                                        {
+                                          "type": "text",
+                                          "text": "{name}",
+                                          "class": "row-title"
+                                        }
+                                      ]
+                                    },
+                                    "class": "catalogue-list"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "No cards in hand.",
+                                    "visibleIf": "$noHand",
+                                    "class": "empty-line"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "hand-display",
+                            "children": [
+                              {
+                                "type": "column",
+                                "visibleIf": "$showHand",
+                                "class": "detail",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{handCard.name}",
+                                    "class": "card-name"
+                                  },
+                                  {
+                                    "type": "row",
+                                    "class": "card-facts",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "text": "{handCard.kind}  {handCard.attribute}",
+                                        "class": "card-type"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": "{handCard.level}",
+                                        "visibleIf": "$handCard.monster",
+                                        "class": "card-level"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "art-slot",
+                                    "children": [
+                                      {
+                                        "type": "image",
+                                        "src": "$handCard.art",
+                                        "class": "card-art"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "row",
+                                    "visibleIf": "$handCard.monster",
+                                    "class": "card-stats",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "text": "ATK {handCard.atk}",
+                                        "class": "card-stat"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": "DEF {handCard.def}",
+                                        "class": "card-stat"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "card-copy",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "text": "{handCard.description}",
+                                        "class": "body"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": "Card details appear when you draw a card.",
+                                "visibleIf": "$noHand",
+                                "class": "empty-detail"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "record",
+              "child": {
+                "type": "column",
+                "class": "page record",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "record-head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "DUELIST",
+                        "class": "duelist-label"
+                      },
+                      {
+                        "type": "box",
+                        "class": "score",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "WIN"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "score",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "DRAW"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "score",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "LOSS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "record-scroll scroll",
+                    "children": [
+                      {
+                        "type": "list",
+                        "items": "$records",
+                        "template": {
+                          "type": "row",
+                          "class": "record-row",
+                          "children": [
+                            {
+                              "type": "row",
+                              "class": "duelist",
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "src": "$portrait",
+                                  "class": "portrait"
+                                },
+                                {
+                                  "type": "text",
+                                  "text": "{name}",
+                                  "class": "record-name"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "class": "score wins",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{wins}"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "class": "score",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{draws}"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "box",
+                              "class": "score",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "text": "{losses}"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "class": "record-list"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "calendar",
+              "child": {
+                "type": "column",
+                "class": "page calendar",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "calendar-controls",
+                    "children": [
+                      {
+                        "type": "button",
+                        "text": "Prev",
+                        "onClick": {
+                          "set": {
+                            "calendarMonth": "{calendar.previous}",
+                            "calendarDay": 0
+                          }
+                        },
+                        "classIf": {
+                          "inactive": "$calendar.noPrevious"
+                        },
+                        "class": "calendar-key"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{calendar.month}",
+                        "class": "calendar-month"
+                      },
+                      {
+                        "type": "button",
+                        "text": "Next",
+                        "onClick": {
+                          "set": {
+                            "calendarMonth": "{calendar.next}",
+                            "calendarDay": 0
+                          }
+                        },
+                        "classIf": {
+                          "inactive": "$calendar.noNext"
+                        },
+                        "class": "calendar-key"
+                      },
+                      {
+                        "type": "button",
+                        "text": "Today",
+                        "onClick": {
+                          "set": {
+                            "calendarMonth": 0,
+                            "calendarDay": 0
+                          }
+                        },
+                        "class": "calendar-key today-key"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "{calendar.current}",
+                    "class": "calendar-date"
+                  },
+                  {
+                    "type": "column",
+                    "class": "calendar-grid",
+                    "children": [
+                      {
+                        "type": "row",
+                        "class": "calendar-weekdays",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Sun",
+                            "class": "calendar-weekday"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Mon",
+                            "class": "calendar-weekday"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Tue",
+                            "class": "calendar-weekday"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Wed",
+                            "class": "calendar-weekday"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Thu",
+                            "class": "calendar-weekday"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Fri",
+                            "class": "calendar-weekday"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Sat",
+                            "class": "calendar-weekday"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "calendar-week",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day1.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day1.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day1.today",
+                                  "chosen-day": "$calendar.days.day1.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day1.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day1.marked",
+                                      "duel-marker": "$calendar.days.day1.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day2.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day2.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day2.today",
+                                  "chosen-day": "$calendar.days.day2.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day2.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day2.marked",
+                                      "duel-marker": "$calendar.days.day2.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day3.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day3.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day3.today",
+                                  "chosen-day": "$calendar.days.day3.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day3.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day3.marked",
+                                      "duel-marker": "$calendar.days.day3.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day4.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day4.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day4.today",
+                                  "chosen-day": "$calendar.days.day4.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day4.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day4.marked",
+                                      "duel-marker": "$calendar.days.day4.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day5.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day5.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day5.today",
+                                  "chosen-day": "$calendar.days.day5.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day5.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day5.marked",
+                                      "duel-marker": "$calendar.days.day5.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day6.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day6.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day6.today",
+                                  "chosen-day": "$calendar.days.day6.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day6.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day6.marked",
+                                      "duel-marker": "$calendar.days.day6.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day7.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day7.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day7.today",
+                                  "chosen-day": "$calendar.days.day7.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day7.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day7.marked",
+                                      "duel-marker": "$calendar.days.day7.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "calendar-week",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day8.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day8.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day8.today",
+                                  "chosen-day": "$calendar.days.day8.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day8.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day8.marked",
+                                      "duel-marker": "$calendar.days.day8.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day9.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day9.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day9.today",
+                                  "chosen-day": "$calendar.days.day9.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day9.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day9.marked",
+                                      "duel-marker": "$calendar.days.day9.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day10.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day10.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day10.today",
+                                  "chosen-day": "$calendar.days.day10.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day10.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day10.marked",
+                                      "duel-marker": "$calendar.days.day10.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day11.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day11.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day11.today",
+                                  "chosen-day": "$calendar.days.day11.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day11.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day11.marked",
+                                      "duel-marker": "$calendar.days.day11.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day12.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day12.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day12.today",
+                                  "chosen-day": "$calendar.days.day12.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day12.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day12.marked",
+                                      "duel-marker": "$calendar.days.day12.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day13.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day13.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day13.today",
+                                  "chosen-day": "$calendar.days.day13.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day13.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day13.marked",
+                                      "duel-marker": "$calendar.days.day13.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day14.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day14.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day14.today",
+                                  "chosen-day": "$calendar.days.day14.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day14.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day14.marked",
+                                      "duel-marker": "$calendar.days.day14.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "calendar-week",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day15.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day15.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day15.today",
+                                  "chosen-day": "$calendar.days.day15.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day15.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day15.marked",
+                                      "duel-marker": "$calendar.days.day15.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day16.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day16.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day16.today",
+                                  "chosen-day": "$calendar.days.day16.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day16.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day16.marked",
+                                      "duel-marker": "$calendar.days.day16.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day17.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day17.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day17.today",
+                                  "chosen-day": "$calendar.days.day17.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day17.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day17.marked",
+                                      "duel-marker": "$calendar.days.day17.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day18.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day18.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day18.today",
+                                  "chosen-day": "$calendar.days.day18.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day18.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day18.marked",
+                                      "duel-marker": "$calendar.days.day18.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day19.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day19.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day19.today",
+                                  "chosen-day": "$calendar.days.day19.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day19.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day19.marked",
+                                      "duel-marker": "$calendar.days.day19.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day20.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day20.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day20.today",
+                                  "chosen-day": "$calendar.days.day20.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day20.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day20.marked",
+                                      "duel-marker": "$calendar.days.day20.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day21.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day21.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day21.today",
+                                  "chosen-day": "$calendar.days.day21.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day21.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day21.marked",
+                                      "duel-marker": "$calendar.days.day21.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "calendar-week",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day22.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day22.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day22.today",
+                                  "chosen-day": "$calendar.days.day22.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day22.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day22.marked",
+                                      "duel-marker": "$calendar.days.day22.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day23.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day23.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day23.today",
+                                  "chosen-day": "$calendar.days.day23.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day23.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day23.marked",
+                                      "duel-marker": "$calendar.days.day23.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day24.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day24.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day24.today",
+                                  "chosen-day": "$calendar.days.day24.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day24.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day24.marked",
+                                      "duel-marker": "$calendar.days.day24.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day25.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day25.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day25.today",
+                                  "chosen-day": "$calendar.days.day25.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day25.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day25.marked",
+                                      "duel-marker": "$calendar.days.day25.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day26.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day26.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day26.today",
+                                  "chosen-day": "$calendar.days.day26.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day26.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day26.marked",
+                                      "duel-marker": "$calendar.days.day26.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day27.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day27.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day27.today",
+                                  "chosen-day": "$calendar.days.day27.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day27.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day27.marked",
+                                      "duel-marker": "$calendar.days.day27.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day28.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day28.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day28.today",
+                                  "chosen-day": "$calendar.days.day28.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day28.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day28.marked",
+                                      "duel-marker": "$calendar.days.day28.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "class": "calendar-week",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day29.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day29.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day29.today",
+                                  "chosen-day": "$calendar.days.day29.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day29.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day29.marked",
+                                      "duel-marker": "$calendar.days.day29.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day30.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day30.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day30.today",
+                                  "chosen-day": "$calendar.days.day30.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day30.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day30.marked",
+                                      "duel-marker": "$calendar.days.day30.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day31.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day31.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day31.today",
+                                  "chosen-day": "$calendar.days.day31.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day31.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day31.marked",
+                                      "duel-marker": "$calendar.days.day31.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day32.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day32.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day32.today",
+                                  "chosen-day": "$calendar.days.day32.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day32.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day32.marked",
+                                      "duel-marker": "$calendar.days.day32.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day33.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day33.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day33.today",
+                                  "chosen-day": "$calendar.days.day33.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day33.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day33.marked",
+                                      "duel-marker": "$calendar.days.day33.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day34.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day34.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day34.today",
+                                  "chosen-day": "$calendar.days.day34.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day34.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day34.marked",
+                                      "duel-marker": "$calendar.days.day34.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day35.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day35.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day35.today",
+                                  "chosen-day": "$calendar.days.day35.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day35.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day35.marked",
+                                      "duel-marker": "$calendar.days.day35.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "visibleIf": "$calendar.sixWeeks",
+                        "class": "calendar-week",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day36.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day36.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day36.today",
+                                  "chosen-day": "$calendar.days.day36.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day36.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day36.marked",
+                                      "duel-marker": "$calendar.days.day36.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day37.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day37.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day37.today",
+                                  "chosen-day": "$calendar.days.day37.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day37.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day37.marked",
+                                      "duel-marker": "$calendar.days.day37.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day38.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day38.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day38.today",
+                                  "chosen-day": "$calendar.days.day38.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day38.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day38.marked",
+                                      "duel-marker": "$calendar.days.day38.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day39.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day39.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day39.today",
+                                  "chosen-day": "$calendar.days.day39.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day39.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day39.marked",
+                                      "duel-marker": "$calendar.days.day39.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day40.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day40.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day40.today",
+                                  "chosen-day": "$calendar.days.day40.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day40.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day40.marked",
+                                      "duel-marker": "$calendar.days.day40.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day41.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day41.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day41.today",
+                                  "chosen-day": "$calendar.days.day41.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day41.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day41.marked",
+                                      "duel-marker": "$calendar.days.day41.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "calendar-cell",
+                            "children": [
+                              {
+                                "type": "column",
+                                "onClick": {
+                                  "set": {
+                                    "calendarDay": "{calendar.days.day42.number}"
+                                  }
+                                },
+                                "visibleIf": "$calendar.days.day42.number",
+                                "classIf": {
+                                  "today": "$calendar.days.day42.today",
+                                  "chosen-day": "$calendar.days.day42.selected"
+                                },
+                                "class": "calendar-day",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "{calendar.days.day42.number}",
+                                    "class": "day-number"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "classIf": {
+                                      "event-marker": "$calendar.days.day42.marked",
+                                      "duel-marker": "$calendar.days.day42.duel"
+                                    },
+                                    "class": "day-marker"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "column",
+                    "class": "calendar-details",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{calendar.selected}",
+                        "class": "calendar-selected"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{calendar.event}",
+                        "class": "calendar-event"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "class": "page-frame"
+        },
+        {
+          "type": "row",
+          "class": "navigation",
+          "children": [
+            {
+              "type": "button",
+              "text": "Deck",
+              "onClick": {
+                "navigate": "cards"
+              },
+              "classIf": {
+                "chosen": "$cardsPage"
+              },
+              "class": "nav-key"
+            },
+            {
+              "type": "button",
+              "text": "Battle",
+              "onClick": {
+                "navigate": "battle"
+              },
+              "classIf": {
+                "chosen": "$battlePage",
+                "inactive": "$battleInactive"
+              },
+              "class": "nav-key"
+            },
+            {
+              "type": "button",
+              "text": "Record",
+              "onClick": {
+                "navigate": "record"
+              },
+              "classIf": {
+                "chosen": "$recordPage"
+              },
+              "class": "nav-key"
+            },
+            {
+              "type": "button",
+              "text": "Calendar",
+              "onClick": {
+                "navigate": "calendar"
+              },
+              "classIf": {
+                "chosen": "$calendarPage"
+              },
+              "class": "nav-key"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "column",
+      "classIf": {
+        "hidden": "$ready"
+      },
+      "class": "waiting",
+      "children": [
+        {
+          "type": "box",
+          "class": "wt",
+          "children": [
+            {
+              "type": "text",
+              "class": "wt-title",
+              "text": "YU-GI-OH! THE ETERNAL DUELIST SOUL"
+            },
+            {
+              "type": "text",
+              "class": "wt-sub",
+              "text": "GBA Duo companion pack",
+              "classIf": {
+                "hidden": "$unsupported"
+              }
+            },
+            {
+              "type": "text",
+              "class": "wt-sub",
+              "text": "Use the USA release of The Eternal Duelist Soul.",
+              "visibleIf": "$unsupported"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

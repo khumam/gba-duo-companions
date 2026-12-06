@@ -1,7 +1,6 @@
 -- Mario & Luigi: Superstar Saga (USA A88E, Europe A88P) companion.
 -- Addresses found with a headless mGBA run on the real ROM and a save at Bowser's Castle; see NOTES.md.
 
-local GAME   = "A88E"
 -- Europe (A88P, En/Fr/De/Es/It): same RAM; the item / bean name tables and EXP tables sit 0x1994 further on, the
 -- enemy table 0x19D0 (English names; found by their strings and bytes, 2026-11-30).
 local GAMES  = { A88E = true, A88P = true }
@@ -77,104 +76,71 @@ local function bro(who, name)
 end
 
 -- ---- Battle ---------------------------------------------------------------------------------------
--- The game keeps the fight in 8 battler slots of 0x130 bytes (IWRAM 0x03003FA4 holds a pointer to each; they sit at a
--- different EWRAM address every battle, so the table is followed, never a fixed address). Slots 0-5 are the enemies,
--- 6 is Mario and 7 is Luigi (an empty slot is all zeros). Inside a slot, from +0xF4: a header word (0x0106 / 0x0107 for
--- the bros, 0x63nn for an enemy), then HP @+0xF6 and its maximum @+0xF8; for a bro also BP @+0xFC, max BP @+0xFE, POW
--- @+0x102, DEF @+0x104, SPEED @+0x106 and STACHE @+0x108. An enemy's type id is @+0xEC (Goomba 12, Bowser 85).
--- A battle is on while the screen is in the battle layout (the BG control registers) and Mario's slot is filled; the
--- slots are not cleared afterwards, which is why the screen is checked as well.
-local wasBattle, pageBefore = false, "pass"
-local BATTLERS = 0x03003FA4
-local REG_BG0CNT, REG_BG2CNT = 0x04000008, 0x0400000C
-local BATTLE_BG0, BATTLE_BG2 = 0x5A03, 0x1E04
-local FOE_NAMES = { [12] = "Goomba", [85] = "Bowser" }       -- type ids seen so far; the rest show their number
-
--- The ROM's enemy table (found by matching Goomba id 12 -> HP 4 and Bowser id 85 -> HP 5006 at the same stride): 44 bytes
--- an entry from 0x08500A9C, indexed by the type id. u16 at +2 max HP (a boss has 5000 added), +20 POW, +22 DEF, +24 low byte
--- SPEED (the rest of that word is flags). Only the max HP is checked against a live fight; POW matches the slot (Goomba 19,
--- Bowser 28), DEF / SPEED are read as the table has them and are not confirmed against the game.
-local ENEMY_TABLE, ENEMY_SIZE, ENEMY_COUNT = EU and 0x0850246C or 0x08500A9C, 44, 189
-local function foeStats(id, maxHp)
-  if id >= ENEMY_COUNT then return nil end
-  local e = ENEMY_TABLE + id * ENEMY_SIZE
-  local tableHp = mem.u8(e + 2) | mem.u8(e + 3) << 8
-  if tableHp ~= maxHp then return nil end
-  return { pow = mem.u8(e + 20) | mem.u8(e + 21) << 8, def = mem.u8(e + 22) | mem.u8(e + 23) << 8, speed = mem.u8(e + 24) }
+-- IWRAM holds the EWRAM offset of the live battle array, or zero outside a fight.
+-- The eight 0x130-byte records are enemies 0-5 and brothers 6-7. At +0xF4 the
+-- low byte is the slot index and the high byte is the actor's level.
+local BATTLE_BASE, BATTLER_SIZE = 0x03000FDC, 0x130
+local wasBattle, pageBefore = false, nil
+local function battleBase()
+  local offset = mem.u16(BATTLE_BASE)
+  if offset >= 0x100 and offset % 4 == 0 and offset + 8 * BATTLER_SIZE <= 0x10000 then
+    return 0x02000000 + offset
+  end
 end
 
--- An enemy's name: the last u32 of the previous entry (the table's records sit one entry late) points at a record of
--- five pointers (one per language, English first), each into the ROM's name pointer table, whose entry points at the
--- string. Goomba 12 -> entry 11's record, Bowser 85 -> entry 84's; the Bowser fight's 86 / 87 / 88 all read Fawful.
+-- The previous ROM enemy record ends with a pointer to the English name's
+-- language record. This also works for entry 0 and for the literal "????" names.
+local ENEMY_TABLE, ENEMY_SIZE, ENEMY_COUNT = EU and 0x0850246C or 0x08500A9C, 44, 189
 local nameCache = {}
 local function foeName(id)
   if nameCache[id] ~= nil then return nameCache[id] or nil end
-  local name = false
-  if id >= 1 and id < ENEMY_COUNT then
+  local name
+  if id < ENEMY_COUNT then
     local rec = mem.u32(ENEMY_TABLE + (id - 1) * ENEMY_SIZE + 40)
     if rec >= 0x08000000 and rec < 0x0A000000 then
       local slotPtr = mem.u32(rec)
       if slotPtr >= 0x08000000 and slotPtr < 0x0A000000 then
-        local str = mem.u32(slotPtr)
-        if str >= 0x08000000 and str < 0x0A000000 then
-          local raw = mem.read(str, 24)
-          local text = raw and raw:match("^[%w%s%.%-!']+")
-          if text and #text >= 2 then name = text end
-        end
+        local text = str(mem.u32(slotPtr))
+        if text:match("^[ -~]+$") then name = text end
       end
     end
   end
-  nameCache[id] = name
-  return name or nil
+  nameCache[id] = name or false
+  return name
 end
 
-local function slot(i)
-  local p = mem.u32(BATTLERS + 4 * i)
-  if p >= 0x02000000 and p < 0x02040000 then return p end
-  return nil
-end
-
-local function broSlot(i, mario, luigi)
-  local b = slot(i)
-  if not b then return nil end
-  local hdr = mem.u16(b + 0xF4)
-  -- the low byte is the slot (6 / 7); the high byte changes during a fight (1, 2, ...), so it is not compared
-  if hdr & 0xFF ~= i or hdr >> 8 > 0x0F then return nil end
-  local maxHp = u16(b + 0xF8)
-  if maxHp == 0 or maxHp > 999 then return nil end
+local function battler(base, slot)
+  local addr = base + slot * BATTLER_SIZE
+  local level = mem.u8(addr + 0xF5)
+  local hp, maxHp = u16(addr + 0xF6), u16(addr + 0xF8)
+  if mem.u8(addr + 0xF4) ~= slot or maxHp == 0 or maxHp > 30000 or hp > maxHp then return nil end
   return {
-    hp = u16(b + 0xF6), maxHp = maxHp, bp = u16(b + 0xFC), maxBp = u16(b + 0xFE),
-    pow = u16(b + 0x102), def = u16(b + 0x104), speed = u16(b + 0x106),
+    slot = slot, addr = addr, level = level, hp = hp, maxHp = maxHp,
+    def = u16(addr + 0x104), speed = u16(addr + 0x106),
   }
 end
 
--- nil when no fight is on, else { bros = { mario?, luigi? }, foes = { { slot, id, hp, maxHp }, ... } }
--- A few ticks of grace: the screen registers may change for a moment mid-fight (an attack's close-up, a transition), and
--- the fight is not over then, so the screen has to stay off the battle layout for GRACE ticks before the fight ends.
-local GRACE, offTicks = 6, 0
-local lastFoeLog = ""
+local function broSlot(base, slot)
+  local bro = battler(base, slot)
+  if not bro or bro.maxHp > 999 then return nil end
+  local addr = bro.addr
+  bro.bp, bro.maxBp = u16(addr + 0xFC), u16(addr + 0xFE)
+  bro.pow, bro.stache = u16(addr + 0x102), u16(addr + 0x108)
+  return bro
+end
+
 local function readBattle()
-  local mario = broSlot(6)
-  if not mario then offTicks = 0; return nil end
-  if mem.u16(REG_BG0CNT) == BATTLE_BG0 and mem.u16(REG_BG2CNT) == BATTLE_BG2 then offTicks = 0
-  elseif wasBattle and offTicks < GRACE then offTicks = offTicks + 1
-  else return nil end
+  local base = battleBase()
+  if not base then return nil end
   local foes = {}
-  for i = 0, 5 do
-    local b = slot(i)
-    if b then
-      local hdr = mem.u16(b + 0xF4)
-      local hp, maxHp = u16(b + 0xF6), u16(b + 0xF8)
-      if hdr ~= 0 and hdr & 0xFF == i and maxHp > 0 and maxHp <= 30000 and hp <= maxHp then
-        foes[#foes + 1] = { slot = i, id = u16(b + 0xEC), hp = hp, maxHp = maxHp }
-      end
+  for slot = 0, 5 do
+    local foe = battler(base, slot)
+    if foe then
+      foe.id = u16(foe.addr + 0xEC)
+      foes[#foes + 1] = foe
     end
   end
-  local seen = {}
-  for _, f in ipairs(foes) do seen[#seen + 1] = string.format("slot%d id=%d hp=%d/%d", f.slot, f.id, f.hp, f.maxHp) end
-  local line = table.concat(seen, ", ")
-  if DEBUG and line ~= lastFoeLog then lastFoeLog = line; log("FOES " .. line) end   -- debug: pairs ids with the names seen on screen
-  return { mario = mario, luigi = broSlot(7), foes = foes }
+  return { mario = broSlot(base, 6), luigi = broSlot(base, 7), foes = foes }
 end
 
 -- ---- Using an item from the Items page (needs memory-write) -------------------------------------------------------
@@ -218,7 +184,7 @@ end
 function actions.useItem(whoName)
   local who = (whoName == "luigi") and 1 or 0
   local label = (who == 1) and "Luigi" or "Mario"
-  if wasBattle then return say("Not during a battle") end
+  if battleBase() then return say("Not during a battle") end
   if selectedItem == nil then return say("Pick an item first") end
   if selectedItem < 0 or selectedItem >= #ORDER then return say("Beans can't be used from here") end
   local name = ORDER[selectedItem + 1]
@@ -257,42 +223,44 @@ end
 function update(ui)
   if not GAMES[mem.read(0x080000AC, 4)] then return { ready = false, waiting = true } end
   local mario, luigi = bro(0, "Mario"), bro(1, "Luigi")
-  if mario.maxHp == 0 or mario.maxHp > 999 or luigi.maxHp == 0 or luigi.maxHp > 999 then return { ready = false, waiting = true } end
-
-  -- the fight in progress, if any: live HP / BP for the bros everywhere, the foes for the battle page
+  -- Solo encounters can start while the other brother has no valid field stats.
   local battle = readBattle()
-  local whoMario, foes, foe, battleText = true, {}, { name = "", hint = "", hp = 0, maxHp = 0, pow = "--", def = "--", speed = "--" }, "No battle right now"
+  if not battle and (mario.maxHp == 0 or mario.maxHp > 999 or luigi.maxHp == 0 or luigi.maxHp > 999) then
+    local closedBattle = wasBattle and ui.page == "battle" and pageBefore
+    wasBattle, pageBefore = false, nil
+    return { ready = false, waiting = true, ui = closedBattle and { navigate = closedBattle } or nil }
+  end
+
+  local whoMario, foes, foe, battleText = true, {}, { name = "", hint = "", hp = 0, maxHp = 0,
+    level = "--", def = "--", speed = "--" }, "No battle right now"
   if battle then
     for who, b in pairs({ [mario] = battle.mario, [luigi] = battle.luigi }) do
-      if b then
-        who.hp, who.maxHp, who.bp, who.maxBp = b.hp, b.maxHp, b.bp, b.maxBp
-        who.hpPct = math.min(1, b.hp / b.maxHp)
-        who.bpPct = (b.maxBp > 0) and math.min(1, b.bp / b.maxBp) or 0
-        who.pow, who.def, who.speed = b.pow, b.def, b.speed
-      end
+      who.hp, who.maxHp, who.bp, who.maxBp = b.hp, b.maxHp, b.bp, b.maxBp
+      who.hpPct = math.min(1, b.hp / b.maxHp)
+      who.bpPct = (b.maxBp > 0) and math.min(1, b.bp / b.maxBp) or 0
+      who.pow, who.def, who.speed, who.stache = b.pow, b.def, b.speed, b.stache
     end
-    local chosen = tonumber(ui.foe)
+    local chosen = wasBattle and tonumber(ui.foe)
     local pick
     for k, f in ipairs(battle.foes) do
-      local name = foeName(f.id) or FOE_NAMES[f.id] or string.format("Enemy #%d", f.id)
-      foes[#foes + 1] = {
-        idx = f.slot, name = name, n = string.char(64 + k), hp = f.hp, maxHp = f.maxHp,
+      local name = foeName(f.id)
+      local row = {
+        idx = f.slot, name = name or ("Enemy #" .. f.id), n = string.char(64 + k), hp = f.hp, maxHp = f.maxHp,
         hpPct = math.min(1, f.hp / f.maxHp), down = f.hp == 0, sel = false,
+        level = f.level, def = f.def, speed = f.speed, hint = name and "" or "Name not listed",
       }
-      if chosen == f.slot or (not pick and f.hp > 0) then pick = foes[#foes] end
+      foes[#foes + 1] = row
+      if chosen == f.slot or (not pick and f.hp > 0) then pick = row end
     end
-    if not pick then pick = foes[1] end
+    pick = pick or foes[1]
     if pick then
       pick.sel = true
-      local pickId
-      for _, f in ipairs(battle.foes) do if f.slot == pick.idx then pickId = f.id end end
-      local st = foeStats(pickId or 0xFFFF, pick.maxHp)
-      foe = { name = (#foes > 1) and (pick.name .. " " .. pick.n) or pick.name, hint = (pickId and (foeName(pickId) or FOE_NAMES[pickId])) and "" or "Name not known yet",
-        hp = pick.hp, maxHp = pick.maxHp, pow = st and st.pow or "--", def = st and st.def or "--", speed = st and st.speed or "--" }
+      foe = { name = (#foes > 1) and (pick.name .. " " .. pick.n) or pick.name, hint = pick.hint,
+        hp = pick.hp, maxHp = pick.maxHp, level = pick.level, def = pick.def, speed = pick.speed }
     end
-    whoMario = not (ui.who == "luigi" and battle.luigi)
-    local w, wb = whoMario and "Mario" or "Luigi", whoMario and battle.mario or battle.luigi
-    battleText = string.format("%s: HP %d/%d   BP %d/%d", w, wb.hp, wb.maxHp, wb.bp, wb.maxBp)
+    whoMario = not battle.luigi or (battle.mario ~= nil and ui.who ~= "luigi")
+    local w, wb = whoMario and "Mario" or "Luigi", (whoMario and battle.mario or battle.luigi)
+    battleText = wb and string.format("%s: HP %d/%d   BP %d/%d", w, wb.hp, wb.maxHp, wb.bp, wb.maxBp) or "Battle starting"
   end
 
   local frames = mem.u32(TIME)
@@ -340,10 +308,11 @@ function update(ui)
   }
   -- the battle page opens by itself when a fight starts, and the page you were on comes back when it ends
   if battle and not wasBattle then
-    if ui.page and ui.page ~= "battle" then pageBefore = ui.page end
-    out.ui = { navigate = "battle" }
+    pageBefore = ui.page ~= "battle" and (ui.page or "pass") or nil
+    out.ui = { navigate = pageBefore and "battle" or nil, set = { foe = -1 } }
   elseif wasBattle and not battle then
-    out.ui = { navigate = pageBefore }
+    if pageBefore and ui.page == "battle" then out.ui = { navigate = pageBefore } end
+    pageBefore = nil
   end
   wasBattle = battle ~= nil
   return out

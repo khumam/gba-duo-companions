@@ -136,7 +136,6 @@ function update(ui)
   local page = ui and ui.page or "items"
   local out = {
     ready = false, waiting = true,
-    waitSub = "GBADUO COMPANION PACK",
     navItems = page == "items", navMap = page == "map", navSeeds = page == "seeds", navRings = page == "rings", navStatus = page == "status", navOptions = page == "options",
   }
   if max < 12 or max > 64 or max % 4 ~= 0 or health > max then return out end

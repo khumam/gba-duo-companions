@@ -1,5 +1,5 @@
 /* Golden Sun: The Lost Age companion (same file as Golden Sun), redesigned 2026-11-30 (ui-principle.md, PokeDaisy patterns), shared with The Lost Age.
-   The game's own windows: black ground, steel-blue panels shaded #1D4951 -> #296188 -> #3A82B8 with a white frame,
+   The game's own windows: black ground, teal panels shaded #123C49 -> #075971 -> #13748F with a white frame,
    white Jersey text on a black shadow, the pink selection bar. One accent, the pink: the open tab, the selected
    member / sub-tab / item, headings and setting values. Coins stay gold as in the game.
    Sizes follow PokeDaisy as cap height (Jersey caps = 0.6 em): labels 18px (5 ap), headers 23px (6.5 ap),
@@ -17,8 +17,7 @@ image { image-rendering: pixelated; }
 .fill { flex: 1; }
 
 /* ---- the game's window ---- */
-.win { background: linear-gradient(180deg, #1D4951 0%, #296188 18%, #296188 82%, #3A82B8 100%);
-  border: 3px solid #FFFFFF; border-radius: 0; box-shadow: 0 3px 0 #525252; }
+
 .wh { flex-direction: row; align-items: center; height: 30px; padding: 0 10px; flex-shrink: 0; border-bottom: 1px solid var(--line); }
 .wh-t { font-size: 23px; }
 .wh-v { font-size: 18px; color: var(--pink); }
@@ -31,21 +30,20 @@ image { image-rendering: pixelated; }
 
 /* the tab bar: words, equal plates, the open one marked by the pink bar (nothing moves) */
 .nav { flex-direction: row; gap: 6px; height: 50px; flex-shrink: 0; }
-.tab { flex: 1; height: 100%; padding: 0; margin: 0; align-items: center; justify-content: center;
-  background: #296188; border: 3px solid #FFFFFF; border-radius: 0; box-shadow: 0 3px 0 #525252; }
-.tab:pressed { background: #1D4951; box-shadow: none; }
+.tab { flex: 1; height: 100%; padding: 0; margin: 0; align-items: center; justify-content: center; }
+
 .tab-t { font-size: 20px; letter-spacing: 1px; color: #A9D2EE; }
-.tab.on { background: #BD8EAB; }
+
 .tab.on .tab-t { color: #FFFFFF; }
 .tab.gear { flex: 0; min-width: 58px; width: 58px; }
 .gear-i { width: 32px; height: 32px; image-rendering: auto; }   /* skill/assets/cog.svg via svgicon.py */
 
 /* ---- PARTY: the roster (left) and the member (right) ---- */
 .roster { width: 132px; flex-shrink: 0; }
-.mlist { flex: 1; min-height: 0; }
-.mrow { flex-direction: column; align-items: stretch; gap: 3px; padding: 7px 10px 8px; margin: 0;
+.mlist { flex: 1; min-height: 0; overflow: auto; }
+.mrow { flex-shrink: 0; flex-direction: column; align-items: stretch; gap: 3px; padding: 7px 10px 8px; margin: 0;
   background: transparent; border-radius: 0; border-bottom: 1px solid var(--line); }
-.mrow:pressed { background: #1D4951; }
+.mrow:pressed { background: #123C49; }
 .mrow.on { background: #BD8EAB; }
 .mrow.down .mname, .mrow.down .mhp { color: #A9D2EE; opacity: 0.6; }
 .mr1 { flex-direction: row; align-items: center; }
@@ -55,7 +53,7 @@ image { image-rendering: pixelated; }
 .mhp { font-size: 15px; color: #A9D2EE; }
 .mrow.on .mhp { color: #FFFFFF; }
 
-bar { height: 8px; border-radius: 0; background: #1D4951; border: 1px solid #000000; overflow: hidden; }
+bar { height: 8px; border-radius: 0; background: #123C49; border: 1px solid #000000; overflow: hidden; }
 bar > fill { background: #A5E36B; }
 bar.hp > fill { background: #A5E36B; }
 bar.hp.low > fill { background: #F06858; }
@@ -65,7 +63,7 @@ bar.mini { height: 6px; }
 .detail { flex: 1; min-width: 0; }
 .hero { flex-direction: row; gap: 10px; padding: 9px 10px 8px; flex-shrink: 0; border-bottom: 1px solid var(--line); }
 .portrait { width: 64px; height: 64px; flex-shrink: 0; align-items: center; justify-content: center;
-  background: #1D4951; border: 3px solid #A5A5A5; border-radius: 0; }
+  background: #123C49; border: 3px solid #A5A5A5; border-radius: 0; }
 .portrait-img { width: 58px; height: 58px; }
 .portrait-letter { font-size: 44px; color: #F8D060; text-shadow: 2px 2px 0 #000000; }
 .hero-main { flex: 1; min-width: 0; gap: 2px; }
@@ -80,11 +78,10 @@ bar.mini { height: 6px; }
 
 /* sub-tabs: STATUS / ITEMS / PSYNERGY (PokeDaisy's detail tabs) */
 .subtabs { flex-direction: row; gap: 4px; padding: 6px 8px; flex-shrink: 0; border-bottom: 1px solid var(--line); }
-.st { flex: 1; height: 30px; padding: 0; margin: 0; align-items: center; justify-content: center;
-  background: #1D4951; border: 2px solid #3A82B8; border-radius: 0; }
-.st:pressed { background: #0B1F26; }
+.st { flex: 1; height: 30px; padding: 0; margin: 0; align-items: center; justify-content: center; }
+
 .st-t { font-size: 17px; color: #A9D2EE; }
-.st.on { background: #BD8EAB; border-color: #FFFFFF; }
+
 .st.on .st-t { color: #FFFFFF; }
 
 .rows { flex: 1; min-height: 0; padding: 2px 10px 4px; }
@@ -95,7 +92,7 @@ bar.mini { height: 6px; }
 .ilist { flex: 1; min-height: 0; overflow: auto; }
 .irow { flex-direction: row; align-items: center; gap: 8px; height: 34px; padding: 0 4px; margin: 0;
   background: transparent; border-radius: 0; border-bottom: 1px dashed var(--line); }
-.irow:pressed { background: #1D4951; }
+.irow:pressed { background: #123C49; }
 .irow.sel { background: #BD8EAB; }
 .irow.broken .iname { color: #F06858; }
 .irow.noicon .icon { visibility: hidden; }
@@ -111,12 +108,13 @@ bar.mini { height: 6px; }
 .dcols { flex: 1; min-height: 0; flex-direction: row; }
 .dcol { flex: 1; min-width: 0; padding: 6px 8px 6px; gap: 2px; border-right: 1px solid var(--line); }
 .dhead { font-size: 18px; color: var(--c); padding-bottom: 3px; border-bottom: 2px solid var(--c); }
-.drow { flex-direction: row; align-items: center; gap: 5px; height: 25px; border-bottom: 1px dashed var(--line); }
+.dlist { flex: 1; min-height: 0; overflow: auto; }
+.drow { flex-shrink: 0; flex-direction: row; align-items: center; gap: 5px; height: 25px; border-bottom: 1px dashed var(--line); }
 .ddot { width: 8px; height: 8px; flex-shrink: 0; background: var(--c); border: 1px solid #000000; }
 .dname { flex: 1; min-width: 0; font-size: 18px; overflow: hidden; }
 .dtag { font-size: 15px; color: #A9D2EE; }
 .drow.standby .dtag { color: #DC9FBC; }
-.drow.locked .ddot { background: transparent; border-color: #3A82B8; }
+.drow.locked .ddot { background: transparent; border-color: #13748F; }
 .drow.locked .dname, .drow.locked .dtag { color: #A9D2EE; opacity: 0.45; }
 .dfoot { flex-direction: row; align-items: center; height: 22px; }
 .dfk { flex: 1; font-size: 15px; color: #A9D2EE; }
@@ -133,10 +131,8 @@ bar.mini { height: 6px; }
 .map-me { position: absolute; width: 14px; height: 14px; margin-left: -10px; margin-top: -10px; border-radius: 0;
   background: #F8D060; border: 3px solid #FFFFFF; box-shadow: 0 2px 0 #000000; z-index: 2; }
 .zoom { position: absolute; right: 14px; bottom: 14px; flex-direction: row; gap: 6px; }
-.zkey { width: 40px; height: 40px; padding: 0; margin: 0; align-items: center; justify-content: center;
-  background: #296188; border: 3px solid #FFFFFF; border-radius: 0; box-shadow: 0 2px 0 #525252; }
-.zkey:pressed { background: #1D4951; box-shadow: none; }
-.zkey-t { font-size: 26px; }
+.zkey { width: 40px; height: 40px; padding: 0; margin: 0; align-items: center; justify-content: center; }
+
 .note { flex: 1; align-items: center; justify-content: center; gap: 6px; padding: 0 40px; }
 .note-t { font-size: 23px; }
 .note-s { font-size: 16px; color: #A9D2EE; white-space: normal; text-align: center; }
@@ -145,7 +141,7 @@ bar.mini { height: 6px; }
 .sgroup { font-size: 16px; color: var(--pink); padding: 8px 12px 2px; }
 .srow { flex-direction: row; align-items: center; gap: 12px; padding: 8px 12px; margin: 0;
   background: transparent; border-radius: 0; border-bottom: 1px dashed var(--line); }
-.srow:pressed { background: #1D4951; }
+.srow:pressed { background: #123C49; }
 .stext { flex: 1; min-width: 0; gap: 1px; }
 .sl { font-size: 19px; }
 .sc { font-size: 15px; color: #A9D2EE; white-space: normal; }
@@ -153,17 +149,68 @@ bar.mini { height: 6px; }
 
 /* ---- waiting: the game's boot window ---- */
 .waiting { width: 100%; height: 100%; align-items: center; justify-content: center; }
-.boot { width: 330px; align-items: center; gap: 8px; padding: 22px 16px; }
-.boot-title { font-size: 40px; letter-spacing: 3px; text-shadow: 2px 2px 0 #000000; }
-.boot-sub { font-size: 22px; letter-spacing: 3px; color: #F8D060; }
-.boot-dots { flex-direction: row; gap: 12px; padding: 4px 0; }
-.boot-dot { width: 14px; height: 14px; border: 2px solid #FFFFFF; }
-.boot-dot.venus { background: #C98B3C; }
-.boot-dot.mercury { background: #4AA3E0; }
-.boot-dot.mars { background: #E5584B; }
-.boot-dot.jupiter { background: #B58CE0; }
-.boot-pill { font-size: 16px; letter-spacing: 1px; padding: 3px 12px; background: #C894B2; }
-.wait-open { align-self: center; margin-top: 10px; width: 120px; height: 40px; padding: 0; align-items: center; justify-content: center;
-  background: #BD8EAB; border: 3px solid #FFFFFF; border-radius: 0; box-shadow: 0 3px 0 #525252; }
-.wait-open:pressed { background: #AD86A3; box-shadow: none; }
-.wait-open-t { font-size: 22px; }
+.px-steel > .px-chrome > .px-horizontal {
+  background: linear-gradient(180deg, #123c49 0%, #075971 20%, #075971 80%, #13748f 100%);
+}
+
+/* Atlas corners stay the same size while the horizontal and vertical rails stretch. */
+.pixel-surface {
+  position: relative;
+  background: none;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pixel-surface:pressed { background-color: transparent; }
+.px-chrome { position: absolute; inset: 0; pointer-events: none; }
+.px-steel {
+  --px-face: #075971;
+  --px-edge: #f1f6fa;
+  --px-atlas: url("assets/ui/pixel-steel.png");
+}
+.px-key {
+  --px-face: #143e50;
+  --px-edge: #e1edf4;
+  --px-atlas: url("assets/ui/pixel-key.png");
+}
+.pixel-surface.on {
+  --px-face: #bd8eab;
+  --px-edge: #f4dfec;
+  --px-atlas: url("assets/ui/pixel-active.png");
+}
+.px-horizontal, .px-vertical {
+  position: absolute;
+  background-color: var(--px-face);
+}
+.px-horizontal {
+  inset: 0 10px;
+  border-top: 2.5px solid var(--px-edge);
+  border-bottom: 2.5px solid var(--px-edge);
+}
+.px-vertical {
+  inset: 10px 0;
+  border-left: 2.5px solid var(--px-edge);
+  border-right: 2.5px solid var(--px-edge);
+}
+.px-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-image: var(--px-atlas);
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.px-corner.nw { top: 0; left: 0; background-position: left top; }
+.px-corner.ne { top: 0; right: 0; background-position: right top; }
+.px-corner.sw { bottom: 0; left: 0; background-position: left bottom; }
+.px-corner.se { bottom: 0; right: 0; background-position: right bottom; }
+.pixel-surface:pressed > .px-chrome { transform: translateY(2px); opacity: 0.85; }
+.zoom-symbol { width: 16px; height: 16px; image-rendering: pixelated; }
+
+/* ---- waiting: ui-principle "Waiting and first launch" (waitkit.py) ---- */
+.wt { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.wt-title, .wt-sub { max-width: 92%; }
+.wt-title { font-size: 28px; line-height: 31px; text-align: center; white-space: normal; width: 100%; letter-spacing: 3px; text-shadow: 2px 2px 0 #000000; color: #ffffff; }
+.wt-sub { font-size: 18px; text-align: center; white-space: normal; width: 100%; color: #F8D060; letter-spacing: 3px; }

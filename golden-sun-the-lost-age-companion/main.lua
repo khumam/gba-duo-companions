@@ -2,13 +2,16 @@
 -- https://gsdata.fandom.com/wiki/RAM_Map (written for The Lost Age)
 -- Checked against a Lost Age save (SRAM = EWRAM from 0x02000000 behind a 0x10 byte header): the party blocks begin at
 -- 0x02000520 and every field inside a block sits where it does in Golden Sun (0x14C bytes apart).
+local romText = pack.require("rom_text")
 local item_names = pack.require("item_names")
 local djinn_names = pack.require("djinn_names")
 local psynergy_names = pack.require("psynergy_names")
 
 -- ---- Save block (EWRAM) ---------------------------------------------------------
 local COINS = 0x02000014      -- u32
-local PC_ORDER = 0x0200001C   -- one byte per party slot, 0xFF ends the list
+local PC_ORDER = 0x0200001C   -- saved order, when populated
+local PARTY_MASK = 0x02000040 -- live membership and active roster flags
+local ACTIVE_MASK = 0x02000044
 local PC_BASE = 0x02000520     -- first character block (Isaac)
 local PC_SIZE = 0x14C
 
@@ -25,6 +28,7 @@ local SPELLS = 0x58           -- u32 each, 0 ends the list; low 15 bits are the 
 local SPELL_SLOTS = 32
 local DJINN = 0xF8        -- 4 x u32 (Venus, Mercury, Mars, Jupiter): the djinn this character holds, one bit each, in ROM order
 local DJINN_SET = 0x108   -- 4 x u32, same layout: the held djinn that are in Set (the others are on Standby)
+local DJINN_PER_ELEMENT = 18
 local EXP = 0x124             -- u32, not checked on a device yet
 
 -- ---- Area map (the same RAM map game.lua's wide view reads) ----------------------
@@ -124,7 +128,7 @@ local function readName(base)
 end
 
 local function validName(name)
-  return #name >= 2 and name:match("^[%w%s%-']+$") ~= nil
+  return #name > 0 and name:match("^[%w%s%-']+$") ~= nil
 end
 
 local function readElements(base)
@@ -145,10 +149,14 @@ local function readItems(base, selected)
     local id = word & 0x1FF
     if id ~= 0 then
       local qty = ((word >> 11) & 0x1F) + 1 -- stored as count - 1 (Isaac's 3 Herbs read 2)
+      local bundledName = item_names[id]
+      local name = bundledName
+      if romText.hasBank then name = romText.item(id) end
+      local hasIcon = name and bundledName and name:lower() == bundledName:lower() or false
       items[#items + 1] = {
-        name = item_names[id] or string.format("Item %02X", id),
+        name = name or string.format("Item %02X", id),
         id = string.format("%02X", id),
-        icon = string.format("asset:img/items/%03x.png", id), hasIcon = item_names[id] ~= nil,
+        icon = string.format("asset:img/items/%03x.png", id), hasIcon = hasIcon,
         qty = qty > 1 and ("×" .. qty) or "",
         equipped = (word & 0x200) ~= 0,
         broken = (word & 0x400) ~= 0,
@@ -186,19 +194,18 @@ local function readSpells(base)
   return spells
 end
 
--- Every djinn, per element column: who holds it and whether it is Set or on Standby. A djinn nobody holds isn't
--- collected yet. Read off all eight character blocks, so a djinn held by someone outside the party still shows.
-local function readDjinn()
+-- Djinn are owned by the current party, including members in reserve after the reunion.
+-- The Lost Age preloads the other team's character blocks before those characters join.
+local function readDjinn(party)
   local holders = {}
-  for index = 0, 7 do
-    local base = PC_BASE + index * PC_SIZE
-    local name = readName(base)
-    if validName(name) then holders[#holders + 1] = { base = base, tag = name:sub(1, 2):upper() } end
+  for _, member in ipairs(party) do
+    holders[#holders + 1] = { base = member.base, tag = member.name:sub(1, 2):upper() }
   end
   local cols, total = {}, 0
   for e, col in ipairs(djinn_names) do
     local list, found, setN, standbyN = {}, 0, 0, 0
-    for i, d in ipairs(col.djinn) do
+    for i = 1, DJINN_PER_ELEMENT do
+      local d = col.djinn[i]
       local bit = 1 << (i - 1)
       local owner, inSet
       for _, h in ipairs(holders) do
@@ -213,10 +220,10 @@ local function readDjinn()
         found = found + 1
         if inSet then setN = setN + 1 else standbyN = standbyN + 1 end
       end
-      list[i] = { name = d.name, locked = owner == nil, standby = owner ~= nil and not inSet, holder = owner or "" }
+      list[i] = { name = romText.djinn(e, i) or (d and d.name) or ("Djinni " .. i), locked = owner == nil, standby = owner ~= nil and not inSet, holder = owner or "" }
     end
     cols[e] = { element = col.element, color = col.color, djinn = list,
-      count = found .. "/" .. #col.djinn, setN = tostring(setN), standbyN = tostring(standbyN) }
+      count = found .. "/" .. DJINN_PER_ELEMENT, setN = tostring(setN), standbyN = tostring(standbyN) }
   end
   return cols, total
 end
@@ -226,27 +233,66 @@ local function fraction(value, max)
   return math.min(1, value / max)
 end
 
--- The order list is only valid once a save is loaded: unique slots, ended by 0xFF
--- (or four members). Before that (title, intro) the bytes are all 0 and repeat.
-local function readParty()
-  local party, seen, ended = {}, {}, false
-  for slot = 0, 3 do
-    local index = mem.u8(PC_ORDER + slot)
-    if index == 0xFF then ended = true break end
-    if index >= 8 or seen[index] then return {} end
-    seen[index] = true
-    local base = PC_BASE + index * PC_SIZE
-    local name = readName(base)
-    if not validName(name) then return {} end
-    party[#party + 1] = { index = index, base = base, name = name }
+local function readMember(index)
+  local base = PC_BASE + index * PC_SIZE
+  local name = readName(base)
+  local level, maxHp = mem.u8(base + LEVEL), mem.u16(base + MAX_HP)
+  if validName(name) and level >= 1 and level <= 99 and maxHp >= 1 and maxHp <= 9999 then
+    return { index = index, base = base, name = name }
   end
-  if not ended and #party < 4 then return {} end
+end
+
+local function readParty()
+  local ordered, seen = {}, 0
+  for slot = 0, 8 - 1 do
+    local index = mem.u8(PC_ORDER + slot)
+    if index == 0xFF then break end
+    if index >= 8 or seen & (1 << index) ~= 0 then
+      ordered = {}
+      break
+    end
+    local member = readMember(index)
+    if not member then
+      ordered = {}
+      break
+    end
+    seen = seen | (1 << index)
+    ordered[#ordered + 1] = member
+  end
+
+  if #ordered > 0 then return ordered end
+
+  local active = mem.u8(ACTIVE_MASK)
+  local mask = mem.u8(PARTY_MASK) | active
+
+  -- Title and naming screens preload character stats. A field actor with a
+  -- world position distinguishes live play from those preloaded records.
+  if mask == 0 or mem.u32(LEADER + 8) == 0 then return ordered end
+  local party = {}
+  -- Jenna leads the lighthouse prologue before the active roster is set.
+  if mask == 0x30 and active == 0 then
+    local jenna = readMember(5)
+    if jenna then
+      party[1] = jenna
+      mask = mask & ~(1 << 5)
+    end
+  end
+  for index = 0, 7 do
+    if mask & (1 << index) ~= 0 then
+      local member = readMember(index)
+      if member then party[#party + 1] = member end
+    end
+  end
   return party
 end
 
+local wasWaiting = false
 function update(ui)
+  ui = ui or {}
   local party = readParty()
   local page = ui.page or "party"
+  local returningHome = wasWaiting and #party > 0 and page ~= "party"
+  if returningHome then page = "party" end
   local out = {
     ready = false, waiting = true,
     navParty = page == "party", navDjinn = page == "djinn", navPsynergy = page == "psynergy", navMaps = page == "maps", navOptions = page == "options",
@@ -254,9 +300,14 @@ function update(ui)
   -- the Party page's sub-tabs (the game's status screen, items and Psynergy for the selected member)
   local ptab = ui.ptab or "status"
   out.ptStatus, out.ptItems, out.ptPsy = ptab == "status", ptab == "items", ptab == "psy"
-  if #party == 0 then return out end
+  if #party == 0 then
+    wasWaiting = true
+    return out
+  end
+  wasWaiting = false
+  if returningHome then out.ui = { set = { page = "party" } } end
 
-  local sel = math.min(tonumber(ui.member) or 0, #party - 1)
+  local sel = clamp(math.floor(tonumber(ui.member) or 0), 0, #party - 1)
   local members = {}
   for i, p in ipairs(party) do
     local elements, adept = readElements(p.base)
@@ -312,9 +363,9 @@ function update(ui)
   out.m.nSpells = #out.m.spells
   out.m.noSpells = #out.m.spells == 0
   out.m.noItems = #items == 0
-  local cols, owned = readDjinn()
+  local cols, owned = readDjinn(party)
   out.djinnCols = cols
-  out.djinnNote = owned .. " of " .. (#djinn_names * 7) .. " collected"
+  out.djinnNote = owned .. " of " .. (#djinn_names * DJINN_PER_ELEMENT) .. " collected"
   out.map = { on = false, off = true, hasMe = false }
   if page == "maps" then
     local ok, area = pcall(areaMap)
@@ -352,19 +403,4 @@ function probe()
     end
   end
   return true
-end
-
--- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
--- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
--- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
--- update() has the game's data the normal pages take over by themselves.
-do
-  local realUpdate = update
-  function update(ui)
-    local out = realUpdate(ui)
-    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
-      out.waiting, out.ready, out.notReady = false, true, true
-    end
-    return out
-  end
 end

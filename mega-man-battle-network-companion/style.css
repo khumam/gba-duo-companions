@@ -24,11 +24,7 @@ text { font-family: "Jersey"; color: #292929; white-space: nowrap; }
 
 /* ---- waiting ---- */
 .waiting { flex: 1; align-items: center; justify-content: center; background: #313939; }
-.wait-card { width: 340px; padding: 26px 18px; align-items: center; gap: 8px; background: #FFF7CE;
-  border: 4px solid #EF8452; border-radius: 4px; box-shadow: 0 4px 0 #292929; }
 .wait-title { font-size: 54px; color: #107BCE; letter-spacing: 2px; text-shadow: 2px 2px 0 #F78C00; }
-.wait-sub { font-size: 28px; color: #4A5A63; letter-spacing: 4px; }
-.wait-line { font-size: 22px; color: #7B8C84; }
 
 /* ---- page shell ---- */
 .stage { flex: 1; width: 100%; height: 100%; }
@@ -191,9 +187,9 @@ text { font-family: "Jersey"; color: #292929; white-space: nowrap; }
 
 /* ---- tab bar (ui-principle 2026-11-30), MMBN's menu panel: slate with an orange frame, cream words, the open page marked
    by the menu's green cursor (the label stays put: the cursor's space is kept on every tab) ---- */
-.tabbar { flex-direction: row; align-items: center; height: 54px; padding: 5px 8px 7px; gap: 2px; background: #4A5A63;
+.tabbar { flex-direction: row; align-items: center; justify-content: space-between; height: 54px; padding: 5px 8px 7px; gap: 2px; background: #4A5A63;
   border-top: 4px solid #EF8452; }
-.ntab { flex: 1; height: 40px; padding: 0 2px; margin: 0; flex-direction: row; align-items: center; justify-content: center; gap: 3px;
+.ntab { flex-shrink: 0; height: 40px; padding: 0 4px; margin: 0; flex-direction: row; align-items: center; justify-content: center; gap: 3px;
   background: transparent; border: 0; border-radius: 0; }
 .ntab:pressed { background: #313939; }
 .ncur { width: 10px; height: 12px; opacity: 0; }
@@ -215,3 +211,34 @@ text { font-family: "Jersey"; color: #292929; white-space: nowrap; }
 .set-c { font-size: 18px; color: #4A5A63; white-space: normal; }
 .set-v { font-size: 24px; color: #F78C00; }
 .fill { flex: 1; }
+
+/* ---- MAP: the area from the game's own map data, the GBA screen's frame, a marker on Lan / MegaMan ---------------- */
+.map-win { flex: 1; min-height: 0; position: relative; margin: 6px; background-color: #182121; border: 2px solid #5a6b6b;
+  border-radius: 4px; }
+.map-zoom { flex: 1; min-height: 0; overflow: hidden; align-items: center; justify-content: center; }
+.map-stage { position: relative; flex-shrink: 0; }
+.map-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+.map-img.smooth { image-rendering: auto; }
+.map-view { position: absolute; border: 2px solid #fff7ce; border-radius: 2px; }
+.map-me { position: absolute; width: 18px; height: 18px; transform: translate(-9px, -9px); align-items: center; justify-content: center;
+  border-radius: 9px; background-color: #ef845288; }
+.map-me-dot { width: 9px; height: 9px; border-radius: 5px; background-color: #ffe000; border: 2px solid #292929; }
+.map-note { width: 300px; white-space: normal; text-align: center; font-size: 22px; color: #fff7ce; }
+.map-paused { position: absolute; left: 8px; top: 8px; height: 28px; padding: 0 10px; justify-content: center; background-color: #4a5a63;
+  border: 2px solid #ef8452; border-radius: 4px; }
+.map-paused-t { font-size: 18px; color: #fff7ce; }
+.map-keys { position: absolute; right: 8px; bottom: 8px; flex-direction: row; gap: 6px; }
+.map-key { width: 36px; height: 36px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: #4a5a63;
+  border: 2px solid #21ad10; border-radius: 4px; }
+.map-key:pressed { background-color: #21ad10; }
+.map-key-t { font-size: 28px; color: #fff7ce; }
+.rows-in { width: 100%; }
+.lmore { justify-content: center; }
+
+/* ---- waiting: ui-principle "Waiting and first launch" (waitkit.py) ---- */
+.wt { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.wt-title, .wt-sub { max-width: 92%; }
+.wt-title { font-size: 28px; line-height: 31px; text-align: center; white-space: normal; width: 100%; color: #ffffff; letter-spacing: 2px; text-shadow: 2px 2px 0 #F78C00; }
+.wt-sub { font-size: 18px; text-align: center; white-space: normal; width: 100%; color: #ffffff; letter-spacing: 4px; }
+.wt .wait-open { background-color: transparent; border: 2px solid #ffffff; box-shadow: none; }
+.wt .wait-open .wait-open-t, .wt .wait-open-t { color: #ffffff; }

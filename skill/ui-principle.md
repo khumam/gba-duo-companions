@@ -27,18 +27,22 @@ A game companion screen is **not a web analytics dashboard**—it is a **tactile
 
 ### 3. One Unified Physical Surface (No Nested Cards)
 * **Diegetic Container:** Frame the entire viewport as a single physical artifact from the target game's universe (e.g., weathered parchment, carved stone tablet, Pokédex bezel, dark Sheikah slate).
-* **9-Slice Pixel Borders:** For retro/handheld themes, extract native frame corners at 1x resolution and render with `image-rendering: pixelated` and CSS `border-image` so corners stay razor-sharp.
-* **Recessed Slots, Not Floating Cards:** Carve low-contrast recessed slots (`rgba(255, 255, 255, 0.03)`) into the unified surface. Never stack bordered cards inside bordered panels.
+* **Flat Pixel Art:** Use solid fills, hard pixel-aligned outlines, and sharp or stepped corners. Use the game palette and preserve sprite pixels with nearest-neighbor rendering. Do not use emboss, bevels, directional edge highlights, inset shadows, or drop shadows on pixel-art panels and controls, including in baked PNG frames.
+* **Flat Slots:** Define slots with a quiet solid fill and a simple outline. Keep the surface visually unified.
+
+* **Unequal Content Columns:** Use visibly different widths for side-by-side content panes. Give the primary pane more space, such as **2:1** for a list and its detail or **3:2** when both need room.
+* **Distinct Panel Sizes Across the Page:** Give each standalone content box its own footprint. Check both horizontal rows and vertical stacks, including boxes separated by another section. Repeated controls such as navigation tabs, list rows and inventory slots use consistent sizing within their component.
 
 ### 4. The 60 / 30 / 10 Contrast Budget
 * **60% Quiet Surface:** Deep charcoal, dark navy, or muted ROM-sampled earth tone that recedes visually.
-* **30% Subtle Structure:** Low-opacity hairline dividers, recessed slot wells, and dimmed/silhouette states for locked items (`35%–50%` opacity).
+* **30% Subtle Structure:** Low-opacity hairline dividers, flat slot fills, and dimmed/silhouette states for locked items (`35%–50%` opacity).
 * **10% Active Signal:** **One** high-saturation accent color (electric cyan, 3DS gold, or crimson) reserved exclusively for the active cursor, equipped items, or critical alerts.
 
 ### 5. Fat-Thumb Ergonomics & Tactile Snap
 * **3 to 5 Columns Max:** Keep interactive grids chunky (`3–5` columns wide) with generous internal padding (`10px–14px` around each sprite) so players never mis-tap mid-combat.
+* **Compact type with generous tap targets:** Use the cap-height scale in section 6. Keep text compact within the control and size the hit area independently.
 * **Outer Thumb Zones:** Place high-frequency interactive triggers along the outer left and right columns within natural thumb arc; reserve the center for passive telemetry.
-* **Physical Travel & Pixel Cadence:** Give interactive tiles a `2px–3px` bottom bevel that physically depresses on `:active`. Use stepped transitions (`steps(2)`) for pixel-art interfaces or snappy `80ms–120ms` ease-out transitions for sleek vector slates.
+* **Pixel Cadence:** Use an immediate fill or outline change for pressed and selected states. Keep bounds fixed so controls stay aligned.
 
 ---
 
@@ -61,7 +65,6 @@ Reject and refactor any layout exhibiting these traits:
   --surface-base: #1c1915;
   --slot-well: #2a241d;
   --slot-border: #4a3f33;
-  --slot-shadow: #120f0c;
   --accent-active: #ffd84d; /* 3DS Selection Gold */
 }
 
@@ -81,17 +84,14 @@ Reject and refactor any layout exhibiting these traits:
   aspect-ratio: 1 / 1;
   background: var(--slot-well);
   border: 2px solid var(--slot-border);
-  box-shadow: 0 3px 0 var(--slot-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   display: grid;
   place-items: center;
   padding: 12px;
-  transition: transform 0.06s steps(2), box-shadow 0.06s steps(2);
 }
 
 .tactile-slot:active,
 .tactile-slot.is-equipped {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--slot-shadow);
+  background: #3d3325;
   border-color: var(--accent-active);
 }
 
@@ -151,7 +151,6 @@ Reject and refactor any layout exhibiting these traits:
 .slate-slot.is-selected {
   border: 2px solid var(--accent-cyan);
   background: rgba(60, 211, 252, 0.08);
-  box-shadow: 0 0 10px rgba(60, 211, 252, 0.45), inset 0 0 8px rgba(60, 211, 252, 0.25);
 }
 
 .slate-inspector {
@@ -185,7 +184,6 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
 | `:active` for pressed | `:pressed` (`:active` is the *selected tab* in this engine) |
 | `filter: brightness(0)` for locked | `opacity: 0.35`–`0.5`, or a darker `color` / ROM-drawn silhouette (`filter` is skipped) |
 | `border-image` 9-slice | a frame PNG drawn at exactly its CSS size (`art/*.py`), as a background image or an `image` behind the content |
-| `box-shadow: a, inset b` | one shadow only (multiple shadows are skipped); bake the bevel into the PNG |
 | `transition: ... steps(2)` | plain `transition` on `opacity`, `color`, `background-color`, `transform`, `width`, `height` |
 | `px` everywhere | `ap` units from `art/style.src.css` (`tools/packkit/css.py`), so the layout scales to the screen |
 
@@ -202,14 +200,14 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
   text sizes, fonts within the game's look, and spacing, not only the nav.
 - **The Settings gear is the same icon in every pack:** `skill/assets/cog.svg`, made into the pack's PNG with
   `python3 skill/tools/packkit/svgicon.py skill/assets/cog.svg PACK/assets/img/gear.png --color <the game's text colour>`
-  (72 px, drop shadow), shown at about 32 px with `image-rendering: auto`.
+  (72 px, flat fill), shown at about 32 px with `image-rendering: auto`.
 - **No settings, no gear.** A pack with nothing to set (no `gameScript` for Wide / Ambient, no `memory-write` for
   the GAME CHANGES switch, no options of its own) leaves the gear out rather than show an empty page.
 
 - The nav column (side plates, pillar slabs, menu rows) is **centred vertically** (`justify-content: center`), no
   `padding-top` pushing it toward the top.
-- Plates are tall enough to hit with a thumb: about **25–28 ap** high, labels **8 ap** in Silkscreen or **14 ap** in
-  Jersey (HoD `.nrow` 22 -> 25 ap, label 12 -> 14 ap; CotM `.nplate` 20 -> 28 ap, label 7 -> 8 ap).
+- Plates are tall enough to hit with a thumb: about **25–28 ap** high. Use the tab-label cap height in section 6,
+  adjusting the nominal font size to the face. Keep the plate height when the font size comes down.
 - **Options is a regular page in the nav** (its own slab / plate / tab), never a hidden plate somewhere else. It holds
   the style switch and the WIDE / COLOR / GAME CHANGES rows.
 - A label too long for the plate gets a `long` class with a smaller font (`label.length > 6 ? "vslab long" : "vslab"`),
@@ -252,21 +250,23 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
 Reference screens: `references/pokedaisy/` (bottom screen of the PokeDaisy companion app with Emerald, every tab and
 sub-page). It is the best-feeling dual-screen companion we've seen; these patterns are now part of the principle.
 
-- **Fonts stay the game's; sizes may follow PokeDaisy.** PokeDaisy uses one fixed font for every game; we don't:
-  every pack keeps the font that matches its own game, so it still reads as that game. The **sizes** may come down to
-  PokeDaisy's, which keeps more on screen without crowding. Measured on the Thor (`references/pokedaisy/`, 1 ap = 5
-  device px), as **capital-letter height** so it works for any font:
+- **Keep typography compact.** Use a face that matches the game and start at the lower end of the scale below.
+  Use PokeDaisy's Thor measurements as size references (`references/pokedaisy/`, 1 ap = 5 device px).
+  Measure **rendered capital-letter height**, since the same CSS `font-size` produces different apparent sizes in different fonts.
 
-  | Text | PokeDaisy cap height | Use |
-  |---|---|---|
-  | Page header | ~6.5 ap | 6–7 ap |
-  | Tab labels, list rows, setting labels, values | ~5 ap | 5–5.5 ap |
-  | Captions, secondary info (job, sub-line) | ~4 ap | 4–4.5 ap |
-  | Hero numbers (a stat value, HP) | — | may stay bigger (7–9 ap) |
+  | Text | Target cap height |
+  |---|---|
+  | Page title | 6–7 ap |
+  | Tab labels, card names, list rows, setting labels and regular values | 5–5.5 ap |
+  | Captions and secondary information | 4–4.5 ap |
+  | One focal number, such as HP or LP | 7–9 ap |
 
-  **Never below 4 ap cap height** (about 9 dp): anything smaller isn't readable at a glance. Convert to `font-size` per
-  font (cap height / the font's cap ratio: Jersey 10 about 0.6, Silkscreen and Press Start about 0.7), keep pixel
-  fonts on whole device pixels, and check every page in `preview-pack.sh` and on the Thor before calling it done.
+  Treat the upper end of each range as its ceiling. Reserve 7–9 ap for one focal number on the page. Keep everyday
+  labels and values at their own scale, even in wide panels. Use contrast and spacing to show hierarchy. Keep rendered
+  cap height at **4 ap or higher** (about 9 dp on Thor), and size the button's tap target independently of its text.
+  Convert to nominal `font-size` using the face's cap ratio (about 0.6 for Jersey 10 and 0.7 for Silkscreen and Press
+  Start). Check at the Thor size and the smallest supported viewport in `preview-pack.sh`, including long names,
+  large numbers and multi-line descriptions. Let text wrap or scroll at a readable size when it needs more room.
 - **One surface, windows from the game.** A quiet game-coloured backdrop (Emerald's olive with fine horizontal
   stripes) and content in the **game's own text window**: cream fill, dark double border. Inside a window, rows are
   separated by **dashed hairlines**, never by nested boxes.
@@ -279,7 +279,7 @@ sub-page). It is the best-feeling dual-screen companion we've seen; these patter
 - **Settings rows.** Label on the left in caps, value right-aligned in the accent, a grey caption line under it, an
   optional small `NEW` badge after the label, a `>` at the right edge when the row opens a sub-page. Grouped by
   headings, with group buttons on the left.
-- **Empty states keep the shape.** An empty party shows its six empty recessed slots; an empty bag says "No items"
+- **Empty states keep the shape.** An empty party shows its six empty flat slots; an empty bag says "No items"
   inside its window; a feature that needs setup says what to do in one or two sentences with one big button
   (Nuzlocke: TURN ON; Achievements: where to sign in). Never a blank page.
 - **Hero fills the frame.** The Map tab is the map edge to edge, with small overlay buttons in its corners (PLACES)
@@ -296,6 +296,133 @@ sub-page). It is the best-feeling dual-screen companion we've seen; these patter
 - **Header status.** The Settings header shows the game and the battery (`EMERALD  76%`) at the right: one line,
   only on Settings.
 
+### 7. Game-window bento (Tactics Ogre, 2026-12-01)
+
+A status or detail page may be split into **2–4 windows of different sizes** on the quiet surface, when the game's own
+screen is built that way (a data sheet, a status screen). It looks like a bento box, but it isn't the usual bento grid:
+the windows are the game's own windows, and where each sits and how big it is comes from a real screen in `art/ref/`.
+The Tactics Ogre pack's UNIT page is the first worked example (the game's Data screen).
+
+```
+ Tactics Ogre UNIT page             a varied 3-block page              a varied 4-block page
+ +-----------------------------+    +------------------+----------+    +-------+---------------------+
+ | < name / No.      class   > |    |                  |  narrow  |    | tall  |  wide strip         |
+ +-----------------------------+    |   hero window    |  window  |    | side  +-----------+---------+
+ | elem  Lv/EXP | STR  | HP/MP |    |   (2/3 width)    +----------+    | window|  window   | small   |
+ +--------------+----+--+------+    |                  |  small   |    |       |  (wide)   |         |
+ | EQUIP.            | TALENT  |    +------------------+----------+    +-------+-----------+---------+
+ +-------------------+---------+
+```
+
+- **The layout comes from the game.** Copy each block's place and proportion from a reference screen. Never invent a
+  grid just to fill space.
+- **Set column weights by use.** Content columns use unequal widths, even when they have different heights. A
+  list and its detail can use **2:1**, as in the Chain of Memories deck and card mockups. Use **3:2** when the
+  secondary pane needs more room. Give the larger pane to the content the player reads or taps most.
+- **Vary window footprints across the page.** Give stacked windows clearly different heights and use a mix of
+  wide, narrow, tall and short windows as the content calls for. Each width-and-height combination belongs to one
+  standalone content window per page.
+- **Hierarchy:** a full-width strip for identity (name, class, place, < > stepping), a band for the main numbers, then
+  1–2 lower windows for lists. The biggest window holds what is tapped most.
+- **One job per window**, named by the game's own tag style (`EQUIP.`, `TALENT`, `WAR FUNDS`): a label, not a sentence.
+- **Windows never nest.** Inside a window, rows are split by spacing or hairlines, never by boxes.
+- **Selection is light, not colour:** the chosen tile or tab is the lit version of the window, the rest dimmed. Any second
+  accent is only for alerts.
+- **Fixed rhythm:** one gap (3 ap), one edge and corner style, and window heights that fit whole rows, so nothing is cut mid-line.
+- **Not for every page.** List pages stay "two panes" (one list window + one detail window, also unequal widths). Use the
+  bento for status / detail / summary pages: a unit's data sheet, the hero's sheet, a trainer card, an army overview.
+
+- **Full windows.** Give each window enough real content for its size. Use the cap-height scale in section 6, and add
+  a relevant second line, sprite or value where there is room (the code name's place in the list, "4 weapons, 18/19 stars",
+  "LIFE 5 / 16"). A label stranded in a corner above a large empty area reads as unfinished.
+- **Size each window to its contents.** Let short lists, details, and empty states end after their last row.
+  Keep roomy windows for content that needs it, and scroll long lists within the available height.
+  Review each window in populated and sparse states. Use meaningful game data or artwork where it helps.
+
+#### 7b. A big window gets big content (2026-12-01)
+
+Use the extra room in a tall or wide window for meaningful content at the compact type scale. Add a sprite of who
+it belongs to (the Felicity Bank's Persian beside the savings, the leader's sprite beside the rank), a total, the best
+or latest entry ("Best Azzurro Lv. 94"), or a count of what's inside ("Members 1"). Mega Man Zero's STATUS page is the model:
+the portrait, CODE NAME with its place in the list, PLAY TIME with the weapon count under it. Look at every window in the
+render: if a third of it is empty floor, it isn't done. (Mystery Dungeon BASE, 2026-12-01: Bank and the rank window had a
+small number over blank space.)
+
+```
+ before                               after
+ +-------------------+--------+       +-------------------+---------+
+ |  (sprite)         | Money  |       | (sprite)  Leader  | Money   |
+ |                   | 0      |       |           Giallo  | 0       |
+ |  Lucario Rank     +--------+       |  Lucario Rank     +---------+
+ |  16025 pts        | Bank   |       |  16,025 pts       | Bank (P)|
+ |  [##########]     | 87910  |       |  [##########]     | 87,910  |
+ |                   |        |       |  Top rank         | Total.. |
+ +-------------------+--------+       +-------------------+---------+
+```
+
+#### 7c. Distinct content panel sizes across a page
+
+Avoid 1:1 content columns and duplicate width-and-height combinations among standalone content panels anywhere on a
+page. Apply the same check to both horizontal rows and vertical stacks. Navigation tabs, list rows and icon slots
+are repeated components and keep consistent sizing.
+- In a vertical stack, **break the rhythm**: turn one of the full-width boxes into an uneven pair side by side (the list
+  2 : the description 3), so the stack alternates strip / pair / strip.
+- If two boxes in a stack must keep the same direction, they **differ in the other dimension**: stacked full-width boxes
+  get clearly different heights (not 38 vs 34 ap, more like 1 : 2); side-by-side boxes get different widths (3 : 2, 2 : 1).
+- An alert banner counts: when it shows, it is one more full-width strip, so the boxes above it should be pairs.
+- Consecutive pairs mirror their weights (hero 5 : stats 4, then moves 2 : text 3) so the seams don't line up into a grid.
+
+```
+ before (Mystery Dungeon TEAM + alert)     after
+ +---------------+-----------+             +---------------+-----------+
+ | hero          | stats     |             | hero          | stats     |
+ +---------------+-----------+             +---------+-----+-----------+
+ | moves (2 x 2, full width) |             | moves   | move's text      |
+ +---------------------------+             | (list)  | (wider)          |
+ | move's text (full width)  |             |         |                  |
+ +---------------------------+             +---------+------------------+
+ | alert: Lucario Rank!      |             | alert: Lucario Rank!       |
+ +---------------------------+             +----------------------------+
+```
+
+### 8. The game's own sprites (2026-12-01)
+
+Every pack shows **graphics drawn from the player's ROM**: the hero's portrait or sprite, the party, items, weapons,
+icons, the map. They are what makes a companion look like *that* game and not a recoloured template; a page of text
+windows in the right colours is still generic. Pages without a single sprite from the game are not done.
+
+- **At least one real game graphic on every main page,** and the focal one on the hero / detail window: the selected
+  character's portrait, the equipped weapon's icon, the item's icon in its row, the rank badge.
+- **Drawn at runtime from the ROM** with `gfx.*` (or from VRAM / OAM while the game shows it), never shipped as PNGs.
+  Pixel-perfect, whole-number scale, the game's own palette.
+- **When the art is compressed in a format the engine can't read** (Mystery Dungeon's AT4PX portraits, RGBA palettes),
+  find out first and say so: decode it offline to prove it works, then add engine support (or read it from VRAM when the
+  game has it loaded) rather than leaving the pack without sprites. Drawn originals are a stopgap, and NOTES.md says so.
+- **Missing or not-yet-earned things** stay as a silhouette or `?` in the same slot (no spoilers), so the grid keeps
+  its shape.
+
+### Waiting and first launch
+
+- Every official pack shows a Waiting screen until there is usable live game state. Use the game title and the exact subtitle **GBA Duo companion pack**. Keep save and load instructions out of the subtitle.
+- **One layout for every official pack's Waiting screen (2026-12-06).** Centre two lines on the page, nothing else
+  except the pack's existing OPEN button below them:
+  1. the game's name in CAPITALS, in the pack's own title font and accent colour;
+  2. under it the exact line `GBA Duo companion pack`, in the pack's body font, muted colour.
+  - **Solid background** (the page behind it is one flat colour or a gradient): the two lines sit directly on the
+    page, **no box**.
+  - **Textured background** (stripes, fabric, wall, pixel pattern): put the same two lines in **one box** filled
+    with a colour from the pack's palette (its panel / window colour, with the pack's usual border). Never more than
+    one box, never an icon, ball, logo picture, dots or pill inside it.
+  - **Same size everywhere:** the game name is 28 px (line height 31 px) and the subtitle 18 px in every pack, whatever
+    the font. Only the font family and colours differ.
+  - Same text everywhere: no per-game taglines ("Dragon Warrior's Companion"), no hints, no save or setup text. A
+    long name wraps to two centred lines of the same size rather than shrinking. Region or variant words that are
+    part of the title (EMERALD VERSION, THE LOST AGE) stay in line one.
+  - The name comes from the ROM's own title, not the pack's marketing name; the text is plain, so the same layout
+    renders in every pack and a new pack copies it as is.
+- Switch to the main screen automatically as soon as a valid session or a gameplay mode with usable data appears. Read live emulator memory on every update. A save file, save stamp, checksum, or completed first save must never be required for readiness.
+- Verify a cold title screen, then start a new game without loading or creating a save and check that the companion opens once the live data is available. Repeat with Continue when a save fixture is available.
+
 ### Checklist for a pack's polish pass
 
 1. Nav centred, plates >= 25 ap, labels readable at a glance; at most 5 page tabs + More + Settings; Settings in the nav.
@@ -304,5 +431,13 @@ sub-page). It is the best-feeling dual-screen companion we've seen; these patter
 4. Background calm; one accent colour for "current / equipped / alert".
 5. Clean is the default if the pack has it.
 5a. Empty states keep their slots / window and say what to do; spoilers behind HINT / ANSWER taps.
+5b. Use the game's reference screen, with unequal content columns such as 2:1 or 3:2 and one job per window. Fill
+    larger windows with more real game data or a larger game sprite (7b).
+5e. Type stays within the cap-height ceilings in section 6. Check long names and values at supported sizes, and verify
+    that navigation and button hit areas stay generous when labels are compact.
+5d. Each standalone content panel has a distinct footprint across the page. Check horizontal and vertical layouts
+    at supported sizes, including conditional panels like alerts (7c).
+5c. Every main page shows at least one graphic drawn from the game (portrait, sprite, icon); drawn originals only as a
+    stopgap noted in NOTES.md.
 6. `skill/preview-pack.sh` with no warnings, every page next to the game's reference screens, overview regenerated
    (`tools/packkit/overview.sh`), then the Thor.

@@ -9,6 +9,8 @@ game. Pages: PARTY (roster + the member's STATUS / ITEMS / PSYNERGY), DJINN, MAP
 import json
 import os
 
+from pixel_frames import decorate
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = os.path.basename(os.path.dirname(HERE))
 SUBTITLE = "THE LOST AGE" if "lost-age" in PACK else "PARTY LINK"
@@ -130,8 +132,8 @@ def page_map():
                        text("note-s", "The area map shows in towns, dungeons and on the world map, not in menus or battles.")],
               visibleIf="$map.off")
     zoom = box("zoom", [
-        button("zkey", [text("zkey-t", "-")], {"zoom": "out", "state": "mapZoom"}),
-        button("zkey", [text("zkey-t", "+")], {"zoom": "in", "state": "mapZoom"}),
+        button("zkey", [image("zoom-symbol", "asset:ui/zoom-out.png")], {"zoom": "out", "state": "mapZoom"}),
+        button("zkey", [image("zoom-symbol", "asset:ui/zoom-in.png")], {"zoom": "in", "state": "mapZoom"}),
     ], visibleIf="$map.on")
     # map-stage takes pinch / drag and the - + keys (app 1.0.3+); the keys sit outside it so they keep their size
     stage = box("map-stage", [frame, off], zoom={"min": 1, "max": 4, "state": "mapZoom"})
@@ -172,8 +174,7 @@ def waiting():
         text("boot-title", "GOLDEN SUN"),
         text("boot-sub", SUBTITLE),
         box("boot-dots", [box("boot-dot venus"), box("boot-dot mercury"), box("boot-dot mars"), box("boot-dot jupiter")]),
-        text("boot-pill", "GBADUO COMPANION PACK"),
-        button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
+        text("boot-pill", "GBA Duo companion pack"),
     ])], visibleIf="$waiting")
 
 
@@ -192,6 +193,7 @@ if __name__ == "__main__":
     out = os.path.join(HERE, "..", "layout.json")
     root = build()
     del root["class"]
+    decorate(root)
     with open(out, "w") as f:
         json.dump(root, f, indent=2, ensure_ascii=False)
         f.write("\n")
