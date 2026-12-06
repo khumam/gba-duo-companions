@@ -404,6 +404,22 @@ windows in the right colours is still generic. Pages without a single sprite fro
 ### Waiting and first launch
 
 - Every official pack shows a Waiting screen until there is usable live game state. Use the game title and the exact subtitle **GBA Duo companion pack**. Keep save and load instructions out of the subtitle.
+- **One layout for every official pack's Waiting screen (2026-12-06).** Centre two lines on the page, nothing else
+  except the pack's existing OPEN button below them:
+  1. the game's name in CAPITALS, in the pack's own title font and accent colour;
+  2. under it the exact line `GBA Duo companion pack`, in the pack's body font, muted colour.
+  - **Solid background** (the page behind it is one flat colour or a gradient): the two lines sit directly on the
+    page, **no box**.
+  - **Textured background** (stripes, fabric, wall, pixel pattern): put the same two lines in **one box** filled
+    with a colour from the pack's palette (its panel / window colour, with the pack's usual border). Never more than
+    one box, never an icon, ball, logo picture, dots or pill inside it.
+  - **Same size everywhere:** the game name is 28 px (line height 31 px) and the subtitle 18 px in every pack, whatever
+    the font. Only the font family and colours differ.
+  - Same text everywhere: no per-game taglines ("Dragon Warrior's Companion"), no hints, no save or setup text. A
+    long name wraps to two centred lines of the same size rather than shrinking. Region or variant words that are
+    part of the title (EMERALD VERSION, THE LOST AGE) stay in line one.
+  - The name comes from the ROM's own title, not the pack's marketing name; the text is plain, so the same layout
+    renders in every pack and a new pack copies it as is.
 - Switch to the main screen automatically as soon as a valid session or a gameplay mode with usable data appears. Read live emulator memory on every update. A save file, save stamp, checksum, or completed first save must never be required for readiness.
 - Verify a cold title screen, then start a new game without loading or creating a save and check that the companion opens once the live data is available. Repeat with Continue when a save fixture is available.
 
