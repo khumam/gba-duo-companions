@@ -4,16 +4,14 @@
    60 / 30 / 10: the teal floor is the quiet surface, olive bars and slate panels the structure, gold the one accent
    (the selected unit, the open page, the higher value). */
 :root {
-  --floor: #649396; --floor-d: #436a73;
+  --floor: #608588;
   --ink: #080704; --cream: #fefbee; --cream-d: #cfeee2;
-  --olive: #a09a67; --olive-l: #eee3a4; --olive-d: #5d5338;
-  --slate: #2b5781; --slate-l: #376691;
-  --tan: #bd8f74; --tan-l: #edbc9d; --tan-d: #947b67;
+  --olive: #adbd4a; --olive-l: #eee3a4; --olive-d: #5d5338;
   --gold: #f7d98f; --gold-d: #d7d693;
   --hp: #3e79b4; --hp-bg: #cfeee2; --mp: #95404b; --mp-bg: #eddff3;
   --blue: #4281be; --red: #ae4e5a; --pill-edge: #1a3349;
   --label: #e4c988; --pink: #f0a0a8;
-  --slot: rgba(52, 82, 89, 0.8); --slot-press: rgba(38, 62, 68, 0.88); --slot-on: rgba(95, 122, 110, 0.82);   /* recessed slots: the floor shows faintly, text stays readable */
+  --slot: rgba(52, 82, 89, 0.8);
 }
 @font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
 
@@ -29,22 +27,19 @@ text { white-space: nowrap; font-family: "Jersey"; color: var(--cream); text-sha
 .page { width: 100%; height: 100%; padding: 8.672px 10.84px 6.504px; gap: 8.672px; font-size: 19.512px; }
 
 /* the game's olive title bar, used for page headers and menu windows */
-.hdr { flex-direction: row; align-items: center; gap: 8.672px; height: 32.52px; padding: 0 13.008px; flex-shrink: 0;
-  background-color: var(--olive); border: 2.168px solid var(--ink); border-bottom: 4.336px solid var(--olive-d); }
+.hdr { flex-direction: row; align-items: center; gap: 8.672px; height: 32.52px; padding: 0 13.008px; flex-shrink: 0; }
 .ttl { font-size: 23.848px; color: var(--cream); }
 .ttl.grow { flex: 1; text-align: center; }
 .hdr .ttl { flex: 1; }
 .sum { font-size: 17.344px; color: var(--ink); text-shadow: none; }
-.step { width: 34.688px; height: 23.848px; padding: 0; margin: 0; justify-content: center; align-items: center; flex-shrink: 0;
-  background-color: var(--tan); border: 2.168px solid var(--ink); box-shadow: 0 2.168px 0 var(--tan-d); }
-.step:pressed { background-color: var(--tan-l); box-shadow: none; }
+.step { width: 34.688px; height: 23.848px; padding: 0; margin: 0; justify-content: center; align-items: center; flex-shrink: 0; }
+
 .step-t { font-size: 19.512px; }
 
-.menu { background-color: var(--slate); border: 2.168px solid var(--ink); }
-.mhd { height: 26.016px; padding: 0 10.84px; justify-content: center; flex-shrink: 0; background-color: var(--olive); border-bottom: 2.168px solid var(--ink); }
+.mhd { height: 26.016px; padding: 0 10.84px; justify-content: center; flex-shrink: 0; margin: 4.336px 4.336px 0; background-color: var(--olive); border-bottom: 2.168px solid var(--ink); }
 .mhd.sub { margin-top: 6.504px; border-top: 2.168px solid var(--ink); }
 .mhd-t { font-size: 19.512px; color: var(--olive-d); text-shadow: 2.168px 2.168px 0 var(--olive-l); }
-.mbody { flex: 1; min-height: 0; padding: 6.504px 10.84px; gap: 2.168px; background: linear-gradient(180deg, var(--slate-l), var(--slate)); }
+.mbody { flex: 1; min-height: 0; padding: 6.504px 10.84px; gap: 2.168px; }
 
 /* HP / MP bars as on the Status screen: pale track, blue or red fill, ink edge */
 bar { height: 8.672px; background-color: var(--hp-bg); border: 2.168px solid var(--ink); border-radius: 0; }
@@ -65,11 +60,9 @@ bar.mp > fill { background-color: var(--mp); }
 .note-s { font-size: 17.344px; white-space: normal; text-align: center; color: var(--cream-d); }
 
 /* ---- the tab bar (ui-principle 2026-12-01): the game's tan command plates; the open one gold and pressed down ---- */
-.tabbar { flex-direction: row; align-items: center; height: 58.536px; padding: 0 10.84px 8.672px; gap: 6.504px; flex-shrink: 0; }
-.ntab { flex: 1; height: 43.36px; align-items: center; justify-content: center; padding: 0; margin: 0;
-  background-color: var(--tan); border: 2.168px solid var(--ink); border-radius: 0; box-shadow: 0 4.336px 0 var(--tan-d); }
-.ntab:pressed { background-color: var(--tan-l); box-shadow: none; }
-.ntab.on { background-color: var(--gold); box-shadow: none; margin-top: 4.336px; }
+.tabbar { flex-direction: row; align-items: center; height: 65.04px; padding: 0 10.84px 8.672px; gap: 6.504px; flex-shrink: 0; }
+.ntab { flex: 1; height: 54.2px; align-items: center; justify-content: center; padding: 0; margin: 0; }
+
 .ntab-t { font-size: 21.68px; letter-spacing: 0.65px; }
 .ntab.on .ntab-t { color: var(--ink); text-shadow: none; }
 .ntab.nmore { flex: 0; min-width: 52.032px; }
@@ -78,44 +71,36 @@ bar.mp > fill { background-color: var(--mp); }
 
 /* ---- MORE: launcher tiles for the pages not on the bar ---- */
 .mtiles { flex: 1; flex-direction: row; gap: 8.672px; padding-top: 4.336px; }
-.mtile { flex: 1; height: 151.76px; flex-direction: column; align-items: center; justify-content: center; gap: 8.672px; padding: 0 10.84px; margin: 0;
-  background-color: var(--slot); border: 2.168px solid var(--ink); border-radius: 0; }
-.mtile:pressed { background-color: var(--slot-press); }
+.mtile { flex: 1; height: 151.76px; flex-direction: column; align-items: center; justify-content: center; gap: 8.672px; padding: 0 10.84px; margin: 0; }
+
 .mtile-t { font-size: 28.184px; color: var(--gold); }
 .mtile-s { font-size: 19.512px; color: var(--cream-d); white-space: normal; text-align: center; }
 
 /* ---- PARTY: the unit grid and the inspection pane (the Party screen) -------------------------------------------- */
 .filters { flex-direction: row; gap: 6.504px; flex-shrink: 0; }
 .chips { flex: 1; flex-direction: row; gap: 6.504px; }
-.chip { flex: 1; height: 28.184px; padding: 0 6.504px; margin: 0; justify-content: center; align-items: center;
-  background-color: var(--slot); border: 2.168px solid transparent; }
-.chip:pressed { background-color: var(--slot-press); }
-.chip.on { border-color: var(--gold); }
-.chip.on .chip-t { color: var(--gold); }
-.chip.sort { flex: 0; min-width: 73.712px; background-color: var(--tan); border-color: var(--ink); }
+.chip { flex: 1; height: 28.184px; padding: 0 6.504px; margin: 0; justify-content: center; align-items: center; }
+
+.chip.sort { flex: 0; min-width: 73.712px; }
 .chip-t { font-size: 17.344px; }
 
 .grid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6.504px; }
-.tile { flex-direction: column; align-items: stretch; gap: 2.168px; padding: 6.504px 8.672px 8.672px; margin: 0;
-  background-color: var(--slot); border: 2.168px solid transparent; }
-.tile:pressed { background-color: var(--slot-press); }
-.tile.on { border-color: var(--gold); background-color: var(--slot-on); }
+.tile { flex-direction: column; align-items: stretch; gap: 2.168px; padding: 6.504px 8.672px 8.672px; margin: 0; }
+
 .tl1 { flex-direction: row; align-items: center; gap: 4.336px; }
 .tname { flex: 1; font-size: 19.512px; overflow: hidden; }
 .tlv { font-size: 17.344px; color: var(--gold); }
 .tjob { font-size: 17.344px; color: var(--cream-d); overflow: hidden; }
 .tbar { height: 6.504px; margin-top: 2.168px; }
 
-.pane { flex-direction: row; align-items: center; gap: 13.008px; height: 86.72px; padding: 6.504px 13.008px; flex-shrink: 0;
-  background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 2.168px solid var(--ink); border-bottom: 4.336px solid var(--olive); }
+.pane { flex-direction: row; align-items: center; gap: 13.008px; height: 86.72px; padding: 6.504px 13.008px; flex-shrink: 0; }
 .pl { width: 177.776px; gap: 2.168px; }
 .pname { font-size: 26.016px; }
 .pjob { font-size: 17.344px; color: var(--cream-d); }
 .plv { font-size: 17.344px; color: var(--label); }
 .pm { flex: 1; gap: 6.504px; }
-.go { width: 86.72px; height: 43.36px; padding: 0; margin: 0; justify-content: center; align-items: center;
-  background-color: var(--tan); border: 2.168px solid var(--ink); box-shadow: 0 4.336px 0 var(--tan-d); }
-.go:pressed { background-color: var(--tan-l); box-shadow: none; }
+.go { width: 86.72px; height: 43.36px; padding: 0; margin: 0; justify-content: center; align-items: center; }
+
 .go-t { font-size: 19.512px; }
 
 /* ---- STATUS: the Status screen ---------------------------------------------------------------------------------- */
@@ -147,26 +132,24 @@ bar.mp > fill { background-color: var(--mp); }
 .abap { font-size: 17.344px; color: var(--cream-d); }
 
 /* ---- JOBS --------------------------------------------------------------------------------------------------------- */
-.jpane { gap: 2.168px; padding: 6.504px 13.008px; flex-shrink: 0; background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 2.168px solid var(--ink); border-bottom: 4.336px solid var(--olive); }
+.jpane { gap: 2.168px; padding: 6.504px 13.008px; flex-shrink: 0; }
 .jl { flex-direction: row; align-items: center; gap: 13.008px; }
 .jname { font-size: 23.848px; }
 .jrace { font-size: 17.344px; color: var(--cream-d); }
 .jwho { font-size: 17.344px; color: var(--label); white-space: normal; }
 .jgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6.504px; }
 .job { flex-direction: row; align-items: center; height: 32.52px; padding: 0 8.672px; margin: 0; gap: 4.336px;
-  background-color: var(--slot); border: 2.168px solid transparent; opacity: 0.45; }
+    opacity: 0.45; }
 .job.has { opacity: 1; }
-.job.on { opacity: 1; border-color: var(--gold); background-color: var(--slot-on); }
-.job:pressed { background-color: var(--slot-press); }
+.job.on { opacity: 1; }
+
 .jn { flex: 1; font-size: 17.344px; overflow: hidden; }
 .jc { font-size: 17.344px; color: var(--gold); }
 
 /* ---- RANKS -------------------------------------------------------------------------------------------------------- */
 .rgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6.504px; align-content: start; }
-.rtile { flex-direction: column; align-items: stretch; gap: 4.336px; padding: 8.672px 10.84px 10.84px; margin: 0;
-  background-color: var(--slot); border: 2.168px solid transparent; }
-.rtile:pressed { background-color: var(--slot-press); }
-.rtile.first { border-color: var(--gold); background-color: var(--slot-on); }
+.rtile { flex-direction: column; align-items: stretch; gap: 4.336px; padding: 8.672px 10.84px 10.84px; margin: 0; }
+
 .rt1 { flex-direction: row; align-items: center; }
 .rk { flex: 1; font-size: 21.68px; color: var(--gold); }
 .rv { font-size: 34.688px; }
@@ -176,8 +159,7 @@ bar.mp > fill { background-color: var(--mp); }
 
 /* ---- COMPARE ------------------------------------------------------------------------------------------------------ */
 .cheads { flex-direction: row; gap: 10.84px; flex-shrink: 0; }
-.chead { flex: 1; flex-direction: row; align-items: center; gap: 6.504px; height: 52.032px; padding: 0 6.504px;
-  background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 2.168px solid var(--ink); border-bottom: 4.336px solid var(--olive); }
+.chead { flex: 1; flex-direction: row; align-items: center; gap: 6.504px; height: 52.032px; padding: 0 6.504px; }
 .cname { flex: 1; align-items: center; }
 .cn { font-size: 21.68px; }
 .cj { font-size: 17.344px; color: var(--cream-d); }
@@ -209,7 +191,7 @@ bar.mp > fill { background-color: var(--mp); }
 .lhr { color: #252e37; text-shadow: none; background-color: #bccec1; }
 .lawlist { gap: 4.336px; }
 .lawrow { flex-direction: row; gap: 4.336px; }
-.lawf, .lawr { flex: 1; height: 30.352px; padding: 0 13.008px; font-size: 21.68px; border: 2.168px solid var(--pill-edge); border-radius: 15.176px; }
+.lawf, .lawr { flex: 1; height: 30.352px; padding: 0 13.008px; font-size: 21.68px; border: 2.168px solid var(--pill-edge); border-radius: 0; }
 .lawf { background-color: var(--blue); }
 .lawr { background-color: var(--red); }
 .flist { flex: 1; min-height: 0; overflow: auto; gap: 4.336px; }
@@ -230,13 +212,77 @@ bar.mp > fill { background-color: var(--mp); }
 
 /* ---- the waiting screen ------------------------------------------------------------------------------------------ */
 .wait { width: 100%; height: 100%; align-items: center; justify-content: center; }
-.wcard { width: 325.2px; align-items: center; gap: 8.672px; padding-bottom: 17.344px;
-  background: linear-gradient(180deg, var(--slate-l), var(--slate)); border: 2.168px solid var(--ink); border-bottom: 4.336px solid var(--olive); }
+.wcard { width: 325.2px; align-items: center; gap: 8.672px; padding-bottom: 17.344px; }
 .wcard .mhd { align-self: stretch; align-items: center; height: 30.352px; }
 .wcard .mhd-t { font-size: 21.68px; }
 .w2 { font-size: 28.184px; margin-top: 8.672px; }
 .w3 { font-size: 17.344px; color: var(--cream-d); }
-.wait-open { align-self: center; margin-top: 13.008px; width: 121.408px; height: 39.024px; padding: 0; justify-content: center; align-items: center;
-  background-color: var(--tan); border: 2.168px solid var(--ink); box-shadow: 0 4.336px 0 var(--tan-d); }
-.wait-open:pressed { background-color: var(--tan-l); box-shadow: none; }
+.wait-open { align-self: center; margin-top: 13.008px; width: 121.408px; height: 39.024px; padding: 0; justify-content: center; align-items: center; }
+
 .wait-open-t { font-size: 21.68px; }
+
+/* Fixed 4px stepped corners with rails that fit the window or key. */
+.pixel-surface {
+  position: relative;
+  background: none;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pixel-surface:pressed { background-color: transparent; }
+.px-chrome { position: absolute; inset: 0; pointer-events: none; }
+.px-olive {
+  --px-face: #adbd4a;
+  --px-atlas: url("assets/ui/trim-olive.png");
+}
+.px-slate {
+  --px-face: #294b83;
+  --px-atlas: url("assets/ui/trim-slate.png");
+}
+.px-sand {
+  --px-face: #d6a55a;
+  --px-atlas: url("assets/ui/trim-sand.png");
+}
+.px-teal {
+  --px-face: #395961;
+  --px-atlas: url("assets/ui/trim-teal.png");
+}
+.pixel-surface.on, .pixel-surface.first {
+  --px-face: #edcf85;
+  --px-atlas: url("assets/ui/trim-gold.png");
+}
+.tile.on .tname, .tile.on .tlv, .tile.on .tjob,
+.chip.on .chip-t, .job.on .jn, .job.on .jc,
+.rtile.first .rk, .rtile.first .rv, .rtile.first .rn, .rtile.first .rj {
+  color: #14232b;
+  text-shadow: none;
+}
+.px-horizontal, .px-vertical {
+  position: absolute;
+  background-color: var(--px-face);
+}
+.px-horizontal {
+  inset: 0 8.672px;
+  border-top: 2.168px solid #14232b;
+  border-bottom: 2.168px solid #14232b;
+}
+.px-vertical {
+  inset: 8.672px 0;
+  border-left: 2.168px solid #14232b;
+  border-right: 2.168px solid #14232b;
+}
+.px-corner {
+  position: absolute;
+  width: 8.672px;
+  height: 8.672px;
+  background-image: var(--px-atlas);
+  background-size: 17.344px 17.344px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.px-corner.nw { top: 0; left: 0; background-position: left top; }
+.px-corner.ne { top: 0; right: 0; background-position: right top; }
+.px-corner.sw { bottom: 0; left: 0; background-position: left bottom; }
+.px-corner.se { bottom: 0; right: 0; background-position: right bottom; }
+.pixel-surface:pressed > .px-chrome { transform: translateY(2.168px); opacity: 0.85; }

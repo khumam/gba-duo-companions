@@ -223,7 +223,7 @@ def waiting():
         box("wbody", [
             text("w1", "MEGA MAN"),
             text("w2", "Battle Network 3 Blue"),
-            text("navi-t", "Load a save to see your PET."),
+            text("navi-t", "GBA Duo companion pack"),
             button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
         ]),
     ])], visibleIf="$waiting")

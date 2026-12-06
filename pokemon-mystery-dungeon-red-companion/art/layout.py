@@ -253,7 +253,7 @@ def waiting():
     return box("waiting", [box("win wcard", [
         box("ttab", [text("ttab-t", "Rescue Team")]),
         text("w1", "POKéMON MYSTERY DUNGEON"),
-        text("w2", "Continue your adventure to open the team's records."),
+        text("w2", "GBA Duo companion pack"),
         button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
     ])], visibleIf="$waiting")
 

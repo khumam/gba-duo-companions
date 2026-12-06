@@ -11,7 +11,7 @@ local TANKS   = FILE + 0x28  -- energy tanks: max energy = 100 + 100 x tanks
 local SECRET  = FILE + 0x4B  -- secret / bonus areas cleared, one bit each (assumed order: the game's area order)
 local CLEARED = FILE + 0x4C  -- main stages cleared, one bit each (18, assumed order: the game's area order)
 local TREAS   = FILE + 0x54  -- treasures found, bit 0 = No. 01 (31 bits)
-local CHIPS   = FILE + 0x5C  -- 24 bits (File 2 holds 0x2C in the top byte)
+local CHIPS   = FILE + 0x5C  -- low 16 bits; the upper half is something else
 local ENERGY  = FILE + 0xA8  -- u16, current energy
 
 -- ---- ROM ---------------------------------------------------------------------------------------------------------
@@ -113,7 +113,8 @@ local function equipPage(ui, out, tv, cv)
   local pips = {}
   for i = 1, 6 do pips[#pips + 1] = { on = i <= tanks } end
   out.tanks, out.tankPips = tanks, pips
-  out.chips = string.format("%05d", math.min(mem.u32(CHIPS) & 0xFFFFFF, 99999))   -- the top byte is something else
+  -- chips are the low 16 bits; the bits above hold something else (a new file reads 0x2CA100AA, 24 bits was wrong)
+  out.chips = string.format("%05d", math.min(mem.u16(CHIPS), 99999))
   out.treasN = bits(tv, N_TREAS)
   out.stageN = bits(cv, 18)
   out.secretN = bits(mem.u8(SECRET), 6)

@@ -220,7 +220,7 @@ status = page("status", [
 waiting = box("page page-waiting", [
     img("leaves", "asset:ui/leaves.png"),
     box("wbox", [text("w-1", "FIRE EMBLEM"), text("w-2", "Companion"),
-                 text("w-3", "Load a chapter to see your army."),
+                 text("w-3", "GBA Duo companion pack"),
                  text("w-4", "This pack reads the European (AE7Y) and USA (AE7E) cartridges.", visibleIf="$wrongRom")]),
 ])
 

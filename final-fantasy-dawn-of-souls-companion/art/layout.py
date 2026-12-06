@@ -168,7 +168,7 @@ PAGES = [("party", party), ("status", status), ("items", items), ("magic", magic
 alert = button("alert", [{"navigate": "items"}], [box("alert-in", [text("alert-t", "{alertText}")])], visibleIf="$hasAlert")
 layout = box("main", [
     box("waiting", [win("wait", [text("w1", "FINAL FANTASY I & II"), text("w2", "DAWN OF SOULS"),
-                                 text("w3", "Load a save in either game: the menu appears once the party is on the map."),
+                                 text("w3", "GBA Duo companion pack"),
                                  button("wait-open", [{"set": {"openEarly": "1"}}], [text("wait-open-t", "OPEN")])])],
         visibleIf="$waiting"),
     box("ready", [{"type": "pages", "class": "stage", "state": "page", "initial": "party",

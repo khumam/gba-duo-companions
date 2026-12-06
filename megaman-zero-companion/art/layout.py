@@ -155,7 +155,7 @@ def tabbar():
 def waiting():
     return box("waiting", [box("win wcard", [
         label("MEGA MAN ZERO"),
-        text("w1", "Load a file to see Zero's status."),
+        text("w1", "GBA Duo companion pack"),
         button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
     ])], visibleIf="$waiting")
 

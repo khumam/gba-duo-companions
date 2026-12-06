@@ -395,7 +395,7 @@ const battleBar = box("bar", [{ type: "button", class: "bar-btn bar-full", onCli
 const layout = box(
   "screen-root",
   [
-    box("waiting", [box("boot", [img("boot-ball", ui("ball")), text("boot-title", "POKéMON"), text("boot-sub", "LIGHT PLATINUM"), text("boot-pill", "GBADUO COMPANION PACK")])], { classIf: { gone: "$ready" } }),
+    box("waiting", [box("boot", [img("boot-ball", ui("ball")), text("boot-title", "POKéMON"), text("boot-sub", "LIGHT PLATINUM"), text("boot-pill", "GBA Duo companion pack")])], { classIf: { gone: "$ready" } }),
     box("shell", [
       {
         type: "pages",

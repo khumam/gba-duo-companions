@@ -160,7 +160,7 @@ waiting = box("page page-waiting", [
     img("win", ui("win-plain")),
     text("who", "DRAGON BALL Z"),
     text("wait-1", "THE LEGACY OF GOKU II"),
-    text("wait-2", "LOAD A GAME TO SEE YOUR PARTY"),
+    text("wait-2", "GBA Duo companion pack"),
 ])
 
 root = box("main", [

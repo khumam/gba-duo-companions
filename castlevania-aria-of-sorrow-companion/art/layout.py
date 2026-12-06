@@ -220,7 +220,7 @@ command = box("cmd", [
 
 pages = [("status", status), ("soul", soul), ("equip", equip), ("items", items), ("map", cmap), ("enemy", enemy), ("enemyDetail", enemy_detail), ("config", config)]
 waiting = box("wait", [img("wait-orb", "asset:game/orbbig-red.png"), text("wait-1", "ARIA OF SORROW"), text("wait-2", "COMPANION"),
-                       text("wait-3", "Load a save to see Soma's souls."), text("wait-4", "This pack reads the USA (A2CE) and Europe (A2CP) cartridges.", visibleIf="$wrongRom"),
+                       text("wait-3", "GBA Duo companion pack"), text("wait-4", "This pack reads the USA (A2CE) and Europe (A2CP) cartridges.", visibleIf="$wrongRom"),
                        # Opens the pages now, empty until the game is ready (never stuck here); the game fills them in by itself.
                        button("abtn wait-open", [{"set": {"openEarly": "1"}}], [text("abtn-t", "OPEN")])])
 root = box("main", [

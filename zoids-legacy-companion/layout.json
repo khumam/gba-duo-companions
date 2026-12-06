@@ -1,0 +1,2546 @@
+{
+  "type": "box",
+  "class": "root",
+  "children": [
+    {
+      "type": "pages",
+      "class": "stage",
+      "pages": [
+        {
+          "name": "status",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "waiting body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window waiting-window",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "Zoids Legacy"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "GBA Duo companion pack"
+                      }
+                    ]
+                  }
+                ],
+                "visibleIf": "$waiting"
+              },
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading catalog-heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "Status"
+                      },
+                      {
+                        "type": "button",
+                        "class": "tab weapon-switch",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Weapons"
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "zoidView": "weapons"
+                          }
+                        },
+                        "visibleIf": "$tabZoidStats"
+                      },
+                      {
+                        "type": "button",
+                        "class": "tab weapon-switch",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Back to Stats"
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "zoidView": "stats"
+                          }
+                        },
+                        "visibleIf": "$tabWeapons"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line header-gold",
+                        "text": "{gold}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "subtabs",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Zoids"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabZoids"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "statusTab": "zoids"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabZoids"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Pilot"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabPilot"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "statusTab": "pilot"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabPilot"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w23",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "zoidSlot": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity zoid-portrait status-zoid-portrait",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art zoid-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner tl"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner tr"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner bl"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner br"
+                              }
+                            ],
+                            "visibleIf": "$entrySprite"
+                          },
+                          {
+                            "type": "box",
+                            "class": "stat status-pilot",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "stat-label",
+                                "text": "Pilot"
+                              },
+                              {
+                                "type": "text",
+                                "class": "stat-value",
+                                "text": "{entryNote}"
+                              }
+                            ],
+                            "visibleIf": "$entryNote"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabZoidStats"
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair weapon-panel w32",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows weapon-slots",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "weaponSlot": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabWeapons"
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w12",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "pilotSlot": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabPilot"
+                  },
+                  {
+                    "type": "box",
+                    "class": "window formation",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "muted formation-label",
+                        "text": "Team"
+                      },
+                      {
+                        "type": "list",
+                        "class": "roster",
+                        "items": "$roster",
+                        "template": {
+                          "type": "button",
+                          "class": "slot",
+                          "text": "{label}",
+                          "onClick": {
+                            "set": {
+                              "slot": "{slot}",
+                              "zoidSlot": "{slot}"
+                            }
+                          },
+                          "classIf": {
+                            "selected": "$selected"
+                          }
+                        }
+                      }
+                    ],
+                    "visibleIf": "$showStatusTeam"
+                  }
+                ],
+                "visibleIf": "$ready"
+              }
+            ]
+          }
+        },
+        {
+          "name": "items",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "waiting body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window waiting-window",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "Zoids Legacy"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "GBA Duo companion pack"
+                      }
+                    ]
+                  }
+                ],
+                "visibleIf": "$waiting"
+              },
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "Items"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "status-pair item-pair",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window inventory",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption",
+                            "text": "Item-List"
+                          },
+                          {
+                            "type": "list",
+                            "class": "items-list",
+                            "items": "$itemRows",
+                            "template": {
+                              "type": "box",
+                              "class": "item-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "item-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "item-stock",
+                                  "text": "×{stock}"
+                                }
+                              ],
+                              "classIf": {
+                                "selected": "$selected"
+                              },
+                              "onClick": {
+                                "set": {
+                                  "item": "{id}",
+                                  "itemMessage": ""
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "item-pagination",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "pager",
+                                "text": "Prev",
+                                "onClick": {
+                                  "set": {
+                                    "itemPage": "{prevIndex}",
+                                    "itemMessage": ""
+                                  }
+                                },
+                                "visibleIf": "$prevPage"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted",
+                                "text": "{pageLabel}"
+                              },
+                              {
+                                "type": "button",
+                                "class": "pager",
+                                "text": "Next",
+                                "onClick": {
+                                  "set": {
+                                    "itemPage": "{nextIndex}",
+                                    "itemMessage": ""
+                                  }
+                                },
+                                "visibleIf": "$nextPage"
+                              }
+                            ],
+                            "visibleIf": "$pagination"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "window item-inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption",
+                            "text": "Information"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line",
+                            "text": "{item.info}"
+                          },
+                          {
+                            "type": "image",
+                            "class": "item-sprite",
+                            "src": "$sprite",
+                            "visibleIf": "$showItemSprite"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption item-target",
+                            "text": "{name}",
+                            "visibleIf": "$canSelectItemTarget"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line",
+                            "text": "HP {hpText}",
+                            "visibleIf": "$canSelectItemTarget"
+                          },
+                          {
+                            "type": "box",
+                            "class": "item-hint",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "muted",
+                                "text": "{nativeInstruction}"
+                              }
+                            ],
+                            "visibleIf": "$nativeHint"
+                          },
+                          {
+                            "type": "box",
+                            "class": "item-hint",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "muted",
+                                "text": "Open the game’s START menu to use this item."
+                              }
+                            ],
+                            "visibleIf": "$openStart"
+                          },
+                          {
+                            "type": "button",
+                            "class": "command item-use",
+                            "text": "Use {item.name}",
+                            "onClick": {
+                              "call": "useItem",
+                              "args": [
+                                "{item.id}",
+                                "{slot}",
+                                "{model}"
+                              ]
+                            },
+                            "visibleIf": "$canUseHere"
+                          },
+                          {
+                            "type": "box",
+                            "class": "native-item-action",
+                            "visibleIf": "$nativeConfirm",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "muted",
+                                "text": "{nativeInstruction}"
+                              },
+                              {
+                                "type": "button",
+                                "class": "command item-use",
+                                "text": "Confirm in game (A)",
+                                "visibleIf": "$nativeConfirm",
+                                "onClick": {
+                                  "call": "confirmNativeItem",
+                                  "args": [
+                                    "{item.id}"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "visibleIf": "$hasItems"
+                  },
+                  {
+                    "type": "box",
+                    "class": "window item-empty",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "No items found"
+                      },
+                      {
+                        "type": "text",
+                        "class": "muted",
+                        "text": "Items you acquire will appear here."
+                      }
+                    ],
+                    "visibleIf": "$noItems"
+                  },
+                  {
+                    "type": "box",
+                    "class": "item-footer",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window formation",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "muted formation-label",
+                            "text": "Target"
+                          },
+                          {
+                            "type": "list",
+                            "class": "roster",
+                            "items": "$roster",
+                            "template": {
+                              "type": "button",
+                              "class": "slot",
+                              "text": "{label}",
+                              "onClick": {
+                                "set": {
+                                  "slot": "{slot}",
+                                  "itemMessage": ""
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            }
+                          }
+                        ],
+                        "visibleIf": "$canSelectItemTarget"
+                      },
+                      {
+                        "type": "text",
+                        "class": "item-feedback",
+                        "text": "{ui.itemMessage}"
+                      }
+                    ],
+                    "visibleIf": "$hasItems"
+                  }
+                ],
+                "visibleIf": "$itemReady"
+              }
+            ]
+          }
+        },
+        {
+          "name": "zi",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "waiting body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window waiting-window",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "Zoids Legacy"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "GBA Duo companion pack"
+                      }
+                    ]
+                  }
+                ],
+                "visibleIf": "$waiting"
+              },
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading catalog-heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "ZI Data"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line header-gold",
+                        "text": "{gold}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "subtabs",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Data"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabData"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "ziTab": "data"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabData"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Parts"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabParts"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "ziTab": "parts"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabParts"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w23",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "recipeId": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabData"
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w32",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "partId": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabParts"
+                  }
+                ],
+                "visibleIf": "$ready"
+              }
+            ]
+          }
+        },
+        {
+          "name": "team",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "waiting body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window waiting-window",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "Zoids Legacy"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "GBA Duo companion pack"
+                      }
+                    ]
+                  }
+                ],
+                "visibleIf": "$waiting"
+              },
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading team-heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "Party List"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "{teamCount}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list",
+                    "class": "team-grid",
+                    "items": "$positions",
+                    "template": {
+                      "type": "button",
+                      "class": "team-unit",
+                      "children": [
+                        {
+                          "type": "box",
+                          "class": "team-unit-title",
+                          "children": [
+                            {
+                              "type": "text",
+                              "class": "data-tag",
+                              "text": "{position}"
+                            },
+                            {
+                              "type": "text",
+                              "class": "line team-name",
+                              "text": "{name}"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "box",
+                          "class": "team-unit-body",
+                          "children": [
+                            {
+                              "type": "image",
+                              "class": "team-art",
+                              "src": "$sprite",
+                              "visibleIf": "$sprite"
+                            },
+                            {
+                              "type": "box",
+                              "class": "team-unit-readout",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "muted",
+                                  "text": "{pilot}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "line",
+                                  "text": "{readout}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted",
+                                  "text": "{spec}"
+                                }
+                              ]
+                            }
+                          ],
+                          "visibleIf": "$occupied"
+                        }
+                      ],
+                      "classIf": {
+                        "selected": "$selected",
+                        "vacant": "$vacant"
+                      },
+                      "onClick": {
+                        "call": "openTeamZoid",
+                        "args": [
+                          "{slot}"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "visibleIf": "$ready"
+              }
+            ]
+          }
+        },
+        {
+          "name": "commands",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "waiting body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window waiting-window",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "Zoids Legacy"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "GBA Duo companion pack"
+                      }
+                    ]
+                  }
+                ],
+                "visibleIf": "$waiting"
+              },
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading catalog-heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "Commnds"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "subtabs",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Deck Command"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabDeck"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "commandTab": "deck"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabDeck"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Command List"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabCommands"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "commandTab": "list"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabCommands"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w32",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "deckSlot": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabDeck"
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w23",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "commandId": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabCommands"
+                  }
+                ],
+                "visibleIf": "$ready"
+              }
+            ]
+          }
+        },
+        {
+          "name": "database",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "waiting body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window waiting-window",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "title",
+                        "text": "Zoids Legacy"
+                      },
+                      {
+                        "type": "text",
+                        "class": "line",
+                        "text": "GBA Duo companion pack"
+                      }
+                    ]
+                  }
+                ],
+                "visibleIf": "$waiting"
+              },
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading catalog-heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "Dbase"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "subtabs",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Zoids Data"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabModels"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "databaseTab": "zoids"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabModels"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "class": "tab subtab",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "control-label",
+                            "text": "Character Data"
+                          },
+                          {
+                            "type": "box",
+                            "class": "tab-pixel",
+                            "classIf": {
+                              "lit": "$tabCharacters"
+                            }
+                          }
+                        ],
+                        "onClick": {
+                          "set": {
+                            "databaseTab": "characters"
+                          }
+                        },
+                        "classIf": {
+                          "selected": "$tabCharacters"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w23",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "databaseId": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity zoid-portrait",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art zoid-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner tl"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner tr"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner bl"
+                              },
+                              {
+                                "type": "box",
+                                "class": "pixel-corner br"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabModels"
+                  },
+                  {
+                    "type": "box",
+                    "class": "catalog status-pair w12",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "window entry-list",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "caption entry-count",
+                            "text": "{entryHeading}"
+                          },
+                          {
+                            "type": "list",
+                            "class": "entry-rows",
+                            "items": "$entries",
+                            "template": {
+                              "type": "button",
+                              "class": "data-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "data-row-name",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "data-tag",
+                                  "text": "{tag}",
+                                  "visibleIf": "$tag"
+                                }
+                              ],
+                              "onClick": {
+                                "set": {
+                                  "characterId": "{id}"
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              }
+                            },
+                            "visibleIf": "$hasEntry"
+                          },
+                          {
+                            "type": "text",
+                            "class": "line empty-note",
+                            "text": "No entries yet",
+                            "visibleIf": "$entryEmpty"
+                          }
+                        ],
+                        "classIf": {
+                          "sparse": "$compactList"
+                        },
+                        "bindStyle": {
+                          "max-height": "$listHeight"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "window inspector",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "title record-title",
+                            "text": "{entryTitle}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "record-identity",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "record-art",
+                                "src": "$entrySprite",
+                                "visibleIf": "$entrySprite"
+                              },
+                              {
+                                "type": "text",
+                                "class": "muted record-note",
+                                "text": "{entryNote}",
+                                "visibleIf": "$entryNote"
+                              }
+                            ],
+                            "visibleIf": "$hasIdentity"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$entryFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "stat detail-stat",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "stat-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "stat-value detail-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            },
+                            "classIf": {
+                              "stat-grid": "$compactStats"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "line record-description",
+                            "text": "{entryDescription}",
+                            "visibleIf": "$entryDescription"
+                          },
+                          {
+                            "type": "text",
+                            "class": "caption extra-heading",
+                            "text": "{entryExtra}",
+                            "visibleIf": "$entryExtra"
+                          },
+                          {
+                            "type": "list",
+                            "class": "record-facts",
+                            "items": "$extraFacts",
+                            "template": {
+                              "type": "box",
+                              "class": "extra-row",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "line extra-label",
+                                  "text": "{label}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "muted extra-value",
+                                  "text": "{value}"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "visibleIf": "$hasEntry"
+                      }
+                    ],
+                    "visibleIf": "$tabCharacters"
+                  }
+                ],
+                "visibleIf": "$ready"
+              }
+            ]
+          }
+        },
+        {
+          "name": "settings",
+          "child": {
+            "type": "box",
+            "class": "page",
+            "children": [
+              {
+                "type": "box",
+                "class": "body",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "window heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "caption",
+                        "text": "Settings"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "window options",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "setrow",
+                        "onClick": {
+                          "call": "wideView",
+                          "args": [
+                            "toggle"
+                          ]
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "set-text",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-label",
+                                "text": "WIDE VIEW"
+                              },
+                              {
+                                "type": "text",
+                                "class": "set-caption",
+                                "text": "Extends the map on the upper screen."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "set-state",
+                            "classIf": {
+                              "on": "$_wide"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-value",
+                                "text": "{_wideLabel}"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "setrow",
+                        "onClick": {
+                          "call": "writePermission"
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "set-text",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-label",
+                                "text": "GAME CHANGES"
+                              },
+                              {
+                                "type": "text",
+                                "class": "set-caption",
+                                "text": "Allows this pack to use items in the game."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "set-state",
+                            "classIf": {
+                              "on": "$_writePerm"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-value",
+                                "text": "{_writePermLabel}"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "setrow",
+                        "onClick": {
+                          "set": {
+                            "showTeam": "{hideTeam}"
+                          }
+                        },
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "set-text",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-label",
+                                "text": "TEAM STRIP"
+                              },
+                              {
+                                "type": "text",
+                                "class": "set-caption",
+                                "text": "Shows formation shortcuts on Zoids Status."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "set-state",
+                            "classIf": {
+                              "on": "$showTeam"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-value",
+                                "text": "{teamStripLabel}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "class": "window nav",
+      "children": [
+        {
+          "type": "button",
+          "class": "tab",
+          "children": [
+            {
+              "type": "text",
+              "class": "control-label",
+              "text": "Status"
+            }
+          ],
+          "onClick": {
+            "navigate": "status"
+          },
+          "classIf": {
+            "selected": "$navStatus"
+          }
+        },
+        {
+          "type": "button",
+          "class": "tab",
+          "children": [
+            {
+              "type": "text",
+              "class": "control-label",
+              "text": "Items"
+            }
+          ],
+          "onClick": {
+            "navigate": "items"
+          },
+          "classIf": {
+            "selected": "$navItems"
+          }
+        },
+        {
+          "type": "button",
+          "class": "tab",
+          "children": [
+            {
+              "type": "text",
+              "class": "control-label",
+              "text": "ZI Data"
+            }
+          ],
+          "onClick": {
+            "navigate": "zi"
+          },
+          "classIf": {
+            "selected": "$navZi"
+          }
+        },
+        {
+          "type": "button",
+          "class": "tab",
+          "children": [
+            {
+              "type": "text",
+              "class": "control-label",
+              "text": "Team"
+            }
+          ],
+          "onClick": {
+            "navigate": "team"
+          },
+          "classIf": {
+            "selected": "$navTeam"
+          }
+        },
+        {
+          "type": "button",
+          "class": "tab",
+          "children": [
+            {
+              "type": "text",
+              "class": "control-label",
+              "text": "Commnds"
+            }
+          ],
+          "onClick": {
+            "navigate": "commands"
+          },
+          "classIf": {
+            "selected": "$navCommands"
+          }
+        },
+        {
+          "type": "button",
+          "class": "tab",
+          "children": [
+            {
+              "type": "text",
+              "class": "control-label",
+              "text": "Dbase"
+            }
+          ],
+          "onClick": {
+            "navigate": "database"
+          },
+          "classIf": {
+            "selected": "$navDatabase"
+          }
+        },
+        {
+          "type": "button",
+          "class": "tab gear-tab",
+          "children": [
+            {
+              "type": "image",
+              "class": "settings-gear",
+              "src": "$settingsIcon",
+              "visibleIf": "$settingsIcon"
+            }
+          ],
+          "onClick": {
+            "navigate": "settings"
+          },
+          "classIf": {
+            "selected": "$navSettings"
+          }
+        }
+      ],
+      "visibleIf": "$navReady"
+    }
+  ]
+}

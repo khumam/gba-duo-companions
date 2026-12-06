@@ -23,7 +23,7 @@ the second `a`; `d w60 a` picks File 2. Trailer menu: `r` cycles Map / Equipment
 | +0x28 | energy tanks; max = 100 + 100 x tanks | wrote 3 -> "/400"; zeroing -> "/100" |
 | +0x4B / +0x4C | secret areas (6 bits) / main stages (18 bits) cleared | File 1 all set, File 2 none; **bit order assumed** (the game's area order) |
 | +0x54 | treasures found, bit 0 = No. 01 | 0x7FFFFFFA -> No. 01 and 03 show `???`, 29/31 |
-| +0x5C | chips (24 bits; File 2 has 0x2C in the top byte) | zeroing -> 00000 |
+| +0x5C | chips (low 16 bits; the upper half is not chips, a new file has 0x2CA100AA) | zeroing -> 00000 |
 | +0xA8 | current energy (u16) | wrote 300 -> 300/700 |
 
 ## ROM

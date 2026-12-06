@@ -188,8 +188,7 @@ function update()
       logo = ART and ART.logo or "",
       hasLogo = ART ~= false,
       noLogo = ART == false,
-      waitTitle = noRom and "US ROM ONLY" or "",
-      waitSub = noRom and "Needs game code AMTE or AMTP." or "GBADUO Companion Pack",
+      waitTitle = noRom and "USA / EUROPE ROM" or "",
     }
   end
 

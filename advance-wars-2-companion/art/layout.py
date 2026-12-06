@@ -138,7 +138,7 @@ side = box("side", [
 
 pages = [("co", co), ("intel", intel), ("units", units), ("terrain", terrain), ("map", map_)]
 layout = box("main", [
-    box("waiting", [box("wait", [text("w1", "ADVANCE WARS 2"), text("w2", "Black Hole Rising"), text("w3", "Start a battle: the intel appears when a day begins.")])],
+    box("waiting", [box("wait", [text("w1", "ADVANCE WARS 2"), text("w2", "Black Hole Rising"), text("w3", "GBA Duo companion pack")])],
         visibleIf="$waiting"),
     box("ready", [
         box("stage-w", [{"type": "pages", "class": "stage", "state": "page", "initial": "co", "pages": [{"name": n, "child": c} for n, c in pages]}]),

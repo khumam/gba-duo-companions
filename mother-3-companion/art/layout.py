@@ -281,8 +281,7 @@ settings = {"name": "settings", "child": box("page page-settings", [header("Sett
 layout = box("screen-root", [
     box("waiting", [box("boot", [
         text("boot-title", "MOTHER 3"),
-        text("boot-sub", "Load a save to begin"),
-        text("boot-pill", "GBA DUO COMPANION PACK"),
+        text("boot-pill", "GBA Duo companion pack"),
     ])], classIf={"gone": "$ready"}),
     box("shell", [{
         "type": "pages", "initial": "goods",

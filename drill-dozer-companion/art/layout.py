@@ -131,7 +131,7 @@ def waiting():
     return box("waiting", [box("wcard", [
         box("btag", [text("btag-t", "Red Dozers")]),
         text("w1", "DRILL DOZER"),
-        text("w2", "Load a file to open the trailer."),
+        text("w2", "GBA Duo companion pack"),
         button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
     ])], visibleIf="$waiting")
 

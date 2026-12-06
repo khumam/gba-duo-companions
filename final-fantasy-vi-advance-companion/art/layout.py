@@ -211,7 +211,7 @@ map_page = box("page page-map", [
 
 waiting = box("page page-waiting", [
     win(240, 208, "w-wait"),
-    text("wt-1", "FINAL FANTASY VI"), text("wt-2", "ADVANCE"), text("wt-3", "Load a game to see your party")])
+    text("wt-1", "FINAL FANTASY VI"), text("wt-2", "ADVANCE"), text("wt-3", "GBA Duo companion pack")])
 body = [("party", party), ("items", items), ("abilities", abilities), ("skills", skills), ("equip", equip),
         ("relics", relics), ("status", status), ("formation", formation), ("config", config), ("more", more), ("map", map_page)]
 root = box("main", [

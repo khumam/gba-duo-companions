@@ -190,7 +190,7 @@ navplate = lambda p, label, flag: button("nplate", [{"navigate": p}], [img("npla
                                                                      img("nplate-img", "asset:ui/plate-on.png", visibleIf="$" + flag), text("nplate-t", label)])
 pages = [("status", status), ("dss", dss), ("gear", gear), ("items", items), ("map", cmap), ("config", config)]
 waiting = box("wait", [img("wait-img", "asset:game/portrait-nathan.png"), text("wait-1", "CIRCLE OF THE MOON"), text("wait-2", "COMPANION"),
-                       text("wait-3", "Load a save to see Nathan's cards."), text("wait-4", "This pack reads the USA (AAME) and Europe (AAMP) cartridges.", visibleIf="$wrongRom")])
+                       text("wait-3", "GBA Duo companion pack"), text("wait-4", "This pack reads the USA (AAME) and Europe (AAMP) cartridges.", visibleIf="$wrongRom")])
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
     box("ready", [

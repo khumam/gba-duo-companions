@@ -80,7 +80,7 @@ items=page("items",[
     box("item-info",[txt("item-name","{itemName}"),txt("item-desc","{itemDesc}")])
 ])
 root=box("main",[
-    box("waiting",[img("wait-egg","$art.egg"),txt("wait-title","YOSHI'S ISLAND"),txt("wait-text","Enter a level or open the world map.")],visibleIf="$waiting"),
+    box("waiting",[img("wait-egg","$art.egg"),txt("wait-title","YOSHI'S ISLAND"),txt("wait-text","GBA Duo companion pack")],visibleIf="$waiting"),
     box("ready",[{"type":"pages","class":"stage","state":"page","initial":"collection","pages":[{"name":n,"child":v} for n,v in [("collection",collection),("scores",scores),("items",items)]]},
         btn("toast",{"set":{"dismiss":"{alertId}"},"navigate":"collection"},[txt("toast-text","{alert}")],visibleIf="$showAlert")],visibleIf="$ready")
 ],id="screen")

@@ -236,7 +236,7 @@ def waiting():
         tag("OGRE BATTLE SAGA"),
         text("w1", "Tactics Ogre"),
         text("w2", "The Knight of Lodis"),
-        text("w3", "Load a save to see your army"),
+        text("w3", "GBA Duo companion pack"),
         button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
     ])], visibleIf="$waiting")
 
