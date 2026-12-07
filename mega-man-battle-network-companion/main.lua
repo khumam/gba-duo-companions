@@ -118,7 +118,7 @@ function update(ui)
       seen = seen + 1
       local owned = mem.u8(SACK + id)
       local e = { no = tostring(seen), id = id, name = nameOf(id), owned = owned, hasOwned = owned > 0,
-                  ownedText = owned > 0 and ("x" .. owned) or "", sel = (id == libSel), odd = (seen % 2 == 0) }
+                  ownedText = owned > 0 and ("x" .. owned) or "", icon = chipArt(id, false), sel = (id == libSel), odd = (seen % 2 == 0) }
       lib[#lib + 1] = e
       if id == libSel then selLib = e end
     end
@@ -143,6 +143,7 @@ function update(ui)
     out.libChip = v
     local lc = codes(selLib.id)
     local s = {}
+    out.libCodeList = lc
     for _, c in ipairs(lc) do s[#s + 1] = c.ch end
     out.libCodes = table.concat(s, " ")
   end

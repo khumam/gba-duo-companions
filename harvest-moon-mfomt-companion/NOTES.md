@@ -31,3 +31,19 @@ Each Farm Degree category uses the 16 × 16 OBJ tiles and palette matched agains
 - The GBADuo Lua sandbox and Robolectric renderer were exercised on desktop. The screenshots cover the Thor layout and a 360 dp-wide layout. A physical device was not used.
 
 The Rucksack displays the active tool separately. Equipping verifies the selected slot and commits the exchange with one permission-checked write while preserving all intervening bytes.
+
+## Redesign 2026-12-06 (mockup `art/mockup-v2.png`)
+
+Style + layout only. The Lua files are unchanged: same addresses, same snapshot fields.
+
+- Paper look kept. Bento windows with big values (`tag` labels, `focal` numbers), bigger nav and pills.
+- Farm: gold + clock windows, a row of family cells (portrait, name, hearts), strip of Animals / Shipped (/ Sick). The `where` field only exists on the Maps page, so it is not on Farm.
+- Rucksack: tool and item grids, "Equipped" strip (the tool the game has equipped; taps still open the equip / tool sheets).
+- Barn: pills + list + side windows (count, SICK). Hidden on the Sprites tab.
+- Maps: legend is now a window; zoom keys unchanged.
+- Memo: KINDS / TOTAL window beside the Shipped list (`memo-sum`).
+- Waiting: two centred lines, no box.
+- Degree: 2-column grid of windows (icon, name, pts); the Total row is the last cell. Shipped shows KINDS only (no total / seen fields in this pack's Lua).
+- No OPEN button on the waiting screen: this pack has no `openEarly` flag.
+- Build: `art/build-overview.sh` (new-game dump, see `art/harness/newgame.steps`: `/tmp/hm/mf.gba`, `/tmp/hm/mrun/ng.bin`). Overview is a new farm, so lists are mostly empty. Backups: `art/layout.base.py`, `art/layout.base.json`, `art/style.base.css`. The mockup (`art/mockup-v2.png`) is made by `../harvest-moon-fomt-companion/art/mock/build.py`.
+- Not device-tested. Not committed.

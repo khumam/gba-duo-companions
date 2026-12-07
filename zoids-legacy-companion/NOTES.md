@@ -92,3 +92,9 @@ Commands Deck), `w12` 1 : 2 (Status Pilot, Dbase Characters). Items is 3 : 2 (`.
 Rendered with the real engine for the default tab of each page and for Items; the tab variants Pilot, Weapons, Parts,
 Command List and Characters were not rendered (the preview kit did not apply the tab state). The Team page keeps its
 six equal cards (repeated components).
+
+## Redesign 2026-12-06 (art/mockup-v2.png, applied)
+- Nav: STATUS / TEAM / ITEMS / PILOT / MORE + gear. MORE is a new page of launcher tiles (ZI DATA, WEAPONS, COMMANDS, DATABASE, PARTS, PILOTS); those pages keep their old list + inspector layout (restyled by the shared CSS only).
+- Status (zoid) and Pilot are bento pages with a < > pager over every owned Zoid / pilot (`zoidSlot` / `pilotSlot`); Weapons view keeps the old weapon panel with a "< STATS" button. Team is a 3x2 formation grid (tap opens that Zoid's Status) with the selected pilot's portrait. Team strip default is now OFF (the pager replaces it).
+- layout.json is generated: `python3 art/layout.py` (reads art/layout.base.json, the pre-redesign layout). Overview: `python3 art/render.py` (needs /tmp/zl/zl.gba and /tmp/zl/c/*.bin from art/harness/continue.steps).
+- Not device-tested. Mockup swap/set formation buttons were NOT built (no verified formation write). MORE icons are drawn originals (assets/ui/i-*.png). Zi Data / Commands / Database restyled too (layout.py catalog(): segmented tabs, accent-fill list, hero + facts + description windows); Lua data untouched except UI flags hasFacts/hasExtra.

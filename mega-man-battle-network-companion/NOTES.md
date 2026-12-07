@@ -75,3 +75,10 @@ fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
 - Regions: USA (save); Europe: the code holds the same struct / block addresses (not run, no Europe save).
 - Place names: no place-name table in the ROM (names exist only inside dialogue).
 - Not device-tested; areas checked: the one the save stands in, plus a PET overlay and the Folder screen.
+
+## Redesign 2026-12-06 (mockup: art/mockup-v2.png)
+- `layout.json` now comes from `python3 art/redesign.py` (reads `art/layout.base.json`, the layout before the redesign). `art/layout.py` is stale (no map / waiting), do not use it.
+- `style.css` has a "redesign 2026-12-06" block at the end; `art/style.base.css` is the old file.
+- Look: cream windows (orange frame), slate windows (grey frame), tab bar slate with orange top edge, yellow open tab. Map pointer is a plain circle (no white box).
+- Data: no address changed. `main.lua` only adds `icon` to library rows and `libCodeList`.
+- Gaps: library rows have no rarity stars (no rarity data). Not device-tested.

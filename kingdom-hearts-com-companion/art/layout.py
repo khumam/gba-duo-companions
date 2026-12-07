@@ -49,8 +49,19 @@ def meter(width):
     return box("health-track", box("health-fill", bindStyle={"width": width}))
 
 
-def plate(label):
-    return row("heading", text(label, "plate"))
+def plate(label, right=None, **props):
+    kids = [text(label, "plate")]
+    if right:
+        kids += [box("grow"), text(right, "head-r")]
+    return row("heading", *kids, **props)
+
+
+def window(css, *children, **props):
+    return col("window " + css, *children, **props)
+
+
+def tag(label, css="tag"):
+    return text(label, css)
 
 
 def empty(title, hint, when):
@@ -58,24 +69,27 @@ def empty(title, hint, when):
 
 
 status = col("page status",
-    plate("STATUS"),
-    row("status-stage",
-        col("vitals",
-            fact("SORA", "LV {stats.level}", "fact status-title"),
-            col("status-health",
-                fact("HP", "{stats.hp} / {stats.maxHp}", "fact hp-fact"),
-                meter("{hpWidth}")),
-            fact("MAX CP", "{stats.cp}"),
-            fact("EXP", "{stats.exp}"),
-            fact("NEXT LEVEL", "{stats.nextExp}"),
-            fact("MOOGLE PTS", "{stats.moogle}"),
-            col("deck-link",
-                row("fact", text("EQUIPPED", "fact-label"), text("›", "deck-link-arrow")),
-                text("{equipped.name}", "equipped-name"),
-                text("{equipped.count} cards  /  {equipped.cp} CP", "caption"),
-                onClick={"set": {"deck": "{equipped.index}", "cardSlot": 0, "cardPage": 1},
-                         "navigate": "decks"})),
-        col("portrait", image("$sora", "sora"))))
+    plate("SORA", "LV {stats.level}"),
+    col("sbody",
+        row("s-top",
+            window("s-hero",
+                image("$sora", "sora"),
+                tag("LEVEL", "tag lv-tag"), text("{stats.level}", "lv-big")),
+            col("s-side",
+                window("s-hp", tag("HP"), row("focal-row", text("{stats.hp}", "focal hp"), text("/ {stats.maxHp}", "focal-small")),
+                       meter("{hpWidth}")),
+                window("s-cp", tag("MAX CP"), text("{stats.cp}", "focal")))),
+        row("s-mid",
+            window("s-exp", tag("EXP"), text("{stats.exp}", "focal exp"),
+                   row("exp-next", text("NEXT", "caption"), text("{stats.nextExp}", "next-val"))),
+            window("s-moogle", tag("MOOGLE PTS"), text("{stats.moogle}", "focal gold"))),
+        window("s-deck",
+            tag("EQUIPPED"),
+            row("deck-row", text("{equipped.name}", "equipped-name"),
+                text("{equipped.count} cards", "caption"), box("grow"),
+                text("{equipped.cp} CP", "deck-cp"), text("›", "deck-link-arrow")),
+            onClick={"set": {"deck": "{equipped.index}", "cardSlot": 0, "cardPage": 1},
+                     "navigate": "decks"}, visibleIf="$equipped")))
 
 deck_choice = col("deck-choice",
     row("deck-flag", text("{name}", "slot-name"), text("EQUIP", "deck-equipped", visibleIf="$equipped")),
@@ -112,51 +126,47 @@ map_tile = box("map-tile", image("$art", "map-thumb"), text("{stock}", "badge"),
 quantity_row = row("quantity-row", text("{value}", "map-value"), text("×{qty}", "map-stock"),
     classIf={"faded": "$empty"})
 map_cards = col("page map-cards",
-    plate("MAP CARDS"),
+    plate("MAP CARDS", "ROOM CARDS {mapTotal}"),
     row("library-content",
         col("tray",
             box("tray-scroll", listing("$mapCards", map_tile, "card-grid map-grid"), visibleIf="$hasMapCard"),
-            row("map-stock-strip", text("ROOM CARDS", "fact-label"), text("{mapTotal}", "caption"),
-                visibleIf="$hasMapCard"),
             empty("No map cards", "Win battles to find room cards.", "$emptyMap")),
         col("map-detail",
-            image("$mapCard.art", "map-art"),
-            row("map-preview", listing("$mapLow", quantity_row), listing("$mapHigh", quantity_row)),
-            text("{mapCard.name}", "detail-title map-title"),
-            box("map-description", text("{mapCard.description}", "body map-copy")),
+            window("md-art", image("$mapCard.art", "map-art"), text("{mapCard.name}", "detail-title map-title")),
+            window("md-stock", tag("STOCK BY VALUE"),
+                   listing("$mapLow", quantity_row, "stock-grid"), listing("$mapHigh", quantity_row, "stock-grid")),
+            window("md-desc", text("{mapCard.description}", "body map-copy")),
             visibleIf="$hasMapCard")))
 
 world = col("page world",
-    plate("WORLD MAP"),
-    box("world-frame",
+    plate("WORLD MAP", "{worldCaption}"),
+    box("world-frame window",
         box("world-zoom",
             image("$worldArt", "world-art"),
             widget("image", "world-marker", src="$sora", visibleIf="$worldHasMarker",
                    bindStyle={"left": "{worldX}", "top": "{worldY}"}),
             id="worldMap", bindStyle={"aspect-ratio": "{worldRatio}"}, zoom={"min": 1, "max": 3, "state": "worldZoom"}, visibleIf="$worldHasArt"),
         col("world-empty", image("$sora", "world-empty-sprite"),
-            text("Waiting for room data…", "body"), visibleIf="$worldEmpty")),
-    row("world-controls",
-        col("world-location", text("{worldRoom}", "body", visibleIf="$worldHasRoom"),
-            text("{worldCaption}", "caption")),
+            text("Waiting for room data…", "body"), visibleIf="$worldEmpty"),
+        box("map-chip", text("{worldRoom}  ·  {worldCaption}", "chip-text"), visibleIf="$worldHasRoom"),
         row("zoom-keys",
             button("−", "key zoom-key", {"zoom": "out", "state": "worldZoom"}),
             button("+", "key zoom-key", {"zoom": "in", "state": "worldZoom"}), visibleIf="$worldHasArt")))
 
 battle = col("page battle",
     plate("BATTLE"),
-    row("battle-hud",
+    window("battle-hud",
         image("$sora", "battle-sora"),
-        col("battle-vitals", fact("SORA  HP", "{battle.hp} / {battle.maxHp}", "fact hp-fact"),
+        col("battle-vitals",
+            row("bv-top", tag("SORA"), box("grow"), text("{battle.hp}", "bv-hp"), text("/ {battle.maxHp}", "focal-small")),
             meter("{battleHpWidth}"))),
     row("live-cards",
-        box("battle-stack", image("$battle.cards", "battle-art"),
-            visibleIf="$hasBattleCards"),
+        window("battle-stack", image("$battle.cards", "battle-art"), visibleIf="$hasBattleCards"),
         col("battle-note",
-            text("CARD STACK", "section-title"),
-            row("fact battle-current", text("CURRENT", "fact-label"), text("{battle.current}", "fact-value"), visibleIf="$hasCurrent"),
-            row("fact", text("NEXT", "fact-label"), text("{battle.upcoming}", "fact-value"), visibleIf="$hasUpcoming"),
-            row("fact", text("LEFT", "fact-label"), text("{battle.remaining}", "fact-value"), visibleIf="$hasRemaining"),
+            window("bn-cur", tag("CURRENT"), text("{battle.current}", "focal gold"), visibleIf="$hasCurrent"),
+            window("bn-next", tag("NEXT"), row("focal-row", text("{battle.upcoming}", "focal"),
+                                              text("{battle.remaining} left", "focal-small", visibleIf="$hasRemaining")),
+                   visibleIf="$hasUpcoming"),
             text("Waiting for the card stack.", "body", visibleIf="$waitBattleCards"),
             classIf={"waiting-stack": "$waitBattleCards"})))
 
@@ -174,6 +184,6 @@ root = col("shell",
                pages=[{"name": name, "child": child} for name, child in (
                    ("status", status), ("decks", decks), ("map", map_cards), ("world", world), ("battle", battle))]),
         navigation, visibleIf="$ready"),
-    col("waiting", plate("CHAIN OF MEMORIES"), text("GBA Duo companion pack", "body"), visibleIf="$waiting"))
+    col("waiting", box("wt", text("KINGDOM HEARTS: CHAIN OF MEMORIES", "wt-title"), text("GBA Duo companion pack", "wt-sub")), visibleIf="$waiting"))
 
 Path(__file__).resolve().parents[1].joinpath("layout.json").write_text(json.dumps(root, indent=2) + "\n")

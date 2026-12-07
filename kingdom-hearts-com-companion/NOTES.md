@@ -46,3 +46,19 @@ Battle accepts its normal background configuration or a recognized
 live deck-counter glyph in OAM/VRAM while the arena's HP is valid.
 Automatic entry retries until the selected page reflects Battle, and
 the slot remains visible and disabled outside a fight.
+
+## Redesign 2026-12-06 (mockup `art/mockup-v2.png`)
+
+Style + layout only. `main.lua` unchanged: same addresses, same snapshot fields.
+
+- 5-tab nav: Status, Decks, Cards, Map, Battle (cobalt tabs, selected = cobalt fill + gold border).
+- Pages built from windows (`plate`, `window`, `tag` helpers in `art/layout.py`).
+  - Status: Sora hero, HP, Max CP, EXP + NEXT, Moogle pts, Equipped strip (hidden when `$equipped` is nil).
+  - Cards (map cards): 4-col tray + detail with art, stock by value, description.
+  - Map (world): same layout as Sword of Mana; small - / + zoom keys, room chip.
+  - Battle: HUD window, card stack, CURRENT / NEXT windows.
+  - Waiting: two centred lines, no box.
+- Build: `python3 art/layout.py` (writes layout.json), `python3 art/render.py` (overview PNG; needs `JAVA_HOME` JDK 17, `/tmp/h/kh.gba`, `/tmp/h/kh/field.bin`).
+- Backups of the pre-redesign pack: `art/layout.base.py`, `art/layout.base.json`, `art/style.base.css`.
+- Preview quirks: this save has `stats.equipped` = 12 so `equipped` is nil and the Equipped window is hidden; Battle tile uses sample values and the Sora sprite as stand-in card art.
+- Not device-tested. Not committed.

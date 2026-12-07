@@ -114,8 +114,6 @@ local function itemName(id)
   return name
 end
 local function itemIcon(id)
-  if id >= TM_FIRST_ITEM and id < HM_FIRST_ITEM then return "asset:items/tm.png", true end
-  if id >= HM_FIRST_ITEM and id <= HM_LAST_ITEM then return "asset:items/hm.png", true end
   if game.itemIcons[id] then return "asset:items/" .. id .. ".png", true end
   return "", false
 end
@@ -395,6 +393,14 @@ local function readParty(count)
   local party = {}
   for i = 0, count - 1 do party[#party + 1] = readMon(i) end
   return party
+end
+
+-- The Pokemon page: the lead in its big window, the others in two columns; an odd one out fills the last row.
+local function restOf(party)
+  local rest = {}
+  for i = 2, #party do party[i].wide = false; rest[#rest + 1] = party[i] end
+  if #rest % 2 == 1 then rest[#rest].wide = true end
+  return rest
 end
 
 local function readTeam(party)
@@ -851,6 +857,7 @@ local function readSlow(sb1, sb2)
     if pocket ~= "keyItems" then bagTotal = bagTotal + total end
   end
   bag.total, bag.used, bag.capacity = tostring(bagTotal), tostring(used), "186"
+  bag.slotsPct = used / 186
   bag.hasAny, bag.isEmpty = used > 0, used == 0
   firstItem = bag.items[1]
   return { badges = badges, badgeCount = badgeCount, seen = seen, owned = owned, bag = bag, bagTotal = bagTotal, ballCount = ballCount, firstItem = firstItem }
@@ -1039,6 +1046,9 @@ local function navBase(ui)
     map = map,
     partyCount = tostring(partyCount),
     party = party,
+    hasParty = #party > 0,
+    lead = party[1],
+    rest = restOf(party),
     team = readTeam(party),
     bag = bag,
     dex = dexOut,

@@ -60,32 +60,32 @@ def hearts(src="$heartRow", cls="hearts", **fields):
 
 
 def goto_stat(icon, name, value, target, **fields):
-    return button("farm-stat", {"navigate": target},
+    return button("paper-panel farm-stat", {"navigate": target},
         image("row-icon", f"asset:ui/{icon}.png"), text("row-name", name), text("value", value), **fields)
 
 
-family = listing("family", "$family", row("family-row",
+family = listing("family", "$family", box("paper-panel family-cell",
     image("family-icon", "$icon"),
-    box("row-copy",
-        row("family-heading", text("row-name family-name", "{name}"), text("secondary", "{role}"),
-            image("crown", "asset:ui/crown.png", visibleIf="$crown")),
-        hearts(visibleIf="$hasHearts"),
-        listing("hearts", "$berryRow", image("heart", "$src"), visibleIf="$hasBerries"))))
+    row("family-heading", text("row-name family-name", "{name}"),
+        image("crown", "asset:ui/crown.png", visibleIf="$crown")),
+    text("secondary", "{role}"),
+    hearts(visibleIf="$hasHearts"),
+    listing("hearts", "$berryRow", image("heart", "$src"), visibleIf="$hasBerries")))
 
 farm = page("Farm", box("farm-body",
-    box("paper-panel farm-wallet",
-        text("section-title farm-name", "{farm} Farm"),
-        row("money", image("coin", "$coinIcon"), text("balance", "{gold}G")),
+    row("farm-top",
+        box("paper-panel farm-wallet",
+            text("tag farm-name", "{farm} Farm · {player}"),
+            row("money", image("coin", "$coinIcon"), text("balance", "{gold}G"))),
+        box("paper-panel farm-clock",
+            text("tag", "{season} {day} · {weekday}"),
+            text("clock", "{clock}"),
+            text("secondary", "{weather}"))),
+    family,
+    row("farm-strip",
         goto_stat("barn", "Animals", "{animalCount}", "barn"),
-        goto_stat("crate", "Kinds shipped", "{shipKinds}", "memo"),
-        goto_stat("chicken", "Sick", "{sickCount}", "barn", visibleIf="$hasSick")),
-    box("paper-panel farm-family",
-        text("section-title", "Family"),
-        row("calendar", text("calendar-date", "{season} {day}"),
-            text("value", "{clock}")),
-        row("weather", text("secondary", "{weekday} · {weather}")),
-        family),
-))
+        goto_stat("crate", "Shipped", "{shipKinds}", "memo"),
+        goto_stat("chicken", "Sick", "{sickCount}", "barn", visibleIf="$hasSick"))))
 
 
 def slot_grid(name, tools=False):
@@ -94,14 +94,14 @@ def slot_grid(name, tools=False):
                classIf={"empty": "$empty"}))
 
 
-ruck = page("Rucksack", row("inventory",
-    box("paper-panel tool-panel", text("section-title", "Tools"),
-        row("equipped-tool", image("slot-icon", "$equipped.icon"),
-            box("row-copy", text("secondary", "Equipped"), text("row-name", "{equippedName}"))),
-        slot_grid("$tools", tools=True)),
-    box("paper-panel item-panel", text("section-title", "Items"),
-        dict(slot_grid("$itemGrid"), visibleIf="$hasItems"),
-        text("secondary pack-empty", "No items", visibleIf="$noItems"))))
+ruck = page("Rucksack", box("ruck-body",
+    row("inventory",
+        box("paper-panel tool-panel", text("tag", "TOOLS"), slot_grid("$tools", tools=True)),
+        box("paper-panel item-panel", text("tag", "ITEMS"),
+            dict(slot_grid("$itemGrid"), visibleIf="$hasItems"),
+            text("secondary pack-empty", "No items", visibleIf="$noItems"))),
+    row("paper-panel equipped-strip", image("equipped-icon", "$equipped.icon"),
+        box("row-copy", text("equipped-name", "{equippedName}"), text("secondary", "Equipped")))))
 
 
 def animal_card(kind):
@@ -122,17 +122,26 @@ sprites = listing("animal-list", "$sprites",
                 *(node("bar", "meter", value=f"$b{i}", max=1) for i in range(1, 4)))),
         text("health", "{state}")), visibleIf="$tbSprites")
 
+def barn_side(label, count, flag):
+    return box("barn-side",
+        box("paper-panel side-top", text("tag", label), text("focal", count)),
+        box("paper-panel side-bottom", text("tag", "SICK"), text("focal ok", "{sickCount}")), visibleIf=flag)
+
+
 barn = page("Livestock",
     pills("barnTab", [("Chickens", "chickens", "$tbChickens"), ("Cattle", "cattle", "$tbCattle"),
                       ("Sheep", "sheep", "$tbSheep"), ("Sprites", "sprites", "$tbSprites")]),
-    box("paper-panel ledger",
-        box("ledger-scroll",
-            animal_list("$chickens", "coop", "$tbChickens"),
-            animal_list("$cattle", "barn", "$tbCattle"),
-            animal_list("$sheep", "barn", "$tbSheep"), sprites,
-            text("secondary empty-ledger", "No chickens yet.", visibleIf="$noChickens"),
-            text("secondary empty-ledger", "No cattle yet.", visibleIf="$noCattle"),
-            text("secondary empty-ledger", "No sheep yet.", visibleIf="$noSheep"))))
+    row("barn-body",
+        box("paper-panel ledger",
+            box("ledger-scroll",
+                animal_list("$chickens", "coop", "$tbChickens"),
+                animal_list("$cattle", "barn", "$tbCattle"),
+                animal_list("$sheep", "barn", "$tbSheep"), sprites,
+                text("secondary empty-ledger", "No chickens yet.", visibleIf="$noChickens"),
+                text("secondary empty-ledger", "No cattle yet.", visibleIf="$noCattle"),
+                text("secondary empty-ledger", "No sheep yet.", visibleIf="$noSheep"))),
+        *[barn_side(label, count, flag) for label, count, flag in
+          (("COOP", "{chickenCount}", "$tbChickens"), ("BARN", "{barnCount}", "$tbCattle"), ("BARN", "{barnCount}", "$tbSheep"))]))
 
 
 def marker(key, farm=False):
@@ -164,7 +173,7 @@ maps = page("Maps",
     pills("mapTab", [("Town", "town", "$mpTown"), ("Farm", "farm", "$mpFarm")]),
     box("map-content",
         map_view("town", marker("dog"), marker("horse"), marker("player")),
-        row("legend",
+        row("paper-panel legend",
             row("legend-entry", image("legend-icon", "$mkPlayer"), text("secondary", "You")),
             row("legend-entry", image("legend-icon", "$mkDog"), text("secondary", "{dogName}")),
             row("legend-entry", image("legend-icon", "$mkHorse"), text("secondary", "{horseName}"),
@@ -186,14 +195,16 @@ def record_row():
 
 memo = page("Memo",
     pills("memoTab", [("Degree", "degree", "$tmDegree"), ("Shipped", "ship", "$tmShip"), ("Fishing", "fish", "$tmFish"), ("Records", "rec", "$tmRec")]),
-    box("paper-panel ledger",
+    row("memo-body",
+        box("paper-panel memo-sum", text("tag", "KINDS"), text("focal", "{shipKinds}"), visibleIf="$tmShip"),
+        box("paper-panel ledger",
         box("ledger-scroll",
             box("records",
                 text("secondary", "{degreeStatus}", visibleIf="$degreeStatus"),
-                listing("memo-list", "$degree", row("record-row degree-row",
+                listing("degree-grid", "$degree", row("degree-row",
                     image("degree-icon", "$icon", visibleIf="$icon"),
                     text("row-name", "{name}"), text("value", "{value}"))), visibleIf="$tmDegree"),
-            box("records", text("section-title", "Number shipped"),
+            box("records",
                 text("secondary", "Nothing shipped yet.", visibleIf="$noShipped"),
                 listing("memo-list", "$shipped", memo_row("$icon", "{group}", "{count}")), visibleIf="$tmShip"),
             box("records", text("secondary", "No fishing catches yet.", visibleIf="$noFishing"),
@@ -201,7 +212,7 @@ memo = page("Memo",
                 visibleIf="$tmFish"),
             box("records", text("section-title", "Mini-game records"), listing("memo-list", "$records", record_row()),
                 text("section-title records-heading", "Income / expenses"),
-                listing("memo-list", "$income", record_row()), visibleIf="$tmRec"))))
+                listing("memo-list", "$income", record_row()), visibleIf="$tmRec")))))
 
 
 
@@ -238,11 +249,9 @@ def nav():
 
 
 root = box("screen",
-    box("waiting", box("paper-panel waiting-panel",
-        image("waiting-icon", "asset:ui/seed.png"),
-        text("detail-title", "Harvest Moon"),
-        text("waiting-subtitle", "More Friends of Mineral Town"),
-        text("secondary", "GBA Duo companion pack")), visibleIf="$waiting"),
+    box("waiting",
+        box("wt", text("wt-title", "HARVEST MOON: MORE FRIENDS OF MINERAL TOWN"), text("wt-sub", "GBA Duo companion pack")),
+        visibleIf="$waiting"),
     box("main",
         node("pages", "stage", state="page", initial="farm", pages=[
             {"name": name, "child": content} for name, content in (

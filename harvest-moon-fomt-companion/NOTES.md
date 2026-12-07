@@ -46,3 +46,17 @@ third / tool table's middle field increases with the icon address but is not an 
 Still drawn by hand: crown, gift fallback, fish, nav-bar icons, empty heart (recoloured from the real heart). `art/build-overview.sh` rebuilds the overview (preview data uses `gfxmock`; keep `assets/_preview` out of the zip).
 
 The Rucksack displays the active tool separately. Equipping verifies the selected slot and commits the exchange with one permission-checked write while preserving all intervening bytes.
+
+## Redesign 2026-12-06 (mockup `art/mockup-v2.png`)
+
+Style + layout only. The Lua files are unchanged: same addresses, same snapshot fields.
+
+- Paper look kept. Bento windows with big values (`tag` labels, `focal` numbers), bigger nav and pills.
+- Farm: gold + clock windows, a row of family cells (portrait, name, hearts), strip of Animals / Shipped (/ Sick). The `where` field only exists on the Maps page, so it is not on Farm.
+- Rucksack: tool and item grids, "Equipped" strip (the tool the game has equipped; taps still open the equip / tool sheets).
+- Barn: pills + list + side windows (count, SICK). Hidden on the Sprites tab.
+- Maps: legend is now a window; zoom keys unchanged.
+- Memo: KINDS / TOTAL window beside the Shipped list (`memo-sum`).
+- Waiting: two centred lines, no box.
+- Build: `art/build-overview.sh` (needs `/tmp/hm/hm.gba` + `/tmp/hm/run/itd.bin`, JDK 17). Backups: `art/layout.base.py`, `art/layout.base.json`, `art/style.base.css`. Builder of the mockup: `art/mock/build.py`.
+- Not device-tested. Not committed.

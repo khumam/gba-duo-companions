@@ -1,12 +1,10 @@
-"""Writes layout.json: the companion built from Battle Network 2's PET screens (art/ref/, 2026-12-01).
+"""Writes layout.json: the companion built from Battle Network 2/3's PET screens (art/ref/), redesigned 2026-12-06 to the
+bento mockup (art/mockup-v2.png): cream windows with the orange frame, dark slate windows with the grey frame, game
+sprites on every page, the series' tab bar.
 
-    python3 art/layout.py        (from the pack folder)
+    python3 art/layout.py        (from the pack folder; PACK below picks BN2 or BN3 wording and data)
 
-The PET's look: a dark slate backdrop with a fine grid, a slate title bar with cream lettering centred
-("Folder1", "Library", "MegaMan.exe"), cream list windows with alternate rows a shade darker, the green arrow
-cursor on the chosen row, chip rows as icon + name + element + code + MB, an orange tag on the title bar
-(the Library's "PA.Memo"), and a cream note window under the list. Pages follow the PET menu: Folder, Library,
-MegaMan, Mail, Key Items (Subchips sit with Key Items). Read-only, so no gear.
+The layout before the redesign is kept in art/layout.base.py.
 """
 import json
 import os
@@ -15,6 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bnmap  # noqa: E402  the MAP page body, shared by the Battle Network packs
 
+PACK = 2          # 2 = Battle Network 2, 3 = Battle Network 3 Blue
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -48,163 +47,166 @@ def lst(cls, items, template, **kw):
     return n
 
 
-CURSOR = "asset:ui/cursor.png"
+FACE = "asset:ui/mm-face.png"
+AL, AR = None, None
+TITLES = {2: dict(folder="Folder{folderNo}", folder_pill="{folderMb}MB", mail="Mail", items="Key Items", mega="MegaMan.exe",
+                  mega_pill="HP {hp}", game="Battle Network 2", open_title="MEGA MAN BATTLE NETWORK 2"),
+          3: dict(folder="Chip Folder", folder_pill="{folderMb}MB", mail="E-mail", items="Key Item", mega="MegaMan",
+                  mega_pill=None, game="Battle Network 3 Blue", open_title="MEGA MAN BATTLE NETWORK 3")}[PACK]
+TABS = {2: [("Fldr1", 0, "f1on", "f1eq"), ("Fldr2", 1, "f2on", "f2eq")],
+        3: [("Fldr1", 1, "f1on", None), ("Fldr2", 2, "f2on", None), ("AprFldr", 3, "f3on", None)]}[PACK]
 
 
-def title(t, tag=None):
-    right = [box("otag", [text("otag-t", tag)])] if tag else []
-    return box("titlebar", [box("tb-side"), text("tb-t", t), box("tb-side r", right)])
+def head(title, pill=None, right="{zenny}"):
+    kids = [text("head-title", title)]
+    if pill:
+        kids.append(box("pill", [text("pill-t", pill)]))
+    kids.append(text("head-right", right))
+    return box("head", kids)
+
+
+def tag(t, cls=""):
+    return text("tag " + cls, t)
 
 
 def cur():
-    return box("cur", [image("cur-i", CURSOR, visibleIf="$on")])
+    return box("cur", [])
 
 
-def card(prefix):
-    """The chip card left of the list: name, the chip's picture, element + code / number + attack, then its text."""
-    p = prefix
-    return box("ccard", [
-        box("cwin", [
-            text("c-name", "{%s.name}" % p),
-            box("c-pic", [image("c-pic-i", "$%s.picture" % p)]),
-            box("c-row", [
-                box("c-el", [text("c-el-t", "{%s.elem}" % p)], bindStyle={"background-color": "{%s.elemColor}" % p}),
-                text("c-code", "{%s.code}" % p, visibleIf="$%s.code" % p),
-                text("c-no", "No.{%s.no}" % p, visibleIf="$%s.no" % p),
-                box("grow"),
-                text("c-atk", "{%s.atkText}" % p),
-            ]),
-        ]),
-        box("note c-desc", [text("note-t", "{%s.desc}" % p)]),
-        box("c-meta", [text("c-stars", "{%s.stars}" % p), box("grow"), text("c-mb", "{%s.mb}MB" % p),
-                       text("c-pack", "Pack x{%s.packN}" % p)]),
-    ])
+def card(p):
+    """Chip card: picture, name, code + attack, text, then stars / MB / pack count."""
+    bar = [box("card-badge", [text("card-badge-t", "{%s.code}" % p)], visibleIf="$%s.code" % p),
+           text("card-no", "No.{%s.no}" % p, visibleIf="$%s.no" % p),
+           text("card-atk", "{%s.atkText}" % p)]
+    meta = ("{%s.stars}  {%s.mb}MB  Pack x{%s.packN}" if PACK == 2 else "{%s.stars}  {%s.mb}MB") % ((p, p, p) if PACK == 2 else (p, p))
+    return box("cwin card", [
+        box("artbox", [image("art", "$%s.picture" % p)]),
+        text("card-name", "{%s.name}" % p),
+        box("card-bar", bar),
+        text("card-desc", "{%s.desc}" % p),
+        text("card-meta", meta)])
 
 
 def page_folder():
-    row = button("crow", [
-        cur(),
-        box("ico", [image("ico-i", "$icon", visibleIf="$icon")]),
-        text("r-name", "{name}"),
-        box("r-el", bindStyle={"background-color": "{elemColor}"}),
-        text("r-code", "{code}"),
-        text("r-mb", "{mb}"),
-    ], [{"set": {"slot": "{slot}"}}], classIf={"on": "$on", "odd": "$odd"})
+    row = button("r2 frow", [
+        image("row-icon", "$icon", visibleIf="$icon"),
+        text("row-name", "{name}"),
+        text("row-code", "{code}"),
+        text("row-atk", "{atkText}"),
+    ], [{"set": {"slot": "{slot}"}}], classIf={"sel": "$on"})
+    tabs = []
+    for label, n, on, eq in TABS:
+        kids = [text("ft-t", label)]
+        if eq:
+            kids.append(box("emark", [text("emark-t", "E")], visibleIf="$" + eq))
+        tabs.append(button("ft", kids, [{"set": {"folder": n, "slot": 0}}], classIf={"on": "$" + on}))
     return [
-        title("Folder{folderNo}", tag="{zenny}"),
-        box("split", [
-            box("lcol", [
-                box("fpick", [
-                    button("fbtn", [text("fbtn-t", "Fldr1"), box("emark", [text("emark-t", "E")], visibleIf="$f1eq")],
-                           [{"set": {"folder": 0, "slot": 0}}], classIf={"on": "$f1on"}),
-                    button("fbtn", [text("fbtn-t", "Fldr2"), box("emark", [text("emark-t", "E")], visibleIf="$f2eq")],
-                           [{"set": {"folder": 1, "slot": 0}}], classIf={"on": "$f2on"}),
-                ]),
-                card("chip"),
-            ]),
-            box("win list", [lst("rows", "$folder", row)]),
+        head(TITLES["folder"], TITLES["folder_pill"]),
+        box("body", [
+            card("chip"),
+            box("col-r", [box("ftabs", tabs), box("cwin listw", [lst("rows", "$folder", row)])]),
         ]),
     ]
 
 
 def page_library():
-    row = button("crow", [
-        cur(),
-        text("r-no", "{no}"),
-        box("ico", [image("ico-i", "$icon", visibleIf="$hasIcon")]),
-        text("r-name", "{name}"),
-        text("r-stars", "{stars}"),
-        text("r-cnt", "{count}"),
-    ], [{"set": {"lib": "{id}"}}], classIf={"on": "$on", "odd": "$odd", "unseen": "$unseen"})
+    row = button("r2 lrow", [
+        text("lrow-no", "{no}"),
+        image("row-icon", "$icon", visibleIf="$hasIcon"),
+        text("row-name", "{name}"),
+        text("lrow-stars", "{stars}"),
+        text("lrow-own", "{count}"),
+    ], [{"set": {"lib": "{id}"}}], classIf={"sel": "$on", "unseen": "$unseen"})
     return [
-        title("Library", tag="{libSeen}/{libTotal}"),
-        box("split", [
-            box("lcol", [card("lchip")], visibleIf="$hasLchip"),
-            box("win list", [lst("rows", "$library", row)]),
+        head("Library", "{libSeen}/{libTotal}"),
+        box("body", [
+            box("col-card", [card("lchip")], visibleIf="$hasLchip"),
+            box("cwin listw", [lst("rows", "$library", row)]),
         ]),
     ]
 
 
 def page_megaman():
     pip = box("pip", classIf={"on": "$on"})
-    stat = box("pw", [box("pw-dot"), text("pw-l", "{label}"), lst("pips", "$pips", pip)])
-    style = box("st-row", [cur(), text("st-n", "{name}"), text("st-v", "{v}")], classIf={"on": "$on"})
+    stat = box("stat", [text("stat-name", "{label}"), lst("pips", "$pips", pip)])
+    hp = box("dwin hpw", [image("mm-face", FACE), box("hpt", [tag("HP"), text("hpv", "{hp}"), text("hpm", "/ {hpMax}")])])
+    kv = lambda k, v: box("kv", [text("kv-k", k), text("kv-v", v)])
+    if PACK == 2:
+        style = box("st-row", [text("st-n", "{name}"), text("st-v", "{v}")], classIf={"on": "$on"})
+        left = box("dwin stylew", [
+            tag("STYLE"),
+            box("st-cur", [text("st-name", "{style}"), text("st-ver", "{styleV}")]),
+            box("st-el", [box("r-el", [], bindStyle={"background-color": "{styleColor}"}), text("st-elt", "{styleElem}")]),
+            tag("LEARNED", "t2"),
+            lst("st-list", "$styles", style)])
+        right = [box("dwin statw", [lst("stats", "$power", stat)]),
+                 box("dwin netw", [tag("NETWORK"), kv("CHIPS", "{packTotal}"), kv("ZENNY", "{zenny}")])]
+    else:
+        left = box("dwin stylew", [
+            tag("STYLE"),
+            text("st-name", "{style}"),
+            box("kv", [text("kv-k", "ELEMENT"), box("st-el", [box("r-el", [], bindStyle={"background-color": "{styleColor}"}),
+                                                              text("st-elt", "{styleElem}")])])])
+        right = [box("dwin netw", [tag("POWER-UPS"), kv("HPMemory", "{hpMem}"), kv("RegUP", "{regUp}"), kv("SubMem", "{subMax}")]),
+                 box("dwin netw", [tag("WALLET"), kv("ZENNY", "{zenny}"), kv("BugFrag", "{bugfrag}")])]
     return [
-        title("MegaMan.exe", tag="HP {hp}"),
-        box("mm", [
-            box("mm-l", [
-                box("hpwin", [text("hp-t", "{hp}/ {hpMax}")]),
-                box("win stylewin", [
-                    box("wh", [text("wh-t", "STYLE")]),
-                    box("st-cur", [text("st-name", "{style}"), text("st-ver", "{styleV}")]),
-                    box("st-el", [box("r-el", bindStyle={"background-color": "{styleColor}"}), text("st-elt", "{styleElem}")]),
-                    box("wh sub", [text("wh-t", "LEARNED")]),
-                    lst("st-list", "$styles", style),
-                ]),
-            ]),
-            box("mm-r", [
-                box("pwwin", [lst("pws", "$power", stat)]),
-                box("win netwin", [
-                    box("wh", [text("wh-t", "NETWORK")]),
-                    box("kv", [text("k", "Chips:"), text("v", "{packTotal}")]),
-                    box("kv", [text("k", "Zenny:"), text("v", "{zenny}")]),
-                ]),
-            ]),
-        ]),
+        head(TITLES["mega"], TITLES["mega_pill"]),
+        box("body", [box("col-l", [hp, left]), box("col-r", right)]),
     ]
 
 
 def page_mail():
-    row = button("mrow", [cur(), text("m-from", "{sender}"), text("m-subj", "{subject}")], [{"set": {"mail": "{id}"}}],
-                 classIf={"odd": "$odd", "on": "$on"})
+    row = button("r2 mr2", [
+        text("mrow-from", "{sender}"), text("mrow-sub", "{subject}")], [{"set": {"mail": "{id}"}}],
+        classIf={"sel": "$on"})
+    reader = [tag("FROM"), text("rd-from", "{mail.sender}")]
+    if PACK == 3:
+        reader += [tag("TO", "t2"), text("rd-to", "{mail.to}")]
+    reader += [tag("SUBJECT", "t2"), text("rd-sub", "{mail.subject}"), tag("No.{mail.no}", "t2"), box("fill", []),
+               image("rd-face", FACE)]
     return [
-        title("Mail", tag="{mailCount}"),
-        box("win fill", [lst("mrows", "$mails", row),
-                         box("empty", [text("note-t", "No mail yet.")], visibleIf="$noMail")]),
-        box("note mhead", [box("mh-row", [text("mh-l", "FROM"), text("mh-v", "{mail.sender}"), box("grow"), text("mh-n", "No.{mail.no}")]),
-                           box("mh-row", [text("mh-l", "SUBJ."), text("mh-s", "{mail.subject}")])], visibleIf="$mail.subject"),
+        head(TITLES["mail"], "{mailCount}"),
+        box("body", [
+            box("cwin listw", [lst("rows", "$mails", row), box("empty", [text("empty-t", "No mail yet.")], visibleIf="$noMail")]),
+            box("cwin reader", reader, visibleIf="$mail.subject"),
+        ]),
     ]
 
 
 def page_items():
-    item = button("irow", [cur(), text("i-name", "{name}")], [{"set": {"item": "{id}"}}],
-                  classIf={"on": "$on"})
-    sub = button("irow sub", [cur(), text("i-name", "{name}"), box("grow"), text("i-cnt", "{count}")],
-                 [{"set": {"item": "{id}"}}], classIf={"on": "$on"})
+    item = button("r2 ir2", [text("row-name", "{name}")], [{"set": {"item": "{id}"}}], classIf={"sel": "$on"})
+    sub = button("ctr", [text("ctr-n", "{name}"), text("ctr-c", "{count}")], [{"set": {"item": "{id}"}}], classIf={"on": "$on"})
+    detail = [tag("KEY ITEM"), text("it-name", "{sel.name}"), text("it-desc", "{sel.desc}"), box("fill", []),
+              button("usebtn", [text("usebtn-t", "USE")], [{"call": "useSub", "args": ["{sel.id}"]}], visibleIf="$sel.canUse"),
+              text("id-full", "HP is full!", visibleIf="$sel.full")]
     return [
-        title("Key Items", tag="{itemCount}"),
-        box("win fill", [
-            box("wh", [text("wh-t", "SUBCHIPS")], visibleIf="$hasSubs"),
-            lst("subgrid", "$subchips", sub, visibleIf="$hasSubs"),
-            box("wh", [text("wh-t", "KEY ITEMS")]),
-            lst("igrid", "$items", item),
-        ]),
-        box("note desc", [
-            text("note-t grow", "{sel.desc}"),
-            button("usebtn", [text("usebtn-t", "USE")], [{"call": "useSub", "args": ["{sel.id}"]}], visibleIf="$sel.canUse"),
-            text("id-full", "HP is full!", visibleIf="$sel.full"),
+        head(TITLES["items"], "{itemCount}"),
+        lst("ctrs", "$subchips", sub, visibleIf="$hasSubs"),
+        box("body", [
+            box("cwin listw", [lst("rows", "$items", item)]),
+            box("cwin reader", detail),
         ]),
     ]
 
 
 def page_map():
     """MAP: the area Lan / MegaMan is in, drawn whole from the game's own map data (main.lua, NOTES.md "Map")."""
-    return [title("Map"), bnmap.map_body()]
+    return [head("Map", None), bnmap.map_body()]
 
 
 def page_settings():
     return [
-        title("Settings"),
-        box("win fill setwin", [
+        head("Settings", None),
+        box("cwin setwin", [
             button("setrow", [box("set-text", [text("set-l", "GAME CHANGES"),
-                                               text("set-c", "Lets this pack use MiniEnrg and FullEnrg from the Items page, as the Subchips menu does.")]),
+                                               text("set-c", "Lets this pack use MiniEnrg and FullEnrg from the Items page, as the %s menu does." % ("Subchips" if PACK == 2 else "SubChip"))]),
                               text("set-v", "{_writePermLabel}")], {"call": "writePermission", "args": ["toggle"]}),
         ]),
     ]
 
 
 PAGES = [("folder", "Folder", page_folder), ("library", "Library", page_library), ("megaman", "MegaMan", page_megaman),
-         ("mail", "Mail", page_mail), ("items", "Items", page_items), ("map", "Map", page_map)]
+         ("mail", "Mail" if PACK == 2 else "E-mail", page_mail), ("items", "Items", page_items), ("map", "Map", page_map)]
 
 
 def tabbar():
@@ -218,14 +220,11 @@ def tabbar():
 
 
 def waiting():
-    return box("waiting", [box("wcard", [
-        box("titlebar", [box("tb-side"), text("tb-t", "PET"), box("tb-side r")]),
-        box("wbody", [
-            text("w1", "MEGA MAN"),
-            text("w2", "Battle Network 2"),
-            text("note-t", "GBA Duo companion pack"),
-            button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
-        ]),
+    """Two centred lines and OPEN, no box (ui-principle, waiting screen)."""
+    return box("waiting", [box("wt", [
+        text("wt-title", TITLES["open_title"]),
+        text("wt-sub", "GBA Duo companion pack"),
+        button("wait-open", [text("wait-open-t", "OPEN")], [{"set": {"openEarly": "1"}}]),
     ])], visibleIf="$waiting")
 
 

@@ -58,20 +58,34 @@ tabs = {
 }
 
 
+NAV = [("status", "Status", "status"), ("arms", "Arms", "arms"), ("spirits", "Spirits", "spirits"),
+       ("bag", "Items", "bag"), ("map", "Map", "map"), ("settings", "Settings", "settings")]
+
+
 def nav(active):
+    lit = "arms" if active == "armour" else active
     children = []
-    for key, name in tabs.items():
+    for key, name, target in NAV:
         cls = "tab settings-tab" if key == "settings" else "tab"
         label = image("asset:ui/cog.png", "cog") if key == "settings" else text(name, "tab-label")
-        children.append(button(cls + (" selected" if active == key else ""), {"navigate": key},
-                               label, trim="active" if active == key else "ink"))
+        children.append(button(cls + (" selected" if lit == key else ""), {"navigate": target},
+                               label, trim="active" if lit == key else "ink"))
     return box("nav", *children)
+
+
+def seg(active):
+    def one(key, label):
+        return button("seg-b" + (" selected" if active == key else ""), {"navigate": key},
+                      text(label, "seg-label"), trim="active" if active == key else "ink")
+    return box("seg", one("arms", "Weapons"), one("armour", "Armour"))
 
 
 def page(key, content):
     suffix = box("brand", image("asset:ui/menu-clasp.png", "clasp"), text("Sword of Mana", "brand-label"))
-    heading = box("header", text(tabs[key], "heading"), suffix)
-    return key, box("page", heading, content, nav(key))
+    title = "{heroName}" if key == "status" else tabs[key]
+    heading = box("header", text(title, "heading"), suffix)
+    head = [heading, seg(key)] if key in ("arms", "armour") else [heading]
+    return key, box("page", *head, content, nav(key))
 
 
 def stat(label, value):
@@ -120,22 +134,27 @@ def levels(title, records, field):
     ])
 
 
+def cell(glyph, value, zero):
+    return node("box", "cell", classIf={"muted-level": "$" + zero}, children=[
+        art(glyph, "cell-icon"), text(bind(value), "cell-number")])
+
+
 status = box("status-body",
-    panel("hero", "wood",
-        box("identity", text("{heroName}", "hero-name"), text("Lv {level}", "hero-level")),
-        box("vitals",
-            art("statusPortrait", "portrait"),
-            box("vital-stats",
-                node("text", "rank", text="{rank}", visibleIf="$showRank"),
-                vital("HP"), vital("MP"))),
-        box("fill"),
-        box("attributes",
-            box("attribute-pair", stat("POW", "{pow}"), stat("DEF", "{def}")),
-            box("attribute-pair", stat("INT", "{int}"), stat("MND", "{mnd}")),
-            box("attribute-pair", stat("AGL", "{agl}"), box("fill"))),
-        box("economy", stat("NEXT EXP", "{nextExp}"), stat("LUCRE", "{lucreLabel}"))),
-    panel("level-ledger", "ledger",
-        levels("Weapons", weapons, "weapon"), levels("Spirits", spirits, "spirit")),
+    box("status-top",
+        panel("hero", "wood",
+            node("text", "rank", text="{rank}", visibleIf="$showRank"),
+            box("vitals",
+                art("statusPortrait", "portrait"),
+                box("vital-stats",
+                    box("level-big", text("Lv", "level-tag"), text("{level}", "level-num")),
+                    vital("HP"), vital("MP")))),
+        panel("attr-panel", "ledger",
+            *[stat(k, v) for k, v in [("POW", "{pow}"), ("DEF", "{def}"), ("INT", "{int}"),
+                                      ("MND", "{mnd}"), ("AGL", "{agl}")]])),
+    box("status-mid",
+        panel("grid-panel weapon-grid", "ledger", box("cells five", *[cell(g, v, f"weaponZero{i}") for i, (g, _, v, _) in enumerate(weapons, 1)])),
+        panel("grid-panel spirit-grid", "ledger", box("cells four", *[cell(g, v, f"spiritZero{i}") for i, (g, _, v, _) in enumerate(spirits, 1)]))),
+    panel("economy-strip", "wood", box("economy", stat("NEXT EXP", "{nextExp}"), stat("LUCRE", "{lucreLabel}"))),
 )
 
 
@@ -191,7 +210,7 @@ def item_detail(index, record):
         node("text", "item-feedback", text="{ui.useNotice}", visibleIf="$ui.useNotice"),
     ] if index <= 3 else [text("Use from the in-game menu.", "item-feedback")]
     return box("detail", text(name, "selection-name"), text(description, "detail-copy"), detail_image(glyph),
-               stat("In bag", bind(count)), *controls)
+               stat("In bag", bind(count)), stat("HP", "{hp}"), stat("MP", "{mp}"), *controls)
 
 
 def bag_view():
@@ -223,9 +242,9 @@ def spirit_view():
                            text(name, "entry-name"), text(bind(level), "entry-value"),
                            classIf={"current": f"$selection.spirits.{entry}"}))
         details.append((entry, spirit_detail(index, record)))
-    return box("selection-body",
-        panel("entry-panel", "ink", box("entry-scroll", *rows)),
-        panel("detail-panel", "wood", pages("detail-stage", state, details)))
+    return box("selection-body spirits-body",
+        panel("detail-panel", "wood", pages("detail-stage", state, details)),
+        panel("entry-panel", "ink", box("entry-scroll", *rows)))
 
 
 def map_landmark(index):

@@ -84,3 +84,9 @@ fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
 - Regions: USA and Europe (US save on both).
 - Place names: names exist: u16 offset table at ROM 0x087CB3F0, 243 entries; area 0x02001884 / sub-area 0x02001885 (0x94, 6 = "Undernet 7", entry 220 + 6; net areas look like 200 + 5 x (area - 0x90) + sub); the real-world / homepage mapping is in code (the PET prints entry 0xF0, a script fed with area + sub-area), not mapped yet.
 - Not device-tested; areas checked: the one the save stands in, plus a PET overlay and the Folder screen.
+
+## Redesign 2026-12-06 (mockup: art/mockup-v2.png)
+- `art/layout.py` rebuilt with a `PACK = 3` constant; `art/layout.base.py` / `layout.base.json` / `style.base.css` / `style.src.base.css` are the pre-redesign backups.
+- `art/style.src.css` has the shared redesign block plus pack extras; build: `python3 art/layout.py` then `python3 -I skill/tools/packkit/css.py PACK`.
+- Same look as BN1 (cream / slate windows, grid background kept). Map pointer is a plain circle. `assets/ui/mm-face.png` copied from BN1.
+- Data: no address changed. Mail reader shows no body text (the pack has none). Not device-tested.

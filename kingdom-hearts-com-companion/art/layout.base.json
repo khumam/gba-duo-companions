@@ -1,0 +1,987 @@
+{
+  "type": "column",
+  "class": "shell",
+  "children": [
+    {
+      "type": "column",
+      "visibleIf": "$ready",
+      "class": "main",
+      "children": [
+        {
+          "type": "pages",
+          "initial": "status",
+          "pages": [
+            {
+              "name": "status",
+              "child": {
+                "type": "column",
+                "class": "page status",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "STATUS",
+                        "class": "plate"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "status-stage",
+                    "children": [
+                      {
+                        "type": "column",
+                        "class": "vitals",
+                        "children": [
+                          {
+                            "type": "row",
+                            "class": "fact status-title",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "SORA",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "LV {stats.level}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "class": "status-health",
+                            "children": [
+                              {
+                                "type": "row",
+                                "class": "fact hp-fact",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "HP",
+                                    "class": "fact-label"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "{stats.hp} / {stats.maxHp}",
+                                    "class": "fact-value"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "box",
+                                "class": "health-track",
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "bindStyle": {
+                                      "width": "{hpWidth}"
+                                    },
+                                    "class": "health-fill"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "MAX CP",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{stats.cp}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "EXP",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{stats.exp}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "NEXT LEVEL",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{stats.nextExp}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "class": "fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "MOOGLE PTS",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{stats.moogle}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "onClick": {
+                              "set": {
+                                "deck": "{equipped.index}",
+                                "cardSlot": 0,
+                                "cardPage": 1
+                              },
+                              "navigate": "decks"
+                            },
+                            "class": "deck-link",
+                            "children": [
+                              {
+                                "type": "row",
+                                "class": "fact",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "EQUIPPED",
+                                    "class": "fact-label"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "›",
+                                    "class": "deck-link-arrow"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": "{equipped.name}",
+                                "class": "equipped-name"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{equipped.count} cards  /  {equipped.cp} CP",
+                                "class": "caption"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "class": "portrait",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$sora",
+                            "class": "sora"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "decks",
+              "child": {
+                "type": "column",
+                "class": "page library",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "REVIEW DECKS",
+                        "class": "plate"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "library-content",
+                    "children": [
+                      {
+                        "type": "column",
+                        "class": "tray",
+                        "children": [
+                          {
+                            "type": "list",
+                            "items": "$deckCards",
+                            "template": {
+                              "type": "box",
+                              "class": "deck-slot",
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "onClick": {
+                                    "set": {
+                                      "cardSlot": "{slot}"
+                                    }
+                                  },
+                                  "classIf": {
+                                    "selected": "$selected"
+                                  },
+                                  "visibleIf": "$filled",
+                                  "class": "deck-tile",
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "src": "$art",
+                                      "class": "thumb"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{value}",
+                                      "class": "badge"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "visibleIf": "$hasCard",
+                            "class": "card-grid deck-grid"
+                          },
+                          {
+                            "type": "column",
+                            "visibleIf": "$emptyDeck",
+                            "class": "empty",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "Empty deck",
+                                "class": "empty-title"
+                              },
+                              {
+                                "type": "text",
+                                "text": "Add cards in the game.",
+                                "class": "body"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "visibleIf": "$hasMultiplePages",
+                            "class": "pagination",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "arrow-slot",
+                                "children": [
+                                  {
+                                    "type": "button",
+                                    "text": "<",
+                                    "visibleIf": "$hasPrevious",
+                                    "onClick": {
+                                      "set": {
+                                        "cardPage": "{prevCardPage}",
+                                        "cardSlot": 0
+                                      }
+                                    },
+                                    "class": "key arrow"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "text": "{cardPage}",
+                                "class": "caption"
+                              },
+                              {
+                                "type": "box",
+                                "class": "arrow-slot",
+                                "children": [
+                                  {
+                                    "type": "button",
+                                    "text": ">",
+                                    "visibleIf": "$hasNext",
+                                    "onClick": {
+                                      "set": {
+                                        "cardPage": "{nextCardPage}",
+                                        "cardSlot": 0
+                                      }
+                                    },
+                                    "class": "key arrow"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "classIf": {
+                          "empty-deck": "$emptyDeck"
+                        },
+                        "class": "deck-sidebar",
+                        "children": [
+                          {
+                            "type": "list",
+                            "items": "$decks",
+                            "template": {
+                              "type": "column",
+                              "onClick": {
+                                "set": {
+                                  "deck": "{index}",
+                                  "cardSlot": 0,
+                                  "cardPage": 1
+                                }
+                              },
+                              "classIf": {
+                                "selected": "$selected"
+                              },
+                              "class": "deck-choice",
+                              "children": [
+                                {
+                                  "type": "row",
+                                  "class": "deck-flag",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "text": "{name}",
+                                      "class": "slot-name"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "EQUIP",
+                                      "visibleIf": "$equipped",
+                                      "class": "deck-equipped"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "row",
+                                  "class": "deck-flag",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "text": "{count} cards",
+                                      "class": "caption"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{cp} CP",
+                                      "class": "caption"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "class": "deck-choices"
+                          },
+                          {
+                            "type": "box",
+                            "visibleIf": "$hasCard",
+                            "class": "deck-preview",
+                            "children": [
+                              {
+                                "type": "column",
+                                "class": "deck-detail",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "src": "$card.art",
+                                    "class": "deck-art"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "{card.name}",
+                                    "class": "detail-title"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": "{card.category}  /  {card.value}",
+                                    "class": "caption"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "map",
+              "child": {
+                "type": "column",
+                "class": "page map-cards",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "MAP CARDS",
+                        "class": "plate"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "library-content",
+                    "children": [
+                      {
+                        "type": "column",
+                        "class": "tray",
+                        "children": [
+                          {
+                            "type": "box",
+                            "visibleIf": "$hasMapCard",
+                            "class": "tray-scroll",
+                            "children": [
+                              {
+                                "type": "list",
+                                "items": "$mapCards",
+                                "template": {
+                                  "type": "box",
+                                  "onClick": {
+                                    "set": {
+                                      "mapCard": "{id}"
+                                    }
+                                  },
+                                  "classIf": {
+                                    "selected": "$selected"
+                                  },
+                                  "class": "map-tile",
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "src": "$art",
+                                      "class": "map-thumb"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "{stock}",
+                                      "class": "badge"
+                                    }
+                                  ]
+                                },
+                                "class": "card-grid map-grid"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "visibleIf": "$hasMapCard",
+                            "class": "map-stock-strip",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "ROOM CARDS",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{mapTotal}",
+                                "class": "caption"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "visibleIf": "$emptyMap",
+                            "class": "empty",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "No map cards",
+                                "class": "empty-title"
+                              },
+                              {
+                                "type": "text",
+                                "text": "Win battles to find room cards.",
+                                "class": "body"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "visibleIf": "$hasMapCard",
+                        "class": "map-detail",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$mapCard.art",
+                            "class": "map-art"
+                          },
+                          {
+                            "type": "row",
+                            "class": "map-preview",
+                            "children": [
+                              {
+                                "type": "list",
+                                "items": "$mapLow",
+                                "template": {
+                                  "type": "row",
+                                  "classIf": {
+                                    "faded": "$empty"
+                                  },
+                                  "class": "quantity-row",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "text": "{value}",
+                                      "class": "map-value"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "×{qty}",
+                                      "class": "map-stock"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "list",
+                                "items": "$mapHigh",
+                                "template": {
+                                  "type": "row",
+                                  "classIf": {
+                                    "faded": "$empty"
+                                  },
+                                  "class": "quantity-row",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "text": "{value}",
+                                      "class": "map-value"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "text": "×{qty}",
+                                      "class": "map-stock"
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "{mapCard.name}",
+                            "class": "detail-title map-title"
+                          },
+                          {
+                            "type": "box",
+                            "class": "map-description",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "{mapCard.description}",
+                                "class": "body map-copy"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "world",
+              "child": {
+                "type": "column",
+                "class": "page world",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "WORLD MAP",
+                        "class": "plate"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "world-frame",
+                    "children": [
+                      {
+                        "type": "box",
+                        "id": "worldMap",
+                        "bindStyle": {
+                          "aspect-ratio": "{worldRatio}"
+                        },
+                        "zoom": {
+                          "min": 1,
+                          "max": 3,
+                          "state": "worldZoom"
+                        },
+                        "visibleIf": "$worldHasArt",
+                        "class": "world-zoom",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$worldArt",
+                            "class": "world-art"
+                          },
+                          {
+                            "type": "image",
+                            "src": "$sora",
+                            "visibleIf": "$worldHasMarker",
+                            "bindStyle": {
+                              "left": "{worldX}",
+                              "top": "{worldY}"
+                            },
+                            "class": "world-marker"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "visibleIf": "$worldEmpty",
+                        "class": "world-empty",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$sora",
+                            "class": "world-empty-sprite"
+                          },
+                          {
+                            "type": "text",
+                            "text": "Waiting for room data…",
+                            "class": "body"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "world-controls",
+                    "children": [
+                      {
+                        "type": "column",
+                        "class": "world-location",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "{worldRoom}",
+                            "visibleIf": "$worldHasRoom",
+                            "class": "body"
+                          },
+                          {
+                            "type": "text",
+                            "text": "{worldCaption}",
+                            "class": "caption"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "visibleIf": "$worldHasArt",
+                        "class": "zoom-keys",
+                        "children": [
+                          {
+                            "type": "button",
+                            "text": "−",
+                            "onClick": {
+                              "zoom": "out",
+                              "state": "worldZoom"
+                            },
+                            "class": "key zoom-key"
+                          },
+                          {
+                            "type": "button",
+                            "text": "+",
+                            "onClick": {
+                              "zoom": "in",
+                              "state": "worldZoom"
+                            },
+                            "class": "key zoom-key"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "battle",
+              "child": {
+                "type": "column",
+                "class": "page battle",
+                "children": [
+                  {
+                    "type": "row",
+                    "class": "heading",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "BATTLE",
+                        "class": "plate"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "battle-hud",
+                    "children": [
+                      {
+                        "type": "image",
+                        "src": "$sora",
+                        "class": "battle-sora"
+                      },
+                      {
+                        "type": "column",
+                        "class": "battle-vitals",
+                        "children": [
+                          {
+                            "type": "row",
+                            "class": "fact hp-fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "SORA  HP",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{battle.hp} / {battle.maxHp}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "health-track",
+                            "children": [
+                              {
+                                "type": "box",
+                                "bindStyle": {
+                                  "width": "{battleHpWidth}"
+                                },
+                                "class": "health-fill"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "class": "live-cards",
+                    "children": [
+                      {
+                        "type": "box",
+                        "visibleIf": "$hasBattleCards",
+                        "class": "battle-stack",
+                        "children": [
+                          {
+                            "type": "image",
+                            "src": "$battle.cards",
+                            "class": "battle-art"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "classIf": {
+                          "waiting-stack": "$waitBattleCards"
+                        },
+                        "class": "battle-note",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "CARD STACK",
+                            "class": "section-title"
+                          },
+                          {
+                            "type": "row",
+                            "visibleIf": "$hasCurrent",
+                            "class": "fact battle-current",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "CURRENT",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{battle.current}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "visibleIf": "$hasUpcoming",
+                            "class": "fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "NEXT",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{battle.upcoming}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "row",
+                            "visibleIf": "$hasRemaining",
+                            "class": "fact",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "LEFT",
+                                "class": "fact-label"
+                              },
+                              {
+                                "type": "text",
+                                "text": "{battle.remaining}",
+                                "class": "fact-value"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "Waiting for the card stack.",
+                            "visibleIf": "$waitBattleCards",
+                            "class": "body"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "class": "stage"
+        },
+        {
+          "type": "row",
+          "class": "navigation",
+          "children": [
+            {
+              "type": "button",
+              "text": "STATUS",
+              "classIf": {
+                "selected": "$statusPage"
+              },
+              "onClick": {
+                "navigate": "status"
+              },
+              "class": "tab"
+            },
+            {
+              "type": "button",
+              "text": "DECKS",
+              "classIf": {
+                "selected": "$decksPage"
+              },
+              "onClick": {
+                "navigate": "decks"
+              },
+              "class": "tab"
+            },
+            {
+              "type": "button",
+              "text": "CARDS",
+              "classIf": {
+                "selected": "$mapPage"
+              },
+              "onClick": {
+                "navigate": "map"
+              },
+              "class": "tab"
+            },
+            {
+              "type": "button",
+              "text": "MAP",
+              "classIf": {
+                "selected": "$worldPage"
+              },
+              "onClick": {
+                "navigate": "world"
+              },
+              "class": "tab"
+            },
+            {
+              "type": "button",
+              "text": "BATTLE",
+              "classIf": {
+                "selected": "$battlePage",
+                "inactive": "$battleInactive"
+              },
+              "onClick": {
+                "navigate": "battle"
+              },
+              "class": "tab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "column",
+      "visibleIf": "$waiting",
+      "class": "waiting",
+      "children": [
+        {
+          "type": "box",
+          "class": "wt",
+          "children": [
+            {
+              "type": "text",
+              "class": "wt-title",
+              "text": "KINGDOM HEARTS: CHAIN OF MEMORIES"
+            },
+            {
+              "type": "text",
+              "class": "wt-sub",
+              "text": "GBA Duo companion pack"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

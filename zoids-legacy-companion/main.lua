@@ -400,6 +400,13 @@ local function choose(rows, selected)
   return current
 end
 
+local function stepIds(rows, current)
+  local count, index = #rows, 1
+  for i, row in ipairs(rows) do if row == current then index = i end end
+  local prev, nxt = rows[(index - 2) % count + 1], rows[index % count + 1]
+  return prev and prev.id or 0, nxt and nxt.id or 0, index .. " / " .. count
+end
+
 local function listDetail(snapshot, rows, key, label)
   local selected = choose(rows, key)
   snapshot.entries, snapshot.hasEntry = rows, selected ~= nil
@@ -414,7 +421,7 @@ local function addFormation(snapshot, formation, slot)
   local positions = {}
   for _, unit in ipairs(formation) do positions[unit.position] = unit end
   local rows = {}
-  for _, position in ipairs({1, 4, 2, 5, 3, 6}) do
+  for _, position in ipairs({1, 2, 3, 4, 5, 6}) do
     local unit = positions[position]
     local row = { position = tostring(position), name = "Empty", occupied = unit ~= nil, vacant = unit == nil }
     if unit then
@@ -423,6 +430,17 @@ local function addFormation(snapshot, formation, slot)
       row.readout = "HP " .. unit.hp .. "/" .. unit.maxHp
       row.spec = "EP " .. mem.u16(unit.base + 0x3e) .. "    Size " .. unitSize(unit)
       row.selected = unit.slot == slot
+      row.hp = tostring(unit.hp)
+      if unit.slot == slot then
+        snapshot.tName, snapshot.tPilot, snapshot.tPortrait = unit.name, row.pilot, nil
+        snapshot.tLine = "EP " .. mem.u16(unit.base + 0x3e) .. "   Size " .. unitSize(unit)
+        snapshot.tHp = "HP " .. unit.hp .. " / " .. unit.maxHp
+        local pid = mem.u8(unit.base + 0x02)
+        if pid > 0 and pid <= 57 then
+          local ch = mem.u8(PILOT_ROSTER + pid * PILOT_RECORD_SIZE)
+          if ch > 1 and ch <= 94 then snapshot.tPortrait = portrait(ch) end
+        end
+      end
     end
     rows[#rows + 1] = row
   end
@@ -670,6 +688,18 @@ local function zoidStatus(ui, snapshot, formation, selected)
   local row = listDetail(snapshot, rows, ui.zoidSlot or selected.slot, "Zoids")
   if not row then return end
   local unit = row.unit
+  snapshot.zPrev, snapshot.zNext, snapshot.zPos = stepIds(rows, row)
+  snapshot.zName, snapshot.zSprite, snapshot.zPilot = unit.name, modelSprite(unit.model), pilotName(unit.base)
+  snapshot.zHp, snapshot.zHpMax = tostring(unit.hp), "of " .. unit.maxHp
+  snapshot.zSize = unitSize(unit)
+  snapshot.zEp = tostring(mem.u16(unit.base + 0x3e))
+  snapshot.zCp = mem.u16(unit.base + 0x0e) .. "/" .. mem.u16(unit.base + 0x4c)
+  snapshot.zGep, snapshot.zTp = tostring(mem.u16(unit.base + 0x40)), tostring(mem.u16(unit.base + 0x10))
+  snapshot.zSp, snapshot.zMm, snapshot.zIv = tostring(mem.u16(unit.base + 0x42)), tostring(mem.u16(unit.base + 0x44)), tostring(mem.u16(unit.base + 0x0a))
+  snapshot.zDf, snapshot.zAm = tostring(mem.u16(unit.base + 0x46)), tostring(mem.u16(unit.base + 0x48))
+  snapshot.zDcp, snapshot.zSr = tostring(mem.u16(unit.base + 0x3c)), tostring(mem.u16(unit.base + 0x4a))
+  snapshot.zClv = tostring(mem.u8(unit.base + 0x39))
+  snapshot.zSlot = unit.slot
   snapshot.entrySprite = modelSprite(unit.model)
   snapshot.entryNote = pilotName(unit.base)
   snapshot.entryFacts = {
@@ -715,6 +745,12 @@ local function pilotStatus(ui, snapshot, formation)
     if value >= 0x8000 then value = value - 0x10000 end
     return string.format("%+d%%", value)
   end
+  snapshot.pPrev, snapshot.pNext, snapshot.pPos = stepIds(rows, row)
+  snapshot.pName, snapshot.pSprite = row.name, portrait(row.character)
+  snapshot.pMount = mounts[row.id] or "Unassigned"
+  snapshot.pLvl, snapshot.pExp, snapshot.pNextExp = tostring(level), tostring(exp), tostring(nextExp)
+  snapshot.pType = growth <= 6 and tableText(0x087a1f30, growth) or "—"
+  snapshot.pGrowth = { info("HP", bonus(0x34)), info("MM", bonus(0x36)), info("DCP", bonus(0x3c)), info("SR", bonus(0x38)), info("HR", bonus(0x3a)) }
   snapshot.entrySprite = portrait(row.character)
   snapshot.entryNote = mounts[row.id] or "Unassigned"
   snapshot.entryFacts = {
@@ -736,6 +772,11 @@ local function pilotStatus(ui, snapshot, formation)
       snapshot.extraFacts[#snapshot.extraFacts + 1] = info(name, tableText(0x087ef370, skill))
     end
   end
+  snapshot.pSkills = {}
+  for i, fact in ipairs(snapshot.extraFacts) do
+    if i <= 2 then snapshot.pSkills[i] = { label = fact.label, value = fact.value } end
+  end
+  snapshot.pHasSkills = #snapshot.pSkills > 0
 end
 
 local PART_NAMES = 0x087eee60
@@ -898,11 +939,17 @@ function update(ui)
   local formation = storyActive() and readFormation() or {}
   local selected = selectedUnit(formation, tonumber(ui.slot))
   local page = ui.page or "status"
-  local showTeam = ui.showTeam ~= false
+  local showTeam = ui.showTeam == true
   local snapshot = {
     showTeam = showTeam, hideTeam = not showTeam, teamStripLabel = showTeam and "ON" or "OFF",
-    navStatus = page == "status", navItems = page == "items", navSettings = page == "settings",
-    navZi = page == "zi", navTeam = page == "team", navCommands = page == "commands", navDatabase = page == "database",
+    navStatus = page == "status" and ui.statusTab ~= "pilot" and ui.zoidView ~= "weapons",
+    navPilot = page == "status" and ui.statusTab == "pilot",
+    navMore = page == "more" or page == "zi" or page == "commands" or page == "database"
+      or (page == "status" and ui.statusTab ~= "pilot" and ui.zoidView == "weapons"),
+    navItems = page == "items", navSettings = page == "settings", navTeam = page == "team",
+    showZoids = selected ~= nil and page == "status" and ui.statusTab ~= "pilot" and ui.zoidView ~= "weapons",
+    showWeapons = selected ~= nil and page == "status" and ui.statusTab ~= "pilot" and ui.zoidView == "weapons",
+    showPilot = selected ~= nil and page == "status" and ui.statusTab == "pilot",
     tabZoidStats = ui.statusTab ~= "pilot" and ui.zoidView ~= "weapons",
     tabWeapons = ui.statusTab ~= "pilot" and ui.zoidView == "weapons",
     tabZoids = ui.statusTab ~= "pilot", tabPilot = ui.statusTab == "pilot",
@@ -956,5 +1003,7 @@ function update(ui)
   end
   snapshot.entryEmpty = snapshot.entries ~= nil and not snapshot.hasEntry
   snapshot.hasIdentity = (snapshot.entrySprite or "") ~= "" or (snapshot.entryNote or "") ~= ""
+  snapshot.hasFacts = snapshot.entryFacts ~= nil and #snapshot.entryFacts > 0
+  snapshot.hasExtra = snapshot.extraFacts ~= nil and #snapshot.extraFacts > 0
   return snapshot
 end

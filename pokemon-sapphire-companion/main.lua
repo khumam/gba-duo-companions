@@ -406,6 +406,14 @@ local function readParty(count)
   return party
 end
 
+-- The Pokemon page: the lead in its big window, the others in two columns; an odd one out fills the last row.
+local function restOf(party)
+  local rest = {}
+  for i = 2, #party do party[i].wide = false; rest[#rest + 1] = party[i] end
+  if #rest % 2 == 1 then rest[#rest].wide = true end
+  return rest
+end
+
 local function readTeam(party)
   local hp, maxHp, levels = 0, 0, 0
   for _, m in ipairs(party) do hp, maxHp, levels = hp + m.hp, maxHp + m.maxHp, levels + m.level end
@@ -859,6 +867,7 @@ local function readSlow(sb1, sb2)
     if pocket ~= "keyItems" then bagTotal = bagTotal + total end
   end
   bag.total, bag.used, bag.capacity = tostring(bagTotal), tostring(used), tostring(BAG_CAPACITY)
+  bag.slotsPct = used / math.max(1, tonumber(BAG_CAPACITY) or 1)
   bag.hasAny, bag.isEmpty = used > 0, used == 0
   firstItem = bag.items[1]
   return { badges = badges, badgeCount = badgeCount, seen = seen, owned = owned, bag = bag, bagTotal = bagTotal, ballCount = ballCount, firstItem = firstItem }
@@ -1045,6 +1054,9 @@ local function navBase(ui)
     map = map,
     partyCount = tostring(partyCount),
     party = party,
+    hasParty = #party > 0,
+    lead = party[1],
+    rest = restOf(party),
     team = readTeam(party),
     bag = bag,
     dex = dexOut,

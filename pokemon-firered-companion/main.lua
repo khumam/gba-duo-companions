@@ -74,7 +74,7 @@ local function substructs(base)
     for w = 0, 2 do words[w] = mem.u32(base + 0x20 + slot * 12 + w * 4) ~ key end
     out[letter] = words
   end
-  return out, personality
+  return out, personality, otId
 end
 
 local lo16 = function(v) return v & 0xFFFF end
@@ -140,8 +140,6 @@ local function itemName(id)
 end
 
 local function itemIcon(id)
-  if id >= 289 and id <= 338 then return "asset:items/tm.png" end
-  if id >= 339 and id <= 346 then return "asset:items/hm.png" end
   return "asset:items/" .. id .. ".png"
 end
 
@@ -188,28 +186,88 @@ local function dress(mon, t1, statusBits)
   return mon
 end
 
+-- ---- Emerald redesign data model (ported from the Emerald pack; this pack keeps its own addresses and tables) -------
+local ABILITY_DESCS = REV1 and 0x0824FB78 or 0x0824FB08   -- pointer per ability (ROM)
+local ITEMS_ADDR = REV1 and 0x083DB098 or 0x083DB028     -- gItems: 44 bytes per item: name[14], id, price (u16 @16), description ptr @20
+local BATTLE_MOVES_ADDR           -- set where the pack's battle section declares it
+local readString, rom, romPtr     -- defined with the text helpers below
+local ICONS = {}
+for id in ("1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,63,64,65,66,67,68,69,70,71,73,74,75,76,77,78,79,80,81,83,84,85,86,93,94,95,96,97,98,103,104,106,107,108,109,110,111,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,254,255,256,257,258,259,260,261,262,263,264,265,266,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375"):gmatch("%d+") do ICONS[tonumber(id)] = true end
+local function hasItemIcon(id) return ICONS[id] == true end
+local CONTEST = { [0] = { "COOL", "#D85040" }, { "BEAUTY", "#5088C0" }, { "CUTE", "#D85868" },
+  { "SMART", "#58A868" }, { "TOUGH", "#E8A050" } }
+local STAT_FULL = { HP = "HP", ATK = "ATTACK", DEF = "DEFENSE", ["SP.A"] = "SP. ATK", ["SP.D"] = "SP. DEF", SPE = "SPEED" }
+local function genderOf(personality, ratio)
+  if ratio == 255 then return false, false end
+  if ratio == 254 then return false, true end
+  if ratio == 0 then return true, false end
+  local female = (personality & 0xFF) < ratio
+  return not female, female
+end
+-- Ribbons: five 3-bit contest ranks, then single-bit ribbons.
+local function ribbonCount(bits)
+  local n = 0
+  for i = 0, 4 do if (bits >> (i * 3)) & 7 ~= 0 then n = n + 1 end end
+  for i = 15, 26 do if (bits >> i) & 1 == 1 then n = n + 1 end end
+  return n
+end
+local EMPTY_MOVE = { name = "-", type = "", power = "--", acc = "--", pp = "--", ppPct = 0, ppLow = false,
+  has = false, desc = "", contest = "", contestColor = "#FFFFFF", cdesc = "", info = "" }
+local MAP_KINDS = { [0] = "-", "TOWN", "CITY", "ROUTE", "UNDERGROUND", "UNDERWATER", "OCEAN", "-", "INDOORS", "SECRET BASE" }
+
+local readName
+
+
+-- The Pokemon page: the lead in its big window, the others in two columns; an odd one out fills the last row.
+local function restOf(party)
+  local rest = {}
+  for i = 2, #party do party[i].wide = false; rest[#rest + 1] = party[i] end
+  if #rest % 2 == 1 then rest[#rest].wide = true end
+  return rest
+end
+
+local function readTeam(party)
+  local hp, maxHp, levels = 0, 0, 0
+  for _, m in ipairs(party) do hp, maxHp, levels = hp + m.hp, maxHp + m.maxHp, levels + m.level end
+  local pct, high, mid, low = hpBands(hp, maxHp)
+  return { hp = tostring(hp), maxHp = tostring(maxHp), hpPct = pct, hpHigh = high, hpMid = mid, hpLow = low,
+    avg = tostring(#party > 0 and levels // #party or 0) }
+end
+
 -- ---- Party ----------------------------------------------------------------------------
 
 local function readMonAt(base, isLead)
-  local sub, personality = substructs(base)
+  local sub, personality, otId = substructs(base)
   local speciesId = lo16(sub.G[0])
   local info = speciesInfo(speciesId)
   local stats = BASE_STATS_ADDR + speciesId * BASE_STATS_SIZE
   local t1, t2 = mem.u8(stats + 6), mem.u8(stats + 7)
   local level = mem.u8(base + 0x54)
+  local male, female = genderOf(personality, mem.u8(stats + 0x10))
 
-  -- Growth: held item, EXP, PP Ups (2 bits per move)
+  -- Growth: held item, EXP, PP Ups (2 bits per move), friendship
   local heldItem = hi16(sub.G[0])
   local exp = sub.G[1]
   local ppBonuses = byte(sub.G[2], 0)
+  local friendship = byte(sub.G[2], 1)
   local rate = mem.u8(stats + 0x13)
   local floor, ceil = expAt(rate, level), expAt(rate, math.min(100, level + 1))
   local expPct = level >= 100 and 1 or math.max(0, math.min(1, (exp - floor) / math.max(1, ceil - floor)))
 
   -- Ability: the species' first or second, by bit 31 of Misc's IV word.
-  local abilityNum = (sub.M[1] >> 31) & 1
-  local ability = mem.u8(stats + 0x16 + abilityNum)
+  local ability = mem.u8(stats + 0x16 + ((sub.M[1] >> 31) & 1))
   if ability == 0 then ability = mem.u8(stats + 0x16) end
+
+  -- Misc: location caught at, level caught at, ribbons
+  local metLocation = byte(sub.M[0], 1)
+  local metLevel = (sub.M[0] >> 16) & 0x7F
+  local metPlace = game.mapsecs[metLocation] or "A DISTANT PLACE"
+  local ribbons = ribbonCount(sub.M[2])
+
+  -- EVs and contest condition share a substruct.
+  local ev = { byte(sub.E[0], 0), byte(sub.E[0], 1), byte(sub.E[0], 2), byte(sub.E[1], 0), byte(sub.E[1], 1), byte(sub.E[0], 3) }
+  local cond = { byte(sub.E[1], 2), byte(sub.E[1], 3), byte(sub.E[2], 0), byte(sub.E[2], 1), byte(sub.E[2], 2) }
+  local sheen = byte(sub.E[2], 3)
 
   -- Nature and stats
   local nature = personality % 25
@@ -220,53 +278,73 @@ local function readMonAt(base, isLead)
     { "HP", maxHp }, { "ATK", mem.u16(base + 0x5A) }, { "DEF", mem.u16(base + 0x5C) },
     { "SP.A", mem.u16(base + 0x60) }, { "SP.D", mem.u16(base + 0x62) }, { "SPE", mem.u16(base + 0x5E) },
   }
-  local top = 1
+  local top = 60
   for _, s in ipairs(raw) do top = math.max(top, s[2]) end
-  local statList = {}
-  for _, s in ipairs(raw) do
-    statList[#statList + 1] = {
-      name = s[1],
-      value = s[1] == "HP" and (hp .. "/" .. maxHp) or tostring(s[2]),
-      pct = s[2] / top,
-      up = s[1] == up,
-      down = s[1] == down,
+  local statRows = {}
+  for i, s in ipairs(raw) do
+    statRows[#statRows + 1] = {
+      label = STAT_FULL[s[1]], value = tostring(s[2]), pct = s[2] / (top * 1.1), ev = "EV " .. ev[i],
+      up = s[1] == up, down = s[1] == down,
     }
   end
+  local condition = {}
+  for i = 0, 4 do
+    condition[#condition + 1] = { label = CONTEST[i][1], pct = cond[i + 1] / 255, value = tostring(cond[i + 1]), color = CONTEST[i][2] }
+  end
 
-  -- Attacks: moves and their PP (max = base PP + 20% per PP Up)
+  -- Attacks: moves and their PP (max = base PP + 20% per PP Up). This game has no move texts or contest data.
   local moves = {}
   for m = 0, 3 do
     local id = m < 2 and (m == 0 and lo16(sub.A[0]) or hi16(sub.A[0])) or (m == 2 and lo16(sub.A[1]) or hi16(sub.A[1]))
     if id ~= 0 then
       local move = game.moves[id] or { name = "MOVE #" .. id, type = "unknown", pp = 0 }
-      local bonus = (ppBonuses >> (m * 2)) & 3
-      local maxPp = move.pp + move.pp * bonus // 5
+      local data = BATTLE_MOVES_ADDR + id * 12
+      local power, acc = mem.u8(data + 1), mem.u8(data + 3)
+      local ppMax = move.pp + move.pp * ((ppBonuses >> (m * 2)) & 3) // 5
+      local ppNow = byte(sub.A[2], m)
       moves[#moves + 1] = {
         name = move.name,
         type = "asset:types/" .. move.type .. ".png",
-        pp = byte(sub.A[2], m) .. "/" .. maxPp,
+        power = power > 0 and tostring(power) or "--", acc = acc > 0 and tostring(acc) or "--",
+        pp = ppNow .. "/" .. ppMax, ppPct = ppMax > 0 and ppNow / ppMax or 0, ppLow = ppMax > 0 and ppNow / ppMax <= 0.25,
+        has = true, desc = "", contest = "", contestColor = "#FFFFFF", cdesc = "",
       }
     end
   end
+  while #moves < 4 do moves[#moves + 1] = EMPTY_MOVE end
 
+  local icon, hasIcon = "", false
+  if heldItem ~= 0 then icon, hasIcon = itemIcon(heldItem), hasItemIcon(heldItem) end
+  local nick = readName(base + 0x08, 10)
   return dress({
-    name = info.name,
+    name = nick ~= "" and nick or info.name,
     dex = string.format("%03d", info.dex),
     sprite = sprite(info.dex),
     level = level,
     hp = hp,
     maxHp = maxHp,
     lead = isLead,
+    male = male, female = female,
     types = typeList(t1, t2),
-    nature = NATURES[nature],
+    ot = readName(base + 0x14, 7),
+    id = string.format("%05d", otId & 0xFFFF),
     ability = game.abilities[ability] or "-",
-    hasItem = heldItem ~= 0,
+    abilityText = romPtr(ABILITY_DESCS, ability, 60),
+    nature = string.upper(NATURES[nature]),
+    metLevel = metLevel,
+    metPlace = metPlace,
     item = heldItem ~= 0 and itemName(heldItem) or "NONE",
-    itemIcon = heldItem ~= 0 and itemIcon(heldItem) or "",
+    hasHeld = hasIcon, heldIcon = icon,
+    ribbon = ribbons == 0 and "NONE" or (ribbons .. (ribbons == 1 and " RIBBON" or " RIBBONS")),
+    friendship = tostring(friendship), friendPct = friendship / 255,
+    statRows = statRows,
+    exp = tostring(exp),
     toNext = tostring(level >= 100 and 0 or math.max(0, ceil - exp)),
     expPct = expPct,
-    stats = statList,
     moves = moves,
+    moveDesc = "",
+    contestDesc = "",
+    condition = condition, sheen = tostring(sheen), sheenPct = sheen / 255,
   }, t1, mem.u32(base + 0x50))
 end
 
@@ -280,7 +358,7 @@ end
 
 -- ---- Bag --------------------------------------------------------------------------------
 
-local function readPocket(sb1, pocket)
+local function readPocket(sb1, pocket, showCount)
   local offset, slots = pocket[1], pocket[2]
   local key = mem.u32(mem.u32(SAVEBLOCK2_PTR_ADDR) + ENCRYPTION_KEY_OFFSET) & 0xFFFF
   local list, total = {}, 0
@@ -290,7 +368,12 @@ local function readPocket(sb1, pocket)
     if id ~= 0 then
       -- Quantities are XOR-ed with the low half of the key (SetBagItemQuantity).
       local qty = mem.u16(addr + 2) ~ key
-      list[#list + 1] = { name = itemName(id), count = string.format("x%02d", qty), icon = itemIcon(id) }
+      list[#list + 1] = {
+        name = itemName(id), count = showCount and ("x" .. qty) or "",
+        icon = itemIcon(id), hasIcon = hasItemIcon(id),
+        desc = romPtr(ITEMS_ADDR + id * 44 + 20, 0, 100),
+        price = tostring(mem.u16(ITEMS_ADDR + id * 44 + 16)),
+      }
       total = total + qty
     end
   end
@@ -325,6 +408,7 @@ local function readBattleMon(battler)
   local base = BATTLE_MONS_ADDR + battler * BATTLE_MON_SIZE
   local info = speciesInfo(mem.u16(base))
   local t1, t2 = mem.u8(base + 0x21), mem.u8(base + 0x22)
+  local bmale, bfemale = genderOf(mem.u32(base + 0x48), mem.u8(BASE_STATS_ADDR + mem.u16(base) * BASE_STATS_SIZE + 0x10))
   local stats = {}
   for _, s in ipairs(BATTLE_STATS) do
     local stage = mem.u8(base + 0x18 + s[3]) - 6
@@ -345,6 +429,7 @@ local function readBattleMon(battler)
     lead = false,
     sprite = sprite(info.dex, battler == 0),
     types = typeList(t1, t2), t1 = t1, t2 = t2,
+    male = bmale, female = bfemale,
     stats = stats,
   }, t1, mem.u32(base + 0x4C))
 end
@@ -361,7 +446,7 @@ local function decodeChar(c)
   return PUNCT[c] or ""
 end
 
-local function readName(addr, len)
+function readName(addr, len)
   local out = {}
   for i = 0, len - 1 do
     local c = mem.u8(addr + i)
@@ -373,7 +458,7 @@ end
 
 -- Longer ROM text (Pokedex entries): a line break after a hyphen joins the word. ROM text never
 -- changes, so each string is read once.
-local function readString(addr, maxLen)
+function readString(addr, maxLen)
   local out = {}
   for i = 0, maxLen - 1 do
     local c = mem.u8(addr + i)
@@ -384,12 +469,12 @@ local function readString(addr, maxLen)
   return table.concat(out)
 end
 local romText = {}
-local function rom(addr, maxLen)
+function rom(addr, maxLen)
   local s = romText[addr]
   if not s then s = readString(addr, maxLen); romText[addr] = s end
   return s
 end
-local function romPtr(tableAddr, index, maxLen)
+function romPtr(tableAddr, index, maxLen)
   local p = mem.u32(tableAddr + index * 4)
   if p < 0x08000000 or p >= 0x0A000000 then return "" end
   return rom(p, maxLen)
@@ -635,7 +720,7 @@ end
 -- ---- Battle: moves, effectiveness and the controls ------------------------------------------
 -- Addresses from pret's pokefirered / pokeleafgreen symbol files (v1.0): the controller buffers, the
 -- busy flags, the menu cursors, gBattleMoves in ROM.
-local BATTLE_MOVES_ADDR = REV1 and 0x08250C74 or 0x08250C04      -- 12 bytes per move: effect, power, type, accuracy, pp, _, target
+BATTLE_MOVES_ADDR = REV1 and 0x08250C74 or 0x08250C04      -- 12 bytes per move: effect, power, type, accuracy, pp, _, target
 local BUFFER_A_ADDR = 0x02022BC4       -- gBattleBufferA[battler][0x200]: [0] = the command the controller is on
 local BUFFER_B_ADDR = 0x020233C4       -- gBattleBufferB[battler][0x200]: what the controller answers the engine
 local EXEC_FLAGS_ADDR = 0x02023BC8     -- gBattleControllerExecFlags: bit n = battler n's controller is busy
@@ -908,41 +993,44 @@ local function readMap(sb1, draw, mode)
   end
 
   local wild = readWild(sb1)
+  local mapType = mem.u8(MAP_HEADER_ADDR + MAPTYPE_OFFSET)
   local showTown = mode ~= "world"
   local out = {
+    route = place, kind = MAP_KINDS[mapType] or "-", px = tostring(x), py = tostring(y),
     showTown = showTown, showWorld = not showTown,
-    town = place,
     wild = wild and wild.mons or {}, wildMethod = wild and wild.method or "",
     hasWild = wild ~= nil, noWild = wild == nil,
-    pins = {},
-    -- the TOWN view: the live area picture
-    townLive = false, townOff = showTown, areaImage = "", areaX = "50%", areaY = "50%", areaHasMe = false,
-    -- the WORLD view: the Town Map
-    image = FALLBACK_RADAR, region = "KANTO", x = 50, y = 50, onMap = true,
+    -- TOWN: the live picture of the area
+    live = false, off = showTown, hasMe = false, image = "", ratio = "1.0000", mx = "50%", my = "50%",
+    -- WORLD: the Town Map and where the player is on it
+    worldImage = FALLBACK_RADAR, hasWorldMe = false, wx = "50%", wy = "50%", hasWorldView = true,
   }
   if showTown then
     local pic = areaPicture(draw and overworldOnScreen())
     if pic then
-      out.townLive, out.townOff = true, false
-      out.areaImage, out.areaX, out.areaY, out.areaHasMe = pic.image, pic.x, pic.y, pic.hasMe
+      out.live, out.off = true, false
+      out.image, out.mx, out.my, out.hasMe = pic.image, pic.x, pic.y, pic.hasMe
     end
   else
     local cell = game.mapCells[mapsec]
     local region = cell and cell.region or 0
     local image = town_map.image(region)
     local mx, my = 50, 50
+    local onMap = true
     if image then
       if cell then
-        local outdoors = OUTDOORS[mem.u8(MAP_HEADER_ADDR + MAPTYPE_OFFSET)]
+        local outdoors = OUTDOORS[mapType]
         mx, my = town_map.place(cell, outdoors and across(x, w) or 0.5, outdoors and across(y, h) or 0.5)
       else
-        out.onMap = false
+        onMap = false
       end
     else
       local function pct(v) return math.floor(math.max(0.06, math.min(0.94, v)) * 1000 + 0.5) / 10 end
       mx, my = pct(across(x, w)), pct(across(y, h))
     end
-    out.image, out.region, out.x, out.y = image or FALLBACK_RADAR, image and town_map.REGIONS[region] or "KANTO", mx, my
+    out.worldImage = image or FALLBACK_RADAR
+    out.hasWorldMe = onMap
+    out.wx, out.wy = string.format("%.2f%%", mx), string.format("%.2f%%", my)
   end
   return place, out
 end
@@ -952,6 +1040,8 @@ end
 local function inEwram(p) return p >= 0x02000000 and p < 0x02040000 end
 
 local wasInBattle, lastState, pageBeforeBattle = false, "idle", "map"
+local wasReady = false
+local ballCountCache = 0
 local dexOut, dexCaught, dexAge = nil, 0, 0
 local lastDexQuery = nil
 
@@ -965,7 +1055,7 @@ local function navBase(ui)
   -- new game has none until Oak's lab).
   local inGame = mem.u8(PLAYER_OBJECT_ADDR) & 1 == 1
   if not (inEwram(sb1) and inEwram(sb2)) or not inGame or partyCount > 6 then
-    wasInBattle, lastState = false, "idle"
+    wasInBattle, lastState, wasReady = false, "idle", false
     return { ready = false, waiting = true }
   end
 
@@ -983,12 +1073,20 @@ local function navBase(ui)
     badges[#badges + 1] = { name = BADGES[b + 1], earned = earned, locked = not earned, src = "asset:badges/" .. (b + 1) .. ".png" }
   end
 
-  local bag, bagTotal = {}, 0
+  local bag, bagTotal, used, ballCount = {}, 0, 0, 0
   for pocket, spec in pairs(BAG_POCKETS) do
-    local list, total = readPocket(sb1, spec)
-    bag[pocket], bagTotal = list, bagTotal + total
+    local list, total = readPocket(sb1, spec, pocket ~= "keyItems")
+    bag[pocket] = list
+    used = used + #list
+    if pocket == "balls" then ballCount = total end
+    if pocket ~= "keyItems" then bagTotal = bagTotal + total end
   end
-  bag.total = tostring(bagTotal)
+  local capacity = 0
+  for _, spec in pairs(BAG_POCKETS) do capacity = capacity + spec[2] end
+  bag.total, bag.used, bag.capacity = tostring(bagTotal), tostring(used), tostring(capacity)
+  bag.slotsPct = used / math.max(1, capacity)
+  bag.hasAny, bag.isEmpty = used > 0, used == 0
+  local firstItem = bag.items[1]
 
   dexAge = dexAge + 1
   local dexQuery = normQuery(ui and ui.dexQuery)
@@ -1039,6 +1137,19 @@ local function navBase(ui)
     battle = battle,
   }
 
+  -- the Emerald pages' values
+  do
+    local party = out.party
+    out.hasParty, out.lead, out.rest, out.team = #party > 0, party[1], restOf(party), readTeam(party)
+    out.badges, out.badgeCount = badges, tostring(badgeCount)
+    local seen = tonumber(dex.seen) or 0
+    local total = 151
+    out.dexSeen, out.dexCaught = tostring(seen), tostring(caught)
+    out.dexSeenPct, out.dexCaughtPct = seen / total, caught / total
+
+    out.battle.balls = tostring(ballCount)
+  end
+
   -- UI changes only on a transition, so the player can still tap away. The battle pages follow the
   -- game's own menus: the battle page when a fight starts and whenever the action menu (FIGHT / BAG /
   -- POKéMON / RUN) comes up, the moves page while the move menu is open; the page the player was on
@@ -1055,7 +1166,13 @@ local function navBase(ui)
   elseif wasInBattle then
     page = pageBeforeBattle
   end
-  if page then out.ui = { navigate = page } end
+  if not wasReady then
+    local f = firstItem or { name = "", desc = "", icon = "", hasIcon = false, count = "", price = "" }
+    out.ui = out.ui or {}
+    out.ui.set = { selName = f.name, selDesc = f.desc, selIcon = f.icon, selHasIcon = f.hasIcon, selQty = f.count, selPrice = f.price }
+  end
+  if page then out.ui = out.ui or {}; out.ui.navigate = page end
+  wasReady = true
   wasInBattle, lastState = battling, state
   return out
 end

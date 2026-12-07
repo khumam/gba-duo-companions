@@ -77,3 +77,10 @@ descriptions like the Emerald pack. Keep it private: the developers also ask peo
 - Settings page (gear): WIDE VIEW and COLOR rows. Not device-tested: the app hides the margins if the description doesn't match the frame.
 - Game changes (battle controls) still open: needs gBattleControllerExecFlags, gBattleBufferA/B (expansion keeps them under
   gBattleResources on the heap) and PlayerBufferRunCommand, found from a save made during a battle.
+
+## ROM icons (2026-12-07)
+- Item icons: 24x24 LZ77 tiles+palette table at 0xAAFA00, 448 entries (`pokemon-mockups/rom-icons.py`, finder `find-item-table.py`), index = item id; written to assets/items/<id>.png. Unused slots (the "?" picture) skipped. Not device-tested.
+- Badges: NOT found: hand-drawn badges kept; bag icons wired in Lua but the sample preview data has no bag rows, so unrendered.
+
+## Background (2026-12-07)
+All pages share the base `.page` stripe background; the per-page overrides for map, party, detail and battle were removed from style.css.

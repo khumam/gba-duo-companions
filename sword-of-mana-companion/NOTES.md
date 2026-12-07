@@ -71,3 +71,9 @@ Waiting subtitle is now "GBA Duo companion pack" (art/design.py and layout.json)
 1.17 : 1 to 1.3 : 1 (`.hero`, with `.level-ledger` padding 10px 5px, gap 4px so "Salamander" still fits next to its count).
 Weapons, Armour, Spirits and Items already use list 41% : detail 59%. Rendered with the real engine from a USA ROM dump
 (Status, Weapons, Spirits, Items); Armour, Map and Settings were not rendered after the change.
+
+## Redesign 2026-12-06 (art/mockup-v2.png, applied)
+- Nav is 5 tabs + gear: Status, Arms, Spirits, Items, Map. Armour has no tab: Arms and Armour pages share a Weapons | Armour segment row (the Arms tab stays lit on both). The old layout/CSS/generator are art/layout.base.json, art/design.base.py, art/style.base.css.
+- Status is a bento: portrait + big Lv + HP/MP bars, attribute column, 5x2 weapon icon grid and 4x2 spirit grid (no text labels), NEXT EXP / LUCRE strip. The header shows the hero's name. Spirits page has the detail first (292) and the list second (196). Items detail adds the active character's HP / MP and a solid brass Use button.
+- Lua untouched: same snapshot fields and addresses. Build: `python3 art/design.py && python3 ../skill/tools/packkit/css.py .`; overview: `python3 art/render.py` (needs /tmp/h/som.gba + /tmp/h/som/field.bin from `art/som_run.sh dump:field`).
+- Not built from the mockup: partner (Fay) pager and Party HP window (snapshot only has the active character), Accessory segment (accessories live in the Armour list), OPEN button. Not device-tested.
