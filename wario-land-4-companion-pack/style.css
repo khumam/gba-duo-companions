@@ -1,0 +1,743 @@
+/* Original Koyote Lab design: dark purple, gold, green and coral. */
+:root { background: #19132b; color: #fff3d4; }
+.screen { padding: 12px; gap: 7px; }
+.header { background: #332348; border: 2px solid #79578d; padding: 8px 12px; gap: 2px; }
+.eyebrow { font-size: 11px; font-weight: 700; color: #a4da8b; }
+.title { font-size: 27px; font-weight: 700; color: #ffcf52; }
+.subtitle { font-size: 10px; color: #d7c3e3; }
+.nav { flex: 1; }
+tabs > tab-bar { gap: 4px; background: #19132b; }
+tabs > tab-bar > tab { flex: 1; padding: 6px; background: #352746; border: 1px solid #79578d; color: #ddcbea; font-size: 13px; font-weight: 700; }
+tabs > tab-bar > tab:active { background: #ffcf52; color: #25172f; }
+tabs > tab-content { padding: 0px; }
+.dashboard { gap: 7px; padding: 6px 0px; }
+.panel { background: #2a203b; border: 2px solid #604b79; padding: 8px 10px; gap: 4px; }
+.between { gap: 8px; justify-content: space-between; align-items: center; }
+.metric { flex: 1; background: #38294b; padding: 6px 8px; gap: 2px; border: 1px solid #66517a; }
+.label { font-size: 11px; font-weight: 700; color: #cdb3e5; }
+.value { font-size: 16px; font-weight: 700; color: #fff3d4; }
+.passage { font-size: 21px; font-weight: 700; color: #ffcf52; }
+.health-number { font-size: 23px; font-weight: 700; color: #fca398; }
+.status { font-size: 12px; font-weight: 700; color: #a4da8b; }
+.health-bar { height: 19px; background: #171122; border: 1px solid #876b9b; }
+.health-bar > fill { background: #d96f66; }
+.health-bar > label { color: #fff3d4; font-size: 11px; font-weight: 700; }
+.notice { font-size: 11px; color: #a4da8b; }
+.guide-text { font-size: 15px; color: #fff3d4; }
+.foot { font-size: 10px; color: #cdb3e5; }
+.error { font-size: 12px; color: #ff9a87; }
+
+/* Debugger: compact rows, consistent raw address annotations. */
+.metric { padding: 5px 6px; gap: 1px; }
+.dashboard { gap: 5px; }
+.address { font-size: 9px; color: #a4da8b; }
+.value { font-size: 15px; }
+
+/* v0.3 gameplay UI: same native widgets as the validated debugger. */
+.context { background: #332348; border: 1px solid #79578d; padding: 8px; gap: 3px; }
+.context-label { color: #a4da8b; font-size: 13px; font-weight: 700; }
+.objective { background: #2a203b; border: 2px solid #b98f42; padding: 8px; gap: 3px; }
+.loot-tile { flex: 1; background: #38294b; border: 1px solid #79578d; padding: 6px; gap: 3px; }
+.loot-status { color: #fff3d4; font-weight: 700; font-size: 17px; }
+.loot-bar { height: 15px; background: #171122; border: 1px solid #876b9b; }
+.loot-bar > fill { background: #8bc779; }
+.loot-bar > label { color: #fff3d4; font-weight: 700; font-size: 10px; }
+.escape-panel { background: #51283c; border: 2px solid #ff9a87; padding: 6px 10px; gap: 2px; }
+.escape-title { color: #ff9a87; font-size: 14px; font-weight: 700; }
+.timer-big { color: #ffcf52; font-size: 34px; font-weight: 700; }
+.escape-hint { color: #fff3d4; font-size: 13px; font-weight: 700; }
+.form-big { color: #ffcf52; font-size: 30px; font-weight: 700; }
+
+/* v0.3.1 original pixel HUD: dynamic PNGs, no emoji or external assets. */
+.heart-row { gap: 5px; align-items: center; justify-content: center; }
+.heart-icon { width: 23px; height: 23px; flex-shrink: 0; image-rendering: pixelated; object-fit: contain; }
+.score-row { gap: 5px; align-items: center; }
+.coin-icon { width: 17px; height: 17px; flex-shrink: 0; image-rendering: pixelated; object-fit: contain; }
+.score-number { color: #ffcf52; }
+.jewel-row { gap: 5px; justify-content: space-between; align-items: center; }
+.jewel-mini { flex: 1; gap: 3px; align-items: center; justify-content: center; }
+.jewel-icon { width: 23px; height: 23px; flex-shrink: 0; image-rendering: pixelated; object-fit: contain; }
+.jewel-mini-label { font-size: 10px; color: #cdb3e5; font-weight: 700; }
+.jewel-detail-row { gap: 5px; align-items: center; }
+.loot-jewel-icon { width: 27px; height: 27px; }
+
+/* v0.3.2 native renderer hotfix: retain natural row heights and allow scrolling. */
+.screen { width: 100%; height: 100%; padding: 8px; gap: 5px; }
+.header { flex-shrink: 0; padding: 5px 8px; gap: 1px; }
+.nav { flex: 1; min-height: 0; }
+tabs > tab-bar { flex-shrink: 0; gap: 3px; }
+tabs > tab-bar > tab { padding: 5px 2px; font-size: 12px; line-height: 16px; }
+tabs > tab-content { flex: 1; min-height: 0; padding: 0; }
+.dashboard { flex: 1; min-height: 0; overflow: auto; gap: 4px; padding: 3px 0; }
+.context, .panel, .objective, .escape-panel { flex-shrink: 0; padding: 5px 7px; gap: 3px; }
+.between { flex-shrink: 0; gap: 5px; align-items: stretch; }
+.metric, .loot-tile { flex: 1; min-width: 0; padding: 3px 5px; gap: 1px; }
+text { flex-shrink: 0; }
+.eyebrow { font-size: 11px; line-height: 14px; }
+.title { font-size: 24px; line-height: 28px; }
+.subtitle, .foot { font-size: 10px; line-height: 13px; }
+.label, .notice { font-size: 11px; line-height: 14px; }
+.value { font-size: 15px; line-height: 19px; }
+.passage { font-size: 20px; line-height: 24px; }
+.context-label, .status { font-size: 12px; line-height: 16px; }
+.guide-text { font-size: 14px; line-height: 18px; white-space: normal; }
+.address { font-size: 9px; line-height: 12px; }
+.error { font-size: 12px; line-height: 16px; }
+.loot-status { font-size: 15px; line-height: 19px; }
+.escape-title, .escape-hint { font-size: 13px; line-height: 17px; }
+.timer-big, .form-big { font-size: 30px; line-height: 35px; }
+.heart-row { height: 27px; flex-shrink: 0; gap: 4px; }
+.heart-icon { width: 24px; height: 24px; }
+.score-row { height: 22px; flex-shrink: 0; }
+.coin-icon { width: 20px; height: 20px; }
+.jewel-row { height: 31px; flex-shrink: 0; }
+.jewel-mini { min-width: 0; gap: 2px; }
+.jewel-icon { width: 26px; height: 26px; }
+.jewel-mini-label { font-size: 10px; line-height: 13px; }
+.jewel-detail-row { height: 32px; flex-shrink: 0; }
+.loot-jewel-icon { width: 29px; height: 29px; }
+.loot-bar { flex-shrink: 0; }
+
+
+/* v0.4.0 map prototype */
+.map-grid { gap: 5px; }
+.map-row { gap: 5px; justify-content: space-between; }
+.map-room, .map-room-here { flex: 1; min-width: 0; padding: 5px 2px; gap: 1px; align-items: center; border: 1px solid #66517a; background: #38294b; }
+.map-room-here { background: #5b3b20; border: 2px solid #ffcf52; }
+.map-room-id { font-size: 15px; line-height: 18px; font-weight: 700; color: #fff3d4; }
+.map-room-note { font-size: 9px; line-height: 12px; font-weight: 700; color: #cdb3e5; }
+
+/* v0.4.1 ROM terrain map */
+.rom-map { width: 100%; height: 170px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+.map-legend { font-size: 10px; line-height: 13px; color: #ffcf52; }
+.cd-row { gap: 4px; align-items: center; flex-shrink: 0; }
+.cd-icon { width: 20px; height: 20px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+
+/* 0.4.2 atlas: stable room image + separately positioned live player marker. */
+.session-status { font-size: 10px; line-height: 13px; font-weight: 700; color: #a4da8b; }
+.atlas-panel { background: #101520; align-items: center; padding: 5px 5px; }
+.map-frame { position: relative; width: 360px; max-width: 100%; height: 184px; flex-shrink: 0; padding: 0px; gap: 0px; overflow: hidden; background: #0e111c; }
+.map-base { position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: fill; image-rendering: pixelated; }
+.map-marker { position: absolute; width: 14px; height: 14px; z-index: 4; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.map-legend { font-size: 10px; line-height: 14px; font-weight: 700; color: #ffd75b; }
+
+/* 0.4.3 actor overlay */
+.map-entity { position: absolute; width: 12px; height: 12px; z-index: 3; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+.map-marker { width: 18px; height: 18px; z-index: 5; }
+
+/* 0.4.5: bitmap bricks, compact header and full-size atlas. */
+.screen { padding: 5px; gap: 3px; background-color: #261338; background-image: url("assets/purple-bricks.png"); background-size: 64px 32px; }
+.context, .panel, .objective { background-color: #332348; background-image: url("assets/purple-bricks.png"); background-size: 64px 32px; }
+.build-strip { position: relative; height: 15px; flex-shrink: 0; overflow: hidden; background: #261338; }
+.brick-banner { position: absolute; left: 0; top: 0; width: 100%; height: 15px; object-fit: fill; image-rendering: pixelated; }
+.build-version { position: absolute; right: 4px; top: 0; font-size: 10px; line-height: 13px; color: #ffcf52; font-weight: 700; }
+tabs > tab-bar { gap: 2px; }
+tabs > tab-bar > tab { font-size: 10px; line-height: 15px; padding: 5px 1px; }
+.map-heading { flex-shrink: 0; padding: 3px 5px; gap: 1px; background: #332348; }
+.map-level { font-size: 18px; line-height: 22px; color: #ffcf52; font-weight: 700; }
+.atlas-panel { padding: 3px; gap: 3px; background: #101520; align-items: center; }
+.map-frame { width: 500px; max-width: 100%; height: 300px; }
+.form-hero { gap: 6px; align-items: stretch; flex-shrink: 0; }
+.form-art { width: 100px; height: 100px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; background: #221132; border: 2px solid #79578d; }
+.form-context { flex: 1; min-width: 0; }
+
+/* v0.4.7 persistent original-asset HUD and expanded atlas */
+.persistent-hud { flex-shrink: 0; gap: 5px; padding: 3px 4px; background: #21182d; border: 1px solid #79578d; align-items: center; justify-content: space-between; }
+.hud-hearts, .hud-jewels, .hud-score { gap: 2px; align-items: center; flex-shrink: 0; }
+.hud-icon { width: 15px; height: 15px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+.hud-score-text { font-size: 13px; line-height: 16px; font-weight: 700; color: #ffcf52; }
+.hud-timer { font-size: 12px; line-height: 16px; color: #ff9a87; font-weight: 700; }
+.map-entity { width: 16px; height: 16px; }
+.map-entity-label { position: absolute; width: 16px; height: 16px; color: #fff3d4; background: #151122; font-size: 9px; line-height: 13px; font-weight: 700; z-index: 3; }
+.keyzer-art { width: 25px; height: 25px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+.overview-image { width: 500px; max-width: 100%; height: 332px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+
+
+/* v0.4.8 standby + integrated play header */
+.standby-panel { min-height: 118px; justify-content: center; }
+.standby-row { gap: 10px; align-items: center; justify-content: center; }
+.standby-art { width: 88px; height: 88px; object-fit: contain; image-rendering: pixelated; background: #221132; border: 2px solid #79578d; }
+.standby-copy { gap: 3px; }
+.play-hero { gap: 6px; align-items: stretch; flex-shrink: 0; }
+.play-main { flex: 1; min-width: 0; justify-content: center; }
+.play-side { width: 188px; min-width: 188px; justify-content: center; }
+.play-form-row { gap: 6px; align-items: center; }
+.play-form-art { width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; background: #221132; border: 1px solid #79578d; }
+.play-form-copy { gap: 1px; }
+.play-side-timer { align-items: center; }
+.timer-clean { min-height: 96px; align-items: center; justify-content: center; }
+.timer-center { text-align: center; }
+
+/* v0.4.9 / visual inventory and character layout */
+.screen { padding: 5px; gap: 4px; }
+.persistent-hud { padding: 4px 5px; gap: 4px; background: #171322; }
+.hud-icon { width: 15px; height: 15px; }
+.hud-health-text { font-size: 10px; line-height: 14px; color: #e9dfed; font-weight: 700; }
+tabs > tab-bar > tab { font-size: 12px; line-height: 16px; padding: 6px 2px; text-align: center; }
+.dashboard { gap: 4px; }
+.context, .panel, .objective { background: #20192d; background-image: none; border-color: #68517e; }
+.v-play, .v-section, .v-map-page { flex-shrink: 0; gap: 5px; }
+.v-heading { background: #21182e; border: 1px solid #73558b; padding: 7px; align-items: center; gap: 4px; flex-shrink: 0; }
+.v-stage-title { flex: 1; min-width: 0; gap: 2px; }
+.v-title { color: #ffda70; font-size: 21px; line-height: 25px; font-weight: 700; white-space: normal; }
+.v-muted { color: #c9b9d8; font-size: 11px; line-height: 15px; white-space: normal; }
+.v-score-note { color: #e5c773; font-size: 11px; line-height: 15px; }
+.v-main-grid { gap: 5px; align-items: stretch; flex-shrink: 0; }
+.v-treasure { flex: 3; min-width: 0; gap: 5px; background: #21182e; border: 1px solid #73558b; padding: 6px; }
+.v-character { flex: 2; min-width: 0; align-items: center; justify-content: center; gap: 4px; background: #21182e; border: 1px solid #73558b; padding: 6px; }
+.v-card-heading { justify-content: space-between; align-items: center; gap: 4px; flex-shrink: 0; }
+.v-card-title { color: #f7e7c2; font-size: 16px; line-height: 20px; font-weight: 700; }
+.v-count { color: #ffda70; font-size: 12px; line-height: 16px; font-weight: 700; }
+.v-jewels { gap: 3px; flex-shrink: 0; }
+.v-gem-row, .v-items { gap: 3px; flex-shrink: 0; }
+.v-gem-tile, .v-item { flex: 1; min-width: 0; align-items: center; justify-content: center; gap: 1px; padding: 3px 2px; background: #30243f; border: 1px solid #59466d; }
+.v-gem-art { width: 28px; height: 28px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+.v-item-art { width: 23px; height: 23px; flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+.v-label { color: #f3d87c; font-size: 11px; line-height: 14px; font-weight: 700; }
+.v-small { color: #c9b9d8; font-size: 10px; line-height: 13px; }
+.v-gem-status { color: #f3ebfa; font-size: 11px; line-height: 14px; font-weight: 700; }
+.v-mode { color: #a4da8b; font-size: 13px; line-height: 17px; font-weight: 700; text-align: center; }
+.v-portrait { width: 102px; height: 116px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+.v-form-name { color: #ffda70; font-size: 23px; line-height: 27px; font-weight: 700; }
+.v-objective, .v-card, .v-inventory { background: #21182e; border: 1px solid #73558b; padding: 7px; gap: 4px; flex-shrink: 0; }
+.v-objective { border-color: #bd9a52; }
+.v-body { color: #f3ebfa; font-size: 13px; line-height: 17px; white-space: normal; }
+.v-inline-timer { background: #51283c; border: 1px solid #ff9a87; padding: 2px 6px; align-items: center; flex-shrink: 0; }
+.v-countdown { color: #ffda70; font-size: 27px; line-height: 31px; font-weight: 700; }
+.v-form-page, .v-timer-page, .v-standby { background: #21182e; border: 1px solid #73558b; padding: 12px; gap: 7px; align-items: center; justify-content: center; flex-shrink: 0; }
+.v-large-portrait { width: 200px; height: 190px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+.v-form-name-large, .v-wait-title { color: #ffda70; font-size: 29px; line-height: 34px; font-weight: 700; }
+.v-wait-art { width: 142px; height: 154px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+.v-standby { min-height: 250px; background: #261338; background-image: url("assets/purple-bricks.png"); background-size: 64px 32px; }
+.v-timer-page { min-height: 190px; }
+.v-giant-timer { color: #ffda70; font-size: 58px; line-height: 65px; font-weight: 700; }
+.map-heading { background: #21182e; }
+.atlas-panel { background: #101520; background-image: none; }
+
+/* v0.5.1 Thor reference scale: 538 x 468 dp. */
+.screen { width: 100%; height: 100%; padding: 5px; gap: 4px; background-color: #261338; background-image: url("assets/purple-bricks.png"); background-size: 64px 32px; }
+.q-pages { flex: 1; min-height: 0; width: 100%; }
+.q-pages > * { width: 100%; height: 100%; }
+.q-nav { gap: 4px; flex-shrink: 0; height: 36px; }
+.q-nav .q-btn { flex: 1; height: 36px; min-width: 0; background: #422951; border: 2px solid #79578d; }
+.q-nav .q-btn > text { font-size: 16px; line-height: 20px; font-weight: 700; color: #eee3f4; }
+.q-nav .q-btn.q-active { background: #ffcf52; border-color: #a7782a; }
+.q-nav .q-btn.q-active > text { color: #25172f; }
+.q-btn { min-height: 28px; padding: 3px 6px; background: #463454; border: 1px solid #9473a4; border-radius: 2px; }
+.q-btn > text { color: #fff3d4; font-size: 13px; line-height: 16px; font-weight: 700; }
+.q-btn:pressed { background: #8d6599; }
+.q-controls { gap: 4px; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+.q-heading-row { align-items: center; gap: 4px; }
+.q-kicker { color: #a4da8b; font-size: 15px; line-height: 18px; font-weight: 700; }
+.v-title { font-size: 23px; line-height: 27px; }
+.v-card-title { font-size: 19px; line-height: 23px; }
+.v-body { font-size: 15px; line-height: 19px; }
+.v-muted { font-size: 13px; line-height: 16px; }
+.v-label, .v-gem-status { font-size: 13px; line-height: 16px; }
+.v-small { font-size: 12px; line-height: 15px; }
+.v-count { font-size: 15px; line-height: 18px; }
+.v-portrait { width: 130px; height: 142px; }
+.v-gem-art { width: 36px; height: 36px; }
+.v-item-art { width: 30px; height: 30px; }
+.v-form-name { font-size: 25px; line-height: 29px; }
+.hud-icon { width: 20px; height: 20px; }
+.hud-score-text { font-size: 16px; line-height: 20px; }
+.hud-health-text, .hud-timer { font-size: 14px; line-height: 18px; }
+.q-wait { min-height: 315px; }
+.v-wait-art { width: 176px; height: 190px; }
+.q-map-frame { width: 500px; height: 300px; max-width: 100%; }
+.q-actor { pointer-events: auto; }
+.q-door { position: absolute; width: 18px; height: 18px; background: #31233b; border: 1px solid #ffc278; color: #ffdd9e; font-size: 10px; line-height: 15px; text-align: center; z-index: 2; }
+.q-live-art { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.q-room-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.q-room-cell { padding: 3px; background: #352746; border: 1px solid #79578d; align-items: center; }
+.q-room-thumb { width: 100%; height: 55px; object-fit: contain; }
+.q-room-label { font-size: 12px; line-height: 15px; color: #fff3d4; }
+.q-room-cell.q-unvisited { opacity: 0.6; }
+.q-room-cell.q-current { border: 2px solid #ffcf52; }
+.q-inspect { align-items: center; gap: 8px; }
+.q-inspect-art { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+.q-inspect-copy { flex: 1; min-width: 0; gap: 3px; }
+.q-progress-row { padding: 5px; background: #30243f; gap: 4px; align-items: center; }
+.q-progress-list { gap: 3px; }
+.q-progress-name { flex: 1; min-width: 0; }
+.q-progress-right { flex: 1; min-width: 0; gap: 2px; }
+.q-progress-icons { gap: 4px; }
+.q-progress-icon { width: 21px; height: 21px; }
+.q-boss { border: 2px solid #db7567; background: #3a2139; padding: 8px; gap: 3px; }
+.screen.clean-theme { background: #141721; background-image: none; }
+.clean-theme .panel, .clean-theme .context, .clean-theme .v-card, .clean-theme .v-heading, .clean-theme .v-character, .clean-theme .v-treasure, .clean-theme .v-objective, .clean-theme .v-inventory { background: #1d2331; border-color: #5c6e8d; }
+.clean-theme .v-gem-tile, .clean-theme .v-item, .clean-theme .metric, .clean-theme .q-btn, .clean-theme .q-progress-row { background: #273245; border-color: #5c6e8d; }
+.clean-theme .q-nav .q-btn.q-active { background: #ffcf52; }
+.clean-theme .v-standby { background: #1d2331; background-image: none; }
+
+/* 0.5.2: crystal icons use ROM-derived artwork, independently of the 24 actor slots. */
+.q-crystal { position: absolute; width: 12px; height: 12px; z-index: 2; object-fit: contain; image-rendering: pixelated; pointer-events: auto; }
+.map-entity-label { font-size: 11px; text-align: center; }
+
+/* 0.5.3: dedicated initial character montage, not a recurrent standby page. */
+.intro-splash { flex: 1; min-height: 0; width: 100%; gap: 5px; padding: 8px 4px; align-items: center; justify-content: center; background: #261338; background-image: url("assets/purple-bricks.png"); background-size: 64px 32px; }
+.intro-kicker { color: #a4da8b; font-size: 15px; line-height: 20px; font-weight: 700; }
+.intro-title { color: #ffcf52; font-size: 32px; line-height: 38px; font-weight: 700; }
+.intro-montage { width: 500px; max-width: 100%; height: 310px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+.intro-subtitle { color: #fff3d4; font-size: 16px; line-height: 21px; font-weight: 700; }
+.lobby-card { gap: 9px; padding: 12px; }
+
+/* 0.5.4: single original-sprite ensemble and supplied logo; startup logic unchanged. */
+.intro-splash { padding: 4px; gap: 5px; }
+.intro-montage { width: 510px; max-width: 100%; height: 395px; object-fit: contain; flex-shrink: 0; image-rendering: pixelated; }
+
+/* 0.5.8: Monsterpedia and Puffy Wario objectives. */
+.q-nav .dex-nav > text { font-size: 13px; line-height: 17px; }
+.q-door-art { position: absolute; width: 23px; height: 23px; object-fit: contain; image-rendering: pixelated; z-index: 3; }
+.q-cleared-cell { position: absolute; background: #192a37; z-index: 1; pointer-events: none; }
+.q-cleared-solid { background: #4e4669; border: 1px solid #857fa9; }
+.cloud-button { width: 65px; height: 48px; align-items: center; justify-content: center; gap: 0px; flex-shrink: 0; }
+.cloud-trigger-art { width: 42px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.cloud-trigger-label { font-size: 11px; line-height: 12px; color: #b7e5ff; font-weight: 700; }
+.objective-cloud { position: relative; width: 500px; max-width: 100%; height: 170px; flex-shrink: 0; padding: 18px 34px 15px; }
+.cloud-bg { position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: fill; }
+.cloud-content { position: relative; gap: 3px; flex: 1; }
+.cloud-head { align-items: center; justify-content: space-between; gap: 3px; }
+.cloud-title { color: #30254f; font-size: 19px; line-height: 23px; font-weight: 700; }
+.cloud-close { background: #b9d9f0; border: 1px solid #6688a0; padding: 2px 6px; }
+.cloud-close > text { color: #30254f; font-size: 13px; }
+.cloud-line { color: #30254f; font-size: 15px; line-height: 18px; font-weight: 700; }
+.cloud-foot { color: #3d4266; font-size: 13px; line-height: 16px; }
+.dex-header { padding: 5px 7px; background: #21182e; border: 1px solid #79578d; gap: 4px; flex-shrink: 0; }
+.dex-filters .dex-filter { flex: 1; min-width: 0px; }
+.dex-filters .q-active { background: #ffcf52; }
+.dex-filters .q-active > text { color: #25172f; }
+.dex-list { gap: 4px; }
+.dex-entry { gap: 8px; align-items: center; padding: 6px; background: #30243f; border: 1px solid #79578d; flex-shrink: 0; }
+.dex-locked { background: #23192f; }
+.dex-icon-slot { width: 70px; height: 70px; flex-shrink: 0; background: #19132b; border: 1px solid #73558b; align-items: center; justify-content: center; }
+.dex-icon { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+.dex-question { color: #aa99bf; font-size: 22px; line-height: 28px; font-weight: 700; }
+.dex-copy { flex: 1; min-width: 0px; gap: 2px; }
+.dex-name { color: #ffcf52; font-size: 17px; line-height: 21px; font-weight: 700; }
+.dex-desc { color: #fff3d4; font-size: 14px; line-height: 18px; }
+.dex-where { color: #cdb3e5; font-size: 12px; line-height: 16px; }
+
+/* 0.6.0: tightly fitted map geometry; native live image shares actor overlays. */
+.q-tight-map { position: relative; flex-shrink: 0; max-width: 100%; padding: 0; gap: 0; overflow: hidden; }
+.atlas-panel { padding: 0; }
+.dex-backup { flex-shrink: 0; gap: 5px; }
+.dex-code { color: #ffcf52; font-size: 15px; font-weight: 700; line-height: 20px; }
+.dex-input { min-height: 34px; background: #21182e; border: 1px solid #79578d; color: #fff3d4; font-size: 15px; padding: 5px; }
+
+.tight-atlas-panel { background: transparent; background-image: none; border: 0; padding: 0; align-items: center; }
+
+/* 0.6.1: persistent navigation, viewport-first map and overlay controls. */
+.q-pages { flex: 1; min-height: 0; width: 100%; }
+.q-pages > * { width: 100%; height: 100%; }
+.map-page-active { gap: 2px; }
+.map-page-active .q-nav { height: 30px; gap: 3px; }
+.map-page-active .q-nav .q-btn { height: 30px; min-height: 30px; padding: 2px; }
+.map-page-active .q-nav .q-btn > text { font-size: 13px; line-height: 17px; }
+.map-dashboard { padding: 0; gap: 0; }
+.map-dashboard .v-map-page { padding: 0; gap: 0; }
+.map-canvas { position: relative; width: 100%; flex-shrink: 0; padding: 0; gap: 0; align-items: center; justify-content: center; background: #101520; overflow: hidden; }
+.map-canvas .q-tight-map { flex-shrink: 0; max-width: 100%; }
+.map-overlay-toolbar { position: absolute; top: 0px; left: 0px; width: 100%; z-index: 20; padding: 2px 3px; background: #21182e; }
+.map-toolbar-row { align-items: center; gap: 3px; }
+.map-toolbar-title { flex: 1; min-width: 0; font-size: 13px; line-height: 17px; color: #ffda70; font-weight: 700; }
+.map-overlay-toolbar .q-btn { padding: 2px 5px; min-height: 26px; }
+.map-overlay-toolbar .q-btn > text { font-size: 12px; line-height: 15px; }
+.map-overlay-controls { position: absolute; bottom: 0px; left: 0px; width: 100%; z-index: 21; background: #21182e; border: 1px solid #79578d; padding: 5px; gap: 3px; }
+.map-overlay-controls .q-btn { min-height: 26px; padding: 3px 4px; }
+.map-overlay-controls .q-btn > text { font-size: 12px; line-height: 15px; }
+.map-overlay-inspect { position: absolute; bottom: 0px; left: 0px; width: 100%; z-index: 22; }
+.map-overview-toolbar { padding: 4px; background: #21182e; flex-shrink: 0; }
+.map-focus { gap: 0; }
+.v-heading .cloud-button { height: 42px; }
+
+.map-toolbar-timer { color: #ffcf52; font-size: 15px; line-height: 18px; font-weight: 700; flex-shrink: 0; }
+
+/* 0.6.2: Fusion-inspired map banner and fixed-size zoom buttons; Golden Sun-style follow camera. */
+.map-canvas { justify-content: flex-start; background: #192a37; }
+.fusion-map-toolbar { position: relative; height: 30px; flex-shrink: 0; padding: 2px 3px; background: #21182e; border-bottom: 1px solid #79578d; }
+.map-viewport { position: relative; width: 100%; flex-shrink: 0; min-height: 0; align-items: center; justify-content: center; overflow: hidden; background: #192a37; gap: 0; padding: 0; }
+.map-viewport .map-frame { background: #192a37; }
+.map-viewport .map-base { max-width: none; max-height: none; }
+.map-corner-controls { position: absolute; right: 4px; bottom: 4px; z-index: 18; flex-direction: row; gap: 3px; }
+.map-corner-btn { min-height: 32px; min-width: 32px; padding: 3px 7px; background: #21182e; border: 1px solid #b89cce; }
+.map-corner-btn > text { color: #fff3d4; font-size: 15px; line-height: 19px; font-weight: 700; }
+
+/* v0.6.3 Monsterpedia profiles */
+.dex-index { gap: 4px; flex: 1; min-height: 0; }
+.dex-entry.dex-tappable { min-height: 68px; }
+.dex-tappable:pressed { background: #684879; }
+.dex-arrow { font-size: 21px; font-weight: 700; color: #ffcf52; }
+.dex-profile { gap: 4px; flex: 1; min-height: 0; }
+.dex-top { align-items: center; gap: 5px; flex-shrink: 0; background: #21182e; padding: 4px; border: 1px solid #79578d; }
+.dex-title-copy { flex: 1; min-width: 0; gap: 1px; }
+.dex-profile-title { color: #ffcf52; font-size: 20px; line-height: 24px; font-weight: 700; }
+.dex-stage { flex: 1; min-height: 136px; align-items: center; justify-content: center; gap: 2px; padding: 4px; background: #151d2b; border: 2px solid #79578d; }
+.dex-profile-sprite { width: 250px; height: 165px; max-width: 100%; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+.dex-profile-note { color: #d7c3e3; font-size: 12px; line-height: 15px; }
+.dex-info { background: #30243f; border: 1px solid #79578d; padding: 6px 8px; gap: 3px; flex-shrink: 0; }
+.dex-guide-label { font-size: 12px; line-height: 15px; color: #a4da8b; font-weight: 700; }
+.dex-profile-description { font-size: 15px; line-height: 19px; color: #fff3d4; white-space: normal; }
+.dex-profile-location { font-size: 12px; line-height: 15px; color: #d7c3e3; white-space: normal; }
+.dex-bottom { align-items: center; justify-content: space-between; gap: 5px; flex-shrink: 0; }
+.dex-bottom .q-btn { flex: 1; min-height: 32px; }
+.dex-profile-position { font-size: 14px; color: #ffcf52; }
+
+.dex-index { overflow: auto; }
+.dex-list { flex-shrink: 0; }
+
+/* 0.6.5 Golden Pyramid Edition: palette-only UI change; all gameplay geometry retained. */
+.screen { background-image: none; }
+.build-version { background: #211a12; padding: 0px 4px; color: #ffe08a; }
+.intro-splash { background: #2e1e16; background-image: none; }
+.intro-subtitle { color: #ffe4a1; }
+.screen.theme-entry { background: #231e2a; background-image: none; }
+.screen.theme-entry .build-strip { background: #231e2a; }
+.screen.theme-entry .persistent-hud { background: #15191b; border-color: #9d88a9; }
+.screen.theme-entry .panel, .screen.theme-entry .context, .screen.theme-entry .objective, .screen.theme-entry .v-heading, .screen.theme-entry .v-treasure, .screen.theme-entry .v-character, .screen.theme-entry .v-card, .screen.theme-entry .v-objective, .screen.theme-entry .v-inventory, .screen.theme-entry .v-form-page, .screen.theme-entry .v-timer-page, .screen.theme-entry .v-standby, .screen.theme-entry .header, .screen.theme-entry .dex-header, .screen.theme-entry .dex-top, .screen.theme-entry .dex-info, .screen.theme-entry .map-overview-toolbar, .screen.theme-entry .map-overlay-controls, .screen.theme-entry .fusion-map-toolbar, .screen.theme-entry .map-overlay-toolbar { background: #352b40; background-image: none; border-color: #9d88a9; }
+.screen.theme-entry .v-gem-tile, .screen.theme-entry .v-item, .screen.theme-entry .metric, .screen.theme-entry .q-btn, .screen.theme-entry .q-nav .q-btn, .screen.theme-entry .q-progress-row, .screen.theme-entry .q-room-cell, .screen.theme-entry .dex-entry, .screen.theme-entry .loot-tile { background: #493650; border-color: #9d88a9; }
+.screen.theme-entry .q-btn:pressed, .screen.theme-entry .dex-tappable:pressed { background: #9d88a9; }
+.screen.theme-entry .q-nav .q-btn.q-active, .screen.theme-entry .dex-filters .q-active { background: #dfc987; border-color: #9d88a9; }
+.screen.theme-entry .q-nav .q-btn.q-active > text, .screen.theme-entry .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-entry .q-nav .q-btn > text, .screen.theme-entry .q-btn > text, .screen.theme-entry .v-body, .screen.theme-entry .v-gem-status, .screen.theme-entry .dex-desc, .screen.theme-entry .dex-profile-description { color: #fff3d4; }
+.screen.theme-entry .q-nav .q-btn.q-active > text, .screen.theme-entry .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-entry .v-title, .screen.theme-entry .v-card-title, .screen.theme-entry .v-count, .screen.theme-entry .v-form-name, .screen.theme-entry .v-label, .screen.theme-entry .dex-name, .screen.theme-entry .dex-profile-title, .screen.theme-entry .dex-arrow, .screen.theme-entry .dex-profile-position, .screen.theme-entry .map-toolbar-title, .screen.theme-entry .title, .screen.theme-entry .passage { color: #dfc987; }
+.screen.theme-entry .v-muted, .screen.theme-entry .v-small, .screen.theme-entry .foot, .screen.theme-entry .label, .screen.theme-entry .subtitle, .screen.theme-entry .dex-where, .screen.theme-entry .dex-profile-note, .screen.theme-entry .dex-profile-location, .screen.theme-entry .dex-question, .screen.theme-entry .q-room-label { color: #d4c9d7; }
+.screen.theme-entry .v-mode, .screen.theme-entry .q-kicker, .screen.theme-entry .status, .screen.theme-entry .notice, .screen.theme-entry .address, .screen.theme-entry .context-label, .screen.theme-entry .dex-guide-label, .screen.theme-entry .cloud-trigger-label { color: #b2d8ab; }
+.screen.theme-entry .dex-icon-slot, .screen.theme-entry .dex-stage { background: #231e2a; border-color: #9d88a9; }
+.screen.theme-entry .q-room-cell.q-current { border-color: #dfc987; }
+.screen.theme-emerald { background: #17271f; background-image: none; }
+.screen.theme-emerald .build-strip { background: #17271f; }
+.screen.theme-emerald .persistent-hud { background: #15191b; border-color: #77975c; }
+.screen.theme-emerald .panel, .screen.theme-emerald .context, .screen.theme-emerald .objective, .screen.theme-emerald .v-heading, .screen.theme-emerald .v-treasure, .screen.theme-emerald .v-character, .screen.theme-emerald .v-card, .screen.theme-emerald .v-objective, .screen.theme-emerald .v-inventory, .screen.theme-emerald .v-form-page, .screen.theme-emerald .v-timer-page, .screen.theme-emerald .v-standby, .screen.theme-emerald .header, .screen.theme-emerald .dex-header, .screen.theme-emerald .dex-top, .screen.theme-emerald .dex-info, .screen.theme-emerald .map-overview-toolbar, .screen.theme-emerald .map-overlay-controls, .screen.theme-emerald .fusion-map-toolbar, .screen.theme-emerald .map-overlay-toolbar { background: #263e30; background-image: none; border-color: #77975c; }
+.screen.theme-emerald .v-gem-tile, .screen.theme-emerald .v-item, .screen.theme-emerald .metric, .screen.theme-emerald .q-btn, .screen.theme-emerald .q-nav .q-btn, .screen.theme-emerald .q-progress-row, .screen.theme-emerald .q-room-cell, .screen.theme-emerald .dex-entry, .screen.theme-emerald .loot-tile { background: #37533d; border-color: #77975c; }
+.screen.theme-emerald .q-btn:pressed, .screen.theme-emerald .dex-tappable:pressed { background: #77975c; }
+.screen.theme-emerald .q-nav .q-btn.q-active, .screen.theme-emerald .dex-filters .q-active { background: #ffe08a; border-color: #77975c; }
+.screen.theme-emerald .q-nav .q-btn.q-active > text, .screen.theme-emerald .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-emerald .q-nav .q-btn > text, .screen.theme-emerald .q-btn > text, .screen.theme-emerald .v-body, .screen.theme-emerald .v-gem-status, .screen.theme-emerald .dex-desc, .screen.theme-emerald .dex-profile-description { color: #fff3d4; }
+.screen.theme-emerald .q-nav .q-btn.q-active > text, .screen.theme-emerald .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-emerald .v-title, .screen.theme-emerald .v-card-title, .screen.theme-emerald .v-count, .screen.theme-emerald .v-form-name, .screen.theme-emerald .v-label, .screen.theme-emerald .dex-name, .screen.theme-emerald .dex-profile-title, .screen.theme-emerald .dex-arrow, .screen.theme-emerald .dex-profile-position, .screen.theme-emerald .map-toolbar-title, .screen.theme-emerald .title, .screen.theme-emerald .passage { color: #ffe08a; }
+.screen.theme-emerald .v-muted, .screen.theme-emerald .v-small, .screen.theme-emerald .foot, .screen.theme-emerald .label, .screen.theme-emerald .subtitle, .screen.theme-emerald .dex-where, .screen.theme-emerald .dex-profile-note, .screen.theme-emerald .dex-profile-location, .screen.theme-emerald .dex-question, .screen.theme-emerald .q-room-label { color: #d2ddc8; }
+.screen.theme-emerald .v-mode, .screen.theme-emerald .q-kicker, .screen.theme-emerald .status, .screen.theme-emerald .notice, .screen.theme-emerald .address, .screen.theme-emerald .context-label, .screen.theme-emerald .dex-guide-label, .screen.theme-emerald .cloud-trigger-label { color: #bfe39b; }
+.screen.theme-emerald .dex-icon-slot, .screen.theme-emerald .dex-stage { background: #17271f; border-color: #77975c; }
+.screen.theme-emerald .q-room-cell.q-current { border-color: #ffe08a; }
+.screen.theme-ruby { background: #301b1b; background-image: none; }
+.screen.theme-ruby .build-strip { background: #301b1b; }
+.screen.theme-ruby .persistent-hud { background: #15191b; border-color: #b57652; }
+.screen.theme-ruby .panel, .screen.theme-ruby .context, .screen.theme-ruby .objective, .screen.theme-ruby .v-heading, .screen.theme-ruby .v-treasure, .screen.theme-ruby .v-character, .screen.theme-ruby .v-card, .screen.theme-ruby .v-objective, .screen.theme-ruby .v-inventory, .screen.theme-ruby .v-form-page, .screen.theme-ruby .v-timer-page, .screen.theme-ruby .v-standby, .screen.theme-ruby .header, .screen.theme-ruby .dex-header, .screen.theme-ruby .dex-top, .screen.theme-ruby .dex-info, .screen.theme-ruby .map-overview-toolbar, .screen.theme-ruby .map-overlay-controls, .screen.theme-ruby .fusion-map-toolbar, .screen.theme-ruby .map-overlay-toolbar { background: #482a29; background-image: none; border-color: #b57652; }
+.screen.theme-ruby .v-gem-tile, .screen.theme-ruby .v-item, .screen.theme-ruby .metric, .screen.theme-ruby .q-btn, .screen.theme-ruby .q-nav .q-btn, .screen.theme-ruby .q-progress-row, .screen.theme-ruby .q-room-cell, .screen.theme-ruby .dex-entry, .screen.theme-ruby .loot-tile { background: #603631; border-color: #b57652; }
+.screen.theme-ruby .q-btn:pressed, .screen.theme-ruby .dex-tappable:pressed { background: #b57652; }
+.screen.theme-ruby .q-nav .q-btn.q-active, .screen.theme-ruby .dex-filters .q-active { background: #ffda86; border-color: #b57652; }
+.screen.theme-ruby .q-nav .q-btn.q-active > text, .screen.theme-ruby .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-ruby .q-nav .q-btn > text, .screen.theme-ruby .q-btn > text, .screen.theme-ruby .v-body, .screen.theme-ruby .v-gem-status, .screen.theme-ruby .dex-desc, .screen.theme-ruby .dex-profile-description { color: #fff3d4; }
+.screen.theme-ruby .q-nav .q-btn.q-active > text, .screen.theme-ruby .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-ruby .v-title, .screen.theme-ruby .v-card-title, .screen.theme-ruby .v-count, .screen.theme-ruby .v-form-name, .screen.theme-ruby .v-label, .screen.theme-ruby .dex-name, .screen.theme-ruby .dex-profile-title, .screen.theme-ruby .dex-arrow, .screen.theme-ruby .dex-profile-position, .screen.theme-ruby .map-toolbar-title, .screen.theme-ruby .title, .screen.theme-ruby .passage { color: #ffda86; }
+.screen.theme-ruby .v-muted, .screen.theme-ruby .v-small, .screen.theme-ruby .foot, .screen.theme-ruby .label, .screen.theme-ruby .subtitle, .screen.theme-ruby .dex-where, .screen.theme-ruby .dex-profile-note, .screen.theme-ruby .dex-profile-location, .screen.theme-ruby .dex-question, .screen.theme-ruby .q-room-label { color: #ead0c4; }
+.screen.theme-ruby .v-mode, .screen.theme-ruby .q-kicker, .screen.theme-ruby .status, .screen.theme-ruby .notice, .screen.theme-ruby .address, .screen.theme-ruby .context-label, .screen.theme-ruby .dex-guide-label, .screen.theme-ruby .cloud-trigger-label { color: #ffc28d; }
+.screen.theme-ruby .dex-icon-slot, .screen.theme-ruby .dex-stage { background: #301b1b; border-color: #b57652; }
+.screen.theme-ruby .q-room-cell.q-current { border-color: #ffda86; }
+.screen.theme-topaz { background: #302618; background-image: none; }
+.screen.theme-topaz .build-strip { background: #302618; }
+.screen.theme-topaz .persistent-hud { background: #15191b; border-color: #b99b51; }
+.screen.theme-topaz .panel, .screen.theme-topaz .context, .screen.theme-topaz .objective, .screen.theme-topaz .v-heading, .screen.theme-topaz .v-treasure, .screen.theme-topaz .v-character, .screen.theme-topaz .v-card, .screen.theme-topaz .v-objective, .screen.theme-topaz .v-inventory, .screen.theme-topaz .v-form-page, .screen.theme-topaz .v-timer-page, .screen.theme-topaz .v-standby, .screen.theme-topaz .header, .screen.theme-topaz .dex-header, .screen.theme-topaz .dex-top, .screen.theme-topaz .dex-info, .screen.theme-topaz .map-overview-toolbar, .screen.theme-topaz .map-overlay-controls, .screen.theme-topaz .fusion-map-toolbar, .screen.theme-topaz .map-overlay-toolbar { background: #483820; background-image: none; border-color: #b99b51; }
+.screen.theme-topaz .v-gem-tile, .screen.theme-topaz .v-item, .screen.theme-topaz .metric, .screen.theme-topaz .q-btn, .screen.theme-topaz .q-nav .q-btn, .screen.theme-topaz .q-progress-row, .screen.theme-topaz .q-room-cell, .screen.theme-topaz .dex-entry, .screen.theme-topaz .loot-tile { background: #614a27; border-color: #b99b51; }
+.screen.theme-topaz .q-btn:pressed, .screen.theme-topaz .dex-tappable:pressed { background: #b99b51; }
+.screen.theme-topaz .q-nav .q-btn.q-active, .screen.theme-topaz .dex-filters .q-active { background: #ffe295; border-color: #b99b51; }
+.screen.theme-topaz .q-nav .q-btn.q-active > text, .screen.theme-topaz .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-topaz .q-nav .q-btn > text, .screen.theme-topaz .q-btn > text, .screen.theme-topaz .v-body, .screen.theme-topaz .v-gem-status, .screen.theme-topaz .dex-desc, .screen.theme-topaz .dex-profile-description { color: #fff3d4; }
+.screen.theme-topaz .q-nav .q-btn.q-active > text, .screen.theme-topaz .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-topaz .v-title, .screen.theme-topaz .v-card-title, .screen.theme-topaz .v-count, .screen.theme-topaz .v-form-name, .screen.theme-topaz .v-label, .screen.theme-topaz .dex-name, .screen.theme-topaz .dex-profile-title, .screen.theme-topaz .dex-arrow, .screen.theme-topaz .dex-profile-position, .screen.theme-topaz .map-toolbar-title, .screen.theme-topaz .title, .screen.theme-topaz .passage { color: #ffe295; }
+.screen.theme-topaz .v-muted, .screen.theme-topaz .v-small, .screen.theme-topaz .foot, .screen.theme-topaz .label, .screen.theme-topaz .subtitle, .screen.theme-topaz .dex-where, .screen.theme-topaz .dex-profile-note, .screen.theme-topaz .dex-profile-location, .screen.theme-topaz .dex-question, .screen.theme-topaz .q-room-label { color: #e9d8b7; }
+.screen.theme-topaz .v-mode, .screen.theme-topaz .q-kicker, .screen.theme-topaz .status, .screen.theme-topaz .notice, .screen.theme-topaz .address, .screen.theme-topaz .context-label, .screen.theme-topaz .dex-guide-label, .screen.theme-topaz .cloud-trigger-label { color: #f2d47e; }
+.screen.theme-topaz .dex-icon-slot, .screen.theme-topaz .dex-stage { background: #302618; border-color: #b99b51; }
+.screen.theme-topaz .q-room-cell.q-current { border-color: #ffe295; }
+.screen.theme-sapphire { background: #162631; background-image: none; }
+.screen.theme-sapphire .build-strip { background: #162631; }
+.screen.theme-sapphire .persistent-hud { background: #15191b; border-color: #6c9cac; }
+.screen.theme-sapphire .panel, .screen.theme-sapphire .context, .screen.theme-sapphire .objective, .screen.theme-sapphire .v-heading, .screen.theme-sapphire .v-treasure, .screen.theme-sapphire .v-character, .screen.theme-sapphire .v-card, .screen.theme-sapphire .v-objective, .screen.theme-sapphire .v-inventory, .screen.theme-sapphire .v-form-page, .screen.theme-sapphire .v-timer-page, .screen.theme-sapphire .v-standby, .screen.theme-sapphire .header, .screen.theme-sapphire .dex-header, .screen.theme-sapphire .dex-top, .screen.theme-sapphire .dex-info, .screen.theme-sapphire .map-overview-toolbar, .screen.theme-sapphire .map-overlay-controls, .screen.theme-sapphire .fusion-map-toolbar, .screen.theme-sapphire .map-overlay-toolbar { background: #243c4b; background-image: none; border-color: #6c9cac; }
+.screen.theme-sapphire .v-gem-tile, .screen.theme-sapphire .v-item, .screen.theme-sapphire .metric, .screen.theme-sapphire .q-btn, .screen.theme-sapphire .q-nav .q-btn, .screen.theme-sapphire .q-progress-row, .screen.theme-sapphire .q-room-cell, .screen.theme-sapphire .dex-entry, .screen.theme-sapphire .loot-tile { background: #345366; border-color: #6c9cac; }
+.screen.theme-sapphire .q-btn:pressed, .screen.theme-sapphire .dex-tappable:pressed { background: #6c9cac; }
+.screen.theme-sapphire .q-nav .q-btn.q-active, .screen.theme-sapphire .dex-filters .q-active { background: #d9eaff; border-color: #6c9cac; }
+.screen.theme-sapphire .q-nav .q-btn.q-active > text, .screen.theme-sapphire .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-sapphire .q-nav .q-btn > text, .screen.theme-sapphire .q-btn > text, .screen.theme-sapphire .v-body, .screen.theme-sapphire .v-gem-status, .screen.theme-sapphire .dex-desc, .screen.theme-sapphire .dex-profile-description { color: #fff3d4; }
+.screen.theme-sapphire .q-nav .q-btn.q-active > text, .screen.theme-sapphire .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-sapphire .v-title, .screen.theme-sapphire .v-card-title, .screen.theme-sapphire .v-count, .screen.theme-sapphire .v-form-name, .screen.theme-sapphire .v-label, .screen.theme-sapphire .dex-name, .screen.theme-sapphire .dex-profile-title, .screen.theme-sapphire .dex-arrow, .screen.theme-sapphire .dex-profile-position, .screen.theme-sapphire .map-toolbar-title, .screen.theme-sapphire .title, .screen.theme-sapphire .passage { color: #d9eaff; }
+.screen.theme-sapphire .v-muted, .screen.theme-sapphire .v-small, .screen.theme-sapphire .foot, .screen.theme-sapphire .label, .screen.theme-sapphire .subtitle, .screen.theme-sapphire .dex-where, .screen.theme-sapphire .dex-profile-note, .screen.theme-sapphire .dex-profile-location, .screen.theme-sapphire .dex-question, .screen.theme-sapphire .q-room-label { color: #c8dce2; }
+.screen.theme-sapphire .v-mode, .screen.theme-sapphire .q-kicker, .screen.theme-sapphire .status, .screen.theme-sapphire .notice, .screen.theme-sapphire .address, .screen.theme-sapphire .context-label, .screen.theme-sapphire .dex-guide-label, .screen.theme-sapphire .cloud-trigger-label { color: #a8e1de; }
+.screen.theme-sapphire .dex-icon-slot, .screen.theme-sapphire .dex-stage { background: #162631; border-color: #6c9cac; }
+.screen.theme-sapphire .q-room-cell.q-current { border-color: #d9eaff; }
+.screen.theme-golden { background: #261f15; background-image: none; }
+.screen.theme-golden .build-strip { background: #261f15; }
+.screen.theme-golden .persistent-hud { background: #15191b; border-color: #ac8847; }
+.screen.theme-golden .panel, .screen.theme-golden .context, .screen.theme-golden .objective, .screen.theme-golden .v-heading, .screen.theme-golden .v-treasure, .screen.theme-golden .v-character, .screen.theme-golden .v-card, .screen.theme-golden .v-objective, .screen.theme-golden .v-inventory, .screen.theme-golden .v-form-page, .screen.theme-golden .v-timer-page, .screen.theme-golden .v-standby, .screen.theme-golden .header, .screen.theme-golden .dex-header, .screen.theme-golden .dex-top, .screen.theme-golden .dex-info, .screen.theme-golden .map-overview-toolbar, .screen.theme-golden .map-overlay-controls, .screen.theme-golden .fusion-map-toolbar, .screen.theme-golden .map-overlay-toolbar { background: #3d3020; background-image: none; border-color: #ac8847; }
+.screen.theme-golden .v-gem-tile, .screen.theme-golden .v-item, .screen.theme-golden .metric, .screen.theme-golden .q-btn, .screen.theme-golden .q-nav .q-btn, .screen.theme-golden .q-progress-row, .screen.theme-golden .q-room-cell, .screen.theme-golden .dex-entry, .screen.theme-golden .loot-tile { background: #53402a; border-color: #ac8847; }
+.screen.theme-golden .q-btn:pressed, .screen.theme-golden .dex-tappable:pressed { background: #ac8847; }
+.screen.theme-golden .q-nav .q-btn.q-active, .screen.theme-golden .dex-filters .q-active { background: #ffe08a; border-color: #ac8847; }
+.screen.theme-golden .q-nav .q-btn.q-active > text, .screen.theme-golden .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-golden .q-nav .q-btn > text, .screen.theme-golden .q-btn > text, .screen.theme-golden .v-body, .screen.theme-golden .v-gem-status, .screen.theme-golden .dex-desc, .screen.theme-golden .dex-profile-description { color: #fff3d4; }
+.screen.theme-golden .q-nav .q-btn.q-active > text, .screen.theme-golden .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-golden .v-title, .screen.theme-golden .v-card-title, .screen.theme-golden .v-count, .screen.theme-golden .v-form-name, .screen.theme-golden .v-label, .screen.theme-golden .dex-name, .screen.theme-golden .dex-profile-title, .screen.theme-golden .dex-arrow, .screen.theme-golden .dex-profile-position, .screen.theme-golden .map-toolbar-title, .screen.theme-golden .title, .screen.theme-golden .passage { color: #ffe08a; }
+.screen.theme-golden .v-muted, .screen.theme-golden .v-small, .screen.theme-golden .foot, .screen.theme-golden .label, .screen.theme-golden .subtitle, .screen.theme-golden .dex-where, .screen.theme-golden .dex-profile-note, .screen.theme-golden .dex-profile-location, .screen.theme-golden .dex-question, .screen.theme-golden .q-room-label { color: #e4d4b8; }
+.screen.theme-golden .v-mode, .screen.theme-golden .q-kicker, .screen.theme-golden .status, .screen.theme-golden .notice, .screen.theme-golden .address, .screen.theme-golden .context-label, .screen.theme-golden .dex-guide-label, .screen.theme-golden .cloud-trigger-label { color: #f3d37e; }
+.screen.theme-golden .dex-icon-slot, .screen.theme-golden .dex-stage { background: #261f15; border-color: #ac8847; }
+.screen.theme-golden .q-room-cell.q-current { border-color: #ffe08a; }
+.screen.theme-dex { background: #27241d; background-image: none; }
+.screen.theme-dex .build-strip { background: #27241d; }
+.screen.theme-dex .persistent-hud { background: #15191b; border-color: #a88a53; }
+.screen.theme-dex .panel, .screen.theme-dex .context, .screen.theme-dex .objective, .screen.theme-dex .v-heading, .screen.theme-dex .v-treasure, .screen.theme-dex .v-character, .screen.theme-dex .v-card, .screen.theme-dex .v-objective, .screen.theme-dex .v-inventory, .screen.theme-dex .v-form-page, .screen.theme-dex .v-timer-page, .screen.theme-dex .v-standby, .screen.theme-dex .header, .screen.theme-dex .dex-header, .screen.theme-dex .dex-top, .screen.theme-dex .dex-info, .screen.theme-dex .map-overview-toolbar, .screen.theme-dex .map-overlay-controls, .screen.theme-dex .fusion-map-toolbar, .screen.theme-dex .map-overlay-toolbar { background: #383126; background-image: none; border-color: #a88a53; }
+.screen.theme-dex .v-gem-tile, .screen.theme-dex .v-item, .screen.theme-dex .metric, .screen.theme-dex .q-btn, .screen.theme-dex .q-nav .q-btn, .screen.theme-dex .q-progress-row, .screen.theme-dex .q-room-cell, .screen.theme-dex .dex-entry, .screen.theme-dex .loot-tile { background: #4c4030; border-color: #a88a53; }
+.screen.theme-dex .q-btn:pressed, .screen.theme-dex .dex-tappable:pressed { background: #a88a53; }
+.screen.theme-dex .q-nav .q-btn.q-active, .screen.theme-dex .dex-filters .q-active { background: #ffe08a; border-color: #a88a53; }
+.screen.theme-dex .q-nav .q-btn.q-active > text, .screen.theme-dex .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-dex .q-nav .q-btn > text, .screen.theme-dex .q-btn > text, .screen.theme-dex .v-body, .screen.theme-dex .v-gem-status, .screen.theme-dex .dex-desc, .screen.theme-dex .dex-profile-description { color: #fff3d4; }
+.screen.theme-dex .q-nav .q-btn.q-active > text, .screen.theme-dex .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-dex .v-title, .screen.theme-dex .v-card-title, .screen.theme-dex .v-count, .screen.theme-dex .v-form-name, .screen.theme-dex .v-label, .screen.theme-dex .dex-name, .screen.theme-dex .dex-profile-title, .screen.theme-dex .dex-arrow, .screen.theme-dex .dex-profile-position, .screen.theme-dex .map-toolbar-title, .screen.theme-dex .title, .screen.theme-dex .passage { color: #ffe08a; }
+.screen.theme-dex .v-muted, .screen.theme-dex .v-small, .screen.theme-dex .foot, .screen.theme-dex .label, .screen.theme-dex .subtitle, .screen.theme-dex .dex-where, .screen.theme-dex .dex-profile-note, .screen.theme-dex .dex-profile-location, .screen.theme-dex .dex-question, .screen.theme-dex .q-room-label { color: #e0d5c0; }
+.screen.theme-dex .v-mode, .screen.theme-dex .q-kicker, .screen.theme-dex .status, .screen.theme-dex .notice, .screen.theme-dex .address, .screen.theme-dex .context-label, .screen.theme-dex .dex-guide-label, .screen.theme-dex .cloud-trigger-label { color: #b6d59a; }
+.screen.theme-dex .dex-icon-slot, .screen.theme-dex .dex-stage { background: #27241d; border-color: #a88a53; }
+.screen.theme-dex .q-room-cell.q-current { border-color: #ffe08a; }
+.screen.theme-neutral { background: #171c21; background-image: none; }
+.screen.theme-neutral .build-strip { background: #171c21; }
+.screen.theme-neutral .persistent-hud { background: #15191b; border-color: #657784; }
+.screen.theme-neutral .panel, .screen.theme-neutral .context, .screen.theme-neutral .objective, .screen.theme-neutral .v-heading, .screen.theme-neutral .v-treasure, .screen.theme-neutral .v-character, .screen.theme-neutral .v-card, .screen.theme-neutral .v-objective, .screen.theme-neutral .v-inventory, .screen.theme-neutral .v-form-page, .screen.theme-neutral .v-timer-page, .screen.theme-neutral .v-standby, .screen.theme-neutral .header, .screen.theme-neutral .dex-header, .screen.theme-neutral .dex-top, .screen.theme-neutral .dex-info, .screen.theme-neutral .map-overview-toolbar, .screen.theme-neutral .map-overlay-controls, .screen.theme-neutral .fusion-map-toolbar, .screen.theme-neutral .map-overlay-toolbar { background: #242b31; background-image: none; border-color: #657784; }
+.screen.theme-neutral .v-gem-tile, .screen.theme-neutral .v-item, .screen.theme-neutral .metric, .screen.theme-neutral .q-btn, .screen.theme-neutral .q-nav .q-btn, .screen.theme-neutral .q-progress-row, .screen.theme-neutral .q-room-cell, .screen.theme-neutral .dex-entry, .screen.theme-neutral .loot-tile { background: #313a41; border-color: #657784; }
+.screen.theme-neutral .q-btn:pressed, .screen.theme-neutral .dex-tappable:pressed { background: #657784; }
+.screen.theme-neutral .q-nav .q-btn.q-active, .screen.theme-neutral .dex-filters .q-active { background: #ffe08a; border-color: #657784; }
+.screen.theme-neutral .q-nav .q-btn.q-active > text, .screen.theme-neutral .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-neutral .q-nav .q-btn > text, .screen.theme-neutral .q-btn > text, .screen.theme-neutral .v-body, .screen.theme-neutral .v-gem-status, .screen.theme-neutral .dex-desc, .screen.theme-neutral .dex-profile-description { color: #fff3d4; }
+.screen.theme-neutral .q-nav .q-btn.q-active > text, .screen.theme-neutral .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-neutral .v-title, .screen.theme-neutral .v-card-title, .screen.theme-neutral .v-count, .screen.theme-neutral .v-form-name, .screen.theme-neutral .v-label, .screen.theme-neutral .dex-name, .screen.theme-neutral .dex-profile-title, .screen.theme-neutral .dex-arrow, .screen.theme-neutral .dex-profile-position, .screen.theme-neutral .map-toolbar-title, .screen.theme-neutral .title, .screen.theme-neutral .passage { color: #ffe08a; }
+.screen.theme-neutral .v-muted, .screen.theme-neutral .v-small, .screen.theme-neutral .foot, .screen.theme-neutral .label, .screen.theme-neutral .subtitle, .screen.theme-neutral .dex-where, .screen.theme-neutral .dex-profile-note, .screen.theme-neutral .dex-profile-location, .screen.theme-neutral .dex-question, .screen.theme-neutral .q-room-label { color: #cbd4d8; }
+.screen.theme-neutral .v-mode, .screen.theme-neutral .q-kicker, .screen.theme-neutral .status, .screen.theme-neutral .notice, .screen.theme-neutral .address, .screen.theme-neutral .context-label, .screen.theme-neutral .dex-guide-label, .screen.theme-neutral .cloud-trigger-label { color: #a7d6c6; }
+.screen.theme-neutral .dex-icon-slot, .screen.theme-neutral .dex-stage { background: #171c21; border-color: #657784; }
+.screen.theme-neutral .q-room-cell.q-current { border-color: #ffe08a; }
+.screen.theme-escape .v-character, .screen.theme-escape .v-inline-timer { background: #4a211d; border-color: #ef8959; }
+.screen.theme-escape .v-countdown { color: #ffdf71; }
+.screen.theme-escape .v-mode { color: #ffb279; }
+.screen.theme-boss .q-boss { background: #39291b; border-color: #e8ba56; }
+.screen.theme-boss .q-boss .q-kicker { color: #ffdb82; }
+.screen.theme-neutral .map-corner-btn { background: #242b31; border-color: #899da7; }
+.screen.theme-neutral .map-corner-btn > text { color: #fff3d4; }
+
+/* 0.6.6 stable shared stone header and touch-friendly settings */
+.build-strip { border-bottom: 2px solid #ac8847; height: 17px; }
+.brick-banner { height: 15px; object-fit: fill; }
+.screen.theme-entry .build-strip { border-color: #9d88a9; }
+.screen.theme-emerald .build-strip { border-color: #77975c; }
+.screen.theme-ruby .build-strip { border-color: #b57652; }
+.screen.theme-topaz .build-strip { border-color: #b99b51; }
+.screen.theme-sapphire .build-strip { border-color: #73b9d1; }
+.screen.theme-golden .build-strip { border-color: #ac8847; }
+.screen.theme-dex .build-strip { border-color: #a88a53; }
+.screen.theme-neutral .build-strip { border-color: #657784; }
+.map-overlay-toolbar .map-settings-button { min-width: 76px; min-height: 26px; background: #d3ac56; border-color: #ffe08a; }
+.screen.theme-neutral .map-overlay-toolbar .map-settings-button { background: #d3ac56; border-color: #ffe08a; }
+.screen.theme-neutral .map-overlay-toolbar .map-settings-button > text { color: #201b12; font-weight: 700; }
+.map-overlay-controls { top: 32px; bottom: auto; left: 8px; width: 96%; padding: 9px; gap: 5px; background: #242b31; border: 2px solid #d3ac56; }
+.map-overlay-controls .q-btn { flex: 1; min-height: 38px; }
+.map-overlay-controls .q-btn > text { font-size: 15px; line-height: 19px; }
+.settings-page { padding: 4px; gap: 5px; }
+.settings-page .panel { padding: 6px; gap: 4px; }
+.settings-page .q-btn { flex: 1; min-height: 34px; }
+.settings-page .q-btn > text { font-size: 14px; line-height: 18px; }
+.settings-heading { flex-shrink: 0; gap: 2px; padding: 4px; }
+.settings-row { align-items: center; gap: 5px; flex-shrink: 0; }
+
+.screen.theme-wildflower { background: #17371b; background-image: none; }
+.screen.theme-wildflower .build-strip { background: #17371b; }
+.screen.theme-wildflower .persistent-hud { background: #15191b; border-color: #80ad44; }
+.screen.theme-wildflower .panel, .screen.theme-wildflower .context, .screen.theme-wildflower .objective, .screen.theme-wildflower .v-heading, .screen.theme-wildflower .v-treasure, .screen.theme-wildflower .v-character, .screen.theme-wildflower .v-card, .screen.theme-wildflower .v-objective, .screen.theme-wildflower .v-inventory, .screen.theme-wildflower .v-form-page, .screen.theme-wildflower .v-timer-page, .screen.theme-wildflower .v-standby, .screen.theme-wildflower .header, .screen.theme-wildflower .dex-header, .screen.theme-wildflower .dex-top, .screen.theme-wildflower .dex-info, .screen.theme-wildflower .map-overview-toolbar, .screen.theme-wildflower .map-overlay-controls, .screen.theme-wildflower .fusion-map-toolbar, .screen.theme-wildflower .map-overlay-toolbar { background: #24482a; background-image: none; border-color: #80ad44; }
+.screen.theme-wildflower .v-gem-tile, .screen.theme-wildflower .v-item, .screen.theme-wildflower .metric, .screen.theme-wildflower .q-btn, .screen.theme-wildflower .q-nav .q-btn, .screen.theme-wildflower .q-progress-row, .screen.theme-wildflower .q-room-cell, .screen.theme-wildflower .dex-entry, .screen.theme-wildflower .loot-tile { background: #3e632c; border-color: #80ad44; }
+.screen.theme-wildflower .q-btn:pressed, .screen.theme-wildflower .dex-tappable:pressed { background: #80ad44; }
+.screen.theme-wildflower .q-nav .q-btn.q-active, .screen.theme-wildflower .dex-filters .q-active { background: #ffe38a; border-color: #80ad44; }
+.screen.theme-wildflower .q-nav .q-btn.q-active > text, .screen.theme-wildflower .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-wildflower .q-nav .q-btn > text, .screen.theme-wildflower .q-btn > text, .screen.theme-wildflower .v-body, .screen.theme-wildflower .v-gem-status, .screen.theme-wildflower .dex-desc, .screen.theme-wildflower .dex-profile-description { color: #fff3d4; }
+.screen.theme-wildflower .q-nav .q-btn.q-active > text, .screen.theme-wildflower .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-wildflower .v-title, .screen.theme-wildflower .v-card-title, .screen.theme-wildflower .v-count, .screen.theme-wildflower .v-form-name, .screen.theme-wildflower .v-label, .screen.theme-wildflower .dex-name, .screen.theme-wildflower .dex-profile-title, .screen.theme-wildflower .dex-arrow, .screen.theme-wildflower .dex-profile-position, .screen.theme-wildflower .map-toolbar-title, .screen.theme-wildflower .title, .screen.theme-wildflower .passage { color: #ffe38a; }
+.screen.theme-wildflower .v-muted, .screen.theme-wildflower .v-small, .screen.theme-wildflower .foot, .screen.theme-wildflower .label, .screen.theme-wildflower .subtitle, .screen.theme-wildflower .dex-where, .screen.theme-wildflower .dex-profile-note, .screen.theme-wildflower .dex-profile-location, .screen.theme-wildflower .dex-question, .screen.theme-wildflower .q-room-label { color: #e3efcc; }
+.screen.theme-wildflower .v-mode, .screen.theme-wildflower .q-kicker, .screen.theme-wildflower .status, .screen.theme-wildflower .notice, .screen.theme-wildflower .address, .screen.theme-wildflower .context-label, .screen.theme-wildflower .dex-guide-label, .screen.theme-wildflower .cloud-trigger-label { color: #d6ec9e; }
+.screen.theme-wildflower .dex-icon-slot, .screen.theme-wildflower .dex-stage { background: #17371b; border-color: #80ad44; }
+.screen.theme-wildflower .q-room-cell.q-current { border-color: #ffe38a; }
+.screen.theme-wildflower .build-strip { border-color: #80ad44; }
+.screen.theme-classic { background: #21132e; background-image: none; }
+.screen.theme-classic .build-strip { background: #21132e; }
+.screen.theme-classic .persistent-hud { background: #15191b; border-color: #9255d1; }
+.screen.theme-classic .panel, .screen.theme-classic .context, .screen.theme-classic .objective, .screen.theme-classic .v-heading, .screen.theme-classic .v-treasure, .screen.theme-classic .v-character, .screen.theme-classic .v-card, .screen.theme-classic .v-objective, .screen.theme-classic .v-inventory, .screen.theme-classic .v-form-page, .screen.theme-classic .v-timer-page, .screen.theme-classic .v-standby, .screen.theme-classic .header, .screen.theme-classic .dex-header, .screen.theme-classic .dex-top, .screen.theme-classic .dex-info, .screen.theme-classic .map-overview-toolbar, .screen.theme-classic .map-overlay-controls, .screen.theme-classic .fusion-map-toolbar, .screen.theme-classic .map-overlay-toolbar { background: #352145; background-image: none; border-color: #9255d1; }
+.screen.theme-classic .v-gem-tile, .screen.theme-classic .v-item, .screen.theme-classic .metric, .screen.theme-classic .q-btn, .screen.theme-classic .q-nav .q-btn, .screen.theme-classic .q-progress-row, .screen.theme-classic .q-room-cell, .screen.theme-classic .dex-entry, .screen.theme-classic .loot-tile { background: #59318b; border-color: #9255d1; }
+.screen.theme-classic .q-btn:pressed, .screen.theme-classic .dex-tappable:pressed { background: #9255d1; }
+.screen.theme-classic .q-nav .q-btn.q-active, .screen.theme-classic .dex-filters .q-active { background: #ffcf52; border-color: #9255d1; }
+.screen.theme-classic .q-nav .q-btn.q-active > text, .screen.theme-classic .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-classic .q-nav .q-btn > text, .screen.theme-classic .q-btn > text, .screen.theme-classic .v-body, .screen.theme-classic .v-gem-status, .screen.theme-classic .dex-desc, .screen.theme-classic .dex-profile-description { color: #fff3d4; }
+.screen.theme-classic .q-nav .q-btn.q-active > text, .screen.theme-classic .dex-filters .q-active > text { color: #211b13; }
+.screen.theme-classic .v-title, .screen.theme-classic .v-card-title, .screen.theme-classic .v-count, .screen.theme-classic .v-form-name, .screen.theme-classic .v-label, .screen.theme-classic .dex-name, .screen.theme-classic .dex-profile-title, .screen.theme-classic .dex-arrow, .screen.theme-classic .dex-profile-position, .screen.theme-classic .map-toolbar-title, .screen.theme-classic .title, .screen.theme-classic .passage { color: #ffcf52; }
+.screen.theme-classic .v-muted, .screen.theme-classic .v-small, .screen.theme-classic .foot, .screen.theme-classic .label, .screen.theme-classic .subtitle, .screen.theme-classic .dex-where, .screen.theme-classic .dex-profile-note, .screen.theme-classic .dex-profile-location, .screen.theme-classic .dex-question, .screen.theme-classic .q-room-label { color: #ead9fa; }
+.screen.theme-classic .v-mode, .screen.theme-classic .q-kicker, .screen.theme-classic .status, .screen.theme-classic .notice, .screen.theme-classic .address, .screen.theme-classic .context-label, .screen.theme-classic .dex-guide-label, .screen.theme-classic .cloud-trigger-label { color: #b9e8a4; }
+.screen.theme-classic .dex-icon-slot, .screen.theme-classic .dex-stage { background: #21132e; border-color: #9255d1; }
+.screen.theme-classic .q-room-cell.q-current { border-color: #ffcf52; }
+.screen.theme-classic .build-strip { border-color: #9255d1; }
+/* 0.6.7: native image frames; texture assets are decorative only. */
+.screen { position: relative; }
+.decor-frame { position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; object-fit: fill; image-rendering: pixelated; pointer-events: none; flex-shrink: 0; }
+.outer-trim { z-index: 40; width: 538px; height: 468px; }
+.framed-panel { position: relative; }
+.panel-trim { z-index: 12; }
+.map-trim { z-index: 17; }
+.map-marker.q-actor { width: 24px; height: 34px; object-fit: contain; image-rendering: pixelated; z-index: 8; pointer-events: auto; }
+.intro-splash { background: #171710; background-image: none; padding: 2px; gap: 2px; }
+.intro-montage { width: 450px; height: 432px; max-width: 100%; object-fit: contain; image-rendering: pixelated; }
+.intro-subtitle { font-size: 15px; line-height: 19px; color: #ffe4a1; }
+.settings-page .panel { padding: 7px; }
+.settings-page .theme-picker { gap: 3px; }
+.theme-choice { align-items: center; gap: 6px; }
+.settings-page .theme-step { flex: 0; width: 44px; min-width: 44px; min-height: 38px; }
+.settings-page .theme-step > text { font-size: 21px; }
+.theme-choice-copy { flex: 1; align-items: center; justify-content: center; gap: 3px; }
+.theme-choice-title { color: #ffe38a; font-size: 17px; font-weight: 700; }
+.theme-swatch { width: 100px; height: 16px; object-fit: fill; }
+.screen.theme-golden .settings-page .panel { background: #362919; border-color: #b69a48; }
+.screen.theme-golden .settings-page .q-btn { background: #604820; border-color: #d3ac56; }
+
+/* Preserve existing absolute overlay placement. */
+.map-overlay-controls.framed-panel { position: absolute; }
+.nav-trim { z-index: 3; }
+
+/* 0.6.8 matched UI color scheme and opaque modal screens. */
+
+.map-settings-solid { position: relative; width: 100%; min-height: 0; flex-shrink: 0; padding: 9px; gap: 5px; background: #242b31; border: 2px solid #657784; overflow: auto; }
+.map-settings-solid .settings-row { flex-shrink: 0; }
+.map-settings-solid .q-btn { flex: 1; min-height: 36px; }
+.map-settings-solid .q-btn > text { font-size: 15px; line-height: 19px; font-weight: 700; }
+.map-settings-solid .modal-done068 { flex: 0; width: 88px; min-width: 88px; min-height: 36px; }
+.cloud-close.modal-done068 { min-height: 28px; min-width: 70px; padding: 4px 8px; background: #30254f; border: 1px solid #30254f; }
+.cloud-close.modal-done068 > text { color: #ffffff; font-weight: 700; font-size: 14px; }
+.cloud-title,.cloud-line { color: #30254f; }
+.cloud-foot { color: #3d4266; }
+.map-marker.q-actor { object-fit: contain; image-rendering: pixelated; }
+.screen.theme-entry .map-canvas, .screen.theme-entry .map-viewport, .screen.theme-entry .map-viewport .map-frame { background: #231e2a; background-image: none; }
+.screen.theme-entry .map-settings-solid { background: #352b40; background-image: none; border-color: #9d88a9; }
+.screen.theme-entry .map-settings-solid .q-btn { background: #493650; border-color: #9d88a9; }
+.screen.theme-entry .map-settings-solid .modal-done068 { background: #dfc987; border-color: #dfc987; }
+.screen.theme-entry .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-entry .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-entry .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-entry .map-corner-btn { background: #493650; border-color: #9d88a9; }
+.screen.theme-emerald .map-canvas, .screen.theme-emerald .map-viewport, .screen.theme-emerald .map-viewport .map-frame { background: #17271f; background-image: none; }
+.screen.theme-emerald .map-settings-solid { background: #263e30; background-image: none; border-color: #77975c; }
+.screen.theme-emerald .map-settings-solid .q-btn { background: #37533d; border-color: #77975c; }
+.screen.theme-emerald .map-settings-solid .modal-done068 { background: #ffe08a; border-color: #ffe08a; }
+.screen.theme-emerald .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-emerald .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-emerald .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-emerald .map-corner-btn { background: #37533d; border-color: #77975c; }
+.screen.theme-ruby .map-canvas, .screen.theme-ruby .map-viewport, .screen.theme-ruby .map-viewport .map-frame { background: #301b1b; background-image: none; }
+.screen.theme-ruby .map-settings-solid { background: #482a29; background-image: none; border-color: #b57652; }
+.screen.theme-ruby .map-settings-solid .q-btn { background: #603631; border-color: #b57652; }
+.screen.theme-ruby .map-settings-solid .modal-done068 { background: #ffda86; border-color: #ffda86; }
+.screen.theme-ruby .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-ruby .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-ruby .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-ruby .map-corner-btn { background: #603631; border-color: #b57652; }
+.screen.theme-topaz .map-canvas, .screen.theme-topaz .map-viewport, .screen.theme-topaz .map-viewport .map-frame { background: #302618; background-image: none; }
+.screen.theme-topaz .map-settings-solid { background: #483820; background-image: none; border-color: #b99b51; }
+.screen.theme-topaz .map-settings-solid .q-btn { background: #654d2b; border-color: #b99b51; }
+.screen.theme-topaz .map-settings-solid .modal-done068 { background: #ffe295; border-color: #ffe295; }
+.screen.theme-topaz .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-topaz .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-topaz .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-topaz .map-corner-btn { background: #654d2b; border-color: #b99b51; }
+.screen.theme-sapphire .map-canvas, .screen.theme-sapphire .map-viewport, .screen.theme-sapphire .map-viewport .map-frame { background: #162631; background-image: none; }
+.screen.theme-sapphire .map-settings-solid { background: #243c4c; background-image: none; border-color: #6c9cac; }
+.screen.theme-sapphire .map-settings-solid .q-btn { background: #34556a; border-color: #6c9cac; }
+.screen.theme-sapphire .map-settings-solid .modal-done068 { background: #d9eaff; border-color: #d9eaff; }
+.screen.theme-sapphire .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-sapphire .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-sapphire .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-sapphire .map-corner-btn { background: #34556a; border-color: #6c9cac; }
+.screen.theme-golden .map-canvas, .screen.theme-golden .map-viewport, .screen.theme-golden .map-viewport .map-frame { background: #261f15; background-image: none; }
+.screen.theme-golden .map-settings-solid { background: #362919; background-image: none; border-color: #b69a48; }
+.screen.theme-golden .map-settings-solid .q-btn { background: #604820; border-color: #b69a48; }
+.screen.theme-golden .map-settings-solid .modal-done068 { background: #ffe38a; border-color: #ffe38a; }
+.screen.theme-golden .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-golden .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-golden .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-golden .map-corner-btn { background: #604820; border-color: #b69a48; }
+.screen.theme-dex .map-canvas, .screen.theme-dex .map-viewport, .screen.theme-dex .map-viewport .map-frame { background: #261f15; background-image: none; }
+.screen.theme-dex .map-settings-solid { background: #362919; background-image: none; border-color: #b69a48; }
+.screen.theme-dex .map-settings-solid .q-btn { background: #604820; border-color: #b69a48; }
+.screen.theme-dex .map-settings-solid .modal-done068 { background: #ffe38a; border-color: #ffe38a; }
+.screen.theme-dex .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-dex .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-dex .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-dex .map-corner-btn { background: #604820; border-color: #b69a48; }
+.screen.theme-neutral .map-canvas, .screen.theme-neutral .map-viewport, .screen.theme-neutral .map-viewport .map-frame { background: #171c21; background-image: none; }
+.screen.theme-neutral .map-settings-solid { background: #242b31; background-image: none; border-color: #657784; }
+.screen.theme-neutral .map-settings-solid .q-btn { background: #313a41; border-color: #657784; }
+.screen.theme-neutral .map-settings-solid .modal-done068 { background: #e4e9ec; border-color: #e4e9ec; }
+.screen.theme-neutral .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-neutral .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-neutral .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-neutral .map-corner-btn { background: #313a41; border-color: #657784; }
+.screen.theme-wildflower .map-canvas, .screen.theme-wildflower .map-viewport, .screen.theme-wildflower .map-viewport .map-frame { background: #17371b; background-image: none; }
+.screen.theme-wildflower .map-settings-solid { background: #24482a; background-image: none; border-color: #80ad44; }
+.screen.theme-wildflower .map-settings-solid .q-btn { background: #3e632c; border-color: #80ad44; }
+.screen.theme-wildflower .map-settings-solid .modal-done068 { background: #ffe38a; border-color: #ffe38a; }
+.screen.theme-wildflower .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-wildflower .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-wildflower .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-wildflower .map-corner-btn { background: #3e632c; border-color: #80ad44; }
+.screen.theme-classic .map-canvas, .screen.theme-classic .map-viewport, .screen.theme-classic .map-viewport .map-frame { background: #21132e; background-image: none; }
+.screen.theme-classic .map-settings-solid { background: #352145; background-image: none; border-color: #9255d1; }
+.screen.theme-classic .map-settings-solid .q-btn { background: #59318b; border-color: #9255d1; }
+.screen.theme-classic .map-settings-solid .modal-done068 { background: #ffcf52; border-color: #ffcf52; }
+.screen.theme-classic .map-settings-solid .modal-done068 > text { color: #211b13; }
+.screen.theme-classic .cloud-close.modal-done068 { background: #30254f; border-color: #30254f; }
+.screen.theme-classic .cloud-close.modal-done068 > text { color: #ffffff; }
+.screen.theme-classic .map-corner-btn { background: #59318b; border-color: #9255d1; }
+
+
+/* v0.7.1: dedicated full-canvas completion animation, with the original outer trim. */
+.screen.full-splash070 { padding: 0px; gap: 0px; }
+.full-splash-panel070 { width: 538px; height: 468px; flex-shrink: 0; padding: 0px; gap: 0px; background: #000000; align-items: center; justify-content: center; }
+.full-splash-art070 { width: 538px; height: 468px; flex-shrink: 0; object-fit: fill; image-rendering: pixelated; }
+.intro-montage { image-rendering: pixelated; object-fit: contain; }
+
+/* v0.7.2: Golden Pyramid, manual theme, embossed pixel rims. */
+.screen.theme-golden { background-color: #3b2913; background-image: url("assets/gold-bricks072.png"); background-size: 64px 32px; }
+.screen.theme-golden.full-splash070 { background: #000000; background-image: none; }
+.rim072 { position: relative; }
+.rim072-art { z-index: 12; pointer-events: none; }
+.panel, .v-heading, .v-treasure, .v-character, .v-card, .dex-header, .dex-top, .dex-stage, .dex-info, .dex-entry, .dex-icon-slot, .v-gem-tile, .v-item, .q-btn, .map-corner-btn, .map-settings-solid, .q-boss, .persistent-hud, .q-room-cell, .q-progress-row, .map-overview-toolbar { border-radius: 5px; }
+.q-btn, .map-corner-btn, .q-room-cell { border-width: 2px; border-bottom-width: 3px; }
+.screen.theme-golden .q-btn, .screen.theme-golden .map-corner-btn { border-top-color: #f5cd70; border-left-color: #c49236; border-right-color: #8e6327; border-bottom-color: #634013; }
+.screen.theme-golden .q-nav .q-btn.q-active, .screen.theme-golden .dex-filters .q-active { border-top-color: #fff0b0; border-left-color: #f5cd70; border-bottom-color: #956324; border-right-color: #b98230; }
+.dex-entry.dex-tappable { min-height: 68px; padding: 5px 8px; }
+.dex-icon-slot { width: 58px; height: 58px; }
+.dex-icon { width: 52px; height: 52px; }
+.dex-copy { gap: 0px; }
+.dex-profile-sprite { width: 250px; height: 165px; }
+.dex-info { padding: 9px 10px; }
+.map-overlay-inspect { padding: 7px 9px; }
+
+/* v0.7.3: Classic Purple bricks, compact progress pages and stable map controls. */
+.screen.theme-classic { background-color: #261338; background-image: url("assets/purple-bricks.png"); background-size: 64px 32px; }
+.screen.theme-classic.full-splash070 { background: #000000; background-image: none; }
+.screen.theme-classic .q-btn, .screen.theme-classic .map-corner-btn { border-top-color: #b998e9; border-left-color: #9970c9; border-right-color: #70469d; border-bottom-color: #3c205d; }
+.screen.theme-classic .q-nav .q-btn.q-active, .screen.theme-classic .dex-filters .q-active { border-top-color: #ffe6a1; border-left-color: #e6b957; border-right-color: #b17e31; border-bottom-color: #8b5a24; }
+.settings-page > .panel, .settings-page > .settings-heading { flex-shrink: 0; }
+.progress-view073 { width: 100%; gap: 5px; flex-shrink: 0; }
+.progress-header073 { align-items: center; justify-content: space-between; padding: 5px 7px; flex-shrink: 0; }
+.progress-header073 .v-card-title { flex: 1; }
+.progress-header073 .progress-back073 { flex: 0; min-width: 76px; }
+.progress-summary073 { padding: 2px 6px; flex-shrink: 0; }
+.progress-list073 { flex-shrink: 0; gap: 4px; }
+.progress-list073 .q-progress-row { width: 100%; min-height: 49px; flex-shrink: 0; border-width: 2px; padding: 4px 7px; gap: 6px; }
+.progress-list073 .q-progress-name { flex: 1; min-width: 0; gap: 1px; }
+.progress-list073 .q-progress-right { flex: 1; min-width: 0; gap: 1px; }
+.progress-list073 .q-progress-icon { width: 19px; height: 19px; }
+.progress-list073 .v-muted { font-size: 12px; line-height: 15px; }
+.progress-pager073 { align-items: center; gap: 6px; flex-shrink: 0; }
+.progress-pager073 .q-btn { flex: 1; min-height: 32px; }
+.progress-page-number073 { width: 60px; text-align: center; flex-shrink: 0; }
+/* Avoid overlay frames stealing the entire map's touch surface. */
+.map-viewport .map-trim { pointer-events: none; }
