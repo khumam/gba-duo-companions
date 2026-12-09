@@ -1,0 +1,1217 @@
+{
+ "type": "box",
+ "id": "screen",
+ "class": "main",
+ "classIf": {
+  "art": "$uiBg"
+ },
+ "children": [
+  {
+   "type": "image",
+   "class": "backdrop",
+   "src": "$uiBg",
+   "visibleIf": "$uiBg"
+  },
+  {
+   "type": "image",
+   "class": "backdrop",
+   "src": "$uiFrame",
+   "visibleIf": "$uiBg"
+  },
+  {
+   "type": "box",
+   "class": "waiting",
+   "children": [
+    {
+     "type": "box",
+     "class": "wt-box",
+     "children": [
+      {
+       "type": "text",
+       "class": "wt-title",
+       "text": "EPISODE III"
+      },
+      {
+       "type": "text",
+       "class": "wt-sub",
+       "text": "REVENGE OF THE SITH"
+      },
+      {
+       "type": "box",
+       "class": "wt-line",
+       "children": []
+      },
+      {
+       "type": "text",
+       "class": "wt-msg",
+       "text": "Waiting for a mission to start..."
+      },
+      {
+       "type": "button",
+       "class": "wt-open",
+       "onClick": {
+        "set": {
+         "openEarly": 1
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "class": "wt-open-t",
+         "text": "OPEN"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "visibleIf": "$waiting"
+  },
+  {
+   "type": "box",
+   "class": "ready",
+   "children": [
+    {
+     "type": "box",
+     "class": "tabs",
+     "children": [
+      {
+       "type": "box",
+       "class": "tab tab-l",
+       "onClick": {
+        "set": {
+         "page": "{pagePrev}",
+         "power": -1
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "class": "tab-t",
+         "text": "{tabPrev}"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "tab tab-c",
+       "children": [
+        {
+         "type": "text",
+         "class": "tab-t cur",
+         "text": "{tabCur}"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "tab tab-r",
+       "onClick": {
+        "set": {
+         "page": "{pageNext}",
+         "power": -1
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "class": "tab-t",
+         "text": "{tabNext}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pages",
+     "class": "stage",
+     "state": "page",
+     "initial": "status",
+     "pages": [
+      {
+       "name": "status",
+       "child": {
+        "type": "box",
+        "class": "page status",
+        "children": [
+         {
+          "type": "row",
+          "class": "st-split",
+          "children": [
+           {
+            "type": "box",
+            "class": "hero-card",
+            "children": [
+             {
+              "type": "text",
+              "class": "hc-name",
+              "text": "{heroName}"
+             },
+             {
+              "type": "text",
+              "class": "hc-rank",
+              "text": "{rankName}"
+             },
+             {
+              "type": "box",
+              "class": "saber",
+              "children": [
+               {
+                "type": "box",
+                "class": "saber-hilt",
+                "children": []
+               },
+               {
+                "type": "box",
+                "class": "saber-blade",
+                "children": []
+               }
+              ]
+             },
+             {
+              "type": "row",
+              "class": "lives",
+              "children": [
+               {
+                "type": "text",
+                "class": "lives-l",
+                "text": "LIVES"
+               },
+               {
+                "type": "list",
+                "class": "life-pips",
+                "items": "$lifePips",
+                "template": {
+                 "type": "box",
+                 "class": "pip",
+                 "classIf": {
+                  "on": "$on"
+                 },
+                 "children": []
+                }
+               }
+              ]
+             },
+             {
+              "type": "row",
+              "class": "timer",
+              "children": [
+               {
+                "type": "text",
+                "class": "timer-l",
+                "text": "TIME"
+               },
+               {
+                "type": "text",
+                "class": "timer-v",
+                "text": "{timer}"
+               }
+              ],
+              "visibleIf": "$timed"
+             },
+             {
+              "type": "box",
+              "class": "grow",
+              "children": []
+             },
+             {
+              "type": "row",
+              "class": "tally",
+              "children": [
+               {
+                "type": "text",
+                "class": "tally-l",
+                "text": "FORCE"
+               },
+               {
+                "type": "box",
+                "class": "grow",
+                "children": []
+               },
+               {
+                "type": "text",
+                "class": "tally-v",
+                "text": "{powersGot} / 6"
+               }
+              ]
+             },
+             {
+              "type": "row",
+              "class": "tally",
+              "children": [
+               {
+                "type": "text",
+                "class": "tally-l",
+                "text": "{meterName} MOVES"
+               },
+               {
+                "type": "box",
+                "class": "grow",
+                "children": []
+               },
+               {
+                "type": "text",
+                "class": "tally-v",
+                "text": "{movesGot} / 4"
+               }
+              ]
+             },
+             {
+              "type": "row",
+              "class": "tally",
+              "children": [
+               {
+                "type": "text",
+                "class": "tally-l",
+                "text": "MISSIONS"
+               },
+               {
+                "type": "box",
+                "class": "grow",
+                "children": []
+               },
+               {
+                "type": "text",
+                "class": "tally-v",
+                "text": "{missionsOpen} / 23"
+               }
+              ]
+             }
+            ],
+            "classIf": {
+             "hit": "$hit"
+            }
+           },
+           {
+            "type": "box",
+            "class": "meters",
+            "children": [
+             {
+              "type": "box",
+              "class": "mrow hp",
+              "children": [
+               {
+                "type": "row",
+                "class": "mrow-top",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "mrow-l",
+                  "text": "HEALTH"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "mrow-v",
+                  "text": "{hp} / {maxHp}"
+                 }
+                ]
+               },
+               {
+                "type": "bar",
+                "class": "mbar hp",
+                "value": "$hp",
+                "maxKey": "$maxHp"
+               }
+              ],
+              "classIf": {
+               "low": "$hpLow"
+              }
+             },
+             {
+              "type": "box",
+              "class": "mrow fp",
+              "children": [
+               {
+                "type": "row",
+                "class": "mrow-top",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "mrow-l",
+                  "text": "FORCE"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "mrow-v",
+                  "text": "{force} / {maxForce}"
+                 }
+                ]
+               },
+               {
+                "type": "bar",
+                "class": "mbar fp",
+                "value": "$force",
+                "maxKey": "$maxForce"
+               }
+              ]
+             },
+             {
+              "type": "box",
+              "class": "mrow fury",
+              "children": [
+               {
+                "type": "row",
+                "class": "mrow-top",
+                "children": [
+                 {
+                  "type": "text",
+                  "class": "mrow-l",
+                  "text": "{meterName}"
+                 },
+                 {
+                  "type": "box",
+                  "class": "grow",
+                  "children": []
+                 },
+                 {
+                  "type": "text",
+                  "class": "mrow-v",
+                  "text": "{meterPct}%"
+                 }
+                ]
+               },
+               {
+                "type": "bar",
+                "class": "mbar fury",
+                "value": "$meter",
+                "maxKey": "$meterMax"
+               }
+              ],
+              "classIf": {
+               "full": "$meterFull"
+              }
+             },
+             {
+              "type": "text",
+              "class": "hint",
+              "text": "{meterName} METER FULL",
+              "visibleIf": "$meterFull"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "force",
+       "child": {
+        "type": "box",
+        "class": "page force",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "FORCE LEVELS"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "{heroShort}"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "class": "pgrid",
+          "items": "$powers",
+          "template": {
+           "type": "box",
+           "class": "ptile",
+           "classIf": {
+            "got": "$got"
+           },
+           "onClick": [
+            {
+             "set": {
+              "power": "{i}"
+             }
+            },
+            {
+             "navigate": "power"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "class": "pt-name",
+             "text": "{name}"
+            },
+            {
+             "type": "text",
+             "class": "pt-combo",
+             "text": "{short}"
+            },
+            {
+             "type": "list",
+             "class": "lv-pips",
+             "items": "$pips",
+             "template": {
+              "type": "box",
+              "class": "pip",
+              "classIf": {
+               "on": "$on"
+              },
+              "children": []
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "power",
+       "child": {
+        "type": "box",
+        "class": "page power",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "button",
+            "class": "back",
+            "onClick": "back",
+            "children": [
+             {
+              "type": "text",
+              "class": "back-t",
+              "text": "<"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "{pd.name}"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "combo-chip",
+            "text": "{pd.combo}"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "locked-note",
+          "text": "Not learned yet: spend points in the Customization screen.",
+          "visibleIf": "$pd.locked"
+         },
+         {
+          "type": "list",
+          "class": "lvlist",
+          "items": "$pd.levels",
+          "template": {
+           "type": "row",
+           "class": "lvrow",
+           "classIf": {
+            "on": "$on",
+            "now": "$now"
+           },
+           "children": [
+            {
+             "type": "text",
+             "class": "lv-n",
+             "text": "{n}"
+            },
+            {
+             "type": "text",
+             "class": "lv-t",
+             "text": "{text}"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "style",
+       "child": {
+        "type": "box",
+        "class": "page style",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "JEDI STYLE"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "{heroShort}"
+           }
+          ]
+         },
+         {
+          "type": "row",
+          "class": "sy-split",
+          "children": [
+           {
+            "type": "box",
+            "class": "win moves-win",
+            "children": [
+             {
+              "type": "text",
+              "class": "win-h",
+              "text": "{styleTitle}"
+             },
+             {
+              "type": "list",
+              "class": "moves",
+              "items": "$moves",
+              "template": {
+               "type": "row",
+               "class": "move",
+               "classIf": {
+                "got": "$got"
+               },
+               "children": [
+                {
+                 "type": "text",
+                 "class": "mv-n",
+                 "text": "{n}"
+                },
+                {
+                 "type": "text",
+                 "class": "mv-name",
+                 "text": "{name}"
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "win stats-win",
+            "children": [
+             {
+              "type": "text",
+              "class": "win-h",
+              "text": "UPGRADE STATS"
+             },
+             {
+              "type": "list",
+              "class": "stats",
+              "items": "$stats",
+              "template": {
+               "type": "box",
+               "class": "stat",
+               "children": [
+                {
+                 "type": "row",
+                 "class": "stat-top",
+                 "children": [
+                  {
+                   "type": "text",
+                   "class": "stat-l",
+                   "text": "{label}"
+                  },
+                  {
+                   "type": "box",
+                   "class": "grow",
+                   "children": []
+                  },
+                  {
+                   "type": "text",
+                   "class": "stat-v",
+                   "text": "{value}"
+                  }
+                 ]
+                },
+                {
+                 "type": "bar",
+                 "class": "sbar",
+                 "value": "$value",
+                 "maxKey": "$max"
+                },
+                {
+                 "type": "text",
+                 "class": "stat-help",
+                 "text": "{help}"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "missions",
+       "child": {
+        "type": "box",
+        "class": "page missions",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "box",
+            "class": "ttl-icon",
+            "children": [
+             {
+              "type": "image",
+              "class": "ttl-icon-img",
+              "src": "$uiIcon"
+             }
+            ],
+            "visibleIf": "$uiIcon"
+           },
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "SELECT MISSION"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "{missionsOpen} / 23 OPEN"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "class": "mgrid",
+          "items": "$missions",
+          "template": {
+           "type": "row",
+           "class": "mi",
+           "classIf": {
+            "got": "$got",
+            "duel": "$duel"
+           },
+           "children": [
+            {
+             "type": "text",
+             "class": "mi-n",
+             "text": "{n}"
+            },
+            {
+             "type": "text",
+             "class": "mi-name",
+             "text": "{name}"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "moves",
+       "child": {
+        "type": "box",
+        "class": "page moves",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "MOVE GUIDE"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "{heroShort}"
+           }
+          ]
+         },
+         {
+          "type": "row",
+          "class": "mv-split",
+          "children": [
+           {
+            "type": "box",
+            "class": "win mv-left",
+            "children": [
+             {
+              "type": "text",
+              "class": "win-h",
+              "text": "{meterName} MOVE"
+             },
+             {
+              "type": "text",
+              "class": "mv-text",
+              "text": "{meterFill}"
+             },
+             {
+              "type": "text",
+              "class": "mv-text hi",
+              "text": "{meterUse}"
+             },
+             {
+              "type": "text",
+              "class": "win-h gap",
+              "text": "SPECIAL MOVES"
+             },
+             {
+              "type": "list",
+              "class": "sps",
+              "items": "$specials",
+              "template": {
+               "type": "row",
+               "class": "sp",
+               "children": [
+                {
+                 "type": "text",
+                 "class": "sp-n",
+                 "text": "{n}"
+                },
+                {
+                 "type": "text",
+                 "class": "sp-name",
+                 "text": "{name}"
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "win mv-right",
+            "children": [
+             {
+              "type": "text",
+              "class": "win-h",
+              "text": "DEFENCE"
+             },
+             {
+              "type": "list",
+              "class": "tips",
+              "items": "$defence",
+              "template": {
+               "type": "row",
+               "class": "tip",
+               "children": [
+                {
+                 "type": "box",
+                 "class": "tip-dot",
+                 "children": []
+                },
+                {
+                 "type": "text",
+                 "class": "tip-t",
+                 "text": "{text}"
+                }
+               ]
+              }
+             },
+             {
+              "type": "text",
+              "class": "win-h gap",
+              "text": "PICKUPS"
+             },
+             {
+              "type": "list",
+              "class": "tips",
+              "items": "$pickups",
+              "template": {
+               "type": "box",
+               "class": "pk",
+               "children": [
+                {
+                 "type": "text",
+                 "class": "pk-l",
+                 "text": "{label}"
+                },
+                {
+                 "type": "text",
+                 "class": "tip-t",
+                 "text": "{text}"
+                }
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "stats",
+       "child": {
+        "type": "box",
+        "class": "page stats",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "MISSION STATS"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "{heroShort}"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "class": "srows2",
+          "items": "$statRows",
+          "template": {
+           "type": "row",
+           "class": "srow2",
+           "children": [
+            {
+             "type": "text",
+             "class": "srow2-l",
+             "text": "{label}"
+            },
+            {
+             "type": "box",
+             "class": "grow",
+             "children": []
+            },
+            {
+             "type": "text",
+             "class": "srow2-v",
+             "text": "{value}"
+            }
+           ]
+          },
+          "empty": "Not mapped yet"
+         }
+        ]
+       }
+      },
+      {
+       "name": "duel",
+       "child": {
+        "type": "box",
+        "class": "page duel",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "button",
+            "class": "back",
+            "onClick": "back",
+            "children": [
+             {
+              "type": "text",
+              "class": "back-t",
+              "text": "<"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "DUEL"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "{duel.boss}"
+           }
+          ]
+         },
+         {
+          "type": "box",
+          "class": "duel-win",
+          "children": [
+           {
+            "type": "text",
+            "class": "duel-name",
+            "text": "{duel.boss}"
+           },
+           {
+            "type": "row",
+            "class": "mrow-top",
+            "children": [
+             {
+              "type": "text",
+              "class": "mrow-l",
+              "text": "ENEMY"
+             },
+             {
+              "type": "box",
+              "class": "grow",
+              "children": []
+             },
+             {
+              "type": "text",
+              "class": "mrow-v",
+              "text": "{duel.hp} / {duel.max}"
+             }
+            ]
+           },
+           {
+            "type": "bar",
+            "class": "mbar boss",
+            "value": "$duel.hp",
+            "maxKey": "$duel.max"
+           },
+           {
+            "type": "box",
+            "class": "duel-vs",
+            "children": [
+             {
+              "type": "text",
+              "class": "duel-vs-t",
+              "text": "VS"
+             }
+            ]
+           },
+           {
+            "type": "row",
+            "class": "mrow-top",
+            "children": [
+             {
+              "type": "text",
+              "class": "mrow-l",
+              "text": "{heroName}"
+             },
+             {
+              "type": "box",
+              "class": "grow",
+              "children": []
+             },
+             {
+              "type": "text",
+              "class": "mrow-v",
+              "text": "{duel.heroHp} / {duel.heroMax}"
+             }
+            ]
+           },
+           {
+            "type": "bar",
+            "class": "mbar hp",
+            "value": "$duel.heroHp",
+            "maxKey": "$duel.heroMax"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "ram",
+       "child": {
+        "type": "box",
+        "class": "page ram",
+        "children": [
+         {
+          "type": "row",
+          "class": "ttl",
+          "children": [
+           {
+            "type": "text",
+            "class": "ttl-t",
+            "text": "RAM CHECK"
+           },
+           {
+            "type": "box",
+            "class": "grow",
+            "children": []
+           },
+           {
+            "type": "text",
+            "class": "ttl-s",
+            "text": "0300 7740-77BF"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "class": "rrows",
+          "items": "$ramRows",
+          "template": {
+           "type": "row",
+           "class": "rr",
+           "children": [
+            {
+             "type": "text",
+             "class": "rr-a",
+             "text": "{addr}"
+            },
+            {
+             "type": "text",
+             "class": "rr-b",
+             "text": "{b}"
+            }
+           ]
+          }
+         },
+         {
+          "type": "text",
+          "class": "legend",
+          "text": "774A points  774E-59 powers  775A max HP  775C max Force  775E strength"
+         },
+         {
+          "type": "text",
+          "class": "legend",
+          "text": "7760 missions  7764 style  77AE HP  77B0 Force  77B2 lives  77B4 meter  timer {ramTimer}"
+         },
+         {
+          "type": "text",
+          "class": "legend dim",
+          "text": "Pairs: low byte = Obi-Wan, high byte = Anakin (to be confirmed)"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "class": "foot",
+     "children": [
+      {
+       "type": "box",
+       "class": "hero-pill obi",
+       "classIf": {
+        "on": "$isObi"
+       },
+       "onClick": {
+        "set": {
+         "hero": "obi"
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "class": "hero-pill-t",
+         "text": "OBI-WAN"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "hero-pill ana",
+       "classIf": {
+        "on": "$isAna"
+       },
+       "onClick": {
+        "set": {
+         "hero": "ana"
+        }
+       },
+       "children": [
+        {
+         "type": "text",
+         "class": "hero-pill-t",
+         "text": "ANAKIN"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "grow",
+       "children": []
+      },
+      {
+       "type": "text",
+       "class": "pts-l",
+       "text": "POINTS"
+      },
+      {
+       "type": "box",
+       "class": "pts-pill",
+       "children": [
+        {
+         "type": "text",
+         "class": "pts-v",
+         "text": "{points}"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "visibleIf": "$ready",
+   "classIf": {
+    "ana": "$isAna"
+   }
+  },
+  {
+   "type": "box",
+   "class": "err",
+   "children": [
+    {
+     "type": "text",
+     "class": "err-t",
+     "text": "SCRIPT ERROR: {_scriptError}"
+    }
+   ],
+   "visibleIf": "$_scriptError"
+  }
+ ]
+}
