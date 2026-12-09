@@ -4,10 +4,11 @@
 
 assets/ui/grid.png     the backdrop: the MegaMan / Navi Customizer screen's dark grey with a teal grid every 8 px
 assets/ui/cursor.png   the PET's green arrow for list rows, 8 x 8 (the tab bar uses cursor-green.png, as in Battle Network 1)
+assets/ui/emblem.png   an original net-node mark for the character slots, 32 x 32
 """
 import os
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets", "ui")
@@ -41,8 +42,21 @@ def cursor():
     return im
 
 
+def emblem():
+    """The pack's own mark for the slots where the game shows a character: a net node in a chip frame, 32 x 32."""
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([1, 1, 30, 30], fill=hx("#4a5a63") + (255,), outline=hx("#ef8452") + (255,))
+    for a, b in (((16, 16), (7, 7)), ((16, 16), (25, 9)), ((16, 16), (9, 25)), ((16, 16), (24, 24))):
+        d.line([a, b], fill=hx("#4a7a63") + (255,), width=2)
+        d.rectangle([b[0] - 2, b[1] - 2, b[0] + 2, b[1] + 2], fill=hx("#fff7ce") + (255,))
+    d.polygon([(16, 10), (22, 16), (16, 22), (10, 16)], fill=hx("#52ef21") + (255,), outline=hx("#184a10") + (255,))
+    return im
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     grid().save(os.path.join(OUT, "grid.png"))
     cursor().save(os.path.join(OUT, "cursor.png"))
+    emblem().save(os.path.join(OUT, "emblem.png"))
     print("wrote", OUT)

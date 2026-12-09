@@ -1,0 +1,276 @@
+/* Summon Night: Swordcraft Story 2 companion, built like the game's own menu (art/ref/): wood ground, parchment windows,
+   white outlined headings, dashed rules, hammer cursor. Source of style.css: art/layout.py joins this file with the
+   window positions into art/style.src.css (ap = one design pixel, 248 x 216), then skill/tools/packkit/css.py. */
+:root { --ink: #5a3908; --mid: #846321; --wood: #ad8c42; --paper: #decea5; --paper2: #d6c694; --lit: #efdfb5;
+  --red: #d8281c; --green: #22c81c; --blue: #1b6fd0; --dim: #a89060; --slot: #bd9c6b; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--ink); line-height: 1; }
+#screen { width: 100%; height: 100%; background-color: var(--wood); background-image: url("assets/img/wood.png"); background-size: 248ap 216ap; }
+.waiting, .ready, .stage, .page { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.win, .alert, .nav { position: absolute; }
+
+.dim { color: var(--dim); }
+.mid { color: var(--mid); }
+.right { text-align: right; }
+.center { text-align: center; }
+
+.slot { width: 17ap; height: 17ap; flex-shrink: 0; background-image: url("assets/img/slot.png"); background-size: 17ap 17ap; }
+.slot.has { background-image: none; background-color: var(--slot); border: 0.6ap solid var(--mid); }
+.slot-i { position: absolute; left: 0.5ap; top: 0.5ap; width: 16ap; height: 16ap; }
+.slot.has .slot-i { left: 0; top: 0; }
+.emark { position: absolute; right: 0; bottom: 0; width: 6ap; height: 7ap; background-color: var(--blue); justify-content: center; align-items: center; }
+.emark-t { font-size: 7ap; color: #ffffff; }
+.dash { height: 1ap; background-image: url("assets/img/dash.png"); background-size: 4ap 1ap; background-repeat: repeat; }
+
+bar { background-color: var(--slot); border: 0.8ap solid var(--ink); border-radius: 0; }
+bar > fill { border-radius: 0; background-color: var(--green); }
+bar.hp > fill { background-color: var(--red); }
+bar.tec > fill { background-color: #e8c020; }
+
+.rows { width: 100%; height: 100%; overflow: auto; }
+.row { flex-direction: row; align-items: center; justify-content: flex-start; width: 100%; flex-shrink: 0; padding: 0; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 0; border-bottom: 0.6ap solid var(--paper2); }
+.row.sel { background-color: var(--lit); }
+.row:pressed { background-color: var(--lit); }
+.cur { width: 16ap; height: 16ap; flex-shrink: 0; }
+.cur-i { width: 16ap; height: 16ap; }
+.r-name { flex: 1; min-width: 0; margin-left: 4ap; font-size: 12ap; overflow: hidden; }
+.r-count { font-size: 12ap; padding-right: 4ap; flex-shrink: 0; }
+.r-num { font-size: 16ap; width: 9ap; margin-right: 3ap; flex-shrink: 0; }
+.r-no { font-size: 12ap; width: 20ap; flex-shrink: 0; margin-left: 4ap; }
+.row.unseen .r-name { color: var(--dim); }
+
+.btn { position: absolute; background-color: var(--lit); border: 1.2ap solid var(--ink); border-radius: 0; padding: 0; margin: 0;
+  justify-content: center; align-items: center; box-shadow: 0.8ap 0.8ap 0 var(--ink); }
+.btn:pressed { transform: translate(0.8ap, 0.8ap); box-shadow: none; }
+.btn.off { background-color: var(--paper2); }
+.btn.off .btn-t { color: var(--dim); }
+.btn-t { font-size: 14ap; }
+
+.black { position: absolute; background-color: #000000; border: 1.2ap solid var(--mid); overflow: hidden; }
+.pic { position: absolute; }
+
+.nav { top: 188ap; height: 25ap; padding: 0; margin: 0; background-color: var(--paper2); border: 0.8ap solid var(--mid); border-radius: 0;
+  justify-content: center; align-items: center; }
+.nav.on { background-color: var(--lit); border: 1.4ap solid var(--ink); }
+.nav:pressed { background-color: var(--lit); }
+.nav-t { font-size: 11ap; }
+.nav.on .nav-t { color: var(--red); }
+.nav-i { width: 13ap; height: 13ap; }
+
+.alert { left: 3ap; top: 162ap; width: 242ap; height: 21ap; flex-direction: row; align-items: center; justify-content: space-between;
+  background-color: var(--ink); border-width: 0; border-radius: 0; padding: 0 6ap; margin: 0; }
+.alert-t { font-size: 12ap; color: var(--lit); }
+.alert-v { font-size: 11ap; color: var(--lit); }
+
+.setrow { position: absolute; flex-direction: row; align-items: center; background-color: transparent; border-width: 0; padding: 0; margin: 0; }
+.set-l { font-size: 14ap; }
+.set-c { font-size: 10ap; color: var(--mid); white-space: normal; line-height: 1.1; }
+.wrap { white-space: normal; line-height: 1.1; }
+
+/* placed by art/layout.py */
+.p0 { position: absolute; left: 6ap; top: 8ap; width: 10ap; height: 8ap; }
+.p1 { position: absolute; left: 9ap; top: 5ap; width: 18ap; font-size: 15ap; overflow: hidden; }
+.p2 { position: absolute; left: 6ap; top: 20ap; width: 11ap; height: 8ap; }
+.p3 { position: absolute; left: 21ap; top: 21ap; width: 92ap; height: 6ap; }
+.p4 { position: absolute; left: 38ap; top: 7ap; width: 75ap; font-size: 13ap; overflow: hidden; }
+.p5 { position: absolute; left: 127ap; top: 8ap; width: 14ap; height: 8ap; }
+.p6 { position: absolute; left: 155ap; top: 6ap; width: 80ap; font-size: 12ap; overflow: hidden; }
+.p7 { position: absolute; left: 127ap; top: 20ap; width: 18ap; height: 8ap; }
+.p8 { position: absolute; left: 155ap; top: 18ap; width: 80ap; font-size: 12ap; overflow: hidden; }
+.p9 { position: absolute; left: 6ap; top: 5ap; width: 48ap; font-size: 13ap; overflow: hidden; }
+.p10 { position: absolute; left: 86ap; top: 25ap; width: 19ap; height: 1.4ap; background-color: var(--red); }
+.p11 { position: absolute; left: 59ap; top: 7ap; }
+.p12 { position: absolute; left: 79ap; top: 7ap; font-size: 15ap; }
+.p13 { position: absolute; left: 88ap; top: 7ap; }
+.p14 { position: absolute; left: 108ap; top: 7ap; font-size: 15ap; }
+.p15 { position: absolute; left: 117ap; top: 7ap; }
+.p16 { position: absolute; left: 137ap; top: 7ap; font-size: 15ap; }
+.p17 { position: absolute; left: 146ap; top: 7ap; }
+.p18 { position: absolute; left: 7ap; top: 29ap; width: 15ap; height: 9ap; }
+.p19 { position: absolute; left: 54ap; top: 28ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p20 { position: absolute; left: 83ap; top: 28ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p21 { position: absolute; left: 112ap; top: 28ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p22 { position: absolute; left: 141ap; top: 28ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p23 { position: absolute; left: 6ap; top: 42ap; width: 160ap; height: 1ap; }
+.p24 { position: absolute; left: 7ap; top: 45.5ap; width: 15ap; height: 9ap; }
+.p25 { position: absolute; left: 54ap; top: 44.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p26 { position: absolute; left: 83ap; top: 44.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p27 { position: absolute; left: 112ap; top: 44.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p28 { position: absolute; left: 141ap; top: 44.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p29 { position: absolute; left: 6ap; top: 58.5ap; width: 160ap; height: 1ap; }
+.p30 { position: absolute; left: 7ap; top: 62ap; width: 15ap; height: 9ap; }
+.p31 { position: absolute; left: 54ap; top: 61ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p32 { position: absolute; left: 83ap; top: 61ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p33 { position: absolute; left: 112ap; top: 61ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p34 { position: absolute; left: 141ap; top: 61ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p35 { position: absolute; left: 6ap; top: 75ap; width: 160ap; height: 1ap; }
+.p36 { position: absolute; left: 7ap; top: 78.5ap; width: 16ap; height: 9ap; }
+.p37 { position: absolute; left: 54ap; top: 77.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p38 { position: absolute; left: 83ap; top: 77.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p39 { position: absolute; left: 112ap; top: 77.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p40 { position: absolute; left: 141ap; top: 77.5ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p41 { position: absolute; left: 6ap; top: 91.5ap; width: 160ap; height: 1ap; }
+.p42 { position: absolute; left: 7ap; top: 95ap; width: 15ap; height: 9ap; }
+.p43 { position: absolute; left: 54ap; top: 94ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p44 { position: absolute; left: 83ap; top: 94ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p45 { position: absolute; left: 112ap; top: 94ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p46 { position: absolute; left: 141ap; top: 94ap; width: 26ap; font-size: 13ap; overflow: hidden; }
+.p47 { position: absolute; left: 6ap; top: 108ap; width: 160ap; height: 1ap; }
+.p48 { position: absolute; left: 10ap; top: 4ap; width: 46ap; height: 46ap; }
+.p49 { position: absolute; left: 2ap; top: 51ap; width: 62ap; font-size: 11ap; overflow: hidden; }
+.p50 { position: absolute; left: 6ap; top: 5ap; width: 24ap; height: 8ap; }
+.p51 { position: absolute; left: 4ap; top: 15ap; width: 56ap; font-size: 14ap; overflow: hidden; }
+.p52 { position: absolute; left: 6ap; top: 30ap; width: 54ap; height: 1ap; }
+.p53 { position: absolute; left: 4ap; top: 32ap; width: 56ap; font-size: 9ap; overflow: hidden; }
+.p54 { position: absolute; left: 3ap; top: 8ap; width: 243ap; height: 33ap; background-image: url("assets/img/win-242x32.png"); background-size: 243ap 33ap; }
+.p55 { position: absolute; left: 6ap; top: 3ap; width: 36ap; height: 11ap; }
+.p56 { position: absolute; left: 3ap; top: 44ap; width: 173ap; height: 115ap; background-image: url("assets/img/win-172x114.png"); background-size: 173ap 115ap; }
+.p57 { position: absolute; left: 179ap; top: 44ap; width: 67ap; height: 67ap; background-image: url("assets/img/win-66x66.png"); background-size: 67ap 67ap; }
+.p58 { position: absolute; left: 179ap; top: 114ap; width: 67ap; height: 45ap; background-image: url("assets/img/win-66x44.png"); background-size: 67ap 45ap; }
+.p59 { position: absolute; left: 4ap; top: 4.5ap; width: 234ap; font-size: 12ap; overflow: hidden; }
+.p60 { position: absolute; left: 3ap; top: 162ap; width: 243ap; height: 22ap; background-image: url("assets/img/win-242x21.png"); background-size: 243ap 22ap; }
+.eqrow { height: 33ap; padding: 0 1ap; }
+.eq-col { flex: 1; min-width: 0; margin-left: 4ap; gap: 2ap; justify-content: center; }
+.eq-name { font-size: 12ap; overflow: hidden; }
+.eq-line { flex-direction: row; align-items: center; justify-content: space-between; height: 9ap; }
+.eq-dur { font-size: 9ap; }
+.eq-bar { width: 40ap; height: 4ap; }
+.p61 { position: absolute; left: 3ap; top: 9ap; width: 144ap; height: 99ap; }
+.p62 { position: absolute; left: 21ap; top: 111ap; font-size: 9ap; }
+.p63 { position: absolute; left: 21ap; top: 122ap; }
+.p64 { position: absolute; left: 43ap; top: 125ap; width: 100ap; font-size: 12ap; overflow: hidden; }
+.p65 { position: absolute; left: 10ap; top: 18ap; width: 68ap; height: 38ap; }
+.p66 { position: absolute; left: 3ap; top: 4ap; width: 82ap; font-size: 11ap; overflow: hidden; }
+.p67 { position: absolute; left: 6ap; top: 60ap; width: 13ap; height: 8ap; }
+.p68 { position: absolute; left: 2ap; top: 58.5ap; width: 80ap; font-size: 11ap; overflow: hidden; }
+.p69 { position: absolute; left: 6ap; top: 68.5ap; width: 13ap; height: 8ap; }
+.p70 { position: absolute; left: 2ap; top: 67ap; width: 80ap; font-size: 11ap; overflow: hidden; }
+.p71 { position: absolute; left: 6ap; top: 77ap; width: 13ap; height: 8ap; }
+.p72 { position: absolute; left: 2ap; top: 75.5ap; width: 80ap; font-size: 11ap; overflow: hidden; }
+.p73 { position: absolute; left: 6ap; top: 85.5ap; width: 13ap; height: 8ap; }
+.p74 { position: absolute; left: 2ap; top: 84ap; width: 80ap; font-size: 11ap; overflow: hidden; }
+.p75 { position: absolute; left: 6ap; top: 5ap; width: 29ap; height: 8ap; }
+.p76 { position: absolute; left: 4ap; top: 17ap; width: 80ap; font-size: 28ap; overflow: hidden; }
+.p77 { position: absolute; left: 3ap; top: 8ap; width: 151ap; height: 151ap; background-image: url("assets/img/win-150x150.png"); background-size: 151ap 151ap; }
+.p78 { position: absolute; left: 6ap; top: 3ap; width: 51ap; height: 13ap; }
+.p79 { position: absolute; left: 157ap; top: 8ap; width: 89ap; height: 97ap; background-image: url("assets/img/win-88x96.png"); background-size: 89ap 97ap; }
+.p80 { position: absolute; left: 157ap; top: 108ap; width: 89ap; height: 51ap; background-image: url("assets/img/win-88x50.png"); background-size: 89ap 51ap; }
+.p81 { position: absolute; left: 6ap; top: 4.5ap; width: 232ap; font-size: 11.5ap; overflow: hidden; }
+.p82 { position: absolute; left: 14ap; top: 12ap; width: 48ap; height: 48ap; }
+.p83 { position: absolute; left: 2ap; top: 66ap; width: 72ap; font-size: 14ap; overflow: hidden; }
+.p84 { position: absolute; left: 2ap; top: 82ap; width: 72ap; font-size: 9ap; overflow: hidden; }
+.p85 { position: absolute; left: 6ap; top: 5ap; width: 18ap; height: 9ap; }
+.p86 { position: absolute; left: 3ap; top: 20ap; width: 70ap; font-size: 34ap; overflow: hidden; }
+.suprow { height: 22.5ap; padding: 0 1ap 0 4ap; }
+.dimrow .r-name { color: var(--dim); }
+.p87 { position: absolute; left: 3ap; top: 8ap; width: 156ap; height: 93ap; }
+.magrow { height: 16ap; padding: 0 1ap 0 3ap; border-bottom-width: 0; }
+.magrow .slot { width: 16ap; height: 16ap; background-size: 16ap 16ap; }
+.magrow .slot.has { border-width: 0; }
+.p88 { position: absolute; left: 3ap; top: 6ap; width: 156ap; height: 48ap; }
+.p89 { position: absolute; left: 6ap; top: 56ap; width: 150ap; font-size: 9ap; overflow: hidden; }
+.p90 { position: absolute; left: 3ap; top: 8ap; width: 77ap; height: 105ap; background-image: url("assets/img/win-76x104.png"); background-size: 77ap 105ap; }
+.p91 { position: absolute; left: 6ap; top: 3ap; width: 43ap; height: 11ap; }
+.p92 { position: absolute; left: 3ap; top: 116ap; width: 77ap; height: 68ap; background-image: url("assets/img/win-76x67.png"); background-size: 77ap 68ap; }
+.p93 { position: absolute; left: 83ap; top: 8ap; width: 163ap; height: 105ap; background-image: url("assets/img/win-162x104.png"); background-size: 163ap 105ap; }
+.p94 { position: absolute; left: 86ap; top: 3ap; width: 51ap; height: 13ap; }
+.p95 { position: absolute; left: 83ap; top: 116ap; width: 163ap; height: 68ap; background-image: url("assets/img/win-162x67.png"); background-size: 163ap 68ap; }
+.p96 { position: absolute; left: 86ap; top: 111ap; width: 30ap; height: 11ap; }
+.itrow { height: 23ap; padding: 0 1ap; }
+.p97 { position: absolute; left: 3ap; top: 8ap; width: 151ap; height: 139ap; }
+.p98 { position: absolute; left: 8ap; top: 70ap; width: 140ap; font-size: 13ap; overflow: hidden; }
+.p99 { position: absolute; left: 2ap; top: 10ap; width: 76ap; font-size: 13ap; overflow: hidden; }
+.p100 { position: absolute; left: 6ap; top: 11ap; font-size: 14ap; }
+.p101 { position: absolute; left: 21ap; top: 8ap; width: 55ap; font-size: 17ap; overflow: hidden; }
+.p102 { position: absolute; left: 6ap; top: 26ap; width: 69ap; height: 1ap; }
+.p103 { position: absolute; left: 10ap; top: 28ap; width: 60ap; font-size: 28ap; overflow: hidden; }
+.p104 { position: absolute; left: 5ap; top: 30ap; width: 28ap; font-size: 8ap; overflow: hidden; }
+.p105 { position: absolute; left: 26ap; top: 29ap; width: 52ap; font-size: 10ap; overflow: hidden; }
+.p106 { position: absolute; left: 6ap; top: 43ap; width: 69ap; height: 5ap; }
+.p107 { position: absolute; left: 6ap; top: 53ap; width: 40ap; font-size: 9ap; overflow: hidden; }
+.p108 { position: absolute; left: 46ap; top: 52ap; width: 30ap; font-size: 11ap; overflow: hidden; }
+.gain { color: var(--red); }
+.p109 { position: absolute; left: 164ap; top: 124ap; width: 81ap; height: 34ap; }
+.p110 { position: absolute; left: 6ap; top: 4.5ap; width: 162ap; font-size: 11.5ap; overflow: hidden; }
+.p111 { position: absolute; left: 165ap; top: 6ap; width: 70ap; font-size: 9ap; overflow: hidden; }
+.p112 { position: absolute; left: 3ap; top: 8ap; width: 158ap; height: 151ap; background-image: url("assets/img/win-157x150.png"); background-size: 158ap 151ap; }
+.p113 { position: absolute; left: 6ap; top: 3ap; width: 23ap; height: 11ap; }
+.p114 { position: absolute; left: 164ap; top: 8ap; width: 82ap; height: 27ap; background-image: url("assets/img/win-81x26.png"); background-size: 82ap 27ap; }
+.p115 { position: absolute; left: 167ap; top: 3ap; width: 26ap; height: 11ap; }
+.p116 { position: absolute; left: 164ap; top: 43ap; width: 82ap; height: 77ap; background-image: url("assets/img/win-81x76.png"); background-size: 82ap 77ap; }
+.p117 { position: absolute; left: 167ap; top: 38ap; width: 34ap; height: 11ap; }
+.wprow { height: 23ap; padding: 0 1ap; }
+.p118 { position: absolute; left: 3ap; top: 8ap; width: 144ap; height: 139ap; }
+.p119 { position: absolute; left: 10ap; top: 70ap; width: 130ap; font-size: 13ap; overflow: hidden; }
+.p120 { position: absolute; left: 1ap; top: 1ap; width: 38ap; font-size: 10ap; overflow: hidden; }
+.p121 { position: absolute; left: 111ap; top: 3ap; width: 41ap; height: 13ap; background-image: url("assets/img/win-40x12.png"); background-size: 41ap 13ap; }
+.p122 { position: absolute; left: 6ap; top: 6ap; width: 76ap; height: 48ap; }
+.p123 { position: absolute; left: 6ap; top: 59ap; width: 15ap; height: 9ap; }
+.p124 { position: absolute; left: 2ap; top: 57ap; width: 80ap; font-size: 13ap; overflow: hidden; }
+.p125 { position: absolute; left: 6ap; top: 69ap; width: 76ap; height: 1ap; }
+.p126 { position: absolute; left: 6ap; top: 72ap; width: 15ap; height: 9ap; }
+.p127 { position: absolute; left: 2ap; top: 70ap; width: 80ap; font-size: 13ap; overflow: hidden; }
+.p128 { position: absolute; left: 6ap; top: 82ap; width: 76ap; height: 1ap; }
+.p129 { position: absolute; left: 6ap; top: 85ap; width: 15ap; height: 9ap; }
+.p130 { position: absolute; left: 2ap; top: 83ap; width: 80ap; font-size: 13ap; overflow: hidden; }
+.p131 { position: absolute; left: 6ap; top: 95ap; width: 76ap; height: 1ap; }
+.p132 { position: absolute; left: 6ap; top: 100ap; width: 16ap; height: 9ap; }
+.p133 { position: absolute; left: 2ap; top: 98ap; width: 80ap; font-size: 11ap; overflow: hidden; }
+.p134 { position: absolute; left: 6ap; top: 111ap; width: 76ap; height: 4ap; }
+.p135 { position: absolute; left: 6ap; top: 119ap; width: 15ap; height: 9ap; }
+.p136 { position: absolute; left: 2ap; top: 117ap; width: 80ap; font-size: 11ap; overflow: hidden; }
+.p137 { position: absolute; left: 6ap; top: 130ap; width: 76ap; height: 4ap; }
+.p138 { position: absolute; left: 5ap; top: 138ap; width: 80ap; font-size: 9ap; overflow: hidden; }
+.blue { color: var(--blue); }
+.p139 { position: absolute; left: 0ap; top: 0ap; width: 88ap; height: 150ap; }
+.p140 { position: absolute; left: 14ap; top: 68ap; width: 60ap; font-size: 28ap; overflow: hidden; }
+.p141 { position: absolute; left: 6ap; top: 3ap; width: 40ap; height: 11ap; }
+.p142 { position: absolute; left: 157ap; top: 8ap; width: 89ap; height: 151ap; background-image: url("assets/img/win-88x150.png"); background-size: 89ap 151ap; }
+.p143 { position: absolute; left: 3ap; top: 12ap; width: 16ap; height: 16ap; }
+.p144 { position: absolute; left: 22ap; top: 8ap; font-size: 17ap; }
+.p145 { position: absolute; left: 22ap; top: 28ap; width: 108ap; font-size: 10ap; overflow: hidden; }
+.p146 { position: absolute; left: 110ap; top: 8ap; width: 16ap; height: 16ap; }
+.p147 { position: absolute; left: 2ap; top: 4ap; width: 132ap; height: 50ap; }
+.p148 { position: absolute; left: 22ap; top: 38ap; width: 108ap; font-size: 10ap; overflow: hidden; }
+.p149 { position: absolute; left: 2ap; top: 57ap; width: 132ap; height: 50ap; }
+.p150 { position: absolute; left: 6ap; top: 55ap; width: 124ap; height: 1ap; }
+.p151 { position: absolute; left: 2ap; top: 110ap; width: 132ap; height: 50ap; }
+.p152 { position: absolute; left: 6ap; top: 108ap; width: 124ap; height: 1ap; }
+.catrow { background-color: transparent; border-width: 0; border-radius: 0; padding: 0; margin: 0; }
+.catrow.sel, .catrow:pressed { background-color: var(--lit); }
+.bsrow { height: 17ap; }
+.bsrow .r-name { font-size: 11ap; margin-left: 2ap; }
+.r-ico { width: 16ap; height: 16ap; flex-shrink: 0; margin-left: 2ap; }
+.p153 { position: absolute; left: 8ap; top: 8ap; width: 82ap; height: 13ap; }
+.kind-t { font-size: 11ap; }
+.p154 { position: absolute; left: 3ap; top: 8ap; width: 92ap; height: 119ap; }
+.p155 { position: absolute; left: 3ap; top: 24ap; width: 92ap; height: 102ap; }
+.p156 { position: absolute; left: 5ap; top: 133ap; width: 88ap; height: 1ap; }
+.p157 { position: absolute; left: 5ap; top: 136ap; width: 89ap; font-size: 9.5ap; overflow: hidden; }
+.footw { height: 26ap; }
+.p158 { position: absolute; left: 150ap; top: 13ap; width: 31ap; height: 13ap; }
+.p159 { position: absolute; left: 150ap; top: 13ap; width: 55ap; height: 13ap; }
+.p160 { position: absolute; left: 150ap; top: 13ap; width: 44ap; height: 11ap; }
+.p161 { position: absolute; left: 3ap; top: 18ap; width: 139ap; height: 166ap; background-image: url("assets/img/win-138x165.png"); background-size: 139ap 166ap; }
+.p162 { position: absolute; left: 6ap; top: 13ap; width: 47ap; height: 11ap; }
+.p163 { position: absolute; left: 147ap; top: 18ap; width: 99ap; height: 166ap; background-image: url("assets/img/win-98x165.png"); background-size: 99ap 166ap; }
+.p164 { position: absolute; left: 8ap; top: 14ap; width: 226ap; height: 44ap; }
+.p165 { position: absolute; left: 0ap; top: 4ap; width: 170ap; height: 40ap; }
+.p166 { position: absolute; left: 170ap; top: 10ap; width: 56ap; font-size: 15ap; }
+.p167 { position: absolute; left: 3ap; top: 18ap; width: 243ap; height: 69ap; background-image: url("assets/img/win-242x68.png"); background-size: 243ap 69ap; }
+.p168 { position: absolute; left: 6ap; top: 13ap; width: 44ap; height: 11ap; }
+.p169 { position: absolute; left: 3ap; top: 188ap; width: 40ap; height: 25ap; }
+.p170 { position: absolute; left: 44.5ap; top: 188ap; width: 40ap; height: 25ap; }
+.p171 { position: absolute; left: 86ap; top: 188ap; width: 40ap; height: 25ap; }
+.p172 { position: absolute; left: 127.5ap; top: 188ap; width: 40ap; height: 25ap; }
+.p173 { position: absolute; left: 169ap; top: 188ap; width: 40ap; height: 25ap; }
+.p174 { position: absolute; left: 210.5ap; top: 188ap; width: 18ap; height: 25ap; }
+.p175 { position: absolute; left: 230ap; top: 188ap; width: 18ap; height: 25ap; }
+.p176 { position: absolute; left: 0ap; top: 0ap; width: 248ap; height: 216ap; pointer-events: auto; }
+.p177 { position: absolute; left: 3ap; top: 8ap; width: 182ap; font-size: 23ap; overflow: hidden; }
+.p178 { position: absolute; left: 3ap; top: 29ap; width: 182ap; font-size: 17ap; overflow: hidden; }
+.p179 { position: absolute; left: 3ap; top: 52ap; width: 182ap; font-size: 11ap; overflow: hidden; }
+.p180 { position: absolute; left: 94ap; top: 150ap; width: 60ap; height: 22ap; }
+.p181 { position: absolute; left: 30ap; top: 70ap; width: 189ap; height: 69ap; background-image: url("assets/img/win-188x68.png"); background-size: 189ap 69ap; }

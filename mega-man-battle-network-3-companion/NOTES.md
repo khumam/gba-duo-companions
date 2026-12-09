@@ -1,4 +1,46 @@
-# Mega Man Battle Network 3 Blue companion: notes
+# Mega Man Battle Network 3 companion (Blue and White): notes
+
+## 2026-12-07: White added, new pages (not released, version 0.1.4; not device-tested)
+
+One pack for A3XE, A3XP, A6BE, A6BP. Same RAM; ROM tables per version (`BLUE` / `WHITE` in main.lua):
+
+| Table | Blue | White |
+|---|---|---|
+| chip names / descriptions | `087043EC` `08704E14` / `087052F4` `08707660` | `08704A00` `08705428` / `08705908` `08707C74` |
+| item names / item texts | `08711CAC` / `08712318` | `087122C0` / `0871292C` |
+| mail headers / icon palette | `087E8BAC` / `086A65D4` | `087E8FBC` / `086A64C8` |
+| Navi Cust program names (0xE7-ended, in id order from id 1) | `087EB00D` | `087EB41D` |
+
+| RAM | What | Proven |
+|---|---|---|
+| `02001882` | equipped folder, game slot: Fldr1 0, third (borrowed) 1, Fldr2 2 | game shows EQUIPPED after the pack's writes (White, Blue); game writes 1 for the third folder |
+| `02001897` | Regular memory, MB | "Fldr1 46MB" |
+| `0200189C` / `0200189D + slot` | REG position (0-29, FF none): current copy / per folder | red REG frame in the game (White, Blue) |
+| `02005778-7A` | Buster Attack / Speed / Charge, 0 = LV1 (read only) | writes showed LV 2/3/4; Blue screen matches |
+| `02001300` | 25 x 8: +0 = program id * 4 + variant | "BugStop" under the cursor |
+| `02001D90` | Navi Cust 5 x 5, row by row: record + 1 | grid shape matches both versions |
+| `020019C0 + 101` | SubChip limit per kind (the game's screen shows this minus 4 as "SubMem") | White: 8, screen x4 |
+
+Writes (behind GAME CHANGES): `equipFolder(f)` (slot + that folder's REG into `0200189C`), `setReg(f, k)` (Fldr1 / Fldr2,
+Standard chip, MB within Regular memory. Stricter than the game: this save's Fldr1 REG is FullCust, a Mega chip, so
+the game does allow some; which ones was not checked), `useSub` (replayed on White: HP 500 + 50 = 550 on the SubChip screen, MiniEnrg x4 -> x3).
+
+The game's own "Use folder" changes `02001882` and `0200189C` only (RAM diff, plus two counter bytes at `02001DD0`):
+the pack writes the same. Equip / REG checked on the Folder screen, not in a battle. Blue Navi Cust grid compared cell
+by cell with the game (the red tint on the game's screen is its blinking highlight). More's MAP tile shows the area map.
+
+New-game check, no save (`art/harness/newgame.steps`, White USA): title = waiting; Virus Lab = ready (HP 100, 0z,
+Fldr1 30 chips, no Fldr2, no mail, no programs, buster LV1).
+
+Library tabs by Library No.: Standard 1-200, Mega 201-285, Giga 286-307, P.A. 308+.
+
+Character slots show the pack's own emblem (`assets/ui/emblem.png`); no character art is drawn.
+
+Not done: mail body text; chip code change and pack counts; owned-but-not-installed programs and their texts; the game's
+program colours (the pack uses its own and says so); Navi Cust bugs; learned styles and charge-shot name; place names;
+Comm. and Save (left out on purpose). Europe ROMs checked offline with the USA dumps only. The "Not done / open" list
+further down is from v0.1.0: equipped folder, buster levels, programs and the Library split are done now, and the
+White (Europe) .sav is not empty (it is a working Blue save that White USA also loads).
 
 v0.1.0, 2026-12-01. USA (A3XE) and Europe (A3XP): every ROM table sits at the same address in both, and the USA save on
 the Europe ROM gives byte-identical RAM and pack output. Built from `ROMs/Mega Man Battle Network 3 - Blue Version (USA)

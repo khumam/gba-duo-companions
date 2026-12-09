@@ -1,28 +1,42 @@
--- Mega Man Battle Network 3 Blue (USA A3XE, Europe A3XP: same ROM tables and RAM) companion: the PET's Chip Folder, Library, MegaMan, E-mail and Key Items.
+-- Mega Man Battle Network 3 Blue (A3XE, A3XP) and White (A6BE, A6BP) companion: same RAM, tables per version: the PET's Chip Folder, Library, MegaMan, E-mail and Key Items.
 -- Addresses found with a headless mGBA run on the ROM and the player's save (2026-12-01); NOTES.md says how each was
 -- proven. The save block sits 1:1 in EWRAM from 0x02000000.
 
 -- ---- RAM ---------------------------------------------------------------------------------------------------------
 local MAGIC     = 0x02001E00   -- (stamp only after a first save) "ROCKMANEXE3 20021002" once a file is loaded
 local SEEN      = 0x02000330   -- Library: one bit per chip id, MSB first (0x80 = id 0)
-local FOLDERS   = { { 0x02001410, "Fldr1" }, { 0x02001500, "Fldr2" }, { 0x02001488, "ApprFldr" } }   -- 30 x (u16 id, u16 code)
+local FOLDERS   = { { 0x02001410, "Fldr1" }, { 0x02001500, "Fldr2" }, { 0x02001488, "Extra" } }   -- 30 x (u16 id, u16 code)
 local STYLE     = 0x02001881   -- type << 3 | element (0x13 = AquaCust)
 local HP, HPMAX = 0x020018A0, 0x020018A2
 local ZENNY     = 0x020018F4   -- u32
 local BUGFRAG   = 0x020018F8   -- u32
 local ITEMCNT   = 0x020019C0   -- u8 count per item id: key items 0-95, HPMemory 96, SubMem 101 (= subchip limit), subchips 112-117
 local MAILORD   = 0x020051A0   -- received mail ids, oldest first, 0x80 = empty
+-- the game numbers the folders in address order: Fldr1 = 0, the third (borrowed) folder = 1, Fldr2 = 2
+-- (FOLDERS above is in the order of the game's Folder screen). The third one can be used, not edited.
+local GAMESLOT  = { 0, 2, 1 }
+local EQUIPPED  = 0x02001882   -- game slot of the equipped folder
+local REGMEM    = 0x02001897   -- Regular memory in MB
+local REGCUR    = 0x0200189C   -- REG position of the equipped folder (0xFF none)
+local REGOF     = 0x0200189D   -- REG position per folder, + game slot
+local BUSTER    = 0x02005778   -- Attack, Speed, Charge: 0 = LV1 (rebuilt by the game: read only)
+local NCPARTS   = 0x02001300   -- 25 x 8 bytes: +0 program id * 4 + variant
+local NCGRID    = 0x02001D90   -- 5 x 5, row by row: part record + 1, 0 = empty
 
 -- ---- ROM ---------------------------------------------------------------------------------------------------------
 local CODE      = mem.read(0x080000AC, 4)
 local CHIPS     = 0x08011514   -- 32 bytes per chip: +2 element, +5 rarity (0-4), +6 MB, +8 u16 attack, +10 u16 Library No.,
-                               -- +16 icon, +20 picture (64x56), +24 its palette
-local NAMES     = { 0x087043EC, 0x08704E14 }   -- chip names, ids 0-255 and 256+: u16 offsets from the table, 0xE7 ends
-local DESCS     = { 0x087052F4, 0x08707660 }   -- chip descriptions, same shape
-local ITEMNAMES = 0x08711CAC                    -- key items, subchips and styles
-local ITEMDESCS = 0x08712318                    -- LZ77: the Key Item / SubChip screens' texts, u16 offsets per item id
-local MAILHDR   = 0x087E8BAC                    -- LZ77: u16 offsets; per mail id four fields: from, to, subject, (next sender)
-local ICON_PAL  = 0x086A65D4                    -- the chip icons' palette (BG bank 7 on the Folder screen)
+                               -- +16 icon, +20 picture (64x56), +24 its palette (same address in both versions)
+-- chip names / descriptions: ids 0-255 and 256+, u16 offsets from the table, 0xE7 ends. ITEMNAMES: key items,
+-- subchips and styles. ITEMDESCS (LZ77): the Key Item / SubChip screens' texts. MAILHDR (LZ77): per mail id four
+-- fields: from, to, subject, next sender. ICON_PAL: the chip icons' palette (BG bank 7 on the Folder screen).
+local BLUE = { NAMES = { 0x087043EC, 0x08704E14 }, DESCS = { 0x087052F4, 0x08707660 }, ITEMNAMES = 0x08711CAC,
+               ITEMDESCS = 0x08712318, MAILHDR = 0x087E8BAC, ICON_PAL = 0x086A65D4, NCPNAMES = 0x087EB00D }
+local WHITE = { NAMES = { 0x08704A00, 0x08705428 }, DESCS = { 0x08705908, 0x08707C74 }, ITEMNAMES = 0x087122C0,
+                ITEMDESCS = 0x0871292C, MAILHDR = 0x087E8FBC, ICON_PAL = 0x086A64C8, NCPNAMES = 0x087EB41D }
+local ROMS = { A3XE = BLUE, A3XP = BLUE, A6BE = WHITE, A6BP = WHITE }
+local R = ROMS[CODE] or BLUE
+local NAMES, DESCS, ITEMNAMES, ITEMDESCS, MAILHDR, ICON_PAL = R.NAMES, R.DESCS, R.ITEMNAMES, R.ITEMDESCS, R.MAILHDR, R.ICON_PAL
 local CHIP_MAX  = 384
 
 local ELEMENTS = { [0] = "", "Elec", "Heat", "Aqua", "Wood" }
@@ -127,24 +141,54 @@ local function chipInfo(id)
 end
 
 -- ---- pages -------------------------------------------------------------------------------------------------------
+local function chipId(base, k)
+  local id = mem.u16(base + 4 * k)
+  if id > CHIP_MAX then id = 0 end
+  return id
+end
+-- a folder the player has: every one of its 30 places holds a chip
+local function fullFolder(f)
+  for k = 0, 29 do if chipId(FOLDERS[f][1], k) == 0 then return false end end
+  return true
+end
+-- Regular chip: a Standard chip (Library No. 1-200) that fits the Regular memory
+local function regOk(id)
+  local lib = mem.u16(rec(id) + 10)
+  return id > 0 and lib >= 1 and lib <= 200 and mem.u8(rec(id) + 6) <= mem.u8(REGMEM)
+end
+local function canEdit(f) return f == 1 or f == 2 end   -- the third folder is borrowed: use it, don't edit it
+
 local function folderPage(ui, out)
-  local f = tonumber(ui.folder) or 1
-  if not FOLDERS[f] then f = 1 end
+  local eq = mem.u8(EQUIPPED)
+  local has = { true, fullFolder(2), chipId(FOLDERS[3][1], 0) > 0 }
+  local f = tonumber(ui.folder)
+  if not f then f = 1; for i = 1, 3 do if GAMESLOT[i] == eq then f = i end end end
+  if not FOLDERS[f] or not has[f] then f = 1 end
   local base = FOLDERS[f][1]
-  local rows, mb = {}, 0
+  local reg = mem.u8(REGOF + GAMESLOT[f])
+  local rows, mb, n = {}, 0, 0
   local sel = tonumber(ui.slot) or 0
   for k = 0, 29 do
-    local id, code = mem.u16(base + 4 * k), mem.u16(base + 4 * k + 2)
-    if id > CHIP_MAX then id = 0 end
+    local id, code = chipId(base, k), mem.u16(base + 4 * k + 2)
     local c = chipInfo(id)
     c.slot, c.code, c.on, c.odd = k, letter(code), (k == sel), (k % 2 == 1)
+    c.reg = (k == reg and id > 0)
     mb = mb + c.mb
+    if id > 0 then n = n + 1 end
     rows[#rows + 1] = c
   end
   local s = rows[sel + 1] or rows[1]
   s.picture, s.desc = picture(s.id), chipDesc(s.id)
-  out.folder, out.chip, out.folderName, out.folderMb = rows, s, FOLDERS[f][2], mb
+  out.folder, out.chip, out.folderName, out.folderMb, out.folderCount = rows, s, FOLDERS[f][2], mb, n
+  out.fno = f
   out.f1on, out.f2on, out.f3on = f == 1, f == 2, f == 3
+  out.f1eq, out.f2eq, out.f3eq = eq == GAMESLOT[1], eq == GAMESLOT[2], eq == GAMESLOT[3]
+  out.hasF2, out.hasF3 = has[2], has[3]
+  out.regMem = mem.u8(REGMEM)
+  out.canEquip = eq ~= GAMESLOT[f] and fullFolder(f)
+  out.isEquipped = eq == GAMESLOT[f]
+  out.canReg = canEdit(f) and not s.reg and regOk(s.id)
+  out.isReg = s.reg
 end
 
 local libOrder
@@ -160,10 +204,20 @@ local function libraryOrder()
   return t
 end
 
+-- the game's four Library tabs, by Library No.
+local LIBTABS = { { 1, 200 }, { 201, 285 }, { 286, 307 }, { 308, 399 } }
+
 local function libraryPage(ui, out)
   local want = tonumber(ui.lib)
+  local tab = tonumber(ui.libTab) or 1
+  if not LIBTABS[tab] then tab = 1 end
+  for i = 1, 4 do out["lt" .. i] = (i == tab) end
   local rows, nSeen, sel = {}, 0, nil
-  for k, e in ipairs(libraryOrder()) do
+  local list = {}
+  for _, e in ipairs(libraryOrder()) do
+    if e.n >= LIBTABS[tab][1] and e.n <= LIBTABS[tab][2] then list[#list + 1] = e end
+  end
+  for k, e in ipairs(list) do
     local isSeen = seen(e.id)
     local row = { id = e.id, no = tostring(e.n), seen = isSeen, unseen = not isSeen, odd = (k % 2 == 0), count = "" }
     if isSeen then
@@ -184,7 +238,7 @@ local function libraryPage(ui, out)
     c.picture, c.desc, c.no = picture(sel.id), chipDesc(sel.id), sel.no
     out.lchip = c
   end
-  out.hasLchip = sel ~= nil
+  out.hasLchip, out.noLchip = sel ~= nil, sel == nil
 end
 
 local function megamanPage(ui, out)
@@ -198,36 +252,89 @@ local function megamanPage(ui, out)
   out.regUp = mem.u8(ITEMCNT + 98) + mem.u8(ITEMCNT + 99) + mem.u8(ITEMCNT + 100)
   out.subMax = mem.u8(ITEMCNT + 101)
   out.bugfrag = tostring(mem.u32(BUGFRAG))
+  out.atkLv, out.spdLv, out.chgLv = mem.u8(BUSTER) + 1, mem.u8(BUSTER + 1) + 1, mem.u8(BUSTER + 2) + 1
+  out.regMem = mem.u8(REGMEM)
+end
+
+-- Navi Cust: the 5 x 5 memory map and the programs on it. The game's colour table isn't mapped, so each program gets
+-- its own colour here (the screen says so).
+local NCCOLORS = { "#e07000", "#e58fc0", "#e6d800", "#d9d9d9", "#3994ef", "#31a521", "#d64545", "#9a6ae0" }
+local ncNames
+local function ncName(id)
+  if not ncNames then
+    ncNames = {}
+    local a = R.NCPNAMES
+    for i = 1, 63 do
+      local len = 0
+      while len < 16 and mem.u8(a + len) ~= 0xE7 do len = len + 1 end
+      if len >= 16 then break end
+      ncNames[i] = readText(a, len + 1)
+      a = a + len + 1
+    end
+  end
+  return ncNames[id] or "?"
+end
+
+local function navicustPage(ui, out)
+  local grid, used, onLine = {}, {}, {}
+  for i = 0, 24 do
+    local v = mem.u8(NCGRID + i)
+    if v > 25 then v = 0 end
+    grid[i] = v
+    if v > 0 then
+      used[v] = (used[v] or 0) + 1
+      if i >= 10 and i <= 14 then onLine[v] = true end
+    end
+  end
+  local parts, want, sel = {}, tonumber(ui.ncp), nil
+  for k = 1, 25 do
+    local b = mem.u8(NCPARTS + 8 * (k - 1))
+    if used[k] and b >= 4 then
+      local p = { n = k, name = ncName(b >> 2), color = NCCOLORS[(k - 1) % #NCCOLORS + 1], blocks = used[k],
+                  line = onLine[k] and "On the command line" or "Off the command line", on = (want == k) }
+      parts[#parts + 1] = p
+      if p.on then sel = p end
+    end
+  end
+  if not sel and parts[1] then sel = parts[1]; sel.on = true end
+  local cells = {}
+  for i = 0, 24 do
+    local v, color = grid[i], "#27435c"
+    if v > 0 then color = NCCOLORS[(v - 1) % #NCCOLORS + 1] end
+    cells[#cells + 1] = { n = v, color = color, on = sel ~= nil and v == sel.n }
+  end
+  out.cells, out.parts, out.ncCount = cells, parts, #parts
+  out.hasPart, out.noPart = sel ~= nil, sel == nil
+  out.part = sel or { name = "", blocks = 0, line = "", color = "#27435c" }
 end
 
 local function itemsPage(ui, out)
   local want = tonumber(ui.item)
+  local tab = ui.itemTab == "key" and "key" or "sub"
   local rows, sel = {}, nil
+  local keys, subs, cap = {}, {}, mem.u8(ITEMCNT + 101)
   for id = 0, 95 do
     if mem.u8(ITEMCNT + id) > 0 then
       local nm = itemName(id)
-      if nm ~= "" and not nm:find("^ITEM") then
-        local row = { id = id, name = nm, on = (want == id) }
-        rows[#rows + 1] = row
-        if want == id then sel = row end
-      end
+      if nm ~= "" and not nm:find("^ITEM") then keys[#keys + 1] = { id = id, name = nm, count = "", big = "" } end
     end
   end
-  local subs, cap = {}, mem.u8(ITEMCNT + 101)
   for _, id in ipairs(SUBCHIPS) do
     local c = mem.u8(ITEMCNT + id)
-    if c > 0 then
-      local row = { id = id, name = itemName(id), count = c .. "/" .. cap, on = (want == id) }
-      subs[#subs + 1] = row
-      if want == id then sel = row end
-    end
+    if c > 0 then subs[#subs + 1] = { id = id, name = itemName(id), count = "x" .. c, big = c .. " / " .. cap } end
   end
-  if not sel and rows[1] then sel = rows[1]; rows[1].on = true end
-  out.items, out.subchips, out.itemCount, out.hasSubs = rows, subs, #rows, #subs > 0
+  rows = tab == "key" and keys or subs
+  for _, r in ipairs(rows) do r.on = (want == r.id); if r.on then sel = r end end
+  if not sel and rows[1] then sel = rows[1]; sel.on = true end
+  out.items, out.noItems = rows, #rows == 0
+  out.subTab, out.keyTab = tab == "sub", tab == "key"
+  out.subMax, out.keyCount = cap, #keys
+  out.noText = tab == "sub" and "No SubChips yet." or "No key items yet."
   local hp, hpMax = mem.u16(HP), mem.u16(HPMAX)
   local s = sel or {}
   local usable = (s.id == 112 or s.id == 113) and mem.u8(ITEMCNT + (s.id or 0)) > 0
-  out.sel = { id = s.id or 0, name = s.name or "", count = s.count or "", desc = s.id and itemDesc(s.id) or "",
+  out.hasSel = sel ~= nil
+  out.sel = { id = s.id or 0, name = s.name or "", big = s.big or "", desc = s.id and itemDesc(s.id) or "",
               canUse = usable and hp < hpMax, full = usable and hp >= hpMax }
 end
 
@@ -303,6 +410,13 @@ local function watch()
 end
 
 -- ---- update ------------------------------------------------------------------------------------------------------
+local function morePage(ui, out)
+  megamanPage(ui, out)
+  navicustPage(ui, out)
+end
+
+local TABOF = { navicust = "megaman", map = "more" }
+
 local function baseUpdate(ui)
   local hp, hpMax = mem.u16(HP), mem.u16(HPMAX)
   -- No save needed: the file's "ROCKMANEXE3" stamp is only written by the first save, but a new game already
@@ -310,6 +424,10 @@ local function baseUpdate(ui)
   if hpMax == 0 or hpMax > 3000 then lastMail, lastSeen = nil, nil; return { waiting = true, ready = false } end
   watch()
   local out = { waiting = false, ready = true }
+  out.alertsOff = ui.alerts == "off"
+  out.alertsLabel = out.alertsOff and "OFF" or "ON"
+  out.alertsNext = out.alertsOff and "on" or "off"
+  if out.alertsOff then alert, alertTicks = nil, 0 end
   out.alertText = alert and alert.text or ""
   out.alertMail, out.alertLib = alert ~= nil and alert.page == "mail", alert ~= nil and alert.page == "library"
   out.hp, out.hpMax, out.hpPct = hp, hpMax, hp / hpMax
@@ -319,7 +437,9 @@ local function baseUpdate(ui)
   elseif page == "library" then libraryPage(ui, out)
   elseif page == "megaman" then megamanPage(ui, out)
   elseif page == "mail" then mailPage(ui, out)
-  elseif page == "items" then itemsPage(ui, out) end
+  elseif page == "items" then itemsPage(ui, out)
+  elseif page == "navicust" then navicustPage(ui, out)
+  elseif page == "more" then morePage(ui, out) end
   return out
 end
 
@@ -330,7 +450,10 @@ function update(ui)
     if log then log("update error: " .. tostring(r)) end
     r = lastGood
   end
-  if r and r.ready then r["nav_" .. (ui.page or "folder")] = true end
+  if r and r.ready then
+    local page = ui.page or "folder"
+    r["nav_" .. (TABOF[page] or page)] = true
+  end
   return r
 end
 
@@ -346,10 +469,29 @@ function actions.useSub(id)
   mem.write8(ITEMCNT + id, n - 1)
 end
 
+-- equip a folder: the slot, and that folder's Regular chip as the current one (as the game's Folder menu does)
+function actions.equipFolder(f)
+  f = tonumber(f)
+  if not f or not FOLDERS[f] or not fullFolder(f) then return end
+  local hpMax = mem.u16(HPMAX)
+  if hpMax == 0 or hpMax > 3000 then return end
+  mem.write8(EQUIPPED, GAMESLOT[f])
+  mem.write8(REGCUR, mem.u8(REGOF + GAMESLOT[f]))
+end
+-- make the chip at place k (0-29) the folder's Regular chip
+function actions.setReg(f, k)
+  f, k = tonumber(f), tonumber(k)
+  if not f or not k or not canEdit(f) or k < 0 or k > 29 or k % 1 ~= 0 then return end
+  local hpMax = mem.u16(HPMAX)
+  if hpMax == 0 or hpMax > 3000 or not regOk(chipId(FOLDERS[f][1], k)) then return end
+  mem.write8(REGOF + GAMESLOT[f], k)
+  if mem.u8(EQUIPPED) == GAMESLOT[f] then mem.write8(REGCUR, k) end
+end
+
 -- ---- probe -------------------------------------------------------------------------------------------------------
 function probe()
-  if CODE ~= "A3XE" and CODE ~= "A3XP" then
-    return false, "This pack is made for Mega Man Battle Network 3 Blue (USA or Europe). This ROM is " .. tostring(game and game.code) .. "."
+  if not ROMS[CODE] then
+    return false, "This pack is made for Mega Man Battle Network 3 Blue or White (USA or Europe). This ROM is " .. tostring(game and game.code) .. "."
   end
   if readText(NAMES[1] + mem.u16(NAMES[1] + 2), 8) ~= "Cannon" or mem.u16(CHIPS + 32 + 8) ~= 40 then
     return false, "This copy of Battle Network 3 isn't one the pack was made for: it may be a translation or a romhack."
@@ -456,7 +598,7 @@ do
   local realUpdate = update
   function update(ui)
     local out = realUpdate(ui)
-    if type(out) == "table" and out.ready and ui and ui.page == "map" then
+    if type(out) == "table" and out.ready and ui and (ui.page == "map" or ui.page == "more") then
       local okm, err = pcall(mapPage, out)
       if not okm and log then log("map: " .. tostring(err)) end
     end

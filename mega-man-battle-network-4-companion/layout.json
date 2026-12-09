@@ -1,0 +1,2673 @@
+{
+  "type": "box",
+  "class": "main",
+  "children": [
+    {
+      "type": "box",
+      "class": "waiting",
+      "children": [
+        {
+          "type": "box",
+          "class": "wt",
+          "children": [
+            {
+              "type": "text",
+              "class": "wt-title",
+              "text": "{title}"
+            },
+            {
+              "type": "text",
+              "class": "wt-sub",
+              "text": "GBA Duo companion pack"
+            },
+            {
+              "type": "button",
+              "class": "wait-open",
+              "onClick": [
+                {
+                  "set": {
+                    "openEarly": "1"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "class": "wait-open-t",
+                  "text": "OPEN"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "visibleIf": "$waiting"
+    },
+    {
+      "type": "box",
+      "class": "ready",
+      "children": [
+        {
+          "type": "pages",
+          "class": "stage",
+          "pages": [
+            {
+              "name": "folder",
+              "child": {
+                "type": "box",
+                "class": "page folder",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Chip Folder"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{folderCount}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "col-card",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel card",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "artbox",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "class": "art",
+                                    "src": "$chip.picture",
+                                    "visibleIf": "$chip.picture"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-name",
+                                "text": "{chip.name}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "card-bar",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "card-code",
+                                    "text": "{chip.code}"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "card-atk",
+                                    "text": "{chip.atkText}"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-line",
+                                "text": "{chip.line}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-desc",
+                                "text": "{chip.desc}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "grow",
+                                "children": []
+                              },
+                              {
+                                "type": "button",
+                                "class": "act",
+                                "onClick": [
+                                  {
+                                    "call": "setReg",
+                                    "args": [
+                                      "{fno}",
+                                      "{slotNo}"
+                                    ]
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "act-t",
+                                    "text": "SET REG"
+                                  }
+                                ],
+                                "visibleIf": "$canReg"
+                              },
+                              {
+                                "type": "button",
+                                "class": "act",
+                                "onClick": [
+                                  {
+                                    "call": "equipFolder",
+                                    "args": [
+                                      "{fno}"
+                                    ]
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "act-t",
+                                    "text": "USE FOLDER"
+                                  }
+                                ],
+                                "visibleIf": "$canEquip"
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-hint",
+                                "text": "Close the game's menu to change.",
+                                "visibleIf": "$menuOpen"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "col-r",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "ftabs",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "folder": 1,
+                                      "slot": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Fldr1"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "emark",
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "class": "emark-t",
+                                            "text": "E"
+                                          }
+                                        ],
+                                        "visibleIf": "$f1eq"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$f1on"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "folder": 2,
+                                      "slot": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Fldr2"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "emark",
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "class": "emark-t",
+                                            "text": "E"
+                                          }
+                                        ],
+                                        "visibleIf": "$f2eq"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$f2on"
+                                },
+                                "visibleIf": "$hasF2"
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "folder": 3,
+                                      "slot": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Xfolder"
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "emark",
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "class": "emark-t",
+                                            "text": "E"
+                                          }
+                                        ],
+                                        "visibleIf": "$f3eq"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$f3on"
+                                },
+                                "visibleIf": "$hasF3"
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "navigate": "pack"
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "ft-t",
+                                    "text": "PACK >"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "panel listw",
+                            "children": [
+                              {
+                                "type": "list",
+                                "class": "rows",
+                                "items": "$folder",
+                                "template": {
+                                  "type": "button",
+                                  "class": "row",
+                                  "onClick": [
+                                    {
+                                      "set": {
+                                        "slot": "{slot}"
+                                      }
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "class": "row-icon",
+                                      "src": "$icon",
+                                      "visibleIf": "$icon"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "box",
+                                      "class": "regm",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "class": "regm-t",
+                                          "text": "REG"
+                                        }
+                                      ],
+                                      "visibleIf": "$reg"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-code",
+                                      "text": "{code}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-num",
+                                      "text": "{mbText}"
+                                    }
+                                  ],
+                                  "classIf": {
+                                    "sel": "$on"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "limits",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "lim",
+                                    "text": "Reg.Mem {regMem}MB"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "lim",
+                                    "text": "MegaChip {megaMax}"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "lim",
+                                    "text": "GigaChip {gigaMax}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "library",
+              "child": {
+                "type": "box",
+                "class": "page library",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Library"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{libCount}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "col-card",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel card",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "artbox",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "class": "art",
+                                    "src": "$lchip.picture",
+                                    "visibleIf": "$lchip.picture"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-name",
+                                "text": "{lchip.name}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "card-bar",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "card-code",
+                                    "text": "No.{lchip.no}",
+                                    "visibleIf": "$lchip.no"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "card-atk",
+                                    "text": "{lchip.atkText}"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-line",
+                                "text": "{lchip.codes}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-desc",
+                                "text": "{lchip.desc}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "grow",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ],
+                        "visibleIf": "$hasLchip"
+                      },
+                      {
+                        "type": "box",
+                        "class": "col-card",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel card nocard",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "emblem",
+                                "src": "$emblem"
+                              },
+                              {
+                                "type": "text",
+                                "class": "empty-t",
+                                "text": "No chip data"
+                              }
+                            ]
+                          }
+                        ],
+                        "visibleIf": "$noLchip"
+                      },
+                      {
+                        "type": "box",
+                        "class": "col-r",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "ftabs tall",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "ft two",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "libTab": 1,
+                                      "lib": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-col",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Standard"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "ft-s",
+                                        "text": "{lc1}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$lt1"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft two",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "libTab": 2,
+                                      "lib": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-col",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Mega"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "ft-s",
+                                        "text": "{lc2}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$lt2"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft two",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "libTab": 3,
+                                      "lib": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-col",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Giga"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "ft-s",
+                                        "text": "{lc3}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$lt3"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft two",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "libTab": 4,
+                                      "lib": 0
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-col",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Secret"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "ft-s",
+                                        "text": "{lc4}"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$lt4"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "panel listw",
+                            "children": [
+                              {
+                                "type": "list",
+                                "class": "rows",
+                                "items": "$library",
+                                "template": {
+                                  "type": "button",
+                                  "class": "row",
+                                  "onClick": [
+                                    {
+                                      "set": {
+                                        "lib": "{id}"
+                                      }
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "row-no",
+                                      "text": "{no}",
+                                      "visibleIf": "$no"
+                                    },
+                                    {
+                                      "type": "image",
+                                      "class": "row-icon",
+                                      "src": "$icon",
+                                      "visibleIf": "$hasIcon"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-stars",
+                                      "text": "{stars}"
+                                    }
+                                  ],
+                                  "classIf": {
+                                    "sel": "$on",
+                                    "unseen": "$unseen"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "empty",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "empty-t",
+                                    "text": "Nothing found yet."
+                                  }
+                                ],
+                                "visibleIf": "$noLib"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "megaman",
+              "child": {
+                "type": "box",
+                "class": "page megaman",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "MegaMan"
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body stack",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "mm-top",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "dark navi",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "emblem",
+                                "src": "$emblem"
+                              },
+                              {
+                                "type": "text",
+                                "class": "hpv",
+                                "text": "{hp} / {hpMax}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "navi-n",
+                                "text": "MegaMan"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "grow col",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "panel buster",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "tag",
+                                    "text": "MEGA BUSTER"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "kv",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "kv-k",
+                                        "text": "Attack"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "kv-v",
+                                        "text": "LV {atkLv}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "kv",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "kv-k",
+                                        "text": "Speed"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "kv-v",
+                                        "text": "LV {spdLv}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "kv",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "kv-k",
+                                        "text": "Charge"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "kv-v",
+                                        "text": "LV {chgLv}"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "kv",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "kv-k",
+                                        "text": "Charge shot"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "class": "kv-v",
+                                        "text": "{chargeShot}"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "box",
+                                "class": "panel limitw",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "tag",
+                                    "text": "FOLDER LIMITS"
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "pw-row",
+                                    "children": [
+                                      {
+                                        "type": "box",
+                                        "class": "pw",
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "class": "pw-v",
+                                            "text": "{regMem}MB"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "class": "pw-k",
+                                            "text": "Reg.Mem"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "pw",
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "class": "pw-v",
+                                            "text": "{megaMax}"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "class": "pw-k",
+                                            "text": "Mega"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "box",
+                                        "class": "pw",
+                                        "children": [
+                                          {
+                                            "type": "text",
+                                            "class": "pw-v",
+                                            "text": "{gigaMax}"
+                                          },
+                                          {
+                                            "type": "text",
+                                            "class": "pw-k",
+                                            "text": "Giga"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "mm-bot",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel progw",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "tag",
+                                "text": "PROGRAMS {ncCount}"
+                              },
+                              {
+                                "type": "list",
+                                "class": "progs",
+                                "items": "$partsTop",
+                                "template": {
+                                  "type": "box",
+                                  "class": "prog",
+                                  "children": [
+                                    {
+                                      "type": "box",
+                                      "class": "sw",
+                                      "children": [],
+                                      "bindStyle": {
+                                        "background-color": "{color}"
+                                      }
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "prog-t",
+                                      "text": "{name}"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "empty",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "empty-t",
+                                    "text": "None installed."
+                                  }
+                                ],
+                                "visibleIf": "$noPart"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "big go",
+                            "onClick": [
+                              {
+                                "navigate": "navicust"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "big-t",
+                                "text": "NAVI CUST >"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "big red",
+                            "onClick": [
+                              {
+                                "navigate": "records"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "big-w",
+                                "text": "RECORDS >"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "mail",
+              "child": {
+                "type": "box",
+                "class": "page mail",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "E-mail"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{mailCount}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "panel listw mlist",
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "rows",
+                            "items": "$mails",
+                            "template": {
+                              "type": "button",
+                              "class": "row mail",
+                              "onClick": [
+                                {
+                                  "set": {
+                                    "mail": "{id}"
+                                  }
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "type": "image",
+                                  "class": "mail-face",
+                                  "src": "$emblem"
+                                },
+                                {
+                                  "type": "box",
+                                  "class": "mail-two",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "mail-from",
+                                      "text": "{no}  {sender}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "mail-sub",
+                                      "text": "{subject}"
+                                    }
+                                  ]
+                                }
+                              ],
+                              "classIf": {
+                                "sel": "$on"
+                              }
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "empty",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "empty-t",
+                                "text": "No mail yet."
+                              }
+                            ],
+                            "visibleIf": "$noMail"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "col-r",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel mhead",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "tag",
+                                "text": "HEADER"
+                              },
+                              {
+                                "type": "text",
+                                "class": "mh-v",
+                                "text": "FROM  {mail.sender}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "mh-v",
+                                "text": "TO  {mail.to}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "mh-s",
+                                "text": "{mail.subject}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "panel mbody",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "tag",
+                                "text": "MESSAGE"
+                              },
+                              {
+                                "type": "box",
+                                "class": "mscroll",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "mb-t",
+                                    "text": "{mail.body}"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "visibleIf": "$hasMail"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "items",
+              "child": {
+                "type": "box",
+                "class": "page items",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Items"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{subMem}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "ibar",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "ftabs itabs",
+                        "children": [
+                          {
+                            "type": "button",
+                            "class": "ft",
+                            "onClick": [
+                              {
+                                "set": {
+                                  "itemTab": "sub",
+                                  "item": -1
+                                }
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "ft-in",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "ft-t",
+                                    "text": "SubChip"
+                                  }
+                                ]
+                              }
+                            ],
+                            "classIf": {
+                              "on": "$subTab"
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "class": "ft",
+                            "onClick": [
+                              {
+                                "set": {
+                                  "itemTab": "key",
+                                  "item": -1
+                                }
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "ft-in",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "ft-t",
+                                    "text": "Key Item"
+                                  }
+                                ]
+                              }
+                            ],
+                            "classIf": {
+                              "on": "$keyTab"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "ihp",
+                        "text": "HP {hp} / {hpMax}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "panel listw",
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "rows",
+                            "items": "$subs",
+                            "template": {
+                              "type": "button",
+                              "class": "sub",
+                              "onClick": [
+                                {
+                                  "set": {
+                                    "item": "{id}"
+                                  }
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "type": "box",
+                                  "class": "sub-top",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "class": "sub-n",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "sub-c",
+                                      "text": "{count}"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "sub-d",
+                                  "text": "{desc}"
+                                }
+                              ],
+                              "classIf": {
+                                "sel": "$on"
+                              }
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "empty",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "empty-t",
+                                "text": "No SubChips."
+                              }
+                            ],
+                            "visibleIf": "$noSubs"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "panel side",
+                        "children": [
+                          {
+                            "type": "image",
+                            "class": "emblem",
+                            "src": "$emblem"
+                          },
+                          {
+                            "type": "text",
+                            "class": "side-n",
+                            "text": "{sel.name}"
+                          },
+                          {
+                            "type": "text",
+                            "class": "side-d",
+                            "text": "{sel.desc}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "grow",
+                            "children": []
+                          },
+                          {
+                            "type": "button",
+                            "class": "use",
+                            "onClick": [
+                              {
+                                "call": "useSub",
+                                "args": [
+                                  "{sel.id}"
+                                ]
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "use-t",
+                                "text": "USE"
+                              }
+                            ],
+                            "visibleIf": "$sel.canUse"
+                          },
+                          {
+                            "type": "text",
+                            "class": "card-hint",
+                            "text": "HP is full!",
+                            "visibleIf": "$sel.full"
+                          },
+                          {
+                            "type": "text",
+                            "class": "card-hint",
+                            "text": "Close the game's menu to use.",
+                            "visibleIf": "$sel.busy"
+                          }
+                        ],
+                        "visibleIf": "$hasSel"
+                      }
+                    ],
+                    "visibleIf": "$subTab"
+                  },
+                  {
+                    "type": "box",
+                    "class": "body stack",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "panel listw",
+                        "children": [
+                          {
+                            "type": "list",
+                            "class": "keys",
+                            "items": "$keys",
+                            "template": {
+                              "type": "button",
+                              "class": "key",
+                              "onClick": [
+                                {
+                                  "set": {
+                                    "item": "{id}"
+                                  }
+                                }
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "key-n",
+                                  "text": "{name}"
+                                }
+                              ],
+                              "classIf": {
+                                "sel": "$on"
+                              }
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "empty",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "empty-t",
+                                "text": "No key items."
+                              }
+                            ],
+                            "visibleIf": "$noKeys"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "panel keyinfo",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "tag",
+                            "text": "{sel.name}"
+                          },
+                          {
+                            "type": "box",
+                            "class": "mscroll",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "mb-t",
+                                "text": "{sel.desc}"
+                              }
+                            ]
+                          }
+                        ],
+                        "visibleIf": "$hasSel"
+                      }
+                    ],
+                    "visibleIf": "$keyTab"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "more",
+              "child": {
+                "type": "box",
+                "class": "page more",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "More"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body stack",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "mm-top",
+                        "children": [
+                          {
+                            "type": "button",
+                            "class": "tile wide",
+                            "onClick": [
+                              {
+                                "navigate": "navicust"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "list",
+                                "class": "mini-grid",
+                                "items": "$cells",
+                                "template": {
+                                  "type": "box",
+                                  "class": "mini-cell",
+                                  "children": [],
+                                  "bindStyle": {
+                                    "background-color": "{color}"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "text",
+                                "class": "tile-t",
+                                "text": "NAVI CUST"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "tile narrow",
+                            "onClick": [
+                              {
+                                "navigate": "records"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "tag",
+                                "text": "DELETE TIME"
+                              },
+                              {
+                                "type": "text",
+                                "class": "tile-v",
+                                "text": "{recTime}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "tile-n",
+                                "text": "{recName}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "tile-s",
+                                "text": "ALL RECORDS >"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "panel wallet",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "wal",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "wal-k",
+                                "text": "Zenny"
+                              },
+                              {
+                                "type": "text",
+                                "class": "wal-v",
+                                "text": "{zenny}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "wal",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "wal-k",
+                                "text": "BugFrag"
+                              },
+                              {
+                                "type": "text",
+                                "class": "wal-v",
+                                "text": "{bugfrag}"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "wal",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "wal-k",
+                                "text": "Place"
+                              },
+                              {
+                                "type": "text",
+                                "class": "wal-v",
+                                "text": "{place}"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "pack",
+              "child": {
+                "type": "box",
+                "class": "page pack",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Chip Pack"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{packTotal} chips"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "col-card",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel card",
+                            "children": [
+                              {
+                                "type": "box",
+                                "class": "artbox",
+                                "children": [
+                                  {
+                                    "type": "image",
+                                    "class": "art",
+                                    "src": "$pchip.picture",
+                                    "visibleIf": "$pchip.picture"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-name",
+                                "text": "{pchip.name}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "card-bar",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "card-code",
+                                    "text": "{pchip.code}"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "card-atk",
+                                    "text": "{pchip.atkText}"
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-line",
+                                "text": "{pchip.line}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "card-desc",
+                                "text": "{pchip.desc}"
+                              },
+                              {
+                                "type": "box",
+                                "class": "grow",
+                                "children": []
+                              },
+                              {
+                                "type": "button",
+                                "class": "act",
+                                "onClick": [
+                                  {
+                                    "navigate": "folder"
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "act-t",
+                                    "text": "< FOLDER"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "col-r",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "ftabs",
+                            "children": [
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "sort": "id",
+                                      "pack": -1
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "ID"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$so_id"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "sort": "abc",
+                                      "pack": -1
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "ABC"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$so_abc"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "sort": "code",
+                                      "pack": -1
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Code"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$so_code"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "sort": "atk",
+                                      "pack": -1
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Atk"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$so_atk"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "sort": "mb",
+                                      "pack": -1
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "MB"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$so_mb"
+                                }
+                              },
+                              {
+                                "type": "button",
+                                "class": "ft",
+                                "onClick": [
+                                  {
+                                    "set": {
+                                      "sort": "qty",
+                                      "pack": -1
+                                    }
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "box",
+                                    "class": "ft-in",
+                                    "children": [
+                                      {
+                                        "type": "text",
+                                        "class": "ft-t",
+                                        "text": "Qty"
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "classIf": {
+                                  "on": "$so_qty"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "panel listw",
+                            "children": [
+                              {
+                                "type": "list",
+                                "class": "rows",
+                                "items": "$pack",
+                                "template": {
+                                  "type": "button",
+                                  "class": "row",
+                                  "onClick": [
+                                    {
+                                      "set": {
+                                        "pack": "{key}"
+                                      }
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "image",
+                                      "class": "row-icon",
+                                      "src": "$icon",
+                                      "visibleIf": "$icon"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-code",
+                                      "text": "{code}"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-num",
+                                      "text": "{count}"
+                                    }
+                                  ],
+                                  "classIf": {
+                                    "sel": "$on"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "empty",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "empty-t",
+                                    "text": "The pack is empty."
+                                  }
+                                ],
+                                "visibleIf": "$noPack"
+                              },
+                              {
+                                "type": "text",
+                                "class": "more-t",
+                                "text": "{packMore}",
+                                "visibleIf": "$packMore"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "navicust",
+              "child": {
+                "type": "box",
+                "class": "page navicust",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Navi Cust"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{ncCount}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "dark ncw",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "nc-board",
+                            "children": [
+                              {
+                                "type": "list",
+                                "class": "nc-grid",
+                                "items": "$cells",
+                                "template": {
+                                  "type": "box",
+                                  "class": "nc-cell",
+                                  "children": [],
+                                  "bindStyle": {
+                                    "background-color": "{color}"
+                                  },
+                                  "classIf": {
+                                    "on": "$on"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "nc-line",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "nc-note",
+                            "text": "The black bar is the command line."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "col-r",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "panel listw",
+                            "children": [
+                              {
+                                "type": "list",
+                                "class": "rows",
+                                "items": "$parts",
+                                "template": {
+                                  "type": "button",
+                                  "class": "row slim",
+                                  "onClick": [
+                                    {
+                                      "set": {
+                                        "ncp": "{n}"
+                                      }
+                                    }
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "box",
+                                      "class": "sw",
+                                      "children": [],
+                                      "bindStyle": {
+                                        "background-color": "{color}"
+                                      }
+                                    },
+                                    {
+                                      "type": "text",
+                                      "class": "row-name",
+                                      "text": "{name}"
+                                    }
+                                  ],
+                                  "classIf": {
+                                    "sel": "$on"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "empty",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "empty-t",
+                                    "text": "No programs installed."
+                                  }
+                                ],
+                                "visibleIf": "$noPart"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "box",
+                            "class": "panel ncinfo",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "tag",
+                                "text": "INFORMATION"
+                              },
+                              {
+                                "type": "text",
+                                "class": "nc-desc",
+                                "text": "{part.desc}",
+                                "visibleIf": "$hasPart"
+                              },
+                              {
+                                "type": "text",
+                                "class": "nc-sub",
+                                "text": "{part.info}",
+                                "visibleIf": "$hasPart"
+                              },
+                              {
+                                "type": "box",
+                                "class": "grow",
+                                "children": []
+                              },
+                              {
+                                "type": "button",
+                                "class": "act",
+                                "onClick": [
+                                  {
+                                    "navigate": "megaman"
+                                  }
+                                ],
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "act-t",
+                                    "text": "< MEGAMAN"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "records",
+              "child": {
+                "type": "box",
+                "class": "page records",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Delete Time"
+                      },
+                      {
+                        "type": "box",
+                        "class": "pill",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "pill-t",
+                            "text": "{recCount}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "class": "head-right",
+                        "text": "{zenny}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "body stack",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "panel listw",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "rec hdr",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "rec-n",
+                                "text": "NAVI"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rec-my",
+                                "text": "MY RECORD"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rec-rs",
+                                "text": "{recHead}"
+                              },
+                              {
+                                "type": "text",
+                                "class": "rec-atk",
+                                "text": "ATK"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "list",
+                            "class": "rows",
+                            "items": "$records",
+                            "template": {
+                              "type": "box",
+                              "class": "rec",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "class": "rec-n",
+                                  "text": "{name}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "rec-my",
+                                  "text": "{mine}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "rec-rs",
+                                  "text": "{rs}"
+                                },
+                                {
+                                  "type": "text",
+                                  "class": "rec-atk",
+                                  "text": "{atk}"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "box",
+                            "class": "empty",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "empty-t",
+                                "text": "No records yet."
+                              }
+                            ],
+                            "visibleIf": "$noRecords"
+                          },
+                          {
+                            "type": "button",
+                            "class": "act",
+                            "onClick": [
+                              {
+                                "navigate": "megaman"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "act-t",
+                                "text": "< MEGAMAN"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "settings",
+              "child": {
+                "type": "box",
+                "class": "page settings",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Settings"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "panel setwin",
+                    "children": [
+                      {
+                        "type": "button",
+                        "class": "setrow",
+                        "onClick": [
+                          {
+                            "call": "writePermission",
+                            "args": [
+                              "toggle"
+                            ]
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "set-text",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-l",
+                                "text": "GAME CHANGES"
+                              },
+                              {
+                                "type": "text",
+                                "class": "set-c",
+                                "text": "Allow USE, USE FOLDER and SET REG."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "set-v",
+                            "text": "{_writePermLabel}"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "button",
+                        "class": "setrow",
+                        "onClick": [
+                          {
+                            "set": {
+                              "alerts": "{alertsNext}"
+                            }
+                          }
+                        ],
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "set-text",
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "set-l",
+                                "text": "ALERTS"
+                              },
+                              {
+                                "type": "text",
+                                "class": "set-c",
+                                "text": "New mail and new chip data."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "class": "set-v",
+                            "text": "{alertsLabel}"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "class": "alert",
+          "onClick": [
+            {
+              "navigate": "mail"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "class": "alert-t",
+              "text": "{alertText}"
+            }
+          ],
+          "visibleIf": "$alertMail"
+        },
+        {
+          "type": "button",
+          "class": "alert",
+          "onClick": [
+            {
+              "navigate": "library"
+            }
+          ],
+          "children": [
+            {
+              "type": "text",
+              "class": "alert-t",
+              "text": "{alertText}"
+            }
+          ],
+          "visibleIf": "$alertLib"
+        },
+        {
+          "type": "box",
+          "class": "tabbar",
+          "children": [
+            {
+              "type": "button",
+              "class": "ntab",
+              "onClick": [
+                {
+                  "navigate": "folder"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ncur",
+                  "src": "asset:ui/cursor-green.png",
+                  "classIf": {
+                    "on": "$nav_folder"
+                  }
+                },
+                {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Folder"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_folder"
+              }
+            },
+            {
+              "type": "button",
+              "class": "ntab",
+              "onClick": [
+                {
+                  "navigate": "library"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ncur",
+                  "src": "asset:ui/cursor-green.png",
+                  "classIf": {
+                    "on": "$nav_library"
+                  }
+                },
+                {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Library"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_library"
+              }
+            },
+            {
+              "type": "button",
+              "class": "ntab",
+              "onClick": [
+                {
+                  "navigate": "megaman"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ncur",
+                  "src": "asset:ui/cursor-green.png",
+                  "classIf": {
+                    "on": "$nav_megaman"
+                  }
+                },
+                {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "MegaMan"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_megaman"
+              }
+            },
+            {
+              "type": "button",
+              "class": "ntab",
+              "onClick": [
+                {
+                  "navigate": "mail"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ncur",
+                  "src": "asset:ui/cursor-green.png",
+                  "classIf": {
+                    "on": "$nav_mail"
+                  }
+                },
+                {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "E-mail"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_mail"
+              }
+            },
+            {
+              "type": "button",
+              "class": "ntab",
+              "onClick": [
+                {
+                  "navigate": "items"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ncur",
+                  "src": "asset:ui/cursor-green.png",
+                  "classIf": {
+                    "on": "$nav_items"
+                  }
+                },
+                {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "Items"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_items"
+              }
+            },
+            {
+              "type": "button",
+              "class": "ntab",
+              "onClick": [
+                {
+                  "navigate": "more"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ncur",
+                  "src": "asset:ui/cursor-green.png",
+                  "classIf": {
+                    "on": "$nav_more"
+                  }
+                },
+                {
+                  "type": "text",
+                  "class": "ntab-t",
+                  "text": "More"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_more"
+              }
+            },
+            {
+              "type": "button",
+              "class": "ngear",
+              "onClick": [
+                {
+                  "navigate": "settings"
+                }
+              ],
+              "children": [
+                {
+                  "type": "image",
+                  "class": "ngear-i",
+                  "src": "asset:ui/gear.png"
+                }
+              ],
+              "classIf": {
+                "on": "$nav_settings"
+              }
+            }
+          ]
+        }
+      ],
+      "visibleIf": "$ready"
+    }
+  ],
+  "id": "screen",
+  "classIf": {
+    "bm": "$bm"
+  }
+}

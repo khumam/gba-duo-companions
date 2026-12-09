@@ -1,0 +1,70 @@
+/* Summon Night: Swordcraft Story 2 companion, built like the game's own menu (art/ref/): wood ground, parchment windows,
+   white outlined headings, dashed rules, hammer cursor. Source of style.css: art/layout.py joins this file with the
+   window positions into art/style.src.css (ap = one design pixel, 248 x 216), then skill/tools/packkit/css.py. */
+:root { --ink: #5a3908; --mid: #846321; --wood: #ad8c42; --paper: #decea5; --paper2: #d6c694; --lit: #efdfb5;
+  --red: #d8281c; --green: #22c81c; --blue: #1b6fd0; --dim: #a89060; --slot: #bd9c6b; }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--ink); line-height: 1; }
+#screen { width: 100%; height: 100%; background-color: var(--wood); background-image: url("assets/img/wood.png"); background-size: 248ap 216ap; }
+.waiting, .ready, .stage, .page { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.win, .alert, .nav { position: absolute; }
+
+.dim { color: var(--dim); }
+.mid { color: var(--mid); }
+.right { text-align: right; }
+.center { text-align: center; }
+
+.slot { width: 17ap; height: 17ap; flex-shrink: 0; background-image: url("assets/img/slot.png"); background-size: 17ap 17ap; }
+.slot.has { background-image: none; background-color: var(--slot); border: 0.6ap solid var(--mid); }
+.slot-i { position: absolute; left: 0.5ap; top: 0.5ap; width: 16ap; height: 16ap; }
+.slot.has .slot-i { left: 0; top: 0; }
+.emark { position: absolute; right: 0; bottom: 0; width: 6ap; height: 7ap; background-color: var(--blue); justify-content: center; align-items: center; }
+.emark-t { font-size: 7ap; color: #ffffff; }
+.dash { height: 1ap; background-image: url("assets/img/dash.png"); background-size: 4ap 1ap; background-repeat: repeat; }
+
+bar { background-color: var(--slot); border: 0.8ap solid var(--ink); border-radius: 0; }
+bar > fill { border-radius: 0; background-color: var(--green); }
+bar.hp > fill { background-color: var(--red); }
+bar.tec > fill { background-color: #e8c020; }
+
+.rows { width: 100%; height: 100%; overflow: auto; }
+.row { flex-direction: row; align-items: center; justify-content: flex-start; width: 100%; flex-shrink: 0; padding: 0; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 0; border-bottom: 0.6ap solid var(--paper2); }
+.row.sel { background-color: var(--lit); }
+.row:pressed { background-color: var(--lit); }
+.cur { width: 16ap; height: 16ap; flex-shrink: 0; }
+.cur-i { width: 16ap; height: 16ap; }
+.r-name { flex: 1; min-width: 0; margin-left: 4ap; font-size: 12ap; overflow: hidden; }
+.r-count { font-size: 12ap; padding-right: 4ap; flex-shrink: 0; }
+.r-num { font-size: 16ap; width: 9ap; margin-right: 3ap; flex-shrink: 0; }
+.r-no { font-size: 12ap; width: 20ap; flex-shrink: 0; margin-left: 4ap; }
+.row.unseen .r-name { color: var(--dim); }
+
+.btn { position: absolute; background-color: var(--lit); border: 1.2ap solid var(--ink); border-radius: 0; padding: 0; margin: 0;
+  justify-content: center; align-items: center; box-shadow: 0.8ap 0.8ap 0 var(--ink); }
+.btn:pressed { transform: translate(0.8ap, 0.8ap); box-shadow: none; }
+.btn.off { background-color: var(--paper2); }
+.btn.off .btn-t { color: var(--dim); }
+.btn-t { font-size: 14ap; }
+
+.black { position: absolute; background-color: #000000; border: 1.2ap solid var(--mid); overflow: hidden; }
+.pic { position: absolute; }
+
+.nav { top: 188ap; height: 25ap; padding: 0; margin: 0; background-color: var(--paper2); border: 0.8ap solid var(--mid); border-radius: 0;
+  justify-content: center; align-items: center; }
+.nav.on { background-color: var(--lit); border: 1.4ap solid var(--ink); }
+.nav:pressed { background-color: var(--lit); }
+.nav-t { font-size: 11ap; }
+.nav.on .nav-t { color: var(--red); }
+.nav-i { width: 13ap; height: 13ap; }
+
+.alert { left: 3ap; top: 162ap; width: 242ap; height: 21ap; flex-direction: row; align-items: center; justify-content: space-between;
+  background-color: var(--ink); border-width: 0; border-radius: 0; padding: 0 6ap; margin: 0; }
+.alert-t { font-size: 12ap; color: var(--lit); }
+.alert-v { font-size: 11ap; color: var(--lit); }
+
+.setrow { position: absolute; flex-direction: row; align-items: center; background-color: transparent; border-width: 0; padding: 0; margin: 0; }
+.set-l { font-size: 14ap; }
+.set-c { font-size: 10ap; color: var(--mid); white-space: normal; line-height: 1.1; }
+.wrap { white-space: normal; line-height: 1.1; }
