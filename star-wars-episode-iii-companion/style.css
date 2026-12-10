@@ -1,0 +1,213 @@
+/* Star Wars Episode III companion, in the game's own pause-menu look.
+   The backdrop (tab bar with L / R, striped panel, teal glow, bottom bar) is drawn from the player's ROM by main.lua
+   (ui_art.lua). This sheet places the page content into it and copies the menu's colours, sampled from palette RAM:
+   cyan text #80d0f8 on #0070c0 highlight bars, white for the chosen row, the ON green #10f880, steel greys.
+   Screen = 240 x 208 GBA px at 2.2417 x 2.25 dp. Without the ROM art (app older than 1.0.5) .main lacks .art and the
+   fallback panels below stand in for the tab bar and bottom bar. */
+:root {
+  --ink: #000840; --navy: #102868; --deep: #003890; --bar2: #0050a8; --bar: #0070c0; --sky: #40a0e8;
+  --cyan: #80d0f8; --white: #f8f8f8; --green: #10f880; --green-d: #20c068; --red: #e00050; --pink: #f878f8;
+  --steel-l: #c0d0c8; --steel: #98a8a8; --steel-d: #688078; --steel-dd: #485858; --teal: #40b0a0;
+  --hero: #40a0e8; --hero-l: #80d0f8;
+}
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Regular.ttf"); }
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+text { font-family: "Jersey"; color: var(--cyan); white-space: nowrap; }
+.grow { flex: 1; }
+
+#screen { position: relative; width: 100%; height: 100%; background-color: var(--ink); }
+.backdrop { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.waiting, .ready { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ready.ana { --hero: #e00050; --hero-l: #f878f8; }
+
+/* ---- the tab bar: L [prev] [ current ] [next] R ------------------------------------------------------------------ */
+.tabs { position: absolute; left: 0; top: 0; width: 100%; height: 45px; }
+.tab { position: absolute; top: 6.75px; height: 31.5px; justify-content: center; align-items: center;
+  background-color: var(--bar2); border: 2px solid var(--steel); border-radius: 3px; }
+.tab-l { left: 33.6px; width: 116.6px; }
+.tab-c { left: 179.3px; width: 179.3px; background-color: var(--bar); border-color: var(--steel-l); }
+.tab-r { left: 387.8px; width: 116.6px; }
+.main.art .tab { background-color: transparent; border-width: 0; }
+.tab-l:pressed, .tab-r:pressed { transform: scale(0.95); }
+.tab-t { font-family: "Silk"; font-size: 14px; color: var(--cyan); }
+.tab-t.cur { font-size: 17px; color: var(--white); }
+
+/* ---- page area: the striped panel between the bars -------------------------------------------------------------- */
+.stage { position: absolute; left: 12px; right: 12px; top: 56px; height: 336px; }
+.page { width: 100%; height: 100%; gap: 7px; }
+
+/* a menu row: the game's blue highlight bar */
+.ttl { height: 30px; flex-shrink: 0; align-items: center; gap: 8px; padding: 0 10px; background-color: var(--bar);
+  border-top: 2px solid var(--sky); border-bottom: 2px solid var(--bar2); }
+.ttl-icon { position: relative; width: 30px; height: 30px; flex-shrink: 0; overflow: hidden; }
+.ttl-icon-img { position: absolute; left: -6px; top: 0; width: 36px; height: 36px; }
+.ttl-t { font-family: "Silk"; font-size: 15px; color: var(--cyan); }
+.ttl-s { font-size: 24px; color: var(--white); }
+
+/* a window: navy glass with a steel rim, like the menu's framed parts */
+.win, .hero-card, .meters, .rrows { background-color: rgba(0, 8, 64, 0.82); border: 2px solid var(--steel-d);
+  border-radius: 3px; }
+
+/* ---- bottom bar: hero switch + points ---------------------------------------------------------------------------- */
+.foot { position: absolute; left: 33.6px; top: 427.5px; width: 473px; height: 29.25px; align-items: center; gap: 6px;
+  padding: 0 8px; background-color: var(--bar2); border: 2px solid var(--steel); border-radius: 3px; }
+.main.art .foot { background-color: transparent; border-width: 0; }
+.hero-pill { height: 23px; padding: 0 10px; justify-content: center; border-radius: 3px; background-color: var(--navy); }
+.hero-pill-t { font-family: "Silk"; font-size: 12px; color: var(--steel); }
+.hero-pill.on { background-color: var(--bar); border: 1.5px solid var(--cyan); }
+.hero-pill.on .hero-pill-t { color: var(--white); }
+.hero-pill:pressed { transform: scale(0.95); }
+.pts-l { font-family: "Silk"; font-size: 12px; color: var(--cyan); }
+.pts-pill { height: 23px; padding: 0 12px; justify-content: center; background-color: var(--navy); border-radius: 10px; }
+.pts-v { font-size: 24px; color: var(--green); }
+
+/* ---- waiting ---------------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wt-box { width: 380px; padding: 24px; align-items: center; gap: 8px; background-color: rgba(0, 8, 64, 0.85);
+  border: 2px solid var(--steel); border-radius: 3px; }
+.wt-title { font-family: "Silk"; font-size: 32px; color: var(--white); letter-spacing: 3px; }
+.wt-sub { font-family: "Silk"; font-size: 16px; color: var(--cyan); letter-spacing: 2px; }
+.wt-line { width: 280px; height: 4px; background-color: var(--bar); border-top: 1px solid var(--sky); margin: 6px 0; }
+.wt-msg { font-size: 22px; color: var(--steel-l); }
+.wt-open { margin-top: 8px; padding: 4px 26px; background-color: var(--bar); border: 2px solid var(--steel-l); border-radius: 3px; }
+.wt-open:pressed { background-color: var(--bar2); }
+.wt-open-t { font-family: "Silk"; font-size: 16px; color: var(--white); }
+
+/* ---- STATUS ----------------------------------------------------------------------------------------------------- */
+.st-split { flex: 1; min-height: 0; flex-direction: row; gap: 8px; }
+.hero-card { width: 196px; flex-shrink: 0; padding: 12px; gap: 6px; }
+.hero-card.hit { border-color: var(--red); }
+.hc-name { font-family: "Silk"; font-size: 16px; color: var(--white); white-space: normal; line-height: 1.1; }
+.hc-rank { font-size: 22px; color: var(--cyan); }
+.saber { flex-direction: row; align-items: center; height: 16px; margin: 10px 0 8px; }
+.saber-hilt { width: 30px; height: 10px; background-color: var(--steel); border: 2px solid var(--steel-dd); border-radius: 1px; }
+.saber-blade { flex: 1; height: 8px; background-color: var(--white); border: 2px solid var(--hero); border-radius: 4px; }
+.lives { align-items: center; gap: 8px; }
+.lives-l, .timer-l { font-family: "Silk"; font-size: 12px; color: var(--cyan); }
+.life-pips { flex-direction: row; gap: 5px; }
+.life-pips .pip { width: 13px; height: 13px; border-radius: 2px; background-color: var(--navy); border: 1.5px solid var(--steel-d); }
+.life-pips .pip.on { background-color: var(--green); border-color: var(--white); }
+.timer { align-items: center; gap: 8px; margin-top: 4px; padding: 0 10px; background-color: var(--navy); border-radius: 10px; }
+.timer-v { font-size: 28px; color: var(--green); }
+.tally { align-items: center; height: 25px; padding: 0 2px; border-top: 1px solid var(--steel-dd); }
+.tally-l { font-family: "Silk"; font-size: 11px; color: var(--cyan); }
+.tally-v { font-size: 23px; color: var(--green); }
+.meters { flex: 1; min-width: 0; justify-content: center; gap: 12px; padding: 12px 14px; }
+.mrow { gap: 3px; }
+.mrow-top { align-items: flex-end; }
+.mrow-l { font-family: "Silk"; font-size: 14px; color: var(--cyan); }
+.mrow-v { font-size: 26px; color: var(--white); }
+.mbar { height: 20px; background-color: var(--ink); border: 2px solid var(--steel-d); border-radius: 2px; }
+.mbar.hp > fill { background-color: var(--green); }
+.mbar.fp > fill { background-color: var(--sky); }
+.mbar.fury > fill { background-color: var(--hero); }
+.mrow.low .mbar.hp > fill { background-color: var(--red); }
+.mrow.low .mrow-v { color: var(--red); }
+.mrow.full .mbar { border-color: var(--white); }
+.hint { font-family: "Silk"; font-size: 12px; color: var(--white); text-align: center; }
+
+/* ---- FORCE: six tiles, the learned ones on the highlight bar colour ---------------------------------------------- */
+.pgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 7px; }
+.ptile { padding: 8px; gap: 4px; justify-content: center; align-items: center; background-color: rgba(0, 8, 64, 0.82);
+  border: 2px solid var(--steel-dd); border-radius: 3px; }
+.ptile.got { background-color: var(--bar2); border-color: var(--steel); }
+.ptile:pressed { background-color: var(--bar); border-color: var(--white); }
+.pt-name { font-family: "Silk"; font-size: 14px; color: var(--steel); white-space: normal; text-align: center; line-height: 1.1; }
+.ptile.got .pt-name { color: var(--white); }
+.pt-combo { font-size: 22px; color: var(--cyan); }
+.lv-pips { flex-direction: row; gap: 5px; margin-top: 4px; }
+.lv-pips .pip { width: 20px; height: 8px; background-color: var(--ink); border: 1.5px solid var(--steel-d); }
+.lv-pips .pip.on { background-color: var(--green); border-color: var(--green-d); }
+
+.back { width: 28px; height: 24px; justify-content: center; background-color: var(--bar2); border: 2px solid var(--steel-l);
+  border-radius: 3px; }
+.back-t { font-family: "Silk"; font-size: 14px; color: var(--white); }
+.combo-chip { font-size: 22px; color: var(--green); background-color: var(--navy); padding: 0 10px; border-radius: 10px; }
+.locked-note { font-size: 22px; color: var(--steel-l); padding: 0 6px; white-space: normal; }
+.lvlist { flex: 1; min-height: 0; gap: 7px; }
+.lvrow { flex: 1; align-items: center; gap: 12px; padding: 6px 12px; background-color: rgba(0, 8, 64, 0.82);
+  border: 2px solid var(--steel-dd); border-radius: 3px; }
+.lvrow.on { background-color: var(--bar2); border-color: var(--steel); }
+.lvrow.now { background-color: var(--bar); border-color: var(--white); }
+.lv-n { font-family: "Silk"; font-size: 14px; color: var(--green); width: 50px; }
+.lv-t { flex: 1; font-size: 23px; color: var(--steel-l); white-space: normal; line-height: 1.05; }
+.lvrow.on .lv-t { color: var(--white); }
+
+/* ---- JEDI STYLE ------------------------------------------------------------------------------------------------- */
+.sy-split { flex: 1; min-height: 0; flex-direction: row; gap: 8px; }
+.win { padding: 8px 10px; gap: 6px; }
+.moves-win { width: 214px; flex-shrink: 0; }
+.stats-win { flex: 1; min-width: 0; }
+.win-h { font-family: "Silk"; font-size: 12px; color: var(--cyan); }
+.moves { flex: 1; gap: 6px; }
+.move { flex: 1; align-items: center; gap: 10px; padding: 0 10px; background-color: var(--ink); border: 2px solid var(--steel-dd);
+  border-radius: 3px; }
+.move.got { background-color: var(--bar2); border-color: var(--steel); }
+.mv-n { font-size: 26px; color: var(--steel-d); width: 16px; }
+.mv-name { flex: 1; font-size: 22px; color: var(--steel-d); white-space: normal; line-height: 1.0; }
+.move.got .mv-name { color: var(--white); }
+.move.got .mv-n { color: var(--green); }
+.stats { flex: 1; gap: 8px; }
+.stat { flex: 1; gap: 3px; justify-content: center; }
+.stat-l { font-family: "Silk"; font-size: 12px; color: var(--cyan); }
+.stat-v { font-size: 24px; color: var(--green); }
+.sbar { height: 10px; background-color: var(--ink); border: 1.5px solid var(--steel-d); }
+.sbar > fill { background-color: var(--sky); }
+.stat-help { font-size: 18px; color: var(--steel-l); white-space: normal; line-height: 1.0; }
+
+/* ---- MISSIONS: the SELECT MISSION list ------------------------------------------------------------------------- */
+.mgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
+.mi { height: 22px; align-items: center; gap: 8px; padding: 0 8px; background-color: rgba(0, 8, 64, 0.7); }
+.mi.got { background-color: var(--bar2); }
+.mi.duel { background-color: var(--bar); border-left: 3px solid var(--green); }
+.mi-n { font-size: 20px; color: var(--steel-d); width: 22px; }
+.mi.got .mi-n { color: var(--green); }
+.mi-name { flex: 1; font-size: 20px; color: var(--steel-dd); text-overflow: ellipsis; overflow: hidden; }
+.mi.got .mi-name { color: var(--cyan); }
+.mi.duel .mi-name { color: var(--white); }
+
+/* ---- MOVES: the game's own move guide ---------------------------------------------------------------------- */
+.mv-split { flex: 1; min-height: 0; flex-direction: row; gap: 8px; }
+.mv-left { width: 226px; flex-shrink: 0; }
+.mv-right { flex: 1; min-width: 0; }
+.win-h.gap { margin-top: 6px; }
+.mv-text { font-size: 19px; color: var(--steel-l); white-space: normal; line-height: 1.0; }
+.mv-text.hi { color: var(--white); }
+.sps { gap: 3px; }
+.sp { height: 24px; align-items: center; gap: 8px; padding: 0 8px; background-color: var(--bar2); }
+.sp-n { font-size: 20px; color: var(--green); width: 12px; }
+.sp-name { font-family: "Silk"; font-size: 11px; color: var(--white); }
+.tips { gap: 4px; flex-shrink: 0; }
+.tip { align-items: flex-start; gap: 7px; flex-shrink: 0; }
+.pk { gap: 1px; flex-shrink: 0; }
+.pk-l { font-family: "Silk"; font-size: 11px; color: var(--green); }
+.tip-dot { width: 6px; height: 6px; margin-top: 7px; flex-shrink: 0; background-color: var(--green); }
+.tip-t { flex: 1; font-size: 17px; color: var(--cyan); white-space: normal; line-height: 1.0; }
+
+/* ---- MISSION STATS --------------------------------------------------------------------------------------------- */
+.srows2 { flex: 1; min-height: 0; gap: 5px; }
+.srow2 { height: 38px; align-items: center; padding: 0 14px; background-color: var(--bar2); border-left: 3px solid var(--sky); }
+.srow2-l { font-family: "Silk"; font-size: 14px; color: var(--cyan); }
+.srow2-v { font-size: 30px; color: var(--green); }
+
+/* ---- DUEL ------------------------------------------------------------------------------------------------------ */
+.duel-win { flex: 1; min-height: 0; justify-content: center; gap: 8px; padding: 16px 22px; background-color: rgba(0, 8, 64, 0.82);
+  border: 2px solid var(--steel-d); border-radius: 3px; }
+.duel-name { font-family: "Silk"; font-size: 22px; color: var(--white); text-align: center; margin-bottom: 8px; }
+.mbar.boss > fill { background-color: var(--red); }
+.duel-vs { align-items: center; margin: 6px 0; }
+.duel-vs-t { font-family: "Silk"; font-size: 18px; color: var(--green); }
+
+/* ---- RAM -------------------------------------------------------------------------------------------------------- */
+.rrows { gap: 1px; padding: 6px 10px; }
+.rr { gap: 12px; height: 22px; align-items: center; }
+.rr-a { font-size: 21px; color: var(--green); width: 46px; }
+.rr-b { font-size: 21px; color: var(--white); letter-spacing: 1px; }
+.legend { font-size: 17px; color: var(--cyan); white-space: normal; line-height: 1.0; }
+.legend.dim { color: var(--steel); }
+
+/* ---- the script's own error, shown so it can be reported ----------------------------------------------------- */
+.err { position: absolute; left: 8px; right: 8px; top: 48px; padding: 6px 10px; background-color: #e00050;
+  border: 2px solid #f8f8f8; border-radius: 3px; }
+.err-t { font-family: "Jersey"; font-size: 20px; color: #f8f8f8; white-space: normal; line-height: 1.05; }
