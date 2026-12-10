@@ -1,5 +1,11 @@
--- Koyote Lab 002 / 0.7.3. Read only; AWAE rev 0.
+-- Koyote Lab 002 / 0.9.4. Read only; AWAE rev 0.
 -- Static ROM maps with a separately positioned live marker and pause snapshot.
+-- 0.9.3: a drawing that fails is skipped, but running out of time or memory is passed on to update()'s net
+function SAFE093(f, ...)
+  local ok, v = pcall(f, ...)
+  if not ok and type(v) == "string" and (v:find("exceeded", 1, true) or v:find("memory", 1, true)) then error(v, 0) end
+  return ok, v
+end
 local fields = {
   {"passage", 0x03000002, 1},
   {"stage", 0x03000003, 1},
@@ -755,7 +761,7 @@ function update(ui)
  d.bossTip=bossTips[d.livePassage] or "Watch the boss and attack its opening.";d.showBossClock=d.showBoss and d.liveTimerDigitsOK and d.liveTimerState==1
  d.bossClock=d.showBossClock and ("Time "..d.liveBossClock) or ""
  d.runtimeCoin="asset:coin.png"
- if runtime and gfx and gfx.decode then local ok,key=pcall(gfx.decode,{tiles=0x08401448,palette=0x08400AA8,width=8,height=8});if ok and type(key)=="string" and key:sub(1,4)=="gfx:" then d.runtimeCoin=key end end
+ if runtime and gfx and gfx.decode then local ok,key=SAFE093(gfx.decode,{tiles=0x08401448,palette=0x08400AA8,width=8,height=8});if ok and type(key)=="string" and key:sub(1,4)=="gfx:" then d.runtimeCoin=key end end
  local slot=d.liveSlot
  if not d.showPlayActive and mem.u16(0x03000C3A)==9 then loadedProgress=nil;priorSlot=nil end
  if d.showPlayActive and not d.snapshotHeld and slot<=1 then
@@ -831,9 +837,9 @@ function update(ui)
      local ok,im=false,nil;local animatedReady=false
      -- Raw-byte renderer currently handles the complete original room only. Follow uses the proven native layers viewport.
      if animate and window.x==0 and window.y==0 and window.w==w.w*16 and window.h==w.h*16 then
-      ok,im=pcall(animated.draw,w,scale);animatedReady=ok and type(im)=="string" and im:sub(1,4)=="gfx:"
+      ok,im=SAFE093(animated.draw,w,scale);animatedReady=ok and type(im)=="string" and im:sub(1,4)=="gfx:"
      end
-     if not animatedReady then ok,im=pcall(gfx.layers,{x=window.x,y=window.y,width=ww,height=hh,scale=scale,palette=w.palette,layers=w.layers}) end
+     if not animatedReady then ok,im=SAFE093(gfx.layers,{x=window.x,y=window.y,width=ww,height=hh,scale=scale,palette=w.palette,layers=w.layers}) end
      if ok and type(im)=="string" and im:sub(1,4)=="gfx:" then artCache={key=cacheKey,sig=sig,image=im,animatedReady=animatedReady,window={x=window.x,y=window.y,w=ww*scale,h=hh*scale,follow=window.follow}} else artCache=nil end
     else artCache=nil end
    else artCache=nil end
@@ -1440,4 +1446,198 @@ function update(ui)
  d.showInspectDescription=d.inspectDescription~=nil and d.inspectDescription~=""
  d.showInspectDetail=d.inspectDetail~=nil and d.inspectDetail~=""
  return d
+end
+
+
+-- v0.8.0: every picture is drawn from the player's ROM (art.lua); the pack ships none.
+-- The static room pictures and the web artwork are gone: the live map is the map, and the intro and
+-- level-clear screens use Wario's own animations.
+local ART080 = pack.require("art")
+local ROOM080 = pack.require("roomart")
+local UI080 = pack.require("ui080")
+local UIL080 = pack.require("ui_layout080")
+local LIT080 = pack.require("lit")
+local ANIM080 = pack.require("sprite_animations")
+local tick080 = 0
+local function animFrame080(seq, rate)
+  local total = 0
+  for _, f in ipairs(seq) do total = total + f[2] end
+  local t = (tick080 * rate) % total
+  for _, f in ipairs(seq) do
+    if t < f[2] then return "asset:" .. f[1] end
+    t = t - f[2]
+  end
+  return "asset:" .. seq[1][1]
+end
+-- Tap Wario's portrait (normal form): he plays one of his own idle routines from the game, picked at random.
+local POSES080 = pack.require("wario_poses")
+local TAPS080 = { 54, 56, 59, 67, 68, 69, 17 }   -- dumbbells, barbell, jump rope, flexing, workout, yawn and nap, spin
+local tap080 = nil
+local REACTION080 = 0x03001898
+function actions.tapWario()
+  if mem.u8(REACTION080) ~= 0 then return end
+  local pid = TAPS080[math.random(#TAPS080)]
+  if tap080 and tap080.pid == pid and #TAPS080 > 1 then pid = TAPS080[(math.random(#TAPS080 - 1) + 1)] end
+  local p = POSES080.poses[0][pid]
+  local seq = p and (p[0] or p[1])
+  if not seq then return end
+  local x0, x1, y0, y1, total = -12, 12, -34, 0, 0
+  for _, f in ipairs(seq) do
+    local fr = POSES080.frames[f[1]]
+    x0 = math.min(x0, fr[2]); x1 = math.max(x1, fr[2] + fr[4])
+    y0 = math.min(y0, fr[3]); y1 = math.max(y1, fr[3] + fr[5])
+    total = total + math.max(8, -(-f[2] // 4) * 4)
+  end
+  local half = math.max(-x0, x1)
+  local loops = pid == 69 and 1 or math.max(1, math.ceil(180 / total))   -- about three seconds
+  tap080 = { pid = pid, seq = seq, cycle = total, stop = total * loops, t = 0, W = 2 * half, H = y1 - y0, ox = half, oy = -y0 }
+end
+local function tapFrame080()
+  local t = (tap080.t * 4) % tap080.cycle
+  for _, f in ipairs(tap080.seq) do
+    t = t - math.max(8, -(-f[2] // 4) * 4)          -- each frame at least two whole updates
+    if t < 0 then
+      local fr = POSES080.frames[f[1]]
+      return string.format("%s@%d,%d,%d,%d", fr[1], tap080.W, tap080.H, fr[2] + tap080.ox, fr[3] + tap080.oy)
+    end
+  end
+end
+
+-- 0.9.1: a Rainbow theme in Settings
+themeKeys67[#themeKeys67 + 1] = "rainbow"
+themeNames67[#themeNames67 + 1] = "Rainbow"
+themeDetails67[#themeDetails67 + 1] = "Every colour of the treasure room"
+theme67 = #themeKeys67                            -- 0.9.2: Rainbow is the starting theme
+
+local oldUpdate080 = update
+local extras080
+function update(ui)
+  local d = oldUpdate080(ui)
+  -- a safety net: if anything added since 0.8 fails, still show the page (pictures may be missing) instead of a
+  -- blank screen, and say what failed in Settings
+  local ok, out = pcall(extras080, d, ui)
+  if ok then return out end
+  if ART080.fatal(out) then error(out, 0) end      -- out of time or memory: the outer net shows the last screen
+  d.extrasError092 = tostring(out)
+  local ok2, out2 = pcall(ART080.resolve, d)
+  return ok2 and out2 or d
+end
+function extras080(d, ui)
+  tick080 = tick080 + 1
+  if tap080 then
+    if mem.u8(REACTION080) ~= 0 or not d.showPortrait or tap080.t * 4 >= tap080.stop then
+      tap080 = nil
+    else
+      local f = tapFrame080()
+      if f then d.portraitImage = f; d.formImage = f end
+      tap080.t = tap080.t + 1
+    end
+  end
+  if d.showIntro then d.introFrame67 = animFrame080(ANIM080["form-normal-idle"], 4) end
+  if d.showFullSplash070 then d.fullSplashImage070 = animFrame080(ANIM080["form-normal-idle"], 4) end
+  -- rooms drawn from the ROM: the Stage overview, room previews, and the map when the live view isn't drawn
+  ROOM080.tick()
+  local function roomKey(v) return type(v) == "string" and v:match("^asset:(m%d+%-%d+%-%d+)%-") end
+  if d.showOverview and type(d.roomChoices) == "table" then
+    for _, c in ipairs(d.roomChoices) do
+      local key = roomKey(c.image)
+      if key then c.image = ROOM080.image(key, 200, 110) or ART080.blank() end
+    end
+  end
+  local map = d.displayMapImage
+  d.mapArtMissing080 = false
+  d.mapDrawing080 = false
+  local key = roomKey(map)
+  if key and d.showRoomView then
+    local k = ROOM080.image(key, 512, 320)
+    if k then d.displayMapImage = k
+    elseif k == nil then d.displayMapImage = ART080.blank(); d.mapDrawing080 = true
+    else d.displayMapImage = ART080.blank(); d.mapArtMissing080 = d.showMapViewport068 and true or false end
+  end
+  if d.showDexPage and d.dexIndexOpen then
+    for cat, list in pairs(LIT080) do
+      local on = d["dexFilter" .. cat:sub(1, 1):upper() .. cat:sub(2)]
+      if on then for k, v in pairs(list) do d[k] = v end end
+    end
+  end
+  d.theme_rainbow = themeKeys67[theme67] == "rainbow"
+  -- 0.9.0: the game's interface pieces
+  if d.showBuildStrip then
+    d.hdrFrame080 = UI080.frame(4, 4) or ART080.blank()
+    d.hdrWario080 = animFrame080(ANIM080["form-normal-idle"], 4)
+    local p, st = tonumber(d.livePassage), tonumber(d.liveStage)
+    local title, sub = "Wario Land 4", "Companion Pack"
+    if d.showPlayActive and p and levels[p] and levels[p][st] then
+      title = levels[p][st]
+      sub = (passages[p] or "") .. (p == 0 and "" or " Passage")
+    elseif p and passages[p] and not d.showIntro then
+      sub = (passages[p] or "") .. (p == 0 and " Passage" or " Passage") .. " hallway"
+    end
+    d.hdrTitle080 = UI080.text(title, "gold") or ART080.blank()
+    d.hdrTitleW080 = string.format("%dpx", #title:sub(1, 32) * 8)
+    d.hdrSub080 = sub
+  end
+  for _, t in ipairs(UIL080.tabs) do
+    d[t[1]] = UI080.text(t[2]) or ART080.blank()
+    d[t[1] .. "W"] = string.format("%dpx", #t[2] * 8)
+  end
+  for _, t in ipairs(UIL080.titles) do
+    local str = t[2]:gsub("{([%w_]+)}", function(k) return tostring(d[k] or "") end)
+    str = str:sub(1, 32)
+    d[t[1]] = UI080.text(str, "gold") or ART080.blank()
+    d[t[1] .. "W"] = string.format("%dpx", #str * 16)
+  end
+  if d.showIntro then
+    d.wallTitle080 = UI080.text("WARIO LAND 4", "gold") or ART080.blank()
+    for _, f in ipairs(UIL080.wall) do
+      local v
+      if f == "keyzer" then v = animFrame080(ANIM080["keyzer"], 2)
+      elseif f == "normal" then v = animFrame080(ANIM080["form-normal-idle"], 4)
+      elseif ANIM080["form-" .. f] then v = animFrame080(ANIM080["form-" .. f], 2)
+      else v = "asset:idle068-" .. f .. "-00.png" end
+      d["wall_" .. f .. "080"] = v
+    end
+  end
+  d.version = "0.9.4"
+  -- pictures of more than 32 pieces: the profile and the boss list icons get up to 4 stacked layers
+  local function layer(key)
+    local v = d[key]
+    if type(v) == "string" and v:sub(1, 6) == "asset:" then
+      local ls = ART080.layers(v)
+      d[key] = ls[1]
+      for k = 2, 4 do d[key .. "_L" .. k] = ls[k] or ART080.blank() end
+    else
+      for k = 2, 4 do d[key .. "_L" .. k] = ART080.blank() end
+    end
+  end
+  layer("dexDetailImage")
+  for k in pairs(LIT080.boss or {}) do layer(k) end
+  d = ART080.resolve(d)
+  return d
+end
+
+-- 0.9.3: the outer net. An update that runs out of its 25 ms or 1M instructions (a slow moment on the phone, a big
+-- page change) used to leave the app with no data for one tick: a blank purple flash. Now the last finished screen
+-- is sent again instead, and the next update carries on. Settings shows how often it happened.
+local inner093 = update
+local lastGood093
+local hiccups093, lastHiccup093 = 0, nil
+local good094 = 0
+function update(ui)
+  local ok, out = pcall(inner093, ui)
+  if ok and type(out) == "table" then
+    if hiccups093 > 0 then
+      out.showHiccup093 = true
+      out.hiccup093 = string.format("Skipped %d slow update%s (last: %s)", hiccups093, hiccups093 == 1 and "" or "s",
+        lastHiccup093)
+    end
+    good094 = good094 + 1
+    out.ready094 = good094 >= 4
+    lastGood093 = out
+    return out
+  end
+  hiccups093 = hiccups093 + 1
+  lastHiccup093 = tostring(out):gsub("^.-:%d+: ", ""):sub(1, 60)
+  if lastGood093 then return lastGood093 end
+  error(out, 0)
 end

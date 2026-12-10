@@ -1,4 +1,84 @@
-Koyote Lab Treasure Terminal 0.5.1 — QoL test build
+0.9.4 - A loading cover, and the name Wario Land 4 Companion Pack
+- While the game boots and the first pictures are drawn, a plain cover (CSS and the shipped font only) hides the half-
+  built screen; it lifts after the fourth finished update.
+- The pack is now called "Wario Land 4 Companion Pack" (the pack id is unchanged, so it updates in place).
+
+0.9.3 - No more blank flashes, tabs in each theme's colours
+- An update that runs out of time (25 ms) or instructions no longer blanks the screen for a moment: the last finished
+  screen stays up and the next update carries on. Drawing helpers pass time and memory errors on instead of turning
+  them into empty pictures, and a room cut short is simply continued. Settings notes how often an update was skipped.
+- Less work per update: picture descriptions are kept between updates, the text pictures are kept, and the scan for
+  pictures makes no new strings.
+- Every theme now colours the tab row: the bar, the buttons with their bevel, the selected tab (lighter, with the
+  theme's gold edge) and the pixel corners. Rainbow keeps its four coloured tabs.
+
+0.9.2 - Steadier animations, Catbat, a safety net, pixel corners, Rainbow first
+- Animations: the companion updates 15 times a second; frames shorter than two updates were skipped or shown unevenly
+  (the frantic spins on the loading screen and the jumpy coins). Every frame now lasts at least two whole updates.
+  The loading screen's Normal Wario and the level-clear screen use his calm idle animation instead of the spin.
+- Catbat (and one Spoiled Rotten frame) need more than the 32 pieces a picture can have: they are now drawn as up to
+  four stacked layers, with nothing put together at run time (0.8.1's combining needed more of the app).
+- Monsterpedia: the Apple (from Ringosuki's throw) and the Triangle block lock now have their ROM pictures.
+- Loading: the recipes (art_rom.lua) are one block of text read only when a picture is first drawn; the pack loads
+  far faster, well inside the app's 250 ms load limit. Rooms drawn for the map are kept for the 24 most recent.
+- Safety net: if anything added since 0.8 fails, the page still shows instead of going blank.
+- Stepped pixel corners on the main panels and the tabs. Rainbow is the starting theme.
+
+0.9.1 - Pixel look and a Rainbow theme
+- Every gradient is now drawn as hard colour bands, corners are square, buttons have a stepped pixel bevel and a hard
+  drop shadow (pressed buttons sink 2px). The portrait frames keep their oval and arched shapes.
+- Settings > Interface theme: Rainbow (red, orange, green and blue tabs, a rainbow stripe under the header, panels
+  rimmed in rainbow colours).
+- The loading screen's portrait backdrops are linear bands (the app doesn't draw radial gradients).
+
+0.9.0 - The game's own interface, and a portrait wall
+- Text: Jersey 10 (SIL Open Font License, assets/fonts) for body text; tab labels, page titles, the Monsterpedia
+  names and the header title are drawn in WL4's own 8x16 text font from the ROM (ui080.lua), titles in gold.
+- Header: Wario's idle animation in the game's bevelled silver frame (the hallway boss portrait frame, from the ROM),
+  the stage name in the game's font and the passage below it. Tap it for one of Wario's routines.
+- Panels: silver bevel rims in the frame's colours; the selected tab is navy with a gold edge.
+- Loading screen: a mansion wall of gilt portraits (oval, arched, round and square frames drawn in CSS), each holding
+  one of Wario's forms (and the Keyzer) animating from the ROM, under the title in the game's font.
+- ROM addresses (US rev 0): font 0x738C18, HUD digits 0x68701C, interface sheet 0x6520C4, text palette 0x68671C.
+  Gold text is the same palette recoloured at run time (app 1.0.5+; older apps draw it white).
+
+0.8.1 - Fixes and rooms from the ROM
+- Map: the Stage overview, room previews and the room view (when the live map isn't drawn) show the rooms again,
+  now drawn from the player's ROM by roomart.lua: each room's layers (RLE), the tileset's map16 blocks, tiles,
+  palette and the first frame of animated tiles, merged into one gfx.tilemap layer. A room is put together over a
+  few updates ("Drawing the room..."). Six very wide rooms (over 128 blocks) can't be drawn in one map row and
+  show a note instead; their markers still show.
+- Keyzer: the still Keyzer (Play tab, map marker) put every piece on one palette (red and cyan key); it now uses
+  its own animation frame. Shared sprites (Keyzer, coins, crystals) use the game's palette rule: banks 4-7 copied
+  from 0x400A68 (the game's own palette load at 0801C246), so they need no palette bytes gathered at run time.
+- Monsterpedia: Cractus, Cuckoo Condor (bird phase, animated), Catbat, Golden Diva and Magma drawn from their own
+  animation data in the ROM (entity tables 0x78E800 behaviour / 0x78EBB0 tiles / 0x78ED74 palettes). Catbat (101
+  pieces) and one Spoiled Rotten frame are put together from the ROM's tiles over a few updates: the engine draws at
+  most 32 pieces per picture.
+- Play: tap Wario's portrait (normal form) for one of his own idle routines from the game, picked at random:
+  dumbbells, barbell, jump rope, flexing, workout, yawn and nap, spin.
+- 1,175 of 1,239 sprite recipes now name one palette address; the rest (Wario forms whose two palettes sit apart
+  in the ROM, darkened "missing" icons) gather their palette bytes at run time (app 1.0.5+).
+
+0.8.0 - Engine graphics: no shipped pictures
+Every sprite is now drawn from the player's own ROM by the GBADuo engine (gfx.sprite), and the pack ships no image files:
+- art_rom.lua says where each picture's tiles, palettes and pieces are in the ROM (1,316 pictures, 1,227 recipes): the
+  830 Wario poses and 108 idle/animation frames, 12 forms and 12 portraits, 115 enemy/object sprites, 219 enemy and
+  item animation frames, and the HUD jewels, CD, coin and hearts. art.lua draws them and asks for them again on
+  every update (the app's image cache drops old pictures even while shown).
+- Each recipe was checked against the picture 0.7.3 shipped: same pixels after scaling, same canvas and padding.
+- Missing-item (faded) pictures use the same ROM colours darkened, built at run time.
+- Rims, trims, brick backdrops and the goals cloud are CSS (theme colours kept).
+- The intro is a title over Wario's own idle animation; the level-clear screen a banner over his animation. The
+  pyramid intro, logo, car and PERFECT animation were not from the ROM and are gone.
+- The map is the live map only. The 1,356 static room pictures are gone; a room the live map can't draw shows
+  "Live map not available in this room" with markers on top. The Debug atlas setting has nothing left to show.
+- Three boss list icons (Cractus, Catbat, Golden Diva) had no ROM sprite and now show an empty slot.
+- art/ (left out of the zip) holds the extraction notes and the scripts that build and verify art_rom.lua.
+Needs the US ROM (AWAE rev 0). Tested offline on a stage-select state with the app's limits (worst update ~116k of
+1,000,000 instructions, ~51 pictures per update of the 96 the cache holds). Not yet tested inside a level.
+
+Koyote Lab Companion Pack 0.5.1 — QoL test build
 AWAE revision 0; no memory writes, no ROM included. Requires GBADuo 1.0.3+ for zoom, formatVersion 4 for gameScript (1.0.4 recommended).
 Design canvas: 538 x 468 dp, same as official Minish Cap stylesheet and GBADuo default.
 PLAY / LOOT / MAP / ADV retained. Native pages route on escape/boss edge only; toggle Auto PLAY in ADV. MAP: pinch, drag, +/-/Fit, tap actors and doors, room browser, filters (door filter hides clickable labels, not the underlying ROM-derived door graphics), route suggestion (door graph only). Live art is an opt-in experimental layer view using RAM map grids; falls back to schematic. Original artwork and all 226 maps inherited. ADV: clean/brick theme, runtime ROM coin decode, Ambient and experimental Wide/XL. No save or ROM modifications.
