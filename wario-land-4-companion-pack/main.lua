@@ -771,7 +771,7 @@ function update(ui)
  end
  d.showProgress=loadedProgress~=nil;d.progressRows=loadedProgress and loadedProgress.rows or {};d.progressSummary=loadedProgress and loadedProgress.summary or "Enter a stage to load the save collection."
  -- Saved flags may establish previously found treasure; unknown session-only values remain unknown.
- d.collectionNote="ROM logic initializes saved jewels and CDs to flag 3 (Banked). Other unknown raw values are not guessed."
+ d.collectionNote="La lógica de la ROM inicializa las joyas y CD guardados con el indicador 3 (En el banco). Otros valores en bruto desconocidos no se adivinan."
  if d.showLoot and d.livePassage and d.liveStage then
   local v=d.liveSavedFlags;local n=0;local unknown=0
   for i,k in ipairs({"ne","se","sw","nw","cd","keyzer"}) do
@@ -814,7 +814,7 @@ function update(ui)
  d.mapViewTitle=overview and "Stage overview" or (browse and string.format("Room %02d · preview",rid) or (wantsArt and "Live original terrain (experimental)" or (original and "Original art · live markers" or "Collision atlas · live markers")))
  d.mapViewNote=browse and "Room preview · live markers hidden" or "Tap a sprite or door for details. Pinch or use + / −."
  d.plotPlayer=d.showMapMarker and not browse and not overview and playerOn
- d.liveArtImage=d.displayMapImage;d.liveArtNote="Static original-art fallback";d.dynamicMapReady=false
+ d.liveArtImage=d.displayMapImage;d.liveArtNote="Alternativa estática de arte original";d.dynamicMapReady=false
  local cacheKey=st..":"..liveRoom
  local focus=ui.mapFocus==true;local mapHud=ui.hudEnabled~=false and ui.mapHud==true
  local ratio=528/((focus and (mapHud and 424 or 458) or (mapHud and 386 or 420))-30)
@@ -847,8 +847,8 @@ function update(ui)
   if artCache and artCache.key==cacheKey and artCache.sig==sig then
    d.displayMapImage=artCache.image;d.liveArtImage=artCache.image;d.dynamicMapReady=true;d.viewNative=true;d.viewWindow=artCache.window
    d.mapViewTitle=d.snapshotHeld and "Dynamic art · paused" or (artCache.animatedReady and "Dynamic art · animated tiles" or "Dynamic original art")
-   d.liveArtNote="Live room tile grids and original graphics"
-  else d.mapViewTitle="Original art · dynamic fallback" end
+   d.liveArtNote="Cuadrículas de salas en vivo y gráficos originales"
+  else d.mapViewTitle="Arte original · alternativa dinámica" end
  end
  d.showRoute=d.showEscape and d.showMapPrototype;d.routeHint=d.showRoute and route(st,liveRoom) or ""
  local inspect=tonumber(ui.selectedActor) or -9;d.showInspection=false;d.inspectTitle="";d.inspectDescription="";d.inspectDetail="";d.inspectImage="asset:no-art.png";d.inspectHasImage=false

@@ -193,7 +193,7 @@ function update(ui)
   local page = ui.page or "status"
   for _, p in ipairs(PAGES) do out["nav" .. p:sub(1, 1):upper() .. p:sub(2)] = page == p end
   if GAME_CODE ~= H.CODE then
-    out.waitingText = "This pack is for the US release (ACHE)."
+    out.waitingText = "Este pack es para la versión de EE. UU. (ACHE)."
     return out
   end
   local state = mem.u8(A.gameState)

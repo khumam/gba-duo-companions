@@ -153,7 +153,7 @@ end
 
 -- Called from update(): returns the map page's fields.
 function M.update(ui)
-  local out = { mapReady = false, mapDot = false, mapNote = "Walk onto the world map to draw it." }
+  local out = { mapReady = false, mapDot = false, mapNote = "Camina por el mapa del mundo para dibujarlo." }
   local live = onWorld()
   local id = mem.u16(MAPID) & 0x1FF
   if live and id <= 1 then
@@ -172,7 +172,7 @@ function M.update(ui)
     if ok then
       out.mapReady, out.mapImg = true, img
     else
-      out.mapNote = "This page needs a newer GBA Duo app."
+      out.mapNote = "Esta página requiere una versión más reciente de GBA Duo."
     end
   end
   if last.x then

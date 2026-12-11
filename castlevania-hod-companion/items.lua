@@ -87,7 +87,7 @@ function M.page(out, ui)
       if n > 0 then rows[#rows + 1] = cell("cons", i, tip, { count = two(n), hasCount = true }) end
     end
     out.viewCount = #rows .. (#rows == 1 and " KIND" or " KINDS")
-    out.emptyText = "No items. Potions, food and jewels you pick up appear here."
+    out.emptyText = "Sin objetos. Las pociones, la comida y las joyas que recojas aparecen aquí."
   elseif view == "keys" then
     local n = 0
     for _, i in ipairs(KEYS) do

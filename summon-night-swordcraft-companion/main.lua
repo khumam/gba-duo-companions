@@ -627,13 +627,13 @@ function update(ui)
     out["nav_" .. p] = page == p
   end
   if not M then
-    out.waitingText = "This pack reads the USA release (AB4E)"
+    out.waitingText = "Este pack lee la versión de EE. UU. (AB4E)"
     return out
   end
 
   local hero = readHero()
   if mem.u8(M.hero) < 0x81 or hero.name == "" or hero.maxHp == 0 or hero.lv < 1 or hero.lv > 99 then
-    out.waitingText = "Load a save to begin"
+    out.waitingText = "Carga una partida para empezar"
     wasInBattle = false
     return out
   end

@@ -351,11 +351,11 @@ local function supportPage(ui, out)
         desc = m.desc, on = chosen == m.id, eq = worn[m.id] == true, has = true }
     end
   end
-  out.magicNote = "tap a spell to read it"
+  out.magicNote = "toca un hechizo para leerlo"
   for _, m in ipairs(out.magics) do if m.on then out.magicNote = m.desc end end
   if #out.magics == 0 then
     for k = 1, 3 do out.magics[k] = { id = -1, name = UNKNOWN, icon = "", count = "", has = false, off = true } end
-    out.magicNote = "shown once learned"
+    out.magicNote = "se muestra al aprenderlo"
   end
 end
 

@@ -131,7 +131,7 @@ function M.page(out, ui, chr)
   end
   out.jRows = rows
   out.jEmpty = #rows == 0
-  out.jEmptyText = "Maxim Mode has no relics, spell books or furniture to find."
+  out.jEmptyText = "El modo Maxim no tiene reliquias, libros de hechizos ni muebles que encontrar."
   out.jMore = #rows > 10
   out.where, out.noWhere = where, not where
 end
