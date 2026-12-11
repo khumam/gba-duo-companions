@@ -106,3 +106,22 @@ USA ROM: not run. A static check finds the literals `0x02010000`, `0x02006F50`, 
 Not verified: World of Balance (same addresses assumed, no WoB state to check), airship flight, the town fallback, the device. The game's own
 minimap (OBJ sprites at tiles 512+, white town dots) is generated at run time and not in the ROM; town markers are not shown.
 Harness: `art/harness/base.steps` loads the player's save in the EU ROM onto the overworld.
+
+## Names in the game's own language (Europe, `BZ6P`)
+
+The Europe cartridge has five languages (English, German, French, Italian, Spanish, picked once at the start) and keeps every small text in one
+table: pointer table `0x08800010` (4 bytes per string, relative to `0x08800000`), 13,555 strings, five languages interleaved, so string number =
+`entry * 5 + first + language` (0 en, 1 de, 2 fr, 3 it, 4 es). Strings use a 1-byte character table (0x00-0x7F, common letters first) and 2-byte codes
+from 0xC2 (item / spell icons, `Ñ Ò Ù Û ë`, newline); the terminator is `0x06`. Layout and character table are from FF6Tools (everything8215/ff6tools,
+`ff6/ff6e-gba.json`), checked here against the real ROM (3,520 names, five languages, identical to a separate decoder).
+The old 8-character tables at the US offsets (`0x79A00E`, `0x79C570`, `0x79BCD7`) are leftovers of one language on this cartridge; they are not what the game shows.
+
+`rom_text.lua` decodes these strings at run time from the player's own ROM (nothing is copied into the pack) and `main.lua` uses it for item, spell,
+Esper, class, command, Bushido / Blitz / Lore / Dance and Rage (enemy) names. First string of each group: items `0x07B7`, spells 3420, Espers 3690
+(and 13340 for ids 27-30), class titles `0x0D02` (the list has Banon's title between Umaro's and Leo's, so actors 14-15 use entries 15-16),
+commands `0x0717`, Bushido `0x34A3`, Blitz `0x0F2D`, Lore `0x1013`, Dance `0x12E3`, enemies 5280.
+The language the player picked is a byte at `0x02039409` (0 en, 1 de, 2 fr, 3 it, 4 es); found by choosing each language at the start and diffing RAM, and
+checked at the Narshe battle for es, fr and it. (`0x020202F4`, which also changes at the language screen, is only the cursor.) Two German strings contain
+letter codes (`0xC29D`, `0xC2A2`) that FF6Tools has no mapping for; those fall back to the English tables, as does everything on the US ROM
+(`rom_text.lua` checks that string 0x07B7 reads "Dagger" before it trusts the ROM).
+The static labels of the pack (Right Hand, Config rows, ...) are not in the ROM text table; they stay in the pack's own language.

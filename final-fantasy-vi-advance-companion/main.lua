@@ -14,6 +14,7 @@ local CONFIG = 0x020202EC   -- the live Config settings: mode, speed, messages, 
 local ESPERS = 0x02001A69   -- owned Espers, one bit each (id order)
 local SPELLS = 0x02001A6E   -- 54 bytes per actor: 0xFF = learned, otherwise the percentage learned
 local NAMES  = pack.require("item_names")
+local RT     = pack.require("rom_text")   -- Europe ROM: names read from the game itself, in the language the player chose (rom_text.lua); the tables below are the English fallback
 -- the techniques: learned flags in the SNES layout (one bit each), and the names the game shows
 local BUSHIDO, BLITZ, LORE, RAGE, DANCE = 0x02001CF7, 0x02001D28, 0x02001D29, 0x02001D2C, 0x02001D4C
 local RAGE_NAMES = (mem.read(0x080000AC, 4) == "BZ6P") and 0x08722D48 or 0x08722C94   -- ROM: enemy names, 8 characters each in enemy-id order (the game shows longer names than these); Gau's rages are enemy ids
@@ -61,7 +62,9 @@ end
 
 local function itemName(id, gear)
   if id == 0xFF then return "" end
-  if gear and id >= 0xE7 then return EXT[id - 0xE6] or "" end   -- GBA-only gear takes the ids from 0xE7 in the gear slots
+  local rom = RT.at(0x07B7, (gear and id >= 0xE7) and (id + 25) or id)   -- the GBA-only gear takes the ids from 0xE7 in the gear slots
+  if rom then return rom end
+  if gear and id >= 0xE7 then return EXT[id - 0xE6] or "" end
   return NAMES[id] or ""
 end
 
@@ -74,6 +77,17 @@ local SPELL = { [0] = "Fire", "Blizzard", "Thunder", "Poison", "Drain", "Fira", 
   "Libra", "Slow", "Rasp", "Silence", "Protect", "Sleep", "Confuse", "Haste", "Stop", "Berserk", "Float", "Imp", "Reflect", "Shell",
   "Vanish", "Hastega", "Slowga", "Osmose", "Teleport", "Quick", "Dispel", "Cure", "Cura", "Curaga", "Raise", "Arise", "Poisona",
   "Esuna", "Regen", "Rerise" }
+-- names in the game's own language when the ROM can give them (RT.at(first string of the group, entry)), else the English tables above
+local function esperNameOf(id)
+  if id < 0 or id > 30 then return nil end
+  return (id < 27 and RT.at(3690, id) or id >= 27 and RT.at(13340, id - 27)) or ESPER[id]
+end
+local function spellNameOf(i) return (i >= 0 and i <= 53 and RT.at(3420, i)) or SPELL[i] end
+local function classOf(a) return (a >= 0 and a <= 15 and RT.at(0x0D02, a <= 13 and a or a + 1)) or CLASS[a] end   -- the ROM's list has Banon's title between the Umaro and General ones
+local function commandOf(c) return (c >= 0 and c <= 26 and RT.at(0x0717, c)) or COMMAND[c] end
+local TECH_ROM = { Bushido = 0x34A3, Blitz = 0x0F2D, Lore = 0x1013, Dance = 0x12E3, Rage = 5280 }   -- Rage: the enemy names, Gau's rages are enemy ids
+local function kindName(t) return RT.at(0x0717, t.cmd) or t.name end   -- the command's own name: Bushido, Technique, Lore ...
+
 -- Config rows: label, option texts (the byte is the option's index)
 local CONF = {
   { "Battle Mode", { "Active", "Wait" } }, { "Battle Speed", { "1", "2", "3", "4", "5", "6" } },
@@ -155,6 +169,8 @@ local function learned(k, i) return (mem.u8(TECH[k].addr + (i >> 3)) >> (i & 7))
 local techCache = {}
 local function techName(k, i)
   local t = TECH[k]
+  local rom = RT.at(TECH_ROM[t.name], i)
+  if rom then return rom end
   if t.names then return t.names[i + 1] end
   local c = techCache[i]
   if not c then c = enemyName(i); techCache[i] = c end
@@ -174,19 +190,19 @@ local function member(actor)
   local cmds, cmdIds = {}, {}
   for i = 0, 3 do
     local c = mem.u8(a + 22 + i)
-    if c ~= 0xFF then cmds[#cmds + 1] = COMMAND[c] or "?"; cmdIds[c] = true end
+    if c ~= 0xFF then cmds[#cmds + 1] = commandOf(c) or "?"; cmdIds[c] = true end
   end
   local equip, relics = {}, {}
   for i = 0, 3 do equip[#equip + 1] = { label = SLOTS[i + 1], item = itemName(mem.u8(a + 31 + i), true) } end
   local esperId = mem.u8(a + 30)
-  local esperName = ESPER[esperId] or "None"
+  local esperName = esperNameOf(esperId) or "None"
   relics[1] = { label = "Relic", item = itemName(mem.u8(a + 35), true) }
   relics[2] = { label = "Relic", item = itemName(mem.u8(a + 36), true) }
   relics[3] = { label = "Esper", item = esperName }
   local spells = {}
-  for i = 0, 53 do if actor < 12 and mem.u8(SPELLS + 54 * actor + i) == 0xFF then spells[#spells + 1] = { name = SPELL[i] } end end
+  for i = 0, 53 do if actor < 12 and mem.u8(SPELLS + 54 * actor + i) == 0xFF then spells[#spells + 1] = { name = spellNameOf(i) } end end
   return {
-    actor = actor, name = text(a + 2, 6) or FALLBACK[actor], class = CLASS[actor] or "",
+    actor = actor, name = text(a + 2, 6) or FALLBACK[actor], class = classOf(actor) or "",
     level = level, hp = hp, maxHp = maxHp, mp = mp, maxMp = maxMp, exp = u24(a + 17),
     vigor = cap(mem.u8(a + 26) + g.str), speed = cap(mem.u8(a + 27) + g.spd), stamina = cap(mem.u8(a + 28) + g.sta), magic = cap(mem.u8(a + 29) + g.mag),
     attack = math.min(255, g.atk), attackText = g.atkOdd and "?" or tostring(math.min(255, g.atk)), defense = cap(mem.u8(base) + g.def), mdefense = cap(mem.u8(base + 1) + g.mdef),
@@ -222,7 +238,7 @@ function update(ui)
     local id = mem.u8(INV_ID + slot)
     if id == 0xFF then break end
     local q = mem.u8(INV_QT + slot)
-    if q > 0 then items[#items + 1] = { slot = slot, id = id, name = NAMES[id] or "?", qty = q, sel = (slot == chosen) } end
+    if q > 0 then items[#items + 1] = { slot = slot, id = id, name = (itemName(id) ~= "" and itemName(id) or "?"), qty = q, sel = (slot == chosen) } end
   end
   local selItem = { name = "", qty = 0 }
   for _, it in ipairs(items) do if it.slot == chosen then selItem = it end end
@@ -238,7 +254,7 @@ function update(ui)
   local espers, bits = {}, mem.u8(ESPERS) | (mem.u8(ESPERS + 1) << 8) | (mem.u8(ESPERS + 2) << 16) | (mem.u8(ESPERS + 3) << 24)
   for id = 0, 30 do
     if (bits >> id) & 1 == 1 then
-      espers[#espers + 1] = { name = ESPER[id], mine = (id == sel.esperId), taken = (worn[id] ~= nil and worn[id] ~= sel.actor) }
+      espers[#espers + 1] = { name = esperNameOf(id), mine = (id == sel.esperId), taken = (worn[id] ~= nil and worn[id] ~= sel.actor) }
     end
   end
 
@@ -252,7 +268,7 @@ function update(ui)
   for k, t in ipairs(TECH) do
     local count = 0
     for i = 0, t.n - 1 do if learned(k, i) then count = count + 1 end end
-    kinds[k] = { k = k, name = t.name .. " " .. count, on = (k == pickKind), off = not sel.cmdIds[t.cmd] }
+    kinds[k] = { k = k, name = kindName(t) .. " " .. count, on = (k == pickKind), off = not sel.cmdIds[t.cmd] }
     if k == pickKind then
       for i = 0, t.n - 1 do
         if learned(k, i) then
@@ -284,7 +300,7 @@ function update(ui)
   return {
     combat = (tonumber(ui.sp) == 1), notCombat = (tonumber(ui.sp) ~= 1),
     ready = true, waiting = false, party = party, tabs = roster, detail = detail, sel = sel, equip = sel.equip, relics = sel.relics,
-    kinds = kinds, techs = techs, noTechs = #techs == 0, techKind = TECH[pickKind].name,
+    kinds = kinds, techs = techs, noTechs = #techs == 0, techKind = kindName(TECH[pickKind]),
     face = sel.face, espers = espers, spells = sel.spells, config = conf,
     formationHint = marked >= 0 and "Tap another member to swap" or "Tap two members to swap their places",
     items = items, noItems = #items == 0, selItem = selItem,
