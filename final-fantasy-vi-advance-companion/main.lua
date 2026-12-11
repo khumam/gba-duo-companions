@@ -94,6 +94,12 @@ local CONF = {
   { "Battle Messages", { "1", "2", "3", "4", "5", "6" } }, { "Command Settings", { "Standard", "Shortcut" } },
   { "ATB Gauge", { "On", "Off" } }, { "Reequip", { "Optimize", "Remove All" } },
   { "Cursor Position", { "Reset", "Remember" } }, { "Auto-Dash", { "On", "Off" } } }
+-- The game has these very labels in its own text table (entry numbers for RT.at(0, n)), so on the Europe ROM they come out in the
+-- language the player chose, worded exactly as the game words them. The English above stays as the fallback.
+local SLOT_N = { 75, 76, 77, 78, 276, 276 }
+local CONF_N = { { 86, { 87, 88 } }, { 214 }, { 215 }, { 101, { 102, 103 } }, { 216, { 105, 106 } }, { 113, { 114, 115 } },
+  { 110, { 111, 112 } }, { 217, { 105, 106 } } }
+local function G(n, fallback) return n and RT.at(0, n) or fallback end
 
 -- Items that can be used from the menu, with the effects the game gives them (measured on the game's own Use menu)
 local USE = {
@@ -193,11 +199,11 @@ local function member(actor)
     if c ~= 0xFF then cmds[#cmds + 1] = commandOf(c) or "?"; cmdIds[c] = true end
   end
   local equip, relics = {}, {}
-  for i = 0, 3 do equip[#equip + 1] = { label = SLOTS[i + 1], item = itemName(mem.u8(a + 31 + i), true) } end
+  for i = 0, 3 do equip[#equip + 1] = { label = G(SLOT_N[i + 1], SLOTS[i + 1]), item = itemName(mem.u8(a + 31 + i), true) } end
   local esperId = mem.u8(a + 30)
   local esperName = esperNameOf(esperId) or "None"
-  relics[1] = { label = "Relic", item = itemName(mem.u8(a + 35), true) }
-  relics[2] = { label = "Relic", item = itemName(mem.u8(a + 36), true) }
+  relics[1] = { label = G(276, "Relic"), item = itemName(mem.u8(a + 35), true) }
+  relics[2] = { label = G(276, "Relic"), item = itemName(mem.u8(a + 36), true) }
   relics[3] = { label = "Esper", item = esperName }
   local spells = {}
   for i = 0, 53 do if actor < 12 and mem.u8(SPELLS + 54 * actor + i) == 0xFF then spells[#spells + 1] = { name = spellNameOf(i) } end end
@@ -281,9 +287,9 @@ function update(ui)
 
   local conf = {}
   for r, row in ipairs(CONF) do
-    local cur, opts = mem.u8(CONFIG + r - 1), {}
-    for k, txt in ipairs(row[2]) do opts[k] = { row = r - 1, val = k - 1, text = txt, sel = (cur == k - 1) } end
-    conf[r] = { label = row[1], six = #row[2] == 6, opts = opts }
+    local cur, opts, cn = mem.u8(CONFIG + r - 1), {}, CONF_N[r] or {}
+    for k, txt in ipairs(row[2]) do opts[k] = { row = r - 1, val = k - 1, text = G(cn[2] and cn[2][k], txt), sel = (cur == k - 1) } end
+    conf[r] = { label = G(cn[1], row[1]), six = #row[2] == 6, opts = opts }
   end
 
   local marked = tonumber(ui.swap) or -1

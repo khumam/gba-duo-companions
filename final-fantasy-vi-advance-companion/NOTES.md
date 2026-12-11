@@ -125,3 +125,4 @@ checked at the Narshe battle for es, fr and it. (`0x020202F4`, which also change
 letter codes (`0xC29D`, `0xC2A2`) that FF6Tools has no mapping for; those fall back to the English tables, as does everything on the US ROM
 (`rom_text.lua` checks that string 0x07B7 reads "Dagger" before it trusts the ROM).
 The static labels of the pack (Right Hand, Config rows, ...) are not in the ROM text table; they stay in the pack's own language.
+The equipment slot names ("Right Hand"...), the Relic label and the Config rows ("Battle Mode", "Active"...) are in the same table (entry numbers in `SLOT_N` and `CONF_N` in `main.lua`), so on the Europe ROM they are read from the game too and are worded exactly as the game words them.
