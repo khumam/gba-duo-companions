@@ -4,7 +4,7 @@
 Positions: bottom (a bar, wraps to a second row), left or right (a dock that scrolls), split (half the buttons on each side).
 The buttons are static (a `navigate` action can't take a placeholder), shown or hidden by flags that main.lua sets from the UI key `navpos`.
 
-  python3 -I skill/tools/navkit.py PACK_DIR --items "CLAN:clan,UNIT:unit,TOP:top" --alias unit=clan --theme ffta|aw
+  python3 -I skills/tools/navkit.py PACK_DIR --items "CLAN:clan,UNIT:unit,TOP:top" --alias unit=clan --theme ffta|aw
 
 --alias maps a page that has no tab of its own to the tab to light up. The pack keeps its own `.nbtn` styles; this adds `.dock`, `.dbtn`,
 `.opt*`. Run once per pack (it rewrites layout.json's #ready and appends Lua and CSS), then re-render the previews.

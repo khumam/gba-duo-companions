@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds the headless harness (skill/tools/gba-harness.c) against the GBA Duo app's mGBA build.
-#   skill/tools/harness/build.sh [OUT]          (default OUT: ./gba-harness)
+# Builds the headless harness (skills/tools/gba-harness.c) against the GBA Duo app's mGBA build.
+#   skills/tools/harness/build.sh [OUT]          (default OUT: ./gba-harness)
 # Needs the app repo (GBADUO_APP_DIR, default ../gbaduo next to this repo) with an mGBA static library built
 # (build/wide-test/mgba/libmgba.a: any CMake build of engine/mgba with -DBUILD_SHARED=OFF works).
 set -euo pipefail
@@ -15,6 +15,6 @@ if [ -z "$LIB" ]; then
   exit 1
 fi
 GEN="$(dirname "$LIB")/include"
-clang -O1 -I"$APP/engine/mgba/include" -I"$GEN" "$REPO/skill/tools/gba-harness.c" "$LIB" \
+clang -O1 -I"$APP/engine/mgba/include" -I"$GEN" "$REPO/skills/tools/gba-harness.c" "$LIB" \
   -framework CoreFoundation -lz -lm -lpthread -o "$OUT"
 echo "built $OUT (mGBA from $LIB)"

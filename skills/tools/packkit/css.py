@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Expands `<n>ap` (art pixels) in a pack's art/style.src.css into px and writes style.css.
 
-    python3 skill/tools/packkit/css.py PACK_DIR [--ap 2.168]
+    python3 skills/tools/packkit/css.py PACK_DIR [--ap 2.168]
 
 1ap = 2.168 px = 5 device pixels on the Thor (538 dp wide = 248 ap). Design the pack on a 248 x 216 ap grid
 (nav plates at the bottom from 190ap) and size images in whole ap per image pixel so pixel art stays crisp.

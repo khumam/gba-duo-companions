@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tiles screenshots into one contact sheet (to look at many frames at once).
 
-    python3 -I skill/tools/harness/sheet.py OUT.png a.png b.png ... [--cols 3] [--crop x,y,w,h] [--scale 2]
+    python3 -I skills/tools/harness/sheet.py OUT.png a.png b.png ... [--cols 3] [--crop x,y,w,h] [--scale 2]
 
 --crop takes GBA pixels (240 x 160) and is applied to every frame before tiling.
 """

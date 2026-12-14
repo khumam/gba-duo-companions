@@ -3,7 +3,7 @@
 after the pack's own stylesheet, so the pack's sources are never touched and the pass survives their rebuilds (run it again after a
 style change).
 
-    python3 skill/tools/packkit/readability.py PACK [PACK ...]          # --dry prints what it would write
+    python3 skills/tools/packkit/readability.py PACK [PACK ...]          # --dry prints what it would write
 
 For every rule of PACK/style.css (inside @media blocks too) that sets a font-size and no letter-spacing, it adds a letter-spacing made
 from the font's own needs and the rule's size; for every multi-line text rule (white-space: normal or line-clamp) with no line height,
@@ -116,7 +116,7 @@ def run(pack, dry=False):
             rule = "%s { %s; }" % (sel, "; ".join(add))
             out.append((media, rule))
 
-    text = ["/* readability.css: written by skill/tools/packkit/readability.py from style.css. Do not edit by hand: run the tool again.",
+    text = ["/* readability.css: written by skills/tools/packkit/readability.py from style.css. Do not edit by hand: run the tool again.",
             "   Adds tracking (and line height for wrapped text) by font and size; rules that set letter-spacing themselves are left alone. */"]
     for media in [None] + sorted({m for m, _ in out if m}):
         part = [r for m, r in out if m == media]

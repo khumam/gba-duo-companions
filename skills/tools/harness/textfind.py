@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finds a game's text in a ROM when it isn't ASCII.
 
-    python3 -I skill/tools/harness/textfind.py ROM "Leather Armor" [--width 1|2] [--mode pattern|relative]
+    python3 -I skills/tools/harness/textfind.py ROM "Leather Armor" [--width 1|2] [--mode pattern|relative]
 
 pattern  (default) letters that repeat in the word must repeat in the ROM and different letters must differ, whatever
          their codes are. Works for any one-code-per-letter table, even one sorted by letter frequency

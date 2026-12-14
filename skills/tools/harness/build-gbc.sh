@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds the headless GB / GBC harness (skill/tools/gbc-harness.c).
-#   skill/tools/harness/build-gbc.sh OUT [MGBA_BUILD_DIR]
+# Builds the headless GB / GBC harness (skills/tools/gbc-harness.c).
+#   skills/tools/harness/build-gbc.sh OUT [MGBA_BUILD_DIR]
 # Needs the app repo (GBADUO_APP_DIR, default ../gbaduo next to this repo). The harness's mGBA needs the GB core,
 # which the build/wide-test library leaves out, so this builds its own into MGBA_BUILD_DIR (default OUT.mgba).
 set -euo pipefail
@@ -19,6 +19,6 @@ if [ ! -f "$BUILD/libmgba.a" ]; then
 fi
 # the library's struct layouts depend on its compile flags: build the harness with the same ones
 DEFS="$(sed -n 's/^C_DEFINES = //p' "$(find "$BUILD" -name flags.make | head -1)")"
-eval clang -O2 "$DEFS" -I'"$APP/engine/mgba/include"' -I'"$BUILD/include"' '"$REPO/skill/tools/gbc-harness.c"' \
+eval clang -O2 "$DEFS" -I'"$APP/engine/mgba/include"' -I'"$BUILD/include"' '"$REPO/skills/tools/gbc-harness.c"' \
   '"$BUILD/libmgba.a"' -framework CoreFoundation -lm -lpthread -o '"$OUT"'
 echo "built $OUT"

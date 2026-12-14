@@ -120,7 +120,7 @@ and compare against the decompilation or ROM map when there is one (values move 
 
 ## Generators for finished packs
 
-Run from the `gbaduo-companions` folder with `python3 -I skill/tools/<name>`; each says what it does in its docstring.
+Run from the `gbaduo-companions` folder with `python3 -I skills/tools/<name>`; each says what it does in its docstring.
 
 | Script | Does |
 |---|---|

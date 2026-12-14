@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plays a game headless from a list of short steps and saves screenshots, RAM dumps and reads.
 
-    python3 -I skill/tools/harness/play.py --harness ./gba-harness --rom game.gba [--save game.sav] \\
+    python3 -I skills/tools/harness/play.py --harness ./gba-harness --rom game.gba [--save game.sav] \\
         --out run/ [--base base.steps] STEP ...
 
 The save is copied next to a scratch copy of the ROM for every run, so the harness (which writes the save back)

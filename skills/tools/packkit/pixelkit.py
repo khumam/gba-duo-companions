@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pixel kit: makes a pack's flat, smooth UI read as pixel art, and gives every control one size.
 
-    python3 skill/tools/packkit/pixelkit.py PACK_DIR TOKENS.json
+    python3 skills/tools/packkit/pixelkit.py PACK_DIR TOKENS.json
 
 Reads PACK/art/style.src.css and writes it back (the first run keeps the original in PACK/art/v2/style.src.css):
   * every border-radius becomes 0 (square pixel corners; round corners are anti-aliased, not pixel art)

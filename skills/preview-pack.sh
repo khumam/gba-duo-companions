@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render a companion pack with the real GBADuo engine on this Mac (no device needed).
 #
-#   skill/preview-pack.sh <pack-dir> [--data FILE] [--pages a,b] [--out DIR] [--app DIR] [--no-tall]
+#   skills/preview-pack.sh <pack-dir> [--data FILE] [--pages a,b] [--out DIR] [--app DIR] [--no-tall]
 #
 #   --data   sample values for update()'s return (default: <pack>/preview-data.json)
 #   --pages  extra `pages` to open (e.g. battle,detail), shown with the same data

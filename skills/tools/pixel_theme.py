@@ -1,6 +1,6 @@
 """Pixel-art identity for the Pokemon companion packs: a background motif, an emblem per game.
 
-Run: python3 -I skill/tools/pixel_theme.py        (needs Pillow; run from the gbaduo-companions folder)
+Run: python3 -I skills/tools/pixel_theme.py        (needs Pillow; run from the gbaduo-companions folder)
   -> <pack>/assets/ui/px-bg.png      the screen's background tile (drawn on a 2 dp grid, written 4x larger)
   -> <pack>/assets/ui/px-emblem.png  a 16 x 16 art px emblem for the header (flame, leaf, ruby, sapphire, emerald)
   -> <pack>/assets/ui/px-gloss-*.png a hard-edged pixel shine per button size (and the rules in style.css, once)
@@ -12,7 +12,7 @@ import random
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]  # the gbaduo-companions folder (this file is in skill/tools/)
+ROOT = Path(__file__).resolve().parents[2]  # the gbaduo-companions folder (this file is in skills/tools/)
 SCALE = 4
 
 

@@ -2,13 +2,13 @@
 """Where do the graphics on screen come from? Compares the tiles of a VRAM capture (play.py step vram:NAME) with the
 ROM, raw and LZ77-compressed, and renders VRAM / tile blocks to PNG.
 
-    python3 -I skill/tools/harness/gfxfind.py ROM NAME.vram find [--from 0x4000 --to 0x8000]
+    python3 -I skills/tools/harness/gfxfind.py ROM NAME.vram find [--from 0x4000 --to 0x8000]
         tiles found raw, then the LZ77 blocks holding the most of them (ROM offset, size, matches)
-    python3 -I skill/tools/harness/gfxfind.py ROM NAME.vram banks OUT.png
+    python3 -I skills/tools/harness/gfxfind.py ROM NAME.vram banks OUT.png
         the four 16 KB character banks as grey 4bpp sheets (tilemaps show up as stripes)
-    python3 -I skill/tools/harness/gfxfind.py ROM NAME.vram lz OFFSET OUT.png
+    python3 -I skills/tools/harness/gfxfind.py ROM NAME.vram lz OFFSET OUT.png
         decompress the LZ77 block at OFFSET and draw it as 4bpp tiles, 16 per row
-    python3 -I skill/tools/harness/gfxfind.py ROM NAME.vram affine OUT.png --map 0xC000 --size 64
+    python3 -I skills/tools/harness/gfxfind.py ROM NAME.vram affine OUT.png --map 0xC000 --size 64
         an 8bpp affine background (one byte per map entry, 64 bytes per tile, char base 0) in its palette
         (NAME.pal): how the A Link to the Past world map was cut out whole
 

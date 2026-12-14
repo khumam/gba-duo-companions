@@ -18,8 +18,8 @@ Packs built since 2026-11 (Castlevania trilogy, Zelda: A Link to the Past) use t
   assets/fonts        Jersey10 (text) + Silkscreen-Bold (labels)
   assets/icons|map    only when the art can't be drawn from the ROM at run time (cut from emulator frames)
 ```
-Build: `python3 art/ui.py && python3 art/layout.py && python3 ../skill/tools/packkit/css.py .`; check:
-`lua ../skill/tools/packkit/run.lua ROM DUMP --page <name>`; overview: `skill/tools/packkit/overview.sh <pack> <pages>`.
+Build: `python3 art/ui.py && python3 art/layout.py && python3 ../skills/tools/packkit/css.py .`; check:
+`lua ../skills/tools/packkit/run.lua ROM DUMP --page <name>`; overview: `skills/tools/packkit/overview.sh <pack> <pages>`.
 
 Older packs:
 

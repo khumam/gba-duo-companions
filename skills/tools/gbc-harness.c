@@ -5,7 +5,7 @@
 //  ss FILE | load FILE   save / load a state (skip the intro on later runs)
 //  rd ADDR LEN (one hex line, as gba-harness prints it) | wr ADDR VALUE WIDTH (hex, hex, bytes; a bus write)
 //  A game.sav / rom.sav next to the ROM is loaded as the save.
-// Build: skill/tools/harness/build-gbc.sh. Drive with harness/play.py (--harness gbc-harness), same steps as GBA
+// Build: skills/tools/harness/build-gbc.sh. Drive with harness/play.py (--harness gbc-harness), same steps as GBA
 // except vram: (use raw:vram_/abs/path). Memory dumps are what packkit/run.lua reads for a GB / GBC ROM.
 #include <mgba/core/core.h>
 #include <mgba/core/blip_buf.h>

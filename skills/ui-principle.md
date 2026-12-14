@@ -198,8 +198,8 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
   selection band (Fire Emblem), leather straps (Mario & Luigi), the pause screen's plates (FFVI, Golden Sun), word
   pills in the menu's colour (Mother 3, Harvest Moon). Never paste one pack's bar into another. A pass may also change
   text sizes, fonts within the game's look, and spacing, not only the nav.
-- **The Settings gear is the same icon in every pack:** `skill/assets/cog.svg`, made into the pack's PNG with
-  `python3 skill/tools/packkit/svgicon.py skill/assets/cog.svg PACK/assets/img/gear.png --color <the game's text colour>`
+- **The Settings gear is the same icon in every pack:** `skills/assets/cog.svg`, made into the pack's PNG with
+  `python3 skills/tools/packkit/svgicon.py skills/assets/cog.svg PACK/assets/img/gear.png --color <the game's text colour>`
   (72 px, flat fill), shown at about 32 px with `image-rendering: auto`.
 - **No settings, no gear.** A pack with nothing to set (no `gameScript` for Wide / Ambient, no `memory-write` for
   the GAME CHANGES switch, no options of its own) leaves the gear out rather than show an empty page.
@@ -439,5 +439,5 @@ windows in the right colours is still generic. Pages without a single sprite fro
     at supported sizes, including conditional panels like alerts (7c).
 5c. Every main page shows at least one graphic drawn from the game (portrait, sprite, icon); drawn originals only as a
     stopgap noted in NOTES.md.
-6. `skill/preview-pack.sh` with no warnings, every page next to the game's reference screens, overview regenerated
+6. `skills/preview-pack.sh` with no warnings, every page next to the game's reference screens, overview regenerated
    (`tools/packkit/overview.sh`), then the Thor.

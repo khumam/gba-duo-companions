@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Raises every font-size under the ui-principle minimum (4 ap cap height) to that minimum, per font (2026-11-30).
 
-    python3 skill/tools/packkit/minfont.py FILE.css [--base Jersey] [--scope .c-=Nunito ...] [--dry]
+    python3 skills/tools/packkit/minfont.py FILE.css [--base Jersey] [--scope .c-=Nunito ...] [--dry]
 
 Works on px and ap sources. A rule's font is its own font-family, else the scope's (--scope PREFIX=FONT: selectors
 starting with PREFIX), else --base. Fonts it doesn't know (map glyph fonts) are left alone. Prints every change.

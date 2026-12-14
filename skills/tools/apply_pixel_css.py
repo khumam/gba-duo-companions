@@ -1,13 +1,13 @@
 """Turns a Pokemon pack's stylesheet pixel-art: square corners, no gradients or gloss, flat fills,
 and the game's own background motif. Run once per pack (it rewrites style.css in place; git has the original).
 
-  python3 -I skill/tools/apply_pixel_css.py pokemon-firered-companion
+  python3 -I skills/tools/apply_pixel_css.py pokemon-firered-companion
 """
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]  # the gbaduo-companions folder (this file is in skill/tools/)
+ROOT = Path(__file__).resolve().parents[2]  # the gbaduo-companions folder (this file is in skills/tools/)
 BG_SIZE = {"firered": "48px 48px", "leafgreen": "48px 48px", "ruby": "64px 64px", "sapphire": "64px 32px", "emerald": "48px 48px"}
 COLOR = r"(var\([^)]*\)|#[0-9A-Fa-f]{3,8}|rgba?\([^)]*\))"
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Turns a one-colour SVG icon (skill/assets/cog.svg, the Settings gear) into a pack PNG, on macOS without extra tools
+"""Turns a one-colour SVG icon (skills/assets/cog.svg, the Settings gear) into a pack PNG, on macOS without extra tools
 (the SVG is rasterised by Quick Look, `qlmanage`).
 
-    python3 skill/tools/packkit/svgicon.py SVG OUT.png [--size 72] [--color #FFFFFF] [--shadow #000000] [--offset 2]
+    python3 skills/tools/packkit/svgicon.py SVG OUT.png [--size 72] [--color #FFFFFF] [--shadow #000000] [--offset 2]
 
 The icon is drawn in --color with a drop shadow (--shadow, offset px; --shadow none for no shadow) on a transparent
 square of --size px. Show it with `image-rendering: auto` (it is smooth art, not pixel art), at about half its size in

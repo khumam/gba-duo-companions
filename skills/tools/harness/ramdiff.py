@@ -3,10 +3,10 @@
 address. The quickest way to map a value: change one thing in the game (equip, use, move the cursor), dump before
 and after, diff. To be sure, write the candidate back with play.py wr: and screenshot the game's own screen.
 
-    python3 -I skill/tools/harness/ramdiff.py diff a.bin b.bin [--max-value 40] [--from 0x02000000 --to 0x02040000]
-    python3 -I skill/tools/harness/ramdiff.py diff3 a.bin b.bin c.bin      # changed a->b and changed back b->c
-    python3 -I skill/tools/harness/ramdiff.py hex a.bin 0x0201327A [--len 0x100]
-    python3 -I skill/tools/harness/ramdiff.py find a.bin u16:1484 u32:2932607 bytes:cc053205
+    python3 -I skills/tools/harness/ramdiff.py diff a.bin b.bin [--max-value 40] [--from 0x02000000 --to 0x02040000]
+    python3 -I skills/tools/harness/ramdiff.py diff3 a.bin b.bin c.bin      # changed a->b and changed back b->c
+    python3 -I skills/tools/harness/ramdiff.py hex a.bin 0x0201327A [--len 0x100]
+    python3 -I skills/tools/harness/ramdiff.py find a.bin u16:1484 u32:2932607 bytes:cc053205
 
 Dumps hold IWRAM (0x03000000, 32 KB) then EWRAM (0x02000000, 256 KB). For values the game shows, search the dump
 for them (find); a save file's block often sits in RAM byte for byte (find bytes: a 16-byte run from the .sav).

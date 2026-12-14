@@ -76,7 +76,7 @@ Past, FFVI and Metroid packs are worked examples (each pack's `NOTES.md` lists i
 6. **No spoilers**: names of bosses not beaten, items / upgrades not found, Dark-World-style places not reached and
    "next objective" lines are shown as `?????????` (one fixed length) until earned. Read ROM text, never ship it.
 7. **Verify** offline (`tools/packkit/run.lua`: `update()` per page, `--act` for writes), replay the writes in the
-   harness and screenshot the game's screens, then `skill/preview-pack.sh` (no warnings) and look at every page next
+   harness and screenshot the game's screens, then `skills/preview-pack.sh` (no warnings) and look at every page next
    to `art/ref/`.
 8. **Overview + notes**: `tools/packkit/overview.sh PACK pages` writes `overview/<pack-id>-overview.png` (repo
    convention); include alert / state variants as extra tiles. Write `NOTES.md` (ROM / RAM tables, what was checked
@@ -139,7 +139,7 @@ empty pages on OPEN). Rules:
 
 ## Previewing without the device
 
-`skill/preview-pack.sh <pack-dir>` runs the **actual** `gbaduo` engine (CssParser,
+`skills/preview-pack.sh <pack-dir>` runs the **actual** `gbaduo` engine (CssParser,
 StyleResolver, CompanionTree, CompanionScreen) under Robolectric at the Thor's size
 (1240 × 1080 px, 369 dpi = 538 × 468 dp; renders 1079 px tall from dp rounding), so layout, fonts, CSS
 and sprites look the way they do on the device. Needs JDK 17 and a checkout of the
@@ -147,9 +147,9 @@ and sprites look the way they do on the device. Needs JDK 17 and a checkout of t
 `PreviewRender.kt` into the app's tests for the run and deletes it again (app repo stays clean).
 
 ```sh
-skill/preview-pack.sh golden-sun-companion                       # → golden-sun-companion/preview/
-skill/preview-pack.sh pokemon-firered-minimal-companion --pages battle,detail --no-tall
-skill/preview-pack.sh zelda-the-minish-cap-companion --nav dock --data preview-data.json --out /tmp/z
+skills/preview-pack.sh golden-sun-companion                       # → golden-sun-companion/preview/
+skills/preview-pack.sh pokemon-firered-minimal-companion --pages battle,detail --no-tall
+skills/preview-pack.sh zelda-the-minish-cap-companion --nav dock --data preview-data.json --out /tmp/z
 ```
 
 | Output | Meaning |
@@ -174,18 +174,18 @@ Rules for a faithful preview:
 ### Overview sheet (all pages on one image)
 
 For a review, give the person one sheet per pack instead of a pile of PNGs: every page as a labelled tile in a
-grid, 3 across, page name above each tile. `skill/overview-sheet.py` makes it.
+grid, 3 across, page name above each tile. `skills/overview-sheet.py` makes it.
 
 1. Render the pages you want. `--pages` takes the page names from the layout (`pages` widget), and the nav
    auto-detect can miss, so list them. Render `--no-tall` unless you need the tall shots:
-   `skill/preview-pack.sh <pack> --out /tmp/<pack> --no-tall --pages map,party,detail,bag,dex,battle`
+   `skills/preview-pack.sh <pack> --out /tmp/<pack> --no-tall --pages map,party,detail,bag,dex,battle`
 2. Copy the PNGs into one folder named after the page, dropping `screen-`, skipping the numbered ones the kit
    writes for the pager (`screen-0.png` ...): `screen-dex.png` becomes `shots/dex.png`.
 3. A state the kit can't reach by navigation (a typed search, a hint bubble, a popup) is a second render with a
    copy of the data file: put the state in the data (the entries that match, `searching: true`) and set the UI keys
    with `"ui": {"set": {"dexQuery": "mu"}}`, then `--data <that file> --pages dex` and save it as `dex-search.png`.
    Note `ui` in a data file must be the `{"set": {...}}` form, or the page renders empty.
-4. `python3 skill/overview-sheet.py shots --out shots-overview.png`. Options: `--order a,b,c` (tile order,
+4. `python3 skills/overview-sheet.py shots --out shots-overview.png`. Options: `--order a,b,c` (tile order,
    default map, party, detail, bag, dex, dex-search, trainer, options, battle, battle-detail; pages not listed
    are added alphabetically), `--cols 3`, `--tile 420x366` (keep the Thor's 1240:1080 ratio).
 

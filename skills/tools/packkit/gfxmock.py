@@ -2,7 +2,7 @@
 """Renders the gfx.decode calls recorded by run.lua ("gfxmock:decode?..." keys) from the ROM into PNGs and rewrites
 the preview JSON to point at them, so preview-pack.sh shows the game's real portraits / icons.
 
-    python3 -I skill/tools/packkit/gfxmock.py ROM PACK_DIR/preview-data.json [--ram DUMP.bin --vram PREFIX]
+    python3 -I skills/tools/packkit/gfxmock.py ROM PACK_DIR/preview-data.json [--ram DUMP.bin --vram PREFIX]
 
 --ram / --vram (play.py dump:NAME / vram:NAME) let it draw pictures read from EWRAM, VRAM and palette RAM (a layered
 gfx.tilemap of a Battle Network area).

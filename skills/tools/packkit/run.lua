@@ -1,13 +1,13 @@
--- Runs a pack's main.lua offline over a ROM and a RAM dump (skill/tools/harness/play.py dump:NAME), the same way the
+-- Runs a pack's main.lua offline over a ROM and a RAM dump (skills/tools/harness/play.py dump:NAME), the same way the
 -- app does: init(), then update(ui). Prints the result as JSON, writes preview-data.json, or calls actions and lists
 -- the memory writes they make (replay those with play.py wr: steps to check them in the real game).
 --
 --   cd PACK_DIR
 --   GB / GBC ROMs work too, with a dump from tools/gbc-harness.c.
---   lua ../skill/tools/packkit/run.lua ROM DUMP [--page NAME] [--ui k=v,k=v]          -> update() as JSON
+--   lua ../skills/tools/packkit/run.lua ROM DUMP [--page NAME] [--ui k=v,k=v]          -> update() as JSON
 --   (any form) [--variant ID]: force game.variant instead of picking it from manifest.json like the app
---   lua ../skill/tools/packkit/run.lua ROM DUMP --preview preview-data.json --states states.json [--ui k=v]
---   lua ../skill/tools/packkit/run.lua ROM DUMP --act "useItem(41)" --act "equip(1, 3)" [--writes w.txt]
+--   lua ../skills/tools/packkit/run.lua ROM DUMP --preview preview-data.json --states states.json [--ui k=v]
+--   lua ../skills/tools/packkit/run.lua ROM DUMP --act "useItem(41)" --act "equip(1, 3)" [--writes w.txt]
 --   --vram PREFIX: serve VRAM / palette RAM / OAM / I/O registers from play.py's vram:NAME files (packs that draw from VRAM).
 --   --ticks N: call update() N times per state (work a pack spreads over ticks); stderr gets each tick's cost in
 --   instructions the way the app counts them (Lua VM instructions + bytes mem.read returns), to check the 1M budget.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tile a pack's preview screenshots into one labelled overview sheet.
 
-  python3 skill/overview-sheet.py <screenshots-dir> [--out sheet.png] [--order a,b,c] [--cols 3] [--tile 420x366]
+  python3 skills/overview-sheet.py <screenshots-dir> [--out sheet.png] [--order a,b,c] [--cols 3] [--tile 420x366]
 
 <screenshots-dir> holds PNGs named after the page (map.png, party.png, dex-search.png ...): the output of
 preview-pack.sh, with `screen-` stripped off the names (see "Overview sheet" in SKILL.md). Each tile is the page's
