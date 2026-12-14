@@ -2,6 +2,7 @@
 local supported = game.code == "AY5E"
 local Data = supported and pack.require("game_data")
 local Calendar = supported and pack.require("calendar")
+local Screens = supported and pack.require("screens")
 local lastDuel, arenaMissing = nil, 0
 local browsePage, wasWaiting, enterBattle = "cards", false, false
 local ARENA_GRACE_TICKS = 4
@@ -9,7 +10,6 @@ local PAGE_SIZE = 48
 local INVENTORY_GRACE_TICKS = 4
 local filtered = {}
 local lastInventory, lastTotals, lastRecords, inventoryMissing = nil, nil, nil, 0
-local previousPage
 
 local function ownedDetail(id, amounts)
     local detail = Data.detail(id)
@@ -60,7 +60,7 @@ local function catalogue(ui, out, inventory, totals)
     out.cards = {}
     for index = first, last do
         local id = matches[index]
-        out.cards[#out.cards + 1] = { id = id, name = Data.cardName(id), qty = inventory[id][scope], selected = id == selected }
+        out.cards[#out.cards + 1] = { id = id, name = Data.cardName(id), face = Data.face(id), qty = inventory[id][scope], selected = id == selected }
     end
     out.card = selected and ownedDetail(selected, inventory[selected])
     out.emptyCards = selected == nil
@@ -75,8 +75,11 @@ local function duelDetails(handSlot, duel, out)
     out.handCards = {}
     local selected = math.max(1, math.min(#duel.hand, math.floor(tonumber(handSlot) or 1)))
     for slot, id in ipairs(duel.hand) do
-        out.handCards[slot] = { slot = slot, name = Data.cardName(id), selected = slot == selected }
+        out.handCards[slot] = { slot = slot, name = Data.cardName(id), face = Data.face(id), selected = slot == selected }
     end
+    out.selectedSlot = selected
+    out.slots = {}
+    for slot = 1, #duel.hand do out.slots["s" .. slot] = true end
     out.showHand = #duel.hand > 0
     out.noHand = not out.showHand
     out.handCard = out.showHand and Data.detail(duel.hand[selected])
@@ -150,21 +153,51 @@ local function readScreen(ui)
     elseif page == "cards" then
         catalogue(ui, out, lastInventory or {}, lastTotals or {0, 0, 0, 0})
     elseif page == "record" then
-        if hasCards or not lastRecords then lastRecords = Data.records(previousPage ~= "record") end
+        if hasCards or not lastRecords then lastRecords = Data.records() end
         out.records = lastRecords
     elseif out.battlePage then
         duelDetails(handSlot, lastDuel, out)
     end
-    previousPage = page
+    -- The card view opens over the deck and duel pages only.
+    out.viewCard = ui.view == "card" and (page == "cards" and out.card ~= nil or page == "battle" and out.handCard ~= nil) or nil
     return out
 end
 
 
+function init()
+    if supported then pcall(Screens.prepare) end
+end
+
+-- Pictures for what [screen] shows. They're cached, so asking again every tick is cheap.
+local function draw(screen, ui)
+    if screen.unsupported then return end
+    if not screen.ready then
+        screen.v = { wait = Screens.waiting() }
+        return
+    end
+    local page = screen.cardsPage and "cards" or screen.battlePage and "battle" or screen.recordPage and "record"
+        or "calendar"
+    local v = { nav = Screens.nav(page, screen.activeBattle) }
+    if page == "cards" then
+        v.cards = Screens.cards(screen, ui)
+    elseif page == "battle" and screen.duel then
+        v.duel = Screens.duel(screen)
+    elseif page == "record" then
+        v.record = Screens.record(screen)
+    elseif page == "calendar" and screen.calendar then
+        v.calendar = Screens.calendar(screen)
+    end
+    if screen.viewCard then
+        v.view = Screens.cardView(screen.card or screen.handCard, screen.card ~= nil)
+    end
+    screen.v = v
+end
+
 local lastScreen
 function update(ui)
+    ui = ui or {}
     local ok, screen = pcall(readScreen, ui)
     if ok then
-        lastScreen = screen
         -- Publish the metadata before attempting optional artwork. A slow
         -- decode may leave the image blank for this tick, but not the page.
         local detail = screen.card or screen.handCard
@@ -172,10 +205,19 @@ function update(ui)
             local drawn, art = pcall(Data.cardArt, detail.id)
             if drawn and art then detail.art = art end
         end
+        if supported then
+            local painted, problem = pcall(draw, screen, ui)
+            if not painted then
+                screen.v = lastScreen and lastScreen.v
+                log("draw: " .. tostring(problem))
+            end
+        end
+        lastScreen = screen
         return lastScreen
     end
     -- A missed update, including an artwork budget overrun, must leave the
     -- last coherent screen in place and must not replay a navigation action.
+    log("update: " .. tostring(screen))
     if lastScreen then
         lastScreen.ui = nil
         return lastScreen

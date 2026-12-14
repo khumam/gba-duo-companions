@@ -629,7 +629,7 @@ local function watch(P)
 end
 
 -- ---- update ------------------------------------------------------------------------------------------------------
-local TABOF = { pack = "folder", navicust = "megaman", records = "megaman" }
+local TABOF = { pack = "folder", navicust = "megaman", records = "megaman", map = "more" }
 local PAGEFN = { folder = folderPage, pack = packPage, library = libraryPage, megaman = megamanPage, mail = mailPage,
                  navicust = navicustPage, records = recordsPage, more = morePage }
 
@@ -709,6 +709,114 @@ function actions.setReg(f, k)
   for i = 1, 30 do mem.write16(base + 2 * (i - 1), d[i]) end
   mem.write8(P[0x40] + 0x1D + (f - 1), k)
   folderCache = {}
+end
+
+-- ---- MAP: the area Lan / MegaMan is in, drawn whole from the game's own map data (needs an app with gfx.tilemap bpp = 8) --
+-- Found 2026-12-12 with the harness (NOTES.md "Map"). Same field engine as Battle Network 1-3, but the area is two 8bpp
+-- backgrounds: a map struct (u8 width, u8 height in tiles; +4 / +6 s16 camera tile, relative to the area's middle; +0xC
+-- u32 pointer to a block whose header +4 / +8 are the offsets of two u16 tilemaps, width x height each) at 0x0200D8E0 on
+-- all four ROMs. Tilemap 1 -> BG1, tilemap 2 -> BG2, both 256-colour tiles at the BG's char base in VRAM and BG palette
+-- RAM. BG3 (the net's parallax backdrop) is not part of the area and is left out; the backdrop colour fills the rest.
+-- The picture is shrunk to at most 512 px and drawn only while the field is up (scene byte 4, the BGs 256-colour, BG1's
+-- IWRAM buffer holding a piece of the area's BG1 tilemap), so the PET's sub-screens and battles never become a map.
+local MAP_STRUCT = 0x0200D8E0
+local MAP_BGS = { 1, 2 }                               -- tilemap n of the block is drawn on BG n, bottom first
+local MAP_BOXW, MAP_BOXH = 500, 310                    -- the map window's inside, in CSS px
+local mapLast = nil
+local map8 = nil
+
+local function rgbHex(c) return string.format("#%02x%02x%02x", (c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3) end
+
+-- An app before 8bpp tilemaps ignores `bpp` and would draw the 256-colour tiles as 16-colour ones: ask once with a depth no
+-- app accepts. The new engine refuses it ("bpp must be 4 or 8"), the old one answers.
+local function engine8()
+  if map8 == nil then
+    map8 = not pcall(gfx.tilemap, { width = 8, height = 8, bpp = 7, palette = "", layers = { { tiles = "", map = "" } } })
+  end
+  return map8
+end
+
+local function mapPage(out)
+  if not engine8() then
+    out.map, out.hasMap, out.mapFailed, out.noMap, out.mapPaused = {}, false, true, false, false
+    return
+  end
+  local s = MAP_STRUCT
+  local w, h, blk = mem.u8(s), mem.u8(s + 1), mem.u32(s + 0xC)
+  local ok = w >= 8 and h >= 8 and blk >= 0x02000000 and blk < 0x02040000
+  local offs = {}
+  if ok then
+    for k = 1, 2 do offs[k] = mem.u32(blk + 4 * k) end
+    ok = offs[2] - offs[1] == w * h * 2 and offs[1] + w * h * 2 <= 0x40000
+  end
+  local field = ok and state() == 4
+  if field then
+    for _, bg in ipairs(MAP_BGS) do
+      if mem.u16(0x04000008 + 2 * bg) & 0x80 == 0 then field = false end   -- not 256-colour: not the area's backgrounds
+    end
+  end
+  if field then
+    -- a piece of BG1's 32 x 32 buffer in IWRAM (0x03000800) must be in the area's BG1 tilemap: tiles and buffer agree
+    local layer = mem.read(blk + offs[1], w * h * 2)
+    local seen = nil
+    for row = 4, 28, 6 do
+      local line = mem.read(0x03000800 + row * 64, 64)
+      for col = 0, 48, 16 do
+        local chunk = line:sub(col + 1, col + 16)
+        local distinct = {}
+        for i = 1, 16, 2 do distinct[chunk:sub(i, i + 1)] = true end
+        local n = 0
+        for _ in pairs(distinct) do n = n + 1 end
+        if n >= 3 then
+          local at = layer:find(chunk, 1, true)
+          seen = (at ~= nil and at % 2 == 1)
+          break
+        end
+      end
+      if seen ~= nil then break end
+    end
+    if seen == false then field = false end
+  end
+  if field then
+    local W, H = w * 8, h * 8
+    local scale = math.max(1, math.ceil(math.max(W, H) / 512))
+    local layers = {}
+    for _, bg in ipairs(MAP_BGS) do
+      local cnt = mem.u16(0x04000008 + 2 * bg)
+      layers[#layers + 1] = { tiles = 0x06000000 + ((cnt >> 2) & 3) * 0x4000, map = blk + offs[bg], stride = w, bpp = 8 }
+    end
+    local okd, img = pcall(gfx.tilemap, { width = W, height = H, scale = scale, palette = 0x05000000, layers = layers })
+    local k = math.min(MAP_BOXW / W, MAP_BOXH / H)
+    local cx, cy = mem.s16(s + 4), mem.s16(s + 6)
+    local px, py = (cx + w // 2) * 8, (cy + h // 2) * 8
+    mapLast = {
+      img = okd and img or nil, failed = not okd,
+      boxW = string.format("%.1f", W * k), boxH = string.format("%.1f", H * k),
+      backdrop = rgbHex(mem.u16(0x05000000)), smooth = scale > 1,
+      meX = string.format("%.2f", px * 100 / W), meY = string.format("%.2f", py * 100 / H),
+      vX = string.format("%.2f", (px - 120) * 100 / W), vY = string.format("%.2f", (py - 80) * 100 / H),
+      vW = string.format("%.2f", 240 * 100 / W), vH = string.format("%.2f", 160 * 100 / H),
+      size = w .. " x " .. h,
+    }
+  end
+  local m = mapLast
+  out.map = m or {}
+  out.hasMap = m ~= nil and m.img ~= nil
+  out.mapFailed = m ~= nil and m.failed
+  out.noMap = m == nil
+  out.mapPaused = m ~= nil and not field   -- the PET's sub-screens / a battle is on screen: the last map stays
+end
+
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.ready and ui and (ui.page == "map" or ui.page == "more") then
+      local okm, err = pcall(mapPage, out)
+      if not okm and log then log("map: " .. tostring(err)) end
+    end
+    return out
+  end
 end
 
 -- ---- probe -------------------------------------------------------------------------------------------------------

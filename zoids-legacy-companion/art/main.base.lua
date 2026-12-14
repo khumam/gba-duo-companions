@@ -363,10 +363,10 @@ local function portrait(id)
         local decoded, key = pcall(gfx.sprite, {
           tiles = pixels, palette = palette, width = 48, height = 48,
           parts = {
-            {x = 0, y = 0, w = 32, h = 32, tile = 0},
-            {x = 0, y = 32, w = 32, h = 16, tile = 16},
-            {x = 32, y = 0, w = 16, h = 32, tile = 24},
-            {x = 32, y = 32, w = 16, h = 16, tile = 32}
+            {x = 0, y = 0, w = 32, h = 32, tile = 0, bank = 0},
+            {x = 0, y = 32, w = 32, h = 16, tile = 16, bank = 0},
+            {x = 32, y = 0, w = 16, h = 32, tile = 24, bank = 0},
+            {x = 32, y = 32, w = 16, h = 16, tile = 32, bank = 0}
           }
         })
         if decoded then sprite = key end

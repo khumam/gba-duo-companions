@@ -36,11 +36,9 @@ tables by the header code (`ROMS` in main.lua). `probe()` (newer apps) checks 3 
 | Metatile grid | `0x0201EE72` u16 per cell, stride = width |
 | Terrain codes | `0x0201F882` u8 per cell: kind (6 city, 8 HQ, 10 airport, 11 port, 14 base) | owner << 5 |
 
-CO ids (checked: Andy 1, Max 2, Sami 4, Flak 11): name = ROM CO name text [id + 1] (US 0x08613294 + 4 x id). The rest of the
-order (Nell 0, Olaf 3, Grit 5, Kanbei 6, Sonja 7, Eagle 8, Drake 9, Sturm 10, Lash 12, Adder 13, Hawke 14, Hachi 15, Colin 16,
-Jess 17, Sensei 18) follows that text table but is **not verified** in game. Power: Andy took 60 + 40 HP of tank damage: meter
-5600 -> 8400, Max (dealt it) 2800 -> 4200. Stars per CO and 9000 per star are from the game's known values, **not verified**
-(the meter never filled a star in the harness); the game adds 20% per power use, the pack doesn't.
+CO ids: name = ROM CO name text (US pointer table 0x08613294 + 4 x id, same order as the text). See "Verification 2026-12-12" for what
+is proved. Power: Andy took 60 + 40 HP of tank damage: meter 5600 -> 8400, Max (dealt it) 2800 -> 4200; the game adds 20% per power
+use, the pack doesn't.
 
 ## ROM (US / EU = US + 0x82698 except the metatiles)
 | What | US | EU |
@@ -66,3 +64,40 @@ every ground and sea mover and lets air pass; that it is the pipe is inferred.
 `art/harness/us-versus.steps` (title -> Versus -> Bean Island, fog off, 9500 funds per base) and `eu-versus.steps` (language
 select first); `days.steps` builds a tank + md tank and ends 3 days (AI builds ~28 units by day 8); `end-day.steps` ends one more.
 `metasheet.py` draws every metatile, `preview_map.py` puts a dump's map into a preview data file.
+
+## Verification 2026-12-12 (values vs memory, US + EU, headless harness)
+Version 0.1.5. Two code fixes (power meter read as u32, move costs from the game's rows); every other value it reads checked out, except the CO ids 10 and 12-18, which stay unproved.
+
+| Value | Address | How proved | Result |
+|---|---|---|---|
+| Funds, income, properties, army | player record `0x020232C0` + 0x3C x slot (+0, +8, +0x11, +0x1A) | funds 104500 = the HUD's "G. 104500"; 11 properties = 6 cities + HQ + 4 bases counted from the map codes; income 104500 = 11 x 9500 (the rule set on the Rules screen); day 1 -> 2 -> 3 funds 104500 -> 209000 -> 313500 | OK |
+| Day / turn | `0x03004080` / `0x03004084` | day 1, turn 0x20; day counts up after End; Blue is the CP so its turn is not observable | OK |
+| Map | name `0x0202266A`, size `0x0201E450` (16 x 15 Bean Island), codes `0x0201F882` | codes drawn as text match the map picture (HQ on the left / right, 4 bases each, 6 cities each, 99 sea) | OK |
+| Unit stats | ROM `0x085C3CF4` + 0x58 x id | all 19 unit types: move, ammo, vision, range, fuel, cost against the Build list panel and the known AW2 values (Neotank 22000, Md Tank 16000, ...) | OK |
+| Damage main / MG | `0x085C458C`, `0x085C47CC` | Inf, Tank, Md Tank, Neotank, Mech, Artillery, Rockets, Bomber, Fighter, Missiles, A-Air, Battleship against the known chart | OK |
+| Defence stars | `0x085C4C18` | same table as AW1, 3 stars city / base / airport / port, 4 HQ / mountain, 2 wood, 1 plain | OK |
+| Move costs | rows of 0x14 bytes right after the defence table (US `0x085C4C2C`, EU `0x086472C4`; row 0 foot, 1 mech, 2 tread, 3 tires, 4 air, 5 sea; index = terrain id) | foot / tread / air / sea match AW2 (mountain 2 foot, 1 mech, blocked treads). Recon on wood: unit record (+0x40) says 4, the rows say 3; the AW1 game test (same table layout) showed 3 | fixed in 0.1.5: read from the rows; AW2 itself not tested in game for this cell |
+| Power meter | player record +0x20, **u32** (a u16 read wrapped at 65535: Sami's Super 72000 and Eagle's 81000 only worked as u32; the pack read u16 before 0.1.5) | wrote n x 9000, opened the field menu, looked for "Power" / "Super": Andy exactly 27000 (not 26999) and 54000 | OK: **9000 per star** |
+| CO ids and stars | player record +0x1D | wrote the id, opened the CO screen (name) and swept the meter (stars) | see below |
+| EU (AW2P) | same RAM | same Versus steps: ready, funds, income, props, Tank panel and damage row identical to US; ROM tables compared byte by byte: damage, MG, defence, metatiles equal; unit table equal except bytes +20..21 (not read) | OK |
+
+CO ids by the game's own CO screen (ids 13 and above: the CO screen falls back to Nell with a garbled portrait or hangs the emulator, so they are
+not reachable by writing the id):
+| id | CO screen | COP / SCOP stars measured (field menu "Power" / "Super") | pack table |
+|---|---|---|---|
+| 0 | Nell | 3 / 6 | 3 / 6 OK |
+| 1 | Andy | 3 / 6 | OK |
+| 2 | Max | 3 / 6 | OK |
+| 3 | Olaf | 3 / 7 | OK |
+| 4 | Sami | 3 / 8 (meter written as u32) | OK |
+| 5 | Grit | 3 / 6 | OK |
+| 6 | Kanbei | 4 / 7 | OK |
+| 7 | Sonja | 3 / 5 | OK |
+| 8 | Eagle | 3 / 9 (u32) | OK |
+| 9 | Drake | 4 / 7 | OK |
+| 10 | **Colin** on the CO screen (pack: Sturm 6 / 10) | **never shows Power**, even at 99000 (u32) | unresolved: name and stars unproved |
+| 11 | Flak (also its portrait on the Teams screen) | 3 / 6 | OK |
+| 12 | **Sensei** on the CO screen (pack: Lash 4 / 7) | 4 / 7 | the stars agree with the ROM name table (Lash 4 / 7), not with Sensei; the CO screen shows another name / portrait for 10 and 12, cause unknown: keep the table |
+| 13-18 | not reachable | - | Adder, Hawke, Hachi, Colin, Jess, Sensei in the pack: **unverified** (the ROM name table has Colin at 16 and Sensei at 18; the CO screen shows them at 10 and 12, cause unknown) |
+In Versus only Andy, Flak, Sami and Max are selectable on a fresh game (the cycle on the Teams screen), so real battles in the harness only
+ever used those ids. To settle 10 and 12-18, load a save with the other COs or play the Campaign.

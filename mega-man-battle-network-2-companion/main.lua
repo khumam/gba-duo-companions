@@ -425,6 +425,37 @@ local MAP_LAYERS = { { 1, 1 }, { 2, 2 }, { 3, 3 } }   -- { tilemap 1-3 in the bl
 local MAP_FIELD = { [1] = 0x1D03, [2] = 0x3E02, [3] = 0x3F05 }   -- BG1-3 control registers in the field
 local MAP_BOXW, MAP_BOXH = 500, 310                     -- the map window's inside, in CSS px
 local mapLast = nil
+local backdropMemo = {}   -- area key -> true when tilemap 1 is only the net's full-screen backdrop pattern
+
+-- The net's BG1 tilemap is a full-fill stripe pattern (every cell set, a handful of tile ids) that the game shows only
+-- behind the area; shrunk into the map it would paint a grey block. Real-world areas use BG1 for the floor and the room's
+-- shell (cells left empty), so they keep it. Decided once per area (the struct's ROM pointer + size), not every tick.
+local function backdropOnly(s, blk, off, w, h)
+  local key = string.format("%x:%x:%d:%d", mem.u32(s + 8), blk, w, h)
+  local v = backdropMemo[key]
+  if v ~= nil then return v end
+  local t = mem.read(blk + off, w * h * 2)
+  local full, at, n = true, 1, 0
+  while true do
+    at = t:find("\0\0", at, true)
+    if not at then break end
+    if at % 2 == 1 then full = false break end   -- an empty cell
+    at = at + 1
+    n = n + 1
+    if n > 64 then full = false break end        -- many misaligned hits: a sparse map
+  end
+  local distinct, count = {}, 0
+  if full then
+    local step = math.max(1, (w * h) // 400)
+    for i = 0, w * h - 1, step do
+      local c = t:sub(2 * i + 1, 2 * i + 2)
+      if not distinct[c] then distinct[c] = true count = count + 1 end
+    end
+  end
+  v = full and count <= 16
+  backdropMemo[key] = v
+  return v
+end
 
 local function rgbHex(c) return string.format("#%02x%02x%02x", (c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3) end
 
@@ -471,8 +502,10 @@ local function mapPage(out)
     local scale = math.max(1, math.ceil(math.max(W, H) / 512))
     local layers = {}
     for _, l in ipairs(MAP_LAYERS) do
-      local cnt = mem.u16(0x04000008 + 2 * l[2])
-      layers[#layers + 1] = { tiles = 0x06000000 + ((cnt >> 2) & 3) * 0x4000, map = blk + offs[l[1]], stride = w }
+      if not (l[1] == 1 and backdropOnly(s, blk, offs[1], w, h)) then
+        local cnt = mem.u16(0x04000008 + 2 * l[2])
+        layers[#layers + 1] = { tiles = 0x06000000 + ((cnt >> 2) & 3) * 0x4000, map = blk + offs[l[1]], stride = w }
+      end
     end
     local okd, img = pcall(gfx.tilemap, { width = W, height = H, scale = scale, palette = 0x05000000, layers = layers })
     local k = math.min(MAP_BOXW / W, MAP_BOXH / H)

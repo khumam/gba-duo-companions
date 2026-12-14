@@ -20,7 +20,7 @@ local ALIAS = {                    -- pictures replaced by an equivalent ROM pic
 local MAX_PARTS = 32               -- gfx.sprite draws at most 32 pieces; bigger pictures come as stacked layers
 
 local strings = pcall(gfx.sprite, { tiles = string.rep("\0", 32), palette = string.rep("\0", 32), width = 8, height = 8,
-  parts = { { x = 0, y = 0, w = 8, h = 8, tile = 0 } } })   -- app 1.0.5+ takes palettes as byte strings
+  parts = { { x = 0, y = 0, w = 8, h = 8, tile = 0, bank = 0 } } })   -- app 1.0.5+ takes palettes as byte strings
 
 -- ---- reading the recipes ----------------------------------------------------------------------------------------
 local lineAt, names
@@ -145,7 +145,7 @@ local blankKey
 function M.blank()
   if not blankKey then
     blankKey = draw({ tiles = BLANK_TILE, palette = BLANK_TILE, width = 8, height = 8,
-      parts = { { x = 0, y = 0, w = 8, h = 8, tile = 0 } } }) or ""
+      parts = { { x = 0, y = 0, w = 8, h = 8, tile = 0, bank = 0 } } }) or ""
   end
   return blankKey
 end

@@ -44,8 +44,15 @@ local CONFIG_ROWS = { { label = "ATTACK", off = 0 }, { label = "JUMP", off = 2 }
 local CONFIG_DEFAULT = { [0] = 0x0002, [2] = 0x0001, [4] = 0x0200, [6] = 0x0100 }
 
 -- the slot word the game prints for a goods item, by its place in the list
+-- the word the game prints under a goods item's icon (read off the Equip screen for every id 139-224)
+local function goodsLabel(id)
+  if id <= 141 then return "GOODS" elseif id == 142 then return "LEGS" elseif id <= 172 then return "HEAD"
+  elseif id <= 181 then return "HANDS" elseif id <= 193 then return "LEGS" end
+  return "GOODS"
+end
+-- the kind of picture the pack draws for a goods item (its own icon set, finer than the game's words)
 local function goodsKind(id)
-  if id <= 142 then return "GOODS" elseif id <= 172 then return "HEAD" elseif id <= 181 then return "HANDS"
+  if id <= 141 then return "GOODS" elseif id == 142 then return "FEET" elseif id <= 172 then return "HEAD" elseif id <= 181 then return "HANDS"
   elseif id <= 193 then return "FEET" elseif id <= 200 then return "BACK" elseif id <= 205 then return "ARMS"
   elseif id <= 215 then return "NECK" end
   return "FINGER"
@@ -101,7 +108,14 @@ local function b16(o) return b8(o) | (b8(o + 1) << 8) end
 local function b32(o) return b16(o) | (b16(o + 2) << 16) end
 local function clampInt(v, lo, hi) v = tonumber(v) or lo; if v < lo then return lo end; if v > hi then return hi end; return math.floor(v) end
 local function keyText(v) for _, k in ipairs(KEYS) do if k.v == v then return k.t end end return "?" end
-local function nextExp(level) return math.min(499999, 60 * level * (level + 1)) end   -- read off the game for 11 levels
+-- EXP the game asks at this level (its NEXT with 0 EXP): 60 * L * (L + 1) up to level 68, then +7280 a level; the last step is the cap.
+-- Read off the game's status screen at levels 1-3, 5, 10-99 (see NOTES.md).
+local function nextExp(level)
+  if level <= 68 then return 60 * level * (level + 1) end
+  if level >= 99 then return 0 end   -- last level: the game shows no NEXT
+  if level >= 98 then return 499999 end
+  return 281520 + (level - 68) * 7280
+end
 
 local function icon(id)
   if id >= 60 and id <= 66 then return (id == 63 or id == 64) and "asset:ui/ic-mana.png" or ((id == 65 or id == 66) and "asset:ui/ic-food.png" or "asset:ui/ic-potion.png") end
@@ -132,8 +146,8 @@ local function status(out)
   local hp, mp = mem.u16(R_LIVE), mem.u16(R_LIVE + 2)
   local need = nextExp(level)
   out.st = {
-    level = tostring(level), exp = tostring(exp), next = tostring(math.max(0, need - exp)),
-    expIn = math.min(exp, need), expSpan = math.max(1, need),
+    level = tostring(level), exp = tostring(exp), next = need > exp and tostring(need - exp) or "",   -- the game leaves NEXT blank at level 99 and when a level is due
+    expIn = need > 0 and math.min(exp, need) or 1, expSpan = math.max(1, need),
     time = string.format("%d:%02d:%02d", secs // 3600, (secs // 60) % 60, secs % 60), gold = tostring(b32(O.gold)),
     hp = hp, maxHp = b16(O.maxHp), mp = mp, maxMp = b16(O.maxMp), heart = b16(O.heart), maxHeart = b16(O.maxHeart),
     hpText = hp .. "/" .. b16(O.maxHp), mpText = mp .. "/" .. b16(O.maxMp), heartText = b16(O.heart) .. "/" .. b16(O.maxHeart),
@@ -155,7 +169,7 @@ local function slotsView()
   for k = 0, 2 do
     local g = b8(O.goods + k)
     local id = (g >= 42 and g <= 127) and (S_ARMOR_FIRST + g) or -1
-    out[3 + k] = { label = id > 0 and goodsKind(id) or "GOODS", name = id > 0 and D.name[id] or "---", none = id < 0, id = id }
+    out[3 + k] = { label = id > 0 and goodsLabel(id) or "GOODS", name = id > 0 and D.name[id] or "---", none = id < 0, id = id }
   end
   for i, s in ipairs(out) do s.i = i; s.icon = s.id > 0 and icon(s.id) or "asset:ui/ic-none.png" end
   return out
@@ -186,7 +200,7 @@ local function pageEquip(out, ui)
   out.eqEmpty = #list == 0
   local id = pick > 0 and pick or slots[slot].id
   out.eqPick = { name = id > 0 and D.name[id] or "---", desc = id > 0 and D.desc[id] or "Nothing equipped.", icon = id > 0 and icon(id) or "asset:ui/ic-none.png",
-                 kind = id > 138 and goodsKind(id) or (id > 96 and "BODY" or (id > 0 and "WHIP" or "")) }
+                 kind = id > 138 and goodsLabel(id) or (id > 96 and "BODY" or (id > 0 and "WHIP" or "")) }
 end
 
 local function pageItems(out, ui)

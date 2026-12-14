@@ -4,21 +4,41 @@ local regions = {
         map = 0x09EE4C80, rooms = 0x09EF7048, mapDescriptions = 0x09EE90D0,
         sora = 0x088E3702, keyblade = 0x088E3320, soraPalette = 0x08F683A4,
         countGlyphs = 0x0909D3AC, oneGlyph = 0x0909D2AC, valueGlyphs = 0x0905EAE8,
+        sleightText = 0x0903BD0C, sleightPalette = 0x08F69BA4,
+        sleightSheets = {{0x09080074, 0x09EE9FC0}, {0x090822F2, 0x09EEA004}, {0x09086C1C, 0x09EEA0B0}},
+        worlds = 0x09EF90CC, worldText = 0x09EE9138,
+        journal = 0x0815574C, journalStride = 56, journalArt = 12,
     },
     B8CP = {
         player = 0x0203A2B8, cards = 0x08F81A98,
         map = 0x09F7003C, rooms = 0x09F826B8, mapDescriptions = 0x09F74540,
         sora = 0x0890F026, keyblade = 0x0890EC44, soraPalette = 0x08F648FC,
         countGlyphs = 0x09182E08, oneGlyph = 0x09182D08, valueGlyphs = 0x090EB908,
+        sleightText = 0x090D15C8, sleightPalette = 0x08F660FC,
+        sleightSheets = {{0x09127204, 0x09F757B8}, {0x09131BFE, 0x09F7590C}, {0x0914A2E4, 0x09F75C68}},
+        worlds = 0x09F849CC, worldText = 0x09F745A8,
+        journal = 0x0887B200, journalStride = 52, journalArt = 8,
         localized = true,
     },
 }
 local M = {}
 local R = regions[game.code]
+local T = pack.require("tables")
 local PLAYER = R.player
 local DECK = PLAYER + 0x138
 local CP_LIMIT = PLAYER + 2
 local MAP_STOCK = PLAYER + 0xC18
+
+-- The game's own punctuation; USA stores UTF-16, Europe one byte per character.
+local special = {[0x85] = "…", [0x92] = "'", [0x93] = '"', [0x94] = '"', [0xB7] = "·", [0xE9] = "é",
+    [0x25A0] = "■", [0x2605] = "★", [0xE000] = "—"}
+local special8 = {[0x11] = "■", [0x15] = "★"}
+
+local function glyph(char, extra)
+    if char == 10 or char == 31 then return "\n" end
+    if char >= 32 and char <= 126 then return string.char(char) end
+    return (extra and extra[char]) or special[char] or "?"
+end
 
 local function utf16(address, length)
     local chars = {}
@@ -26,20 +46,84 @@ local function utf16(address, length)
     for i = 1, #bytes - 1, 2 do
         local char = string.unpack("<I2", bytes, i)
         if char == 0 then break end
-        chars[#chars + 1] = (char == 10 or char == 31) and " " or
-            (char >= 32 and char <= 126 and string.char(char) or "?")
+        chars[#chars + 1] = glyph(char)
     end
     return table.concat(chars)
 end
 
 local function text8(address, length)
+    local chars = {}
     local raw = mem.read(address, length)
-    return (raw:match("^[^%z]*") or ""):gsub("[\031\n]", " "):gsub("[^ -~]", "?")
+    for i = 1, #raw do
+        local char = raw:byte(i)
+        if char == 0 then break end
+        chars[#chars + 1] = glyph(char, special8)
+    end
+    return table.concat(chars)
+end
+
+-- A string with its line breaks kept.
+local function paragraph(address, length)
+    if R.localized then return text8(mem.u32(address), length) end
+    return utf16(address, length)
 end
 
 local function english(address, length)
-    if R.localized then return text8(mem.u32(address), length) end
-    return utf16(address, length)
+    return (paragraph(address, length):gsub("\n", " "))
+end
+
+local function lines(address)
+    local out = {}
+    for line in (paragraph(address, 200) .. "\n"):gmatch("(.-)\n") do
+        out[#out + 1] = {text = line}
+    end
+    return out
+end
+
+local OAM_DIMS = {
+    {{8,8},{16,16},{32,32},{64,64}},
+    {{16,8},{32,8},{32,16},{64,32}},
+    {{8,16},{8,32},{16,32},{32,64}},
+}
+
+local function isRom(address)
+    return address >= 0x08000000 and address < 0x0A000000
+end
+
+-- A picture stored as its frame (a count, then OAM attribute triples), a palette and 4bpp tiles,
+-- centred on a fixed canvas so the layout can give it a fixed box.
+local pictures = {}
+local function picture(frame, palette, tiles, width, height, keep)
+    if not (isRom(frame) and isRom(palette) and isRom(tiles)) then return end
+    local key = frame .. ":" .. tiles .. ":" .. width
+    local args = pictures[key]
+    if not args then
+        local count = mem.u16(frame)
+        if count < 1 or count > 32 then return end
+        local raw = mem.read(frame + 2, count * 6)
+        local parts = {}
+        local left, top, right, bottom = 512, 512, -512, -512
+        for i = 0, count - 1 do
+            local a, b, c = string.unpack("<I2I2I2", raw, i * 6 + 1)
+            local x, y = b & 511, a & 255
+            if x > 255 then x = x - 512 end
+            if y > 127 then y = y - 256 end
+            local shape = OAM_DIMS[(a >> 14) + 1]
+            if not shape then return end
+            local w, h = table.unpack(shape[(b >> 14) + 1])
+            parts[#parts + 1] = {x = x, y = y, w = w, h = h, tile = c & 1023, bank = 0,
+                hflip = b & 0x1000 ~= 0, vflip = b & 0x2000 ~= 0}
+            left, top = math.min(left, x), math.min(top, y)
+            right, bottom = math.max(right, x + w), math.max(bottom, y + h)
+        end
+        local dx, dy = (width - (right - left)) // 2 - left, (height - (bottom - top)) // 2 - top
+        if keep then dx, dy = 0, 0 end
+        for _, part in ipairs(parts) do part.x, part.y = part.x + dx, part.y + dy end
+        args = {tiles = tiles, palette = palette, width = width, height = height, parts = parts}
+        pictures[key] = args
+    end
+    local ok, value = pcall(gfx.sprite, args)
+    return ok and value or nil
 end
 
 function M.roomName(id)
@@ -103,6 +187,7 @@ local function card(id)
         id = id, name = english(mem.u32(address - 4), 36),
         category = categories[category] or "Card", categoryId = category,
         value = mem.u8(address + 16), tiles = mem.u32(address + 40), palette = mem.u32(address + 44),
+        miniTiles = mem.u32(address + 4), miniPalette = mem.u32(address + 8),
     }
     cardCache[id] = item
     return item
@@ -114,6 +199,7 @@ function M.decks()
     for index = 1, 3 do
         local address = DECK + (index - 1) * 0xE0
         local name = R.localized and text8(address + 0xC6, 20) or utf16(address + 0xC6, 10)
+        name = name:gsub("\n", " ")
         out[index] = {
             index = index, name = name ~= "" and name or ("Deck " .. index),
             cp = mem.u16(address + 0xDA), count = mem.u8(address + 0xDC),
@@ -145,8 +231,19 @@ function M.cardArt(id)
     return sprite(entry.tiles, entry.palette, 32, 32)
 end
 
+-- The crown-shaped thumbnail Review Decks lays out in its tray.
+function M.miniArt(id)
+    local entry = card(id)
+    return sprite(entry.miniTiles, entry.miniPalette, 16, 32)
+end
+
 local mapGroups = {"Green", "Red", "Blue", "Key"}
 local mapNames = {}
+
+-- A map card's group, which is the colour of its crown.
+function M.mapColor(id)
+    return mapGroups[mem.u16(R.map + id * 400 + 36)]
+end
 
 function M.mapCards()
     local raw = mem.read(MAP_STOCK, 260)
@@ -187,11 +284,6 @@ function M.mapDetail(row)
     }
 end
 
-local OAM_DIMS = {
-    {{8,8},{16,16},{32,32},{64,64}},
-    {{16,8},{32,8},{32,16},{64,32}},
-    {{8,16},{8,32},{16,32},{32,64}},
-}
 
 local countGlyphs, valueGlyphs = {}, {}
 local function loadGlyphs()
@@ -216,7 +308,8 @@ function M.battleCards()
         if y >= 160 then y = y - 256 end
         local shape = OAM_DIMS[(a >> 14) + 1]
         local counter = x == -2 and y >= 143 and shape == OAM_DIMS[2]
-        if shape and a & 0x0300 == 0 and a & 0x2000 == 0 and
+        -- Palettes 0 and 1 are Sora's sprite and shadow, which walk into this corner; the card stack uses higher ones.
+        if shape and a & 0x0300 == 0 and a & 0x2000 == 0 and c >> 12 >= 2 and
             (c >> 10) & 3 == 1 and (x >= 0 or counter) and x <= 40 and y >= 103 and y < 160 then
             local dim = shape[(b >> 14) + 1]
             local count = dim[1] * dim[2] // 64
@@ -249,6 +342,132 @@ function M.battleCards()
         if digits[x] ~= nil then remaining = (remaining or 0) * 10 + digits[x] end
     end
     return ok and value or nil, remaining, current, upcoming
+end
+
+local function bit(bytes, index)
+    return (bytes:byte(index // 8 + 1) >> (index % 8)) & 1 == 1
+end
+
+-- 1 attack, 2 magic, 3 friend: the Status list's tabs.
+local sleightKinds = {[5] = 1, [6] = 1, [67] = 3, [73] = 3, [74] = 3}
+for id = 46, 52 do sleightKinds[id] = 1 end
+for id = 14, 43 do sleightKinds[id] = 3 end
+
+function M.sleights()
+    local learned, fresh = mem.read(PLAYER + 0x14, 16), mem.read(PLAYER + 0x24, 16)
+    local out = {}
+    for index, id in ipairs(T.sleightBits) do
+        if id and bit(learned, index - 1) then
+            out[#out + 1] = {id = id, kind = sleightKinds[id] or 2, new = bit(fresh, index - 1)}
+        end
+    end
+    return out
+end
+
+-- The list entry the game pre-draws: its type mark and its name, 80 x 16.
+function M.sleightName(id)
+    local where = T.sleightNames[id]
+    if not where then return end
+    local sheet, frames = table.unpack(R.sleightSheets[where[1]])
+    return picture(mem.u32(frames + where[2] * 4), R.sleightPalette, sheet, 80, 16, true)
+end
+
+-- Europe keeps the same descriptions in a different order.
+local function textSlot(id)
+    if not R.localized then return id end
+    if id == 0 then return 0 elseif id == 1 then return 2 elseif id == 7 then return 1
+    elseif id == 8 then return 3 elseif id <= 6 then return id - 7
+    elseif id <= 56 then return id - 5 elseif id <= 67 then return id - 6 end
+    return id - 7
+end
+
+function M.sleightText(id)
+    local pair = mem.u32(R.sleightText + textSlot(id) * 8)
+    return lines(mem.u32(pair)), lines(mem.u32(pair + 4))
+end
+
+-- Donald and Goofy first, then the others in the game's bit order. Numbers are their friend cards.
+local friendCards = {{1, 240}, {0, 250}, {2, 330}, {3, 340}, {4, 350}, {5, 360}, {6, 370}, {7, 670}}
+
+function M.friends()
+    local mask = mem.u8(PLAYER + 0x84)
+    local out = {}
+    for _, friend in ipairs(friendCards) do
+        if (mask >> friend[1]) & 1 == 1 and #out < 3 then
+            out[#out + 1] = {slot = #out + 1, card = friend[2], art = M.miniArt(friend[2])}
+        end
+    end
+    return out
+end
+
+-- The stock holds one halfword per card owned; its top nibble marks the decks that use it.
+function M.cardsInUse()
+    local raw = mem.read(PLAYER + 0x3D8, 0xC18 - 0x3D8)
+    local owned, used = 0, 0
+    for i = 1, #raw - 1, 2 do
+        local value = string.unpack("<I2", raw, i)
+        if value & 0x0FFF == 0x0FFF then break end
+        owned = owned + 1
+        if value >> 12 ~= 0 then used = used + 1 end
+    end
+    return used, owned
+end
+
+-- World cards played, one per floor. A floor without one stays unnamed.
+function M.floors()
+    local raw = mem.read(PLAYER + 0x8E, 12 * 4)
+    local out = {}
+    for floor = 1, 12 do
+        local id = raw:byte((floor - 1) * 4 + 1)
+        if id >= 1 and id <= 13 then out[floor] = id end
+    end
+    return out
+end
+
+function M.worldName(id)
+    return english(mem.u32(R.worlds + (id - 1) * 0x34 + 48), 40)
+end
+
+function M.worldDescription(id)
+    return lines(mem.u32(R.worldText + T.worldText[id] * 4))
+end
+
+function M.worldArt(id, big)
+    local info = R.worlds + (id - 1) * 0x34 + (big and 28 or 8)
+    local frame, tiles, palette = mem.u32(info + 16), mem.u32(info + 8), mem.u32(info)
+    if big then return picture(frame, palette, tiles, 104, 118) end
+    return picture(frame, palette, tiles, 48, 48)
+end
+
+function M.journalState()
+    return mem.read(PLAYER + 0x3C, 32), mem.read(PLAYER + 0x5C, 32)
+end
+
+M.bit = bit
+
+local titles = {}
+function M.journalTitle(record)
+    if not titles[record] then
+        titles[record] = english(mem.u32(R.journal + record * R.journalStride), 60)
+    end
+    return titles[record]
+end
+
+function M.journalLineCount(record)
+    local info = R.journal + record * R.journalStride
+    if R.localized then return mem.u16(mem.u32(info + 4) + 20) end
+    return mem.u32(info + 8)
+end
+
+function M.journalLine(record, line)
+    local list = mem.u32(R.journal + record * R.journalStride + 4)
+    if R.localized then return (text8(mem.u32(mem.u32(list) + line * 4), 80):gsub("\n", " ")) end
+    return (utf16(mem.u32(list + line * 4), 80):gsub("\n", " "))
+end
+
+function M.journalPicture(record)
+    local art = R.journal + record * R.journalStride + R.journalArt
+    return picture(mem.u32(art), mem.u32(art + 4), mem.u32(art + 8), 104, 118)
 end
 
 -- The HUD's 8x8 digit sprites are evidence of an arena even when the

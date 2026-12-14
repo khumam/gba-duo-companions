@@ -61,7 +61,11 @@ end
 
 local function portrait()
   local parts = {}
-  for r = 0, 3 do parts[#parts + 1] = { x = 0, y = r * 8, w = 56, h = 8, tile = r * 32 + 1 } end
+  for r = 0, 3 do                                      -- 56 px: the app's parts are 8, 16, 32 or 64 wide
+    for _, piece in ipairs({ { 0, 32 }, { 32, 16 }, { 48, 8 } }) do
+      parts[#parts + 1] = { x = piece[1], y = r * 8, w = piece[2], h = 8, tile = r * 32 + 1 + piece[1] // 8, bank = 0 }
+    end
+  end
   local ok, img = pcall(gfx.sprite, { tiles = PORTRAIT, palette = PORTRAIT_PAL, width = 56, height = 32, parts = parts })
   return ok and img or nil
 end

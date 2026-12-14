@@ -10,7 +10,10 @@ local EU       = mem.read(0x080000AC, 4) == "AWRP"
 local EU_TEXT  = 0x08412C58
 local DAY      = 0x03004420     -- the day, a 32-bit counter
 local TURN     = 0x03004424     -- whose turn it is: 0x20 Orange Star, 0x40 Blue Moon, 0x80, 0x100 ...
-local FUNDS    = 0x0201AB9C     -- Orange Star's funds (32-bit)
+-- one record per player slot, 0x68 apart (all checked on 17 maps, both regions): +0 funds, +4 spent on units, +8 income per day,
+-- +0x10 properties, +0x1A army id (1 Orange Star .. 4 Yellow Comet), +0x1D CO id. Income = properties x the Funds rule.
+local PLAYER   = 0x0201AB9C
+local P_GAP    = 0x68
 local ARMIES   = 0x02019F40     -- the units of each army: 64 records of 12 bytes, 0x300 bytes per army
 local ARMY_GAP = 0x300
 local SLOTS    = 64
@@ -26,7 +29,12 @@ local ARMY_SLUGS  = { "orange", "blue", "green", "yellow" }
 local ICON = { [1] = "infantry", [2] = "mech", [3] = "md-tank", [5] = "tank", [6] = "recon", [7] = "apc", [10] = "artillery", [11] = "rockets",
   [14] = "anti-air", [15] = "missiles", [16] = "fighter", [17] = "bomber", [19] = "b-copter", [20] = "t-copter", [21] = "battleship",
   [22] = "cruiser", [23] = "lander", [24] = "sub" }
-local function iconOf(id, n) return ICON[id] and ("asset:icons/units/" .. ICON[id] .. "-" .. ARMY_SLUGS[n + 1] .. ".png") or "" end
+local function iconOf(id, armyId) return ICON[id] and ("asset:icons/units/" .. ICON[id] .. "-" .. (ARMY_SLUGS[armyId] or ARMY_SLUGS[1]) .. ".png") or "" end
+
+local function player(n)
+  local p = PLAYER + P_GAP * n
+  return { funds = mem.u32(p), income = mem.u32(p + 8), props = mem.u8(p + 0x10), army = mem.u8(p + 0x1A), co = mem.u8(p + 0x1D) }
+end
 
 local cache = {}
 local function str(p)
@@ -69,7 +77,7 @@ local function utype(id)
   return t or nil
 end
 
-local function army(n)
+local function army(n, armyId)
   local base = ARMIES + ARMY_GAP * n
   local list, hpSum = {}, 0
   for s = 0, SLOTS - 1 do
@@ -78,7 +86,7 @@ local function army(n)
     local hp = mem.u8(a + 4) & 0x7F
     if ut and hp > 0 and hp <= 100 then
       list[#list + 1] = {
-        id = mem.u8(a), n = #list, icon = iconOf(mem.u8(a), n), name = ut.name, move = ut.move, vision = ut.vision, ammo = (ut.ammo > 0) and tostring(ut.ammo) or "none",
+        id = mem.u8(a), n = #list, icon = iconOf(mem.u8(a), armyId), name = ut.name, move = ut.move, vision = ut.vision, ammo = (ut.ammo > 0) and tostring(ut.ammo) or "none",
         range = (ut.rmax > 1 or ut.rmin > 1) and string.format("%d-%d", ut.rmin, ut.rmax) or "1", x = mem.u8(a + 2) + 1, y = mem.u8(a + 3) + 1,
         tens = (hp + 9) // 10, hpPct = hp / 100, fuel = mem.u8(a + 6), maxFuel = ut.fuel,
         fuelPct = (ut.fuel > 0) and math.min(1, mem.u8(a + 6) / ut.fuel) or 0, cost = ut.cost, low = hp <= 30,
@@ -133,7 +141,9 @@ end
 -- machine gun; the game uses the main gun while the unit has ammo and the number is not 0, so the best of the two is the damage at full HP.
 local DMG_MAIN, DMG_MG, DMG_ROW = EU and 0x082FE078 or 0x08283B48, EU and 0x082FE2B8 or 0x08283D88, 24
 local DEF_TAB  = EU and 0x082FE9AC or 0x08284314     -- defence stars x 10, by terrain id
-local MOVE_OFF = EU and 0x48 or 0x4C           -- inside a unit record: move cost by terrain id (255 = cannot enter)
+-- move cost by terrain id (255 = cannot enter): the game's own clear-weather rows, 0x14 bytes each, right after the defence table
+-- (row 0 foot, 1 mech, 2 tread, 3 tires, 4 air, 5 sea). The unit record's copy of the Recon row says 4 on wood, the game uses 3.
+local MOVE_ROW = { [1] = 0, [5] = 2, [6] = 3, [19] = 4, [21] = 5 }
 local function dmg(a, d)
   local o = (a - 1) * DMG_ROW + (d - 1)
   return math.max(mem.u8(DMG_MAIN + o), mem.u8(DMG_MG + o))
@@ -143,21 +153,11 @@ local TERR = { { 1, "Plain", "plain" }, { 5, "Road", "road" }, { 4, "Wood", "woo
   { 12, "Bridge", "bridge" }, { 13, "Shoal", "shoal" }, { 7, "Sea", "sea" }, { 19, "Reef", "reef" }, { 6, "City", "city" },
   { 14, "Base", "base" }, { 10, "Airport", "airport" }, { 11, "Port", "port" }, { 8, "HQ", "hq" } }
 local MOVERS = { { 1, "infantry" }, { 5, "tank" }, { 6, "recon" }, { 19, "b-copter" }, { 21, "battleship" } }   -- foot, tread, tire, air, sea
-local INCOME_KINDS = { [6] = true, [8] = true, [10] = true, [11] = true, [14] = true }   -- city, HQ, airport, port, base: 1000 a day each
 
 local ACC  = { "#e85428", "#3068d8", "#48b840", "#f8d018" }
 local PILL = { "#de6b52", "#5882de", "#58b858", "#e8c820" }
 
 local history = {}
-local function props(w, h)         -- properties per owner (0 = neutral), from the game's own terrain codes
-  local n = { [0] = 0, 0, 0, 0, 0 }
-  if not w then return n end
-  for i = 0, w * h - 1 do
-    local code = mem.u8(MAP_CODES + i)
-    if INCOME_KINDS[code & 0x1F] and (code >> 5) <= 4 then n[code >> 5] = n[code >> 5] + 1 end
-  end
-  return n
-end
 
 local function pct(v, max) return string.format("%d%%", math.max(0, math.min(100, math.floor(v * 100 / max + 0.5)))) end
 local function px(v) return string.format("%.1fpx", v) end
@@ -169,23 +169,26 @@ local function baseUpdate(ui)
   local turnBits, turn = mem.u32(TURN), 0
   while turnBits > 0x20 and turn < 3 do turnBits = turnBits >> 1; turn = turn + 1 end
 
+  -- an army is in play when its slot names an army and it has units or properties (a Vs. battle starts with bases and no units)
   local armies = {}
   for n = 0, 3 do
-    local list, value = army(n)
-    if #list > 0 then armies[#armies + 1] = { n = n, count = #list, value = value, list = list } end
+    local p = player(n)
+    if p.army >= 1 and p.army <= 4 then
+      local list, value = army(n, p.army)
+      if #list > 0 or p.props > 0 then armies[#armies + 1] = { n = n, army = p.army, p = p, count = #list, value = value, list = list } end
+    end
   end
   if #armies == 0 then return { ready = false, waiting = true } end
   local me = armies[1]
   for _, a in ipairs(armies) do if a.n == turn then me = a end end
   local foe = armies[1]
   if foe == me then foe = armies[2] or armies[1] end
-  local funds = mem.u32(FUNDS)
+  local funds = me.p.funds                 -- the army whose turn it is
+  local income = me.p.income               -- what the game itself will pay at the start of its next turn
 
-  -- the map (needed for properties, cities and the minimap)
+  -- the map (needed for the minimap)
   local mw, mh = mem.u8(MAP_DIMS), mem.u8(MAP_DIMS + 1)
   if mw < 8 or mw > 30 or mh < 8 or mh > 30 then mw, mh = nil, nil end
-  local pr = props(mw, mh)
-  local income = (pr[me.n + 1] or 0) * 1000
 
   -- FIELD: three tug-of-war bars, my army (left) against the other
   local function bar(a, b, icon)
@@ -193,7 +196,7 @@ local function baseUpdate(ui)
     return { a = a, b = b, aw = pct(a, t), icon = icon }
   end
   local bars = { bar(me.count, foe.count, "asset:ui/chip-units.png"), bar(me.value // 1000, foe.value // 1000, "asset:ui/chip-coin.png"),
-    bar(pr[me.n + 1] or 0, pr[foe.n + 1] or 0, "asset:terrain/city.png") }
+    bar(me.p.props, foe.p.props, "asset:terrain/city.png") }
   if me == foe then bars = {} end
 
   -- UNITS: every unit type as a tile; the picked one in the inspector
@@ -207,17 +210,17 @@ local function baseUpdate(ui)
     if t then
       local afford = funds >= t.cost
       if afford then canBuy = canBuy + 1 end
-      tiles[#tiles + 1] = { id = id, icon = iconOf(id, me.n), owned = have[id] or 0, hasOwned = (have[id] or 0) > 0, afford = afford, poor = not afford, on = (id == pick),
+      tiles[#tiles + 1] = { id = id, icon = iconOf(id, me.army), owned = have[id] or 0, hasOwned = (have[id] or 0) > 0, afford = afford, poor = not afford, on = (id == pick),
                             name = t.name, cost = t.cost, ownedTxt = "x" .. (have[id] or 0) }
     end
   end
   local pt = utype(pick)
-  local foeSlug = (me.n == 1) and 0 or 1
+  local foeArmy = (foe ~= me) and foe.army or ((me.army == 2) and 1 or 2)
   local dmgRows, best, bestV = {}, 0, 0
   for k, d in ipairs(TARGETS) do
     local v = dmg(pick, d)
     if v > bestV then best, bestV = k, v end
-    dmgRows[k] = { icon = iconOf(d, foeSlug), v = v, txt = (v > 0) and tostring(v) or "-", w = pct(v, 120), none = v == 0 }
+    dmgRows[k] = { icon = iconOf(d, foeArmy), v = v, txt = (v > 0) and tostring(v) or "-", w = pct(v, 120), none = v == 0 }
   end
   for k, r in ipairs(dmgRows) do r.best = (k == best) end
   local pickRange = (pt.rmax > 1 or pt.rmin > 1) and string.format("%d-%d", pt.rmin, pt.rmax) or "1"
@@ -234,9 +237,9 @@ local function baseUpdate(ui)
   for i = 1, 4 do stars[i] = { src = (i <= nStars) and "asset:ui/star-on.png" or "asset:ui/star-off.png" } end
   local costs = {}
   for i, m in ipairs(MOVERS) do
-    local c = mem.u8(UTAB + USIZE * m[1] + MOVE_OFF + tsel[1])
+    local c = mem.u8(DEF_TAB + 0x14 + 0x14 * MOVE_ROW[m[1]] + tsel[1])
     local ok = c > 0 and c < 99
-    costs[i] = { icon = iconOf(m[1], me.n), txt = ok and tostring(c) or "-", blocked = not ok }
+    costs[i] = { icon = iconOf(m[1], me.army), txt = ok and tostring(c) or "-", blocked = not ok }
   end
 
   -- MAP: the terrain picture, every unit on it, the properties by owner, and the box the top screen shows
@@ -281,16 +284,16 @@ local function baseUpdate(ui)
   local page = ui.page or "field"
   return {
     ready = true, waiting = false, day = day, funds = funds, income = income, hasIncome = income > 0,
-    turnName = ARMY_NAMES[me.n + 1], accent = ACC[me.n + 1], foeAcc = ACC[foe.n + 1], pill = PILL[me.n + 1], crate = "asset:icons/ui/crate-" .. ARMY_SLUGS[me.n + 1] .. ".png",
+    turnName = ARMY_NAMES[me.army], accent = ACC[me.army], foeAcc = ACC[foe.army], pill = PILL[me.army], crate = "asset:icons/ui/crate-" .. ARMY_SLUGS[me.army] .. ".png",
     bars = bars, hasBars = #bars > 0,
-    tiles = tiles, pickName = pt.name, pickIcon = iconOf(pick, me.n), pickCost = pt.cost, pickAfford = funds >= pt.cost, pickPoor = funds < pt.cost,
+    tiles = tiles, pickName = pt.name, pickIcon = iconOf(pick, me.army), pickCost = pt.cost, pickAfford = funds >= pt.cost, pickPoor = funds < pt.cost,
     pickMove = pt.move, pickVision = pt.vision, pickRange = pickRange, pickAmmo = (pt.ammo > 0) and tostring(pt.ammo) or "-", pickFuel = pt.fuel, pickOwned = have[pick] or 0,
     dmg = dmgRows, canBuy = canBuy,
     terr = terr, defN = tostring(nStars), terrName = tsel[2], terrImg = "asset:terrain/" .. tsel[3] .. ".png", stars = stars, costs = costs,
     mapImg = mapImg or "", noMap = (mapImg == nil), hasMap = (mapImg ~= nil), mapW = mapSize.w or "10px", mapH = mapSize.h or "10px",
     mapUnits = mapUnits, mapProps = mapProps, hasView = hasView, view = viewBox,
-    chipL = { icon = iconOf(1, me.n), n = me.count, name = ARMY_NAMES[me.n + 1], value = me.value, valueTxt = string.format("%dk", me.value // 1000), turn = me == me, crate = "asset:icons/ui/crate-" .. ARMY_SLUGS[me.n + 1] .. ".png", p = pr[me.n + 1] or 0, color = ACC[me.n + 1] },
-    chipR = { icon = iconOf(1, foe.n), n = foe.count, name = ARMY_NAMES[foe.n + 1], value = foe.value, valueTxt = string.format("%dk", foe.value // 1000), turn = foe == me, crate = "asset:icons/ui/crate-" .. ARMY_SLUGS[foe.n + 1] .. ".png", p = pr[foe.n + 1] or 0, color = ACC[foe.n + 1] },
+    chipL = { icon = iconOf(1, me.army), n = me.count, name = ARMY_NAMES[me.army], value = me.value, valueTxt = string.format("%dk", me.value // 1000), turn = me == me, crate = "asset:icons/ui/crate-" .. ARMY_SLUGS[me.army] .. ".png", p = me.p.props, color = ACC[me.army] },
+    chipR = { icon = iconOf(1, foe.army), n = foe.count, name = ARMY_NAMES[foe.army], value = foe.value, valueTxt = string.format("%dk", foe.value // 1000), turn = foe == me, crate = "asset:icons/ui/crate-" .. ARMY_SLUGS[foe.army] .. ".png", p = foe.p.props, color = ACC[foe.army] },
     onField = (page == "field"), onUnits = (page == "units"), onTerrain = (page == "terrain"), onMap = (page == "map"),
   }
 end

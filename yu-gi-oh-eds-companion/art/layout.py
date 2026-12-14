@@ -1,187 +1,188 @@
-"""Build the GBADuo companion widget tree."""
+#!/usr/bin/env python3
+"""Writes layout.json. Positions are game pixels on the pack's 248 x 216 canvas (the game's 240 wide screen sits
+4 px in); 1 game px = 2.168 css px (5 device px on the Thor).
+
+    python3 art/layout.py"""
 import json
 from pathlib import Path
 
-
-def widget(kind, css=None, *children, **props):
-    if css:
-        props["class"] = css
-    if children:
-        props["children"] = children
-    return {"type": kind, **props}
+PACK = Path(__file__).resolve().parents[1]
+AP = 2.168
 
 
-def label(text, css=None, **props):
-    text = "{" + text[1:] + "}" if text.startswith("$") else text
-    return widget("text", css, text=text, **props)
+def px(v):
+    return (f"{v * AP:.3f}".rstrip("0").rstrip(".") + "px") if v else "0"
 
 
-def button(text, css, action, **props):
-    return widget("button", css, text=text, onClick=action, **props)
+def at(x, y, w, h):
+    return {"position": "absolute", "left": px(x + 4), "top": px(y), "width": px(w), "height": px(h)}
 
 
-def set_state(**state):
-    return {"set": state}
+def box(x, y, w, h, *children, css="slot", **extra):
+    return {"type": "box", "class": css, "style": at(x, y, w, h), "children": list(children), **extra}
 
 
-def box(css, *children, **props):
-    return widget("box", css, *children, **props)
+def image(src, x, y, w, h, **extra):
+    return {"type": "image", "src": src, "style": at(x, y, w, h), **extra}
 
 
-def column(css, *children, **props):
-    return widget("column", css, *children, **props)
+def tap(x, y, w, h, *actions, css="tap", **extra):
+    return {"type": "button", "class": css, "style": at(x, y, w, h), "onClick": list(actions), **extra}
 
 
-def row(css, *children, **props):
-    return widget("row", css, *children, **props)
+def setv(**values):
+    return {"set": values}
 
 
-def image(src, css):
-    return widget("image", css, src=src)
+def page(name, *children):
+    return {"name": name, "child": {"type": "box", "class": "page", "children": list(children)}}
 
 
-def list_of(items, template, css):
-    return widget("list", css, items=items, template=template)
+def cards_page():
+    p = "$v.cards"
+    row = {
+        "type": "row", "class": "card-row", "onClick": setv(card="{id}"), "classIf": {"chosen": "{selected}"},
+        "children": [{"type": "image", "src": "$mini", "class": "mini"},
+                     {"type": "image", "src": "$img", "class": "row-name"}],
+    }
+    scopes = [tap(x, 152, w, 48, setv(scope=k, cardPage=1, card=0))
+              for k, (x, w) in enumerate(((0, 63), (63, 64), (127, 63), (192, 48)), 1)]
+    return page(
+        "cards",
+        image(f"{p}.wall", 0, 0, 240, 200),
+        {"type": "input", "class": "search", "style": at(1, 1, 138, 14), "state": "query",
+         "placeholder": "Search cards", "maxLength": 40, "onSubmit": setv(cardPage=1, card=0)},
+        image(f"{p}.prev", 142, 0, 24, 16),
+        image(f"{p}.page", 166, 0, 48, 16),
+        image(f"{p}.next", 215, 0, 24, 16),
+        tap(142, 0, 24, 16, setv(cardPage="{prevCardPage}", cardPageQuery="{cardQuery}", card=0)),
+        tap(215, 0, 24, 16, setv(cardPage="{nextCardPage}", cardPageQuery="{cardQuery}", card=0)),
+        box(0, 16, 144, 136, {"type": "list", "class": "card-list", "items": "$cards", "template": row},
+            css="list-box scroll"),
+        # as in the game: the art sits under the stone frame, which covers its edges
+        image(f"{p}.art", 152, 24, 72, 80, visibleIf="$hasCard"),
+        image(f"{p}.frame", 144, 16, 88, 96, visibleIf="$hasCard"),
+        image(f"{p}.info", 147, 118, 96, 32, visibleIf="$hasCard"),
+        image(f"{p}.empty", 152, 40, 80, 48, visibleIf="$emptyCards"),
+        tap(144, 16, 96, 136, setv(view="card"), visibleIf="$hasCard"),
+        image(f"{p}.strip", 0, 152, 240, 48),
+        image(f"{p}.fusion", 196, 168, 40, 8),
+        *scopes,
+    )
 
 
-def card_detail(binding, visible, include_stock=False):
-    stats = row("card-stats",
-                label("ATK {" + binding + ".atk}", "card-stat"),
-                label("DEF {" + binding + ".def}", "card-stat"),
-                visibleIf=f"${binding}.monster")
-    body = [
-        label(f"${binding}.name", "card-name"),
-        row("card-facts",
-            label("{" + binding + ".kind}  {" + binding + ".attribute}", "card-type"),
-            label("{" + binding + ".level}", "card-level", visibleIf=f"${binding}.monster")),
-        box("art-slot", image(f"${binding}.art", "card-art")),
-        stats,
-    ]
-    if include_stock:
-        body.append(row("stock-strip",
-                        label("Trunk {card.trunk}  ·  Main {card.main}", "stock-line"),
-                        label("Side {card.side}  ·  Fusion {card.fusion}", "stock-line")))
-    body.append(box("card-copy", label(f"${binding}.description", "body")))
-    return column("detail", *body, visibleIf=visible)
-
-def scope(key, title, value, state):
-    return column("scope", label(title, "scope-label"), label(f"${value}", "scope-value"),
-                  onClick=set_state(scope=key, cardPage=1, card=0),
-                  classIf={"chosen": f"${state}"})
-
-
-def table_column(text, css="score"):
-    return box(css, label(text))
-
-
-scopes = row("scopes", scope(1, "Trunk", "trunk", "scopeTrunk"), scope(2, "Main", "main", "scopeMain"),
-             scope(3, "Side", "side", "scopeSide"), scope(4, "Fusion", "fusion", "scopeFusion"))
-card_row = row("catalogue-row",
-               label("{name}", "row-title"), label("{qty}", "quantity"),
-               onClick=set_state(card="{id}"), classIf={"chosen": "{selected}"})
-card_scroll = box("catalogue-scroll scroll", list_of("$cards", card_row, "catalogue-list"),
-                  label("$cardMessage", "empty-line", visibleIf="$emptyCards"))
-catalogue = column("page catalogue", scopes,
-                   row("catalogue-panes",
-                       column("picker",
-                              widget("input", "search", state="query", placeholder="Search cards", maxLength=40,
-                                     onSubmit=set_state(cardPage=1, card=0)),
-                              card_scroll,
-                              row("pager",
-                                  button("Prev", "page-key", set_state(cardPage="{prevCardPage}", cardPageQuery="{cardQuery}", card=0),
-                                         classIf={"available": "$hasPrevious"}),
-                                  column("results", label("$cardPage", "caption"), label("$result", "caption")),
-                                  button("Next", "page-key", set_state(cardPage="{nextCardPage}", cardPageQuery="{cardQuery}", card=0),
-                                         classIf={"available": "$hasNext"}))),
-                       box("card-display",
-                           card_detail("card", "$hasCard", include_stock=True),
-                           column("empty-selection", label("Choose a card", "section-title"),
-                                  label("Card art, stats and effects appear here.", "empty-detail"), visibleIf="$emptyCards"))))
-
-hand_row = row("catalogue-row",
-               label("{slot}", "hand-index"), label("{name}", "row-title"),
-               onClick=set_state(handSlot="{slot}"), classIf={"chosen": "{selected}"})
+def battle_page():
+    p = "$v.duel"
+    hand = []
+    for i in range(1, 17):
+        x, y = (i - 1) % 8 * 29 + 4, 40 + (i - 1) // 8 * 32
+        hand.append(tap(x, y, 29, 32, setv(handSlot=i), visibleIf=f"$slots.s{i}"))
+    return page(
+        "battle",
+        box(0, 0, 240, 200,
+            *[{**node, "style": {**node["style"], "left": px(x)}} for node, x in (
+                (image(f"{p}.wall", 0, 0, 240, 200), 0),
+                (image(f"{p}.lp", 0, 0, 240, 40), 0),
+                (image(f"{p}.mine", 0, 24, 56, 8), 44),
+                (image(f"{p}.theirs", 0, 16, 56, 8), 148),
+                (image(f"{p}.hand", 0, 40, 240, 64), 0),
+                (image(f"{p}.art", 0, 104, 72, 80, visibleIf="$showHand"), 4),
+                (image(f"{p}.name", 0, 104, 152, 32, visibleIf="$showHand"), 80),
+                (image(f"{p}.info", 0, 136, 96, 32, visibleIf="$showHand"), 80),
+                (image(f"{p}.kind", 0, 168, 152, 16, visibleIf="$showHand"), 80),
+                (image(f"{p}.none", 0, 80, 160, 16, visibleIf="$noHand"), 40),
+                (image(f"{p}.bar", 0, 184, 240, 16), 0),
+            )],
+            visibleIf="$activeBattle"),
+        tap(0, 104, 240, 80, setv(view="card"), visibleIf="$showHand"),
+        *hand,
+        {"type": "text", "class": "notice", "style": at(16, 80, 208, 32), "visibleIf": "$battleInactive",
+         "text": "No duel in progress."},
+    )
 
 
-def vitals(title, lp, hand, deck, low, css):
-    return column("vitals " + css,
-                  row("vitals-line", label(title, "vitals-label"),
-                      row("lp-line", label(lp, "lp"), label("LP", "lp-unit"), classIf={"low": low})),
-                  label(hand + " in hand   ·   " + deck + " in deck", "duel-count"))
+def record_page():
+    row = {"type": "image", "src": "$img", "class": "score-row"}
+    return page(
+        "record",
+        image("$v.record.board", 0, 0, 240, 200),
+        box(24, 32, 208, 156, {"type": "list", "class": "score-list", "items": "$records", "template": row},
+            css="list-box scroll"),
+    )
 
 
-battle = column("page duel",
-                column("active-duel",
-                       row("duel-score",
-                           vitals("YOU", "$duel.lp", "{duel.handSize}", "{duel.deck}", "$lowLp", "player"),
-                           vitals("OPPONENT", "$duel.opponentLp", "{duel.opponentHand}", "{duel.opponentDeck}", "$lowOpponentLp", "opponent")),
-                       row("duel-detail",
-                           column("hand-list", label("Your hand", "section-title"),
-                                  box("hand-scroll scroll", list_of("$handCards", hand_row, "catalogue-list"),
-                                      label("No cards in hand.", "empty-line", visibleIf="$noHand"))),
-                           box("hand-display", card_detail("handCard", "$showHand"),
-                               label("Card details appear when you draw a card.", "empty-detail", visibleIf="$noHand")))))
-
-record_row = row("record-row",
-                 row("duelist", image("$portrait", "portrait"), label("{name}", "record-name")),
-                 table_column("{wins}", "score wins"),
-                 table_column("{draws}"),
-                 table_column("{losses}"))
-record = column("page record",
-                row("record-head", label("DUELIST", "duelist-label"),
-                    table_column("WIN"), table_column("DRAW"), table_column("LOSS")),
-                box("record-scroll scroll", list_of("$records", record_row, "record-list")))
-
-def calendar_day(slot):
-    day = f"calendar.days.day{slot}"
-    return box("calendar-cell",
-               column("calendar-day", label("$" + day + ".number", "day-number"),
-                      box("day-marker", classIf={"event-marker": "$" + day + ".marked",
-                                                "duel-marker": "$" + day + ".duel"}),
-                      onClick=set_state(calendarDay="{" + day + ".number}"),
-                      visibleIf="$" + day + ".number",
-                      classIf={"today": "$" + day + ".today", "chosen-day": "$" + day + ".selected"}))
+def calendar_page():
+    p = "$v.calendar"
+    days = []
+    for slot in range(1, 43):
+        x, y = 13 + (slot - 1) % 7 * 32, 37 + (slot - 1) // 7 * 22
+        field = f"calendar.days.day{slot}"
+        days.append(tap(x, y, 32, 22, setv(calendarDay="{" + field + ".number}"), css="day",
+                        visibleIf=f"${field}.number", classIf={"today": f"${field}.todayMark"}))
+    return page(
+        "calendar",
+        image(f"{p}.board", 0, 0, 240, 200),
+        image(f"{p}.head", 0, 0, 240, 40),
+        image(f"{p}.cursor", 0, 0, 240, 200),
+        image(f"{p}.days", 0, 0, 240, 200),
+        image(f"{p}.days2", 0, 0, 240, 200),
+        image(f"{p}.marks", 0, 0, 240, 200),
+        image(f"{p}.marks2", 0, 0, 240, 200),
+        *days,
+        image(f"{p}.prev", 128, 7, 24, 16),
+        image(f"{p}.next", 158, 7, 24, 16),
+        tap(124, 0, 30, 30, setv(calendarMonth="{calendar.previous}", calendarDay=0)),
+        tap(156, 0, 30, 30, setv(calendarMonth="{calendar.next}", calendarDay=0)),
+        tap(12, 0, 100, 25, setv(calendarMonth=0, calendarDay=0)),
+        image(f"{p}.event", 8, 175, 224, 24),
+    )
 
 
-calendar = column("page calendar",
-    row("calendar-controls",
-        button("Prev", "calendar-key", set_state(calendarMonth="{calendar.previous}", calendarDay=0),
-               classIf={"inactive": "$calendar.noPrevious"}),
-        label("$calendar.month", "calendar-month"),
-        button("Next", "calendar-key", set_state(calendarMonth="{calendar.next}", calendarDay=0),
-               classIf={"inactive": "$calendar.noNext"}),
-        button("Today", "calendar-key today-key", set_state(calendarMonth=0, calendarDay=0))),
-    label("$calendar.current", "calendar-date"),
-    column("calendar-grid",
-        row("calendar-weekdays", *(label(day, "calendar-weekday") for day in ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"))),
-        *(row("calendar-week", *(calendar_day(slot) for slot in range(first, first + 7)),
-               **({"visibleIf": "$calendar.sixWeeks"} if first == 36 else {}))
-          for first in range(1, 43, 7))),
-    column("calendar-details", label("$calendar.selected", "calendar-selected"), label("$calendar.event", "calendar-event")),
-)
+def card_view():
+    p = "$v.view"
+    close = setv(view="")
+    return {"type": "box", "class": "layer", "visibleIf": "$viewCard", "children": [
+        box(-4, 0, 248, 200, css="shade"),
+        image(f"{p}.head", 0, 0, 240, 16),
+        image(f"{p}.frame", 0, 16, 104, 144),
+        image(f"{p}.art", 16, 48, 72, 80),
+        image(f"{p}.over", 0, 16, 104, 144),
+        image(f"{p}.kind", 104, 16, 136, 16),
+        box(104, 32, 136, 136,
+            {"type": "image", "src": f"{p}.text", "class": "desc", "bindStyle": {"height": "{v.view.textCss}"}},
+            css="list-box scroll"),
+        image(f"{p}.copies", 0, 168, 240, 32),
+        tap(0, 0, 104, 168, close),
+        tap(104, 0, 136, 16, close),
+        tap(0, 168, 240, 32, close),
+    ]}
 
-navigation = row("navigation",
-                 button("Deck", "nav-key", {"navigate": "cards"}, classIf={"chosen": "$cardsPage"}),
-                 button("Battle", "nav-key", {"navigate": "battle"}, classIf={"chosen": "$battlePage", "inactive": "$battleInactive"}),
-                 button("Record", "nav-key", {"navigate": "record"}, classIf={"chosen": "$recordPage"}),
-                 button("Calendar", "nav-key", {"navigate": "calendar"}, classIf={"chosen": "$calendarPage"}))
 
-layout = column("shell",
-                column("masthead", label("YU-GI-OH!", "eyebrow"),
-                       label("The Eternal Duelist Soul", "title")),
-                column("running",
-                       widget("pages", "page-frame", initial="cards", pages=[
-                           {"name": "cards", "child": catalogue},
-                           {"name": "battle", "child": battle},
-                           {"name": "record", "child": record},
-                           {"name": "calendar", "child": calendar},
-                       ]),
-                       navigation, visibleIf="$ready"),
-                column("waiting", label("Deck companion", "empty-title"),
-                       label("GBA Duo companion pack", "body",
-                             classIf={"hidden": "$unsupported"}),
-                       label("Use the USA release of The Eternal Duelist Soul.", "body",
-                             visibleIf="$unsupported"),
-                       classIf={"hidden": "$ready"}))
+def nav_bar():
+    out = [image("$v.nav", 0, 200, 240, 16)]
+    for i, name in enumerate(("cards", "battle", "record", "calendar")):
+        out.append(tap(i * 60, 196, 60, 20, setv(view=""), {"navigate": name}))
+    return out
 
-Path(__file__).resolve().parent.parent.joinpath("layout.json").write_text(json.dumps(layout, indent=2) + "\n")
+
+def waiting():
+    return {"type": "box", "class": "layer", "classIf": {"hidden": "$ready"}, "children": [
+        image("$v.wait.wall", 0, 0, 240, 200),
+        image("$v.wait.box", 16, 48, 208, 64),
+        {"type": "text", "class": "notice", "style": at(16, 130, 208, 40), "visibleIf": "$unsupported",
+         "text": "Use the USA release of The Eternal Duelist Soul."},
+    ]}
+
+
+layout = {"type": "box", "class": "shell", "children": [{"type": "box", "class": "main", "children": [
+    waiting(),
+    {"type": "box", "class": "layer", "visibleIf": "$ready", "children": [
+        {"type": "pages", "class": "stage", "initial": "cards",
+         "pages": [cards_page(), battle_page(), record_page(), calendar_page()]},
+        card_view(),
+        *nav_bar(),
+    ]},
+]}]}
+
+(PACK / "layout.json").write_text(json.dumps(layout, indent=1) + "\n")
+print("ok", PACK / "layout.json")

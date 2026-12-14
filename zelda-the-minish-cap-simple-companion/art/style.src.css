@@ -1,0 +1,139 @@
+/* The Minish Cap pause menu on the second screen. Source of style.css: write here in ap (1 ap = one GBA pixel =
+   2.168 dp; the screen is 248 x 216 ap), then run  python3 ../skill/tools/packkit/css.py .
+   The top 160 ap is the game's own pause screen drawn from the ROM; the buttons under it use the menu's colours
+   (sampled from art/ref/): white plates with blue letters like its SAVE button, blue plates with a purple edge like
+   its L / R, and the black name bar. One accent: the cursor's orange marks the open tab. */
+:root {
+  --sky: #4ac6ff; --ice: #9ce7ff; --blue: #1894f7; --navy: #3100e7; --deep: #082184; --purple: #632184;
+  --orange: #ff4200; --gold: #fff794; --stone: #decece; --stone-d: #bdbdbd; --ink: #42525a;
+  --white: #ffffff; --black: #000000;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); }
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; background-color: var(--gold); }
+.abs { position: absolute; }
+.fill { left: 0; top: 0; width: 100%; height: 100%; }
+.full { width: 100%; height: 100%; }
+.pass { pointer-events: none; }
+.grow { flex: 1; }
+
+.ready { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stage { width: 100%; height: 216ap; flex-shrink: 0; }
+.page { position: relative; width: 100%; height: 216ap; }
+
+/* ---- the GBA screen ------------------------------------------------------------------------------------------- */
+.gba { position: absolute; left: 4ap; top: 10ap; width: 240ap; height: 160ap; overflow: hidden; }
+.hit { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; }
+.hit:pressed { background-color: #ffffff66; }
+.corner { width: 8ap; height: 8ap; }
+.tl { left: 0; top: 0; }
+.tr { right: 0; top: 0; }
+.bl { left: 0; bottom: 0; }
+.br { right: 0; bottom: 0; }
+.plate { width: 32ap; height: 32ap; }
+.shoulder:pressed { background-color: transparent; transform: scale(.9); }
+
+.namebar { padding: 1ap; background-color: var(--white); border: 1ap solid var(--black); border-radius: 3ap; }
+.barin { flex: 1; flex-direction: row; justify-content: center; align-items: center; background-color: var(--black);
+  border: 1ap solid #9c8c8c; border-radius: 2ap; }
+.bar-t { font-size: 15ap; line-height: 1; }
+.bar-t.bold { text-shadow: 1ap 1ap 0 var(--deep); }
+
+/* MAP */
+.linkhead { position: absolute; width: 16ap; height: 16ap; }
+.head { width: 16ap; height: 16ap; }
+.zclip { left: 0; top: 8ap; width: 240ap; height: 112ap; overflow: hidden; }
+.zclip.low { height: 124ap; }
+.zscroll { left: 0; top: 0; width: 240ap; height: 256ap; }
+.zpic { width: 240ap; height: 256ap; }
+.zframe { left: 0; top: 0; width: 240ap; height: 160ap; }
+.zframe.low { top: 4ap; }
+
+.floors { left: 0; width: 90ap; height: 64ap; }
+.floor { left: 16ap; top: 0; width: 32ap; height: 16ap; }
+.dlink { left: 24ap; }
+.ditem { opacity: .22; }
+.ditem.have { opacity: 1; }
+.dinfo { justify-content: center; align-items: center; gap: 5ap; }
+.dfloor { font-size: 38ap; line-height: 1; }
+.dnote { font-size: 13ap; line-height: 1; color: var(--ice); }
+.dnote.here { color: var(--gold); }
+.dnote.boss { color: var(--orange); }
+.dkeys { flex-direction: row; align-items: center; gap: 4ap; margin-top: 3ap; }
+.dkey { width: 16ap; height: 16ap; }
+.dkeys-t { font-size: 15ap; line-height: 1; }
+
+/* GEAR and ITEMS */
+.count { font-size: 12ap; line-height: 1; text-align: center; text-shadow: 1ap 1ap 0 var(--black); }
+.ammo { font-size: 12ap; line-height: 1; color: var(--gold); text-shadow: 1ap 1ap 0 var(--black); }
+.worn { background-color: var(--ice); border-radius: 3ap; }
+.disc { background-color: var(--white); border-radius: 9ap; }
+.tag { justify-content: center; align-items: center; background-color: var(--white); border: 1ap solid var(--ink);
+  border-radius: 3ap; }
+.tag-l { font-size: 8ap; line-height: 1; color: var(--ink); }
+.tag-v { font-size: 13ap; line-height: 1; color: var(--blue); }
+
+/* ---- the row under the screen --------------------------------------------------------------------------------- */
+/* One row, exactly as wide as the name bar above it (x 16..232): the page's own buttons on the left, the four tabs
+   on the right. */
+.actrow { position: absolute; left: 16ap; top: 181ap; width: 126ap; height: 20ap; flex-direction: row; gap: 2ap; }
+.act { height: 20ap; min-height: 0; min-width: 0; flex-shrink: 0; flex-direction: row; justify-content: center;
+  align-items: center; gap: 2ap; margin: 0; padding: 0 1ap; background-color: var(--white);
+  border: 1ap solid var(--ink); border-radius: 3ap; }
+.act:pressed { background-color: var(--ice); }
+.act-t { font-size: 11ap; line-height: 1; color: var(--blue); }
+.act.grow { flex: 1; }
+.act.side { width: 38ap; }
+.act.off { background-color: var(--stone); }
+.act.off .act-t { color: var(--ink); }
+.act.dim { opacity: .45; }
+.act.on { background-color: var(--ice); border: 1ap solid var(--blue); }
+.act-glyph { width: 16ap; height: 16ap; }
+.info { height: 20ap; justify-content: center; align-items: center; padding: 0 3ap; background-color: var(--black);
+  border: 1ap solid var(--stone-d); border-radius: 3ap; }
+.info-t { font-size: 9ap; line-height: 1; text-align: center; white-space: normal; }
+
+/* ---- tabs ----------------------------------------------------------------------------------------------------- */
+/* Pictures from the ROM; the page's name is on its ribbon. The border keeps one width so nothing moves. */
+.nav { position: absolute; left: 146ap; top: 181ap; width: 86ap; height: 20ap; flex-direction: row; gap: 2ap; }
+.tab { position: relative; width: 20ap; height: 20ap; min-height: 0; min-width: 0; flex-shrink: 0; margin: 0;
+  padding: 0; justify-content: center; align-items: center; background-color: var(--sky);
+  border: 1.4ap solid var(--purple); border-radius: 3ap; }
+.tab:pressed { background-color: var(--ice); }
+.tab.on { background-color: var(--white); border: 1.4ap solid var(--orange); }
+.tab.cog.on { background-color: var(--sky); } /* the cog is white: it needs the blue to stay readable */
+.tabicon { width: 16ap; height: 16ap; }
+/* Placed from the tab's outer edge. The heart is 32 px in 19.2ap (exactly 3 device px to a pixel); the sword's art
+   sits low in its 32 x 40 picture, centred on (16, 28). */
+.tabheart { position: absolute; left: 0.4ap; top: 0.4ap; width: 19.2ap; height: 19.2ap; }
+.tabsword { position: absolute; left: -6ap; top: -18ap; width: 32ap; height: 40ap; }
+.cog-i { width: 28px; height: 28px; image-rendering: auto; }
+
+/* ---- Settings ------------------------------------------------------------------------------------------------- */
+.settings { position: absolute; left: 12ap; top: 3ap; width: 224ap; height: 174ap; gap: 5ap; padding: 7ap;
+  background-color: var(--stone); border: 2ap solid var(--ink); border-radius: 6ap; }
+.set-head { height: 18ap; flex-shrink: 0; justify-content: center; align-items: center; background-color: var(--sky);
+  border: 1ap solid var(--purple); border-radius: 3ap; }
+.set-head-t { font-size: 15ap; line-height: 1; text-shadow: 1ap 1ap 0 var(--navy); }
+.opt { height: 30ap; flex-shrink: 0; margin: 0; padding: 0 6ap; flex-direction: row; align-items: center; gap: 4ap;
+  background-color: var(--black); border: 1ap solid var(--stone-d); border-radius: 4ap; }
+.opt:pressed { background-color: var(--deep); }
+.opt-text { flex: 1; justify-content: center; gap: 1ap; }
+.opt-title { font-size: 14ap; line-height: 1; }
+.opt-desc { font-size: 10ap; line-height: 1; color: var(--stone-d); }
+.pill { width: 58ap; height: 18ap; flex-shrink: 0; justify-content: center; align-items: center;
+  background-color: var(--ink); border-radius: 9ap; }
+.pill.on { background-color: var(--blue); }
+.pill-t { font-size: 12ap; line-height: 1; white-space: nowrap; }
+.act.back { height: 22ap; }
+
+/* ---- waiting -------------------------------------------------------------------------------------------------- */
+.waiting { position: absolute; left: 0; top: 0; width: 100%; height: 100%; justify-content: center;
+  align-items: center; gap: 12px; }
+.boot-title { font-size: 28px; line-height: 31px; color: var(--navy); }
+.boot-sub { font-size: 18px; color: var(--purple); }
+.boot-open { width: 90ap; }

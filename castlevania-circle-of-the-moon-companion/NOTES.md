@@ -1,3 +1,28 @@
+# Verification 2026-12-12 (values vs game addresses; 0.4.7, uncommitted, not device-tested)
+Headless harness, USA ROM, Lv71 save (`ROMs/`), pack code run offline on the same dumps and compared with the game's own screens.
+**Bugs fixed**
+- **Star Bracelet (id 24) depends on the arm**: ROM row gives STR+25 / INT+25 (right arm); on the LEFT arm the game gives DEF+25 / LCK+25
+  (the item text says "Its power depends on which arm it is on"). Pack summed the ROM row for both hands. Now `LEFT_ARM[24] = {0,25,0,25}`
+  in the gear preview, the equip write totals and the bonus line. Checked on 4 extra combos (R0/L24, R25/L24, R24/L0, R24/L25).
+- **DSS combos not tried yet**: the game shows `???` and `0 /USE` until the combo's flag is set (100 u8 flags at `R + 0x5A`
+  = `0x02025688`, index action * 10 + attribute, 0-based). The pack showed the real text and cost (spoiler). Now `comboOf` returns `???` / `0 /USE`
+  while the flag is 0. Costs: Mandragora + Jupiter is `16 /TIME` (was `0 /USE`) and every Neptune combo is `3 /TIME` (were `0 /USE`
+  or mixed), read after setting the flags.
+- **Text glyph `/` (0x70) was missing in `CHARS`**: "1/2" printed "12" in three combo texts (Thunderbird + Jupiter "takes 1/2 damage", Unicorn + Venus
+  and Black Dog + Venus "1/2"). Scanned every string the pack reads (equipment, magic, combos, cards: ids 180-235, 317-325, 381-490, 514-610) for unmapped
+  bytes: `0x70` was the only one used (0x74-0x7D are digits of an unused string 181, 0x48 only in unused ids 389 / 590).
+**Checked OK**
+- Status screen (HP, MP, Hearts, 4 stats, LV, EXP, NEXT, play time, map %) equals the pack's `st` output.
+- EXP curve: `0x080E0734` u32 table = the game's NEXT at levels 1-90 (13 probes, level + EXP written); Lv99 shows 0.
+- Gear: body 0-22, arm R 0-40, arm L 0-40 written one by one, pause opened, final stats read at `0x02025644`: equals ROM rows `0x080E0970`
+  + the Double Grips pair +75 rule, after the Star Bracelet fix (pack preview over all owned items: 57 ok, 0 differ, 48 not owned).
+- `actions.equip(3, 24)` replay in the game: the printed `wr:` writes applied on the field, then pause: stat totals still 810 / 1325 / 810 / 835 (the game's own recompute), ARM L list shows Star Bracelet 5 -> 4 and Double Grips 1 -> 2 (worn item not counted), the Unequip preview arrows (DEF 1325 -> 1300, LCK 835 -> 810) confirm DEF +25 / LCK +25 on the left arm.
+- DSS: all 100 combos' cost number + unit compared with the game's DSS screen (5 sheets), costs 100/100 equal after the fix; texts equal except the three `1/2` strings fixed above (re-run offline).
+- Items: Potion +20, Meat +50, Potion High +250 HP, Mind High 50% of max MP (100 -> 680 at max 1160), item count -1 each; heal text parsed from the
+  ROM description equals the game. Heart items not used in game (text only).
+**Not verified**: map marker beyond 2 rooms (origin bytes 0 after load), Heart / Mind Ex / Potion Ex amounts used in game, config button rebinding
+write, magic item flags write, EU build (offline output only).
+
 # 0.4.0 (2026-11-24): the game's own pause screens, re-laid for touch
 Design: `.idea/plans/cv-design2/cotm-*.png`. Source: `art/layout.py`, `art/style.src.css`, `art/cotm_ui.py` (arrow plates
 `ui/plate-on|off.png` and capsule ends `ui/cap-l|r-12|16|20.png`, drawn in the game's shapes at 5 device px per art px). Old source: `art/v2/`.

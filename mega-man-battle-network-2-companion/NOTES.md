@@ -89,3 +89,8 @@ fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
 - `art/style.src.css` has the shared redesign block plus pack extras; build: `python3 art/layout.py` then `python3 -I skill/tools/packkit/css.py PACK`.
 - Same look as BN1 (cream / slate windows, grid background kept). Map pointer is a plain circle. `assets/ui/mm-face.png` copied from BN1.
 - Data: no address changed. Mail reader shows no body text (the pack has none). Not device-tested.
+
+### Map check 2026-12-12 (BN1-4 pass)
+
+- Struct literal `0x0200C1F0` sits once in the US and the EU ROM (US 0x4e0, EU 0x4e4), so the address is the same in both.
+- Drawn through the app's real `gfx.tilemap` and compared with the harness screenshot: the 52 x 42 room (EU save). All three tilemaps (BG1-3) are drawn, bottom first, as in the game. BG control `1d03 3e02 3f05` held in the real-world areas seen; no cyberworld capture exists for this pack (jack-in not reached), so the field gate is unverified there. The BN3 net-backdrop guard (`backdropOnly()`, skips a full-fill BG1 tilemap) is copied here too; the areas seen render byte-identical with and without it.

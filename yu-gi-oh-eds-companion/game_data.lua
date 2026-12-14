@@ -72,6 +72,19 @@ end
 
 local attributes = {"", "Light", "Dark", "Water", "Fire", "Earth", "Wind", "Divine"}
 
+-- Only the packed type bits are needed for the little card backs in the lists.
+local faces = {"monster", "effect", "fusion", "ritual"}
+local faceOf = {}
+function M.face(id)
+    if not faceOf[id] then
+        local packed = mem.u32(0x08621DE0 + id * 4)
+        local kind = (packed >> 20) & 31
+        faceOf[id] = kind == 22 and "magic" or kind == 21 and "trap"
+            or faces[((packed >> 18) & 3) + 1]
+    end
+    return faceOf[id]
+end
+
 local details = {}
 function M.detail(id)
     local cached = details[id]
@@ -101,6 +114,10 @@ function M.detail(id)
         def = (packed & 511) * 10,
         level = "LV " .. ((packed >> 25) & 15),
         attribute = attributes[(packed >> 29) + 1],
+        stars = (packed >> 25) & 15,
+        attributeId = packed >> 29,
+        kindId = kind,
+        subtypeId = (packed >> 17) & 7,
     }
     details[id] = detail
     return detail
@@ -113,32 +130,20 @@ local recordOrder = {
     0, 1, 4, 2, 3, 5, 7, 9, 6, 8, 10, 11, 14, 12, 13, 15, 16, 19, 17, 18, 24, 21, 22, 23,
 }
 
--- Blocks reserve 0x1E8 bytes, with short palettes on some portraits.
-local portraitTileOffsets = {
-    40, 40, 40, 40, 38, 40, 40, 40, 40, 40, 40, 38,
-    40, 38, 40, 38, 38, 38, 38, 38, 38, 38, 36, 38,
-}
-
-function M.portrait(index)
-    local palette = index == 24 and 0x087EA538 or 0x087E7964 + (index - 1) * 0x1E8
-    local ok, result = pcall(gfx.decode, {
-        tiles = palette + portraitTileOffsets[index], palette = palette, width = 48, height = 16,
-    })
-    return ok and result or nil
-end
-
 local recordBytes, cachedRecords
-function M.records(refreshArt)
+function M.records()
     local bytes = mem.read(SAVE + 0x20D4, #recordOrder * 4)
-    if bytes == recordBytes and not refreshArt then return cachedRecords end
+    if bytes == recordBytes then return cachedRecords end
     local rows = {}
     for i, id in ipairs(recordOrder) do
         local score = string.unpack("<I4", bytes, (i - 1) * 4 + 1)
         if i <= 5 or score ~= 0 then
             rows[#rows + 1] = {
+                index = i,
                 name = pointedText(0x08198468, id, 24),
-                wins = score & 0x7FF, draws = score >> 22, losses = (score >> 11) & 0x7FF,
-                portrait = M.portrait(i),
+                wins = ("%03d"):format(score & 0x7FF),
+                draws = ("%03d"):format(score >> 22),
+                losses = ("%03d"):format((score >> 11) & 0x7FF),
             }
         end
     end

@@ -1,0 +1,97 @@
+/* The pause menu's windows (art/ui.py) with live values on top. 1ap = one game pixel;
+   python3 ../skills/tools/packkit/css.py . writes style.css. */
+@font-face { font-family: KH; src: url("assets/fonts/KHMenu.ttf"); }
+@font-face { font-family: KHBold; src: url("assets/fonts/KHMenuBold.ttf"); }
+
+.shell {
+  width: 100%; height: 100%; display: stack;
+  color: #ffffff; font-family: KH; background: #08184a;
+}
+.main { width: 248ap; height: 216ap; position: relative; }
+.stage, .page { width: 248ap; height: 216ap; }
+.page { position: relative; background-size: 248ap 216ap; background-repeat: no-repeat; }
+.pg-status { background-image: url("assets/ui/status.png"); }
+.pg-decks { background-image: url("assets/ui/decks.png"); }
+.pg-cards { background-image: url("assets/ui/cards.png"); }
+.pg-map { background-image: url("assets/ui/map.png"); }
+.pg-battle { background-image: url("assets/ui/battle.png"); }
+.pg-floors { background-image: url("assets/ui/floors.png"); }
+
+/* one font pixel per game pixel, the game's one-pixel drop shadow */
+text { font-size: 10ap; line-height: 10ap; white-space: nowrap; text-shadow: 1ap 1ap 0 #21213a; }
+.bold { font-family: KHBold; }
+.big { font-size: 20ap; line-height: 20ap; }
+.center { text-align: center; }
+.right { text-align: right; }
+.one-line { overflow: hidden; text-overflow: ellipsis; }
+.wrap { white-space: normal; line-height: 11ap; }
+.muted { color: #9c9c9c; }
+.value { text-shadow: 1ap 0 0 #000000, -1ap 0 0 #000000, 0 1ap 0 #000000, 0 -1ap 0 #000000; }
+
+.tap:pressed { opacity: .7; }
+
+/* HP gauge */
+.gauge { background: #212121; }
+.gauge-fill { height: 100%; background: #5ad621; }
+
+/* card trays */
+.mini-grid { display: grid; grid-template-columns: repeat(3, 26ap); gap: 0px; column-gap: 1ap; align-content: start; }
+.cell { width: 26ap; height: 34ap; position: relative; }
+.ring.selected { border: 1ap solid #ff8400; border-radius: 3ap; }
+.track { position: relative; }
+
+.deck-list, .stock-list { gap: 0px; }
+.deck-entry { width: 148ap; height: 43ap; position: relative; }
+.stock-row { width: 42ap; height: 11ap; position: relative; margin-bottom: 1ap; }
+.stock-row.faded { opacity: .55; }
+
+/* world map */
+.world-frame { display: stack; justify-items: center; align-items: center; overflow: hidden; }
+.world-zoom { height: 100%; max-width: 100%; position: relative; display: stack; }
+.world-art { width: 100%; height: 100%; object-fit: fill; }
+.world-marker { position: absolute; width: 20ap; height: 24ap; margin-left: -10ap; margin-top: -21ap; }
+.world-empty-sprite { width: 80ap; height: 96ap; }
+
+.empty { align-items: center; gap: 3ap; }
+.empty-title { color: #ffef00; font-family: KHBold; }
+.body { white-space: normal; text-align: center; }
+
+/* the menu's pointed buttons */
+.navigation { gap: 1ap; }
+.tab { width: 48ap; height: 18ap; background-size: 48ap 18ap; background-repeat: no-repeat; }
+.tab-status { background-image: url("assets/ui/tab-status-off.png"); }
+.tab-status.selected { background-image: url("assets/ui/tab-status-on.png"); }
+.tab-decks { background-image: url("assets/ui/tab-decks-off.png"); }
+.tab-decks.selected { background-image: url("assets/ui/tab-decks-on.png"); }
+.tab-cards { background-image: url("assets/ui/tab-cards-off.png"); }
+.tab-cards.selected { background-image: url("assets/ui/tab-cards-on.png"); }
+.tab-map { background-image: url("assets/ui/tab-map-off.png"); }
+.tab-map.selected { background-image: url("assets/ui/tab-map-on.png"); }
+.tab-battle { background-image: url("assets/ui/tab-battle-off.png"); }
+.tab-battle.selected { background-image: url("assets/ui/tab-battle-on.png"); }
+.tab-battle.inactive { background-image: url("assets/ui/tab-battle-dim.png"); pointer-events: none; }
+.tab:pressed { opacity: .7; }
+
+/* sleights, World Cards and the Journal */
+.rows { gap: 0px; }
+.lines { gap: 0px; }
+.lines text { height: 11ap; line-height: 11ap; }
+.sleight-row { width: 87ap; height: 13ap; position: relative; }
+.sleight-row .ring.selected { border: 1ap solid #ffde00; border-radius: 3ap; }
+.floor-grid { display: grid; grid-template-columns: repeat(4, 60ap); gap: 0px; align-content: start; }
+.floor-cell { width: 60ap; height: 46ap; position: relative; }
+.floor-detail { background: #00000099; }
+.cat { width: 83ap; height: 15ap; position: relative; }
+.jrow { width: 146ap; height: 11ap; position: relative; }
+.ink { color: #394263; text-shadow: 1ap 1ap 0 #c6cbde; }
+.ink.locked { color: #8c94ad; }
+.dark { color: #4a2100; text-shadow: 1ap 1ap 0 #ffe773; }
+
+/* waiting: the menu's navy with its two cobalt rails */
+.waiting {
+  width: 248ap; height: 216ap; justify-content: center; align-items: center;
+  background-image: url("assets/ui/waiting.png"); background-size: 248ap 216ap; background-repeat: no-repeat;
+}
+.wt { align-items: center; gap: 10px; padding: 0px 20px; }
+.wt-title { width: 330px; font-family: KHBold; font-size: 28px; line-height: 31px; white-space: normal; text-align: center; }
+.wt-sub { font-size: 18px; line-height: 22px; color: #b5c6e7; }

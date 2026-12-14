@@ -6,7 +6,7 @@
 -- Europe (A2CP, En/Fr/De): the English text table, its rows and the stat tables sit 0x14-0x38 further on.
 --   STR_PTRS   u32 pointers; each string starts with 2 control bytes, 0x06 = newline, 0x0A = end
 --   ITEM_ROWS  32 x 16 bytes: +6 string id, +8 price, +12 kind (0 HP,1 MP%,2 cure,3 rotten,4 key), +14 value
---   WEAP_ROWS  59 x 28 bytes: +12 type, +14 ATT, +16 STR, +17 CON, +18 INT, +19 LCK
+--   WEAP_ROWS  59 x 28 bytes: +12 type, +14 ATT (u8), +15 DEF (u8, 1 on weapon 14 only), +16 STR, +17 CON, +18 INT, +19 LCK
 --   ARMOR_ROWS 45 x 20 bytes: +12 slot (0 body, 1 accessory), +14 ATT, +15 DEF, +16 STR .. +19 LCK
 --   BULLET_MP  55 x 16 bytes, MP at +8
 --   GUARD_MP   24 x 12 bytes, +4 MP, +5 cost kind (1 = per second)
@@ -116,7 +116,7 @@ local function buildData()
   end
   for i = 0, 58 do
     local r = WEAP_ROWS + i * 28
-    local w = { name = rstr(S_WEAP + i), desc = rstr(S_WEAP_D + i), type = mem.u8(r + 12), att = mem.u16(r + 14),
+    local w = { name = rstr(S_WEAP + i), desc = rstr(S_WEAP_D + i), type = mem.u8(r + 12), att = mem.u8(r + 14), def = mem.u8(r + 15),
                 str = mem.s8(r + 16), con = mem.s8(r + 17), int = mem.s8(r + 18), lck = mem.s8(r + 19) }
     w.icon = weaponIcon(w.type, w.name)
     w.stats = bonusText(w)
@@ -142,10 +142,12 @@ local function buildData()
         local mp = mem.u16(BULLET_MP + i * 16 + 8)
         if mp > 0 and mp < 1000 then s.cost, s.costN, s.costU = mp .. " MP", tostring(mp), "USE" end
       elseif c == 2 then
-        local mp, kind = mem.u8(GUARD_MP + i * 12 + 4), mem.u8(GUARD_MP + i * 12 + 5)
+        -- the game's Soul Set box labels every guardian "/TIME" (checked on Alastor, Giant Bat, Big Golem, Death: row
+        -- byte +5 is 2 there, not 1), so the label does not depend on that byte
+        local mp = mem.u8(GUARD_MP + i * 12 + 4)
         if mp > 0 then
-          s.cost = kind == 1 and (mp .. " MP/s") or (mp .. " MP")
-          s.costN, s.costU = tostring(mp), kind == 1 and "/TIME" or "USE"
+          s.cost = mp .. " MP/s"
+          s.costN, s.costU = tostring(mp), "/TIME"
         end
       end
       list[i] = s

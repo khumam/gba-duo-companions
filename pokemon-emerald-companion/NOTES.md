@@ -9,9 +9,11 @@ Mudkip state (ID, ability, nature, met place, stats, EXP, moves, contest chips a
 - `game_data.lua` (`python3 art/build-data.py <emerald.gba>`): internal->national dex, TM/HM moves, contest category/effect.
 - Layout: `node art/layout.mjs`. Art: `python3 art/ui.py`. Preview: `../skill/preview-pack.sh pokemon-emerald-companion --pages map,party,detail,options,battle,battle-detail`.
 
+Bag pockets (SaveBlock1): items 0x560, key 0x5D8, balls 0x650, TM/HM 0x690, berries 0x790. All five checked
+2026-12-14 in the emulator against the game's own bag (pockets filled by RAM writes). Balls were read at 0x630
+before: balls past the 8th kind were missing, and key items past the 22nd showed up as balls.
+
 Open:
-- Bag pocket offsets (items 0x560, key 0x5D8, balls 0x630, TM/HM 0x690, berries 0x790) are from pokeemerald but
-  unverified: the test save has an empty bag.
 - Battle page (gMain.inBattle, gBattleMons) never exercised on the device.
 - Map image is an original placeholder; the marker comes from gRegionMapEntries (x,y,w,h on a 28x15 grid).
 - WIDE: `game.lua` (ported from FireRed/LeafGreen: Emerald addresses, 512 primary metatiles; the OPTIONS page's WIDE VIEW button toggles it). Not yet verified on the Thor. SAVE was dropped: the engine has no pack-level save action.

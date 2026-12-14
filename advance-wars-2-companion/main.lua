@@ -15,14 +15,16 @@ local ARMY_GAP = 0x300
 local SLOTS    = 64
 local PLAYER   = 0x020232C0     -- one record per player slot, 0x3C apart, anchored on the funds
 local P_GAP    = 0x3C
-local P_FUNDS, P_INCOME, P_PROPS, P_ARMY, P_CO, P_POWER = 0x00, 0x08, 0x11, 0x1A, 0x1D, 0x20
+local P_FUNDS, P_INCOME, P_PROPS, P_ARMY, P_CO, P_POWER = 0x00, 0x08, 0x11, 0x1A, 0x1D, 0x20   -- the meter is a u32 (a 6-star CO passes 65535)
 local MAP_NAME = 0x0202266A     -- the map's name (ASCII)
 local MAP_DIMS = 0x0201E450     -- width, height (u16 each)
 local MAP_GRID = 0x0201EE72     -- one u16 metatile id per cell, row-major (stride = width)
 local MAP_CODES = 0x0201F882    -- one terrain code per cell: kind | owner << 5 (6 city, 8 HQ, 10 airport, 11 port, 14 base)
 local MAP_TILES = 0x06008000    -- the terrain layer's tiles (BG3's character base) while the field is on screen
 local USIZE = 0x58              -- a unit type in the ROM: move, ammo, vision, -, min range, max range, fuel ... cost/10 at +0x0C,
-local MOVE_OFF = 0x40           -- move cost by terrain id at +0x40 (255 = cannot enter)
+-- move cost by terrain id (255 = cannot enter): the game's own clear-weather rows, 0x14 bytes each, right after the defence table
+-- (row 0 foot, 1 mech, 2 tread, 3 tires, 4 air, 5 sea). The unit record's copy of the Recon row says 4 on wood, the game uses 3.
+local MOVE_ROW = { [1] = 0, [5] = 2, [6] = 3, [19] = 4, [21] = 5 }
 local TYPES = 25
 
 -- armies by the id the player record holds (1 Orange Star .. 5 Black Hole)
@@ -72,7 +74,7 @@ end
 local function playerRec(n)
   local p = PLAYER + P_GAP * n
   return { funds = mem.u32(p + P_FUNDS), income = mem.u32(p + P_INCOME), props = mem.u8(p + P_PROPS), army = mem.u8(p + P_ARMY),
-           co = mem.u8(p + P_CO), power = mem.u16(p + P_POWER) }
+           co = mem.u8(p + P_CO), power = mem.u32(p + P_POWER) }
 end
 
 local function units(n, army)
@@ -245,7 +247,7 @@ local function baseUpdate(ui)
   for i = 1, 4 do stars[i] = { src = (i <= nStars) and "asset:ui/star-s-gold.png" or "asset:ui/star-s-off.png" } end
   local costs = {}
   for i, m in ipairs(MOVERS) do
-    local c = mem.u8(R.utab + USIZE * m[1] + MOVE_OFF + tsel[1])
+    local c = mem.u8(R.def + 0x14 + 0x14 * MOVE_ROW[m[1]] + tsel[1])
     local ok = c > 0 and c < 99
     costs[i] = { icon = iconOf(m[1], me.p.army), kind = m[2], txt = ok and tostring(c) or "-", blocked = not ok }
   end

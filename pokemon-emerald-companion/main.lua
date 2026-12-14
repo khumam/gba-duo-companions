@@ -20,7 +20,7 @@ local POS_OFFSET = 0x00               -- Coords16 x, y
 local MONEY_OFFSET = 0x0490           -- u32, XOR SaveBlock2's encryption key
 local FLAGS_OFFSET = 0x1270           -- one bit per flag
 local FLAG_BADGE01_GET = 0x867        -- ... through 0x86E
-local BAG_POCKETS = { items = { 0x0560, 30 }, keyItems = { 0x05D8, 30 }, balls = { 0x0630, 16 },
+local BAG_POCKETS = { items = { 0x0560, 30 }, keyItems = { 0x05D8, 30 }, balls = { 0x0650, 16 },
   tmHm = { 0x0690, 64 }, berries = { 0x0790, 46 } }
 -- struct SaveBlock2
 local PLAYER_NAME_OFFSET, TRAINER_ID_OFFSET = 0x00, 0x0A
