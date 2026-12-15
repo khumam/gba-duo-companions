@@ -1,4 +1,4 @@
-# Pokemon FireRed Game Menu (0.1.1)
+# Pokemon FireRed Game Menu (0.1.2)
 
 A simple companion: the second screen shows the game's own menus, with the game's layout, colours, fonts and
 sprites, all drawn from the player's ROM at run time. No art is shipped. The only thing added is the tab row
@@ -109,6 +109,10 @@ open and writes it back on exit, so a tap made while it is open is lost.
   so there seemed to be no way to a Pokemon's details. Taps on the slot, SWITCH and SUMMARY were then run through
   the app's Compose screen. After editing the layout, check that every picture `update()` returns is bound in
   `layout.json`, with each menu and popup open: a picture nobody binds is silently not drawn.
+
+- 0.1.2: a Pokedex description is centred by its longest line, as the game does (long lines were clipped on the
+  right), and `init()` returns early on an unsupported ROM (the app runs it before `probe()`, so a wrong ROM showed
+  an `lz77` error instead of the pack's message). Checked in the script engine; not released, not device-tested.
 
 ## Not copied / not done
 

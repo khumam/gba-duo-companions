@@ -1,4 +1,4 @@
-# Pokemon Emerald Game Menu (0.1.2)
+# Pokemon Emerald Game Menu (0.1.3)
 
 A simple companion: the second screen shows the game's own menus, with the game's layout, colours, fonts and
 sprites, all drawn from the player's ROM at run time. No art is shipped. The only thing added is the tab row
@@ -134,3 +134,8 @@ skills/preview-pack.sh pokemon-emerald-simple-companion --nav nav
 That only renders the party page faithfully: on the other tabs the tab row and the background colour stay the
 party's, and SUMMARY / entry are not reached. The overview sheet was made with one data file per page (the app's
 `--pages`), generated from memory dumps.
+
+## 0.1.3
+
+`init()` returns early on a ROM that is not Emerald (the app runs it before `probe()`, so a wrong ROM showed an
+`lz77` error instead of the pack's message). Checked in the script engine; not released, not device-tested.

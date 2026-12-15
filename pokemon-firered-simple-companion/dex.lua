@@ -267,9 +267,13 @@ function P.entry(st)
 
     if own then
       footprint(c, 104, 64, sp)
-      for i, line in ipairs(G.lines(mem.u32(at + 16), 220)) do
+      -- like the game, the whole text is centred by its longest line
+      local lines, widest = G.lines(mem.u32(at + 16), 220), 0
+      for _, line in ipairs(lines) do widest = math.max(widest, G.width(line, "normal")) end
+      local x = math.max(0, (240 - widest) // 2)
+      for i, line in ipairs(lines) do
         if i > 3 then break end
-        c:text(12, 96 + (i - 1) * 14, line, "normal", INK, TEXT_SHADOW)
+        c:text(x, 96 + (i - 1) * 14, line, "normal", INK, TEXT_SHADOW)
       end
     end
   end)

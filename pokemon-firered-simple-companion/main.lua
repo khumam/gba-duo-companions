@@ -18,6 +18,8 @@ function probe()
 end
 
 function init()
+  -- the app runs init() before probe(): a ROM the pack cannot read is left alone, so probe() gets to say why
+  if not R.check() then return end
   party.load()
   summary.load()
   bag.load()
