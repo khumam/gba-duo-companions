@@ -240,7 +240,8 @@ function P.draw(st)
     local m = party[st.cursor]
     if st.swap then msg = "Move to where?"
     elseif st.menu and m then
-      local name = G.enc("Do what with ")
+      local name = {}  -- G.enc returns a cached table: copy it, never append to it
+      for _, c in ipairs(G.enc("Do what with ")) do name[#name + 1] = c end
       for _, c in ipairs(m.nick) do name[#name + 1] = c end
       name[#name + 1] = G.enc("?")[1]
       msg = name
