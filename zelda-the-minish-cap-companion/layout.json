@@ -203,6 +203,7 @@
                                           {
                                             "type": "box",
                                             "class": "map-view",
+                                            "visibleIf": "$map.showWorld",
                                             "children": [
                                               {
                                                 "type": "image",
@@ -217,72 +218,196 @@
                                                   "left": "{map.linkX}%",
                                                   "top": "{map.linkY}%"
                                                 }
+                                              }
+                                            ],
+                                            "zoom": {
+                                              "min": 1,
+                                              "max": 4,
+                                              "state": "mapZoom"
+                                            }
+                                          },
+                                          {
+                                            "type": "box",
+                                            "class": "dmap",
+                                            "children": [
+                                              {
+                                                "type": "box",
+                                                "class": "dmap-head",
+                                                "children": [
+                                                  {
+                                                    "type": "text",
+                                                    "class": "dmap-name",
+                                                    "text": "{dungeon.name}"
+                                                  }
+                                                ]
                                               },
                                               {
                                                 "type": "box",
-                                                "class": "dmap",
+                                                "class": "dmap-body",
                                                 "children": [
                                                   {
-                                                    "type": "box",
-                                                    "class": "dmap-head",
-                                                    "children": [
-                                                      {
-                                                        "type": "text",
-                                                        "class": "dmap-name",
-                                                        "text": "{dungeon.name}"
+                                                    "type": "list",
+                                                    "class": "dmap-floors",
+                                                    "items": "$dungeon.floors",
+                                                    "template": {
+                                                      "type": "box",
+                                                      "class": "dfloor",
+                                                      "onClick": [
+                                                        {
+                                                          "set": {
+                                                            "dungeonFloor": "{@index}",
+                                                            "dungeonFloorVisit": "{dungeon.visit}",
+                                                            "dungeonFloorFrom": "{dungeon.linkRow}"
+                                                          }
+                                                        }
+                                                      ],
+                                                      "children": [
+                                                        {
+                                                          "type": "box",
+                                                          "class": "dfloor-mark",
+                                                          "children": [
+                                                            {
+                                                              "type": "image",
+                                                              "class": "dfloor-link",
+                                                              "src": "$icons.linkHead",
+                                                              "visibleIf": "$here"
+                                                            }
+                                                          ]
+                                                        },
+                                                        {
+                                                          "type": "text",
+                                                          "class": "num dfloor-name",
+                                                          "text": "{name}"
+                                                        },
+                                                        {
+                                                          "type": "box",
+                                                          "class": "dfloor-mark",
+                                                          "children": [
+                                                            {
+                                                              "type": "image",
+                                                              "class": "dfloor-boss",
+                                                              "src": "asset:ui/mark-boss.png",
+                                                              "visibleIf": "$boss"
+                                                            }
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "classIf": {
+                                                        "here": "$here",
+                                                        "selected": "$selected"
                                                       }
-                                                    ]
+                                                    }
                                                   },
                                                   {
                                                     "type": "box",
-                                                    "class": "dmap-body",
+                                                    "class": "dmap-items",
                                                     "children": [
                                                       {
-                                                        "type": "list",
-                                                        "class": "dmap-floors",
-                                                        "items": "$dungeon.floors",
-                                                        "template": {
-                                                          "type": "box",
-                                                          "class": "dfloor",
-                                                          "children": [
-                                                            {
-                                                              "type": "box",
-                                                              "class": "dfloor-mark",
-                                                              "children": [
-                                                                {
-                                                                  "type": "image",
-                                                                  "class": "dfloor-link",
-                                                                  "src": "$icons.linkHead",
-                                                                  "visibleIf": "$here"
-                                                                }
-                                                              ]
+                                                        "type": "box",
+                                                        "class": "dauto-wrap",
+                                                        "visibleIf": "$dungeon.hasAutomap",
+                                                        "children": [
+                                                          {
+                                                            "type": "box",
+                                                            "class": "dauto-canvas",
+                                                            "zoom": {
+                                                              "min": 1,
+                                                              "max": 4,
+                                                              "state": "dmapZoom"
                                                             },
-                                                            {
-                                                              "type": "text",
-                                                              "class": "num dfloor-name",
-                                                              "text": "{name}"
-                                                            },
-                                                            {
-                                                              "type": "box",
-                                                              "class": "dfloor-mark",
-                                                              "children": [
-                                                                {
-                                                                  "type": "image",
-                                                                  "class": "dfloor-boss",
-                                                                  "src": "asset:ui/mark-boss.png",
-                                                                  "visibleIf": "$boss"
+                                                            "children": [
+                                                              {
+                                                                "type": "image",
+                                                                "class": "dauto-img",
+                                                                "src": "$dungeon.automap.image"
+                                                              },
+                                                              {
+                                                                "type": "list",
+                                                                "class": "dauto-chests",
+                                                                "items": "$dungeon.automap.chests",
+                                                                "template": {
+                                                                  "type": "box",
+                                                                  "class": "dauto-chest",
+                                                                  "bindStyle": {
+                                                                    "left": "{x}%",
+                                                                    "top": "{y}%"
+                                                                  },
+                                                                  "children": []
                                                                 }
-                                                              ]
-                                                            }
-                                                          ],
-                                                          "classIf": {
-                                                            "here": "$here"
+                                                              },
+                                                              {
+                                                                "type": "image",
+                                                                "class": "dauto-boss",
+                                                                "src": "asset:ui/mark-boss.png",
+                                                                "visibleIf": "$dungeon.automap.hasBoss",
+                                                                "bindStyle": {
+                                                                  "left": "{dungeon.automap.bossX}%",
+                                                                  "top": "{dungeon.automap.bossY}%"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "image",
+                                                                "class": "dauto-link",
+                                                                "src": "$icons.linkHead",
+                                                                "visibleIf": "$dungeon.automap.showLink",
+                                                                "bindStyle": {
+                                                                  "left": "{dungeon.automap.linkX}%",
+                                                                  "top": "{dungeon.automap.linkY}%"
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "image",
+                                                                "class": "dauto-link dauto-link-dim",
+                                                                "src": "$icons.linkHead",
+                                                                "visibleIf": "$dungeon.automap.showLinkDim",
+                                                                "bindStyle": {
+                                                                  "left": "{dungeon.automap.linkX}%",
+                                                                  "top": "{dungeon.automap.linkY}%"
+                                                                }
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "type": "box",
+                                                            "class": "zoom-ctl dauto-zoom-ctl",
+                                                            "children": [
+                                                              {
+                                                                "type": "button",
+                                                                "class": "zoom-key dauto-zoom-key",
+                                                                "onClick": {
+                                                                  "zoom": "out",
+                                                                  "state": "dmapZoom"
+                                                                },
+                                                                "children": [
+                                                                  {
+                                                                    "type": "text",
+                                                                    "class": "zoom-key-t dauto-zoom-key-t",
+                                                                    "text": "-"
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "type": "button",
+                                                                "class": "zoom-key dauto-zoom-key",
+                                                                "onClick": {
+                                                                  "zoom": "in",
+                                                                  "state": "dmapZoom"
+                                                                },
+                                                                "children": [
+                                                                  {
+                                                                    "type": "text",
+                                                                    "class": "zoom-key-t dauto-zoom-key-t",
+                                                                    "text": "+"
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
                                                           }
-                                                        }
+                                                        ]
                                                       },
                                                       {
                                                         "type": "box",
-                                                        "class": "dmap-items",
+                                                        "class": "dmap-bar",
                                                         "children": [
                                                           {
                                                             "type": "list",
@@ -334,15 +459,10 @@
                                                       }
                                                     ]
                                                   }
-                                                ],
-                                                "visibleIf": "$map.showDungeon"
+                                                ]
                                               }
                                             ],
-                                            "zoom": {
-                                              "min": 1,
-                                              "max": 4,
-                                              "state": "mapZoom"
-                                            }
+                                            "visibleIf": "$map.showDungeon"
                                           },
                                           {
                                             "type": "box",
@@ -2235,6 +2355,7 @@
                                   {
                                     "type": "box",
                                     "class": "c-map-view",
+                                    "visibleIf": "$map.showWorld",
                                     "children": [
                                       {
                                         "type": "image",
@@ -2249,50 +2370,174 @@
                                           "left": "{map.linkX}%",
                                           "top": "{map.linkY}%"
                                         }
+                                      }
+                                    ],
+                                    "zoom": {
+                                      "min": 1,
+                                      "max": 4,
+                                      "state": "mapZoom"
+                                    }
+                                  },
+                                  {
+                                    "type": "box",
+                                    "class": "c-dmap",
+                                    "children": [
+                                      {
+                                        "type": "list",
+                                        "class": "c-dfloors",
+                                        "items": "$dungeon.floors",
+                                        "template": {
+                                          "type": "box",
+                                          "class": "c-dfloor",
+                                          "onClick": [
+                                            {
+                                              "set": {
+                                                "dungeonFloor": "{@index}",
+                                                "dungeonFloorVisit": "{dungeon.visit}",
+                                                "dungeonFloorFrom": "{dungeon.linkRow}"
+                                              }
+                                            }
+                                          ],
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "class": "c-dfloor-name",
+                                              "text": "{name}"
+                                            },
+                                            {
+                                              "type": "box",
+                                              "class": "c-grow",
+                                              "children": []
+                                            },
+                                            {
+                                              "type": "image",
+                                              "class": "c-dfloor-boss",
+                                              "src": "asset:ui/mark-boss.png",
+                                              "visibleIf": "$boss"
+                                            },
+                                            {
+                                              "type": "image",
+                                              "class": "c-dfloor-link",
+                                              "src": "$icons.linkHead",
+                                              "visibleIf": "$here"
+                                            }
+                                          ],
+                                          "classIf": {
+                                            "c-here": "$here",
+                                            "c-selected": "$selected"
+                                          }
+                                        }
                                       },
                                       {
                                         "type": "box",
-                                        "class": "c-dmap",
+                                        "class": "c-ditems",
                                         "children": [
                                           {
-                                            "type": "list",
-                                            "class": "c-dfloors",
-                                            "items": "$dungeon.floors",
-                                            "template": {
-                                              "type": "box",
-                                              "class": "c-dfloor",
-                                              "children": [
-                                                {
-                                                  "type": "text",
-                                                  "class": "c-dfloor-name",
-                                                  "text": "{name}"
+                                            "type": "box",
+                                            "class": "c-dauto-wrap",
+                                            "visibleIf": "$dungeon.hasAutomap",
+                                            "children": [
+                                              {
+                                                "type": "box",
+                                                "class": "c-dauto-canvas",
+                                                "zoom": {
+                                                  "min": 1,
+                                                  "max": 4,
+                                                  "state": "dmapZoom"
                                                 },
-                                                {
-                                                  "type": "box",
-                                                  "class": "c-grow",
-                                                  "children": []
-                                                },
-                                                {
-                                                  "type": "image",
-                                                  "class": "c-dfloor-boss",
-                                                  "src": "asset:ui/mark-boss.png",
-                                                  "visibleIf": "$boss"
-                                                },
-                                                {
-                                                  "type": "image",
-                                                  "class": "c-dfloor-link",
-                                                  "src": "$icons.linkHead",
-                                                  "visibleIf": "$here"
-                                                }
-                                              ],
-                                              "classIf": {
-                                                "c-here": "$here"
+                                                "children": [
+                                                  {
+                                                    "type": "image",
+                                                    "class": "c-dauto-img",
+                                                    "src": "$dungeon.automap.image"
+                                                  },
+                                                  {
+                                                    "type": "list",
+                                                    "class": "c-dauto-chests",
+                                                    "items": "$dungeon.automap.chests",
+                                                    "template": {
+                                                      "type": "box",
+                                                      "class": "c-dauto-chest",
+                                                      "bindStyle": {
+                                                        "left": "{x}%",
+                                                        "top": "{y}%"
+                                                      },
+                                                      "children": []
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "image",
+                                                    "class": "c-dauto-boss",
+                                                    "src": "asset:ui/mark-boss.png",
+                                                    "visibleIf": "$dungeon.automap.hasBoss",
+                                                    "bindStyle": {
+                                                      "left": "{dungeon.automap.bossX}%",
+                                                      "top": "{dungeon.automap.bossY}%"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "image",
+                                                    "class": "c-dauto-link",
+                                                    "src": "$icons.linkHead",
+                                                    "visibleIf": "$dungeon.automap.showLink",
+                                                    "bindStyle": {
+                                                      "left": "{dungeon.automap.linkX}%",
+                                                      "top": "{dungeon.automap.linkY}%"
+                                                    }
+                                                  },
+                                                  {
+                                                    "type": "image",
+                                                    "class": "c-dauto-link c-dauto-link-dim",
+                                                    "src": "$icons.linkHead",
+                                                    "visibleIf": "$dungeon.automap.showLinkDim",
+                                                    "bindStyle": {
+                                                      "left": "{dungeon.automap.linkX}%",
+                                                      "top": "{dungeon.automap.linkY}%"
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "type": "box",
+                                                "class": "c-zoom-ctl c-dauto-zoom-ctl",
+                                                "children": [
+                                                  {
+                                                    "type": "button",
+                                                    "class": "c-zoom-key c-dauto-zoom-key",
+                                                    "onClick": {
+                                                      "zoom": "out",
+                                                      "state": "dmapZoom"
+                                                    },
+                                                    "children": [
+                                                      {
+                                                        "type": "text",
+                                                        "class": "c-zoom-key-t c-dauto-zoom-key-t",
+                                                        "text": "-"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "type": "button",
+                                                    "class": "c-zoom-key c-dauto-zoom-key",
+                                                    "onClick": {
+                                                      "zoom": "in",
+                                                      "state": "dmapZoom"
+                                                    },
+                                                    "children": [
+                                                      {
+                                                        "type": "text",
+                                                        "class": "c-zoom-key-t c-dauto-zoom-key-t",
+                                                        "text": "+"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
                                               }
-                                            }
+                                            ]
                                           },
                                           {
                                             "type": "box",
-                                            "class": "c-ditems",
+                                            "class": "c-dbar",
                                             "children": [
                                               {
                                                 "type": "list",
@@ -2331,15 +2576,10 @@
                                               }
                                             ]
                                           }
-                                        ],
-                                        "visibleIf": "$map.showDungeon"
+                                        ]
                                       }
                                     ],
-                                    "zoom": {
-                                      "min": 1,
-                                      "max": 4,
-                                      "state": "mapZoom"
-                                    }
+                                    "visibleIf": "$map.showDungeon"
                                   },
                                   {
                                     "type": "box",

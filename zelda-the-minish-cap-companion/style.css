@@ -326,7 +326,7 @@ text { white-space: nowrap; }
 .p-map .pinner { gap: 4px; }
 .map-head { flex-shrink: 0; flex-direction: row; align-items: center; gap: 6px; height: 24px; }
 /* The world map's own 5:4 shape (160 x 128), so Link's marker lands on the right spot. */
-.map-wrap { position: relative; flex-shrink: 0; align-self: center; }
+.map-wrap { width: 284px; height: 227.2px; position: relative; flex-shrink: 0; align-self: center; }
 .map-view {
   width: 284px;
   height: 227.2px;
@@ -367,44 +367,54 @@ text { white-space: nowrap; }
   width: 100%;
   height: 100%;
   z-index: 1;
-  gap: 6px;
-  padding: 8px;
+  gap: 4px;
+  padding: 6px;
   background-color: #1E2A47; background-image: url("assets/ui/tex-navy.png"); background-size: 48px 48px;
 }
 .dmap-head { flex-shrink: 0; align-items: center; }
 .dmap-name { font-size: 20px; line-height: 19px; letter-spacing: 1px; color: #F5E6C4; text-shadow: 2px 2px 0 #0B1222; }
-.dmap-body { flex: 1; min-height: 0; flex-direction: row; gap: 8px; }
+.dmap-body { flex: 1; min-height: 0; flex-direction: row; gap: 6px; }
 
 /* Floors, top floor first, like the pause menu's floor column. */
 .dmap-floors { flex-shrink: 0; justify-content: center; gap: 4px; }
 .dfloor {
   flex-direction: row;
   align-items: center;
-  gap: 3px;
-  padding: 3px 4px;
+  gap: 2px;
+  padding: 2px 3px;
   border: 2px solid transparent;
 }
+.dfloor.selected { border-color: #8FA3C9; }
 .dfloor.here { background-color: #33466F; background-image: url("assets/ui/tex-navy2.png"); background-size: 48px 48px; border-color: var(--triforce-gold); }
-.dfloor-mark { width: 16px; height: 16px; align-items: center; justify-content: center; }
-.dfloor-link { width: 15.6px; height: 15.6px; } /* 2 device px per pixel */
-.dfloor-boss { width: 16px; height: 16px; }
-.dfloor-name { width: 34px; font-size: 15px; line-height: 16px; text-align: center; color: #8FA3C9; }
-.dfloor.here .dfloor-name { color: #FFFFFF; }
+.dfloor-mark { width: 14px; height: 14px; align-items: center; justify-content: center; }
+.dfloor-link { width: 14px; height: 14px; }
+.dfloor-boss { width: 14px; height: 14px; }
+.dfloor-name { width: 26px; font-size: 14px; line-height: 15px; text-align: center; color: #8FA3C9; }
+.dfloor.here .dfloor-name, .dfloor.selected .dfloor-name { color: #FFFFFF; }
 
-.dmap-items { flex: 1; min-width: 0; justify-content: center; align-items: center; gap: 5px; }
-.ditem-row { flex-direction: row; justify-content: center; gap: 6px; }
+.dmap-items { flex: 1; min-width: 0; justify-content: center; align-items: center; gap: 4px; }
+.dauto-wrap { width: 194px; height: 140px; flex-shrink: 0; position: relative; background-color: #131C31; border: 2px solid #33466F; border-radius: 3px; overflow: hidden; }
+.dauto-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.dauto-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+.dauto-chests { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.dauto-chest { position: absolute; width: 7px; height: 7px; background-color: #F6C84C; border: 1px solid #3A2504; transform: translate(-3.5px, -3.5px); }
+.dauto-boss { position: absolute; width: 14px; height: 14px; transform: translate(-7px, -7px); }
+.dauto-link { position: absolute; width: 15.6px; height: 15.6px; transform: translate(-7.8px, -7.8px); }
+.dauto-link-dim { opacity: 0.45; }
+.dmap-bar { flex-direction: row; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; }
+.ditem-row { flex-direction: row; justify-content: center; gap: 4px; }
 .ditem { align-items: center; gap: 2px; }
 .ditem-slot {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   align-items: center;
   justify-content: center;
   background-color: #D9B77E; background-image: url("assets/ui/tex-tan.png"); background-size: 48px 48px;
   border: 2px solid var(--parchment-edge);
 }
 /* The 16 x 16 sprites at 3 device px per pixel. */
-.ditem-icon { width: 27.74px; height: 27.74px; }
-.ditem-name { font-size: 15px; line-height: 14px; color: #F5E6C4; }
+.ditem-icon { width: 24px; height: 24px; }
+.ditem-name { font-size: 12px; line-height: 12px; color: #F5E6C4; }
 .ditem.missing .ditem-slot { background-color: #3A4A6B; background-image: url("assets/ui/tex-navy3.png"); background-size: 48px 48px; border-color: #2A3655; }
 .ditem.missing .ditem-icon { opacity: 0.25; }
 .ditem.missing .ditem-name { color: #6F80A6; }
@@ -689,6 +699,9 @@ text { white-space: nowrap; }
 .zoom-key { width: 34px; height: 34px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--stone-edge); border: 2px solid #1b1d1b; border-radius: 0; }
 .zoom-key:pressed { transform: translate(0, 2px); }
 .zoom-key-t { font-size: 22px; line-height: 24px; color: var(--stone-band); text-shadow: 2px 2px 0 #1b1d1b; }
+.dauto-zoom-ctl { right: 2px; bottom: 2px; gap: 2px; }
+.dauto-zoom-key { width: 18px; height: 18px; }
+.dauto-zoom-key-t { font-size: 13px; line-height: 13px; }
 
 /* ======== clean style (art/clean.src.css, built by art/build.py) ======== */
 /*
@@ -791,7 +804,7 @@ text { white-space: nowrap; }
 /* ---- map ------------------------------------------------------------------------------------------------------------------ */
 .c-content-col { flex-direction: column; }
 .c-map-row { flex-direction: row; gap: 6px; height: 333.2px; flex-shrink: 0; }
-.c-map-wrap { position: relative; flex-shrink: 0; }
+.c-map-wrap { width: 416.5px; height: 333.2px; position: relative; flex-shrink: 0; }
 .c-map-view { width: 416.5px; height: 333.2px; flex-shrink: 0; position: relative; overflow: hidden; background-color: var(--c-cell); }
 .c-zoom-ctl { position: absolute; right: 6px; bottom: 6px; flex-direction: row; gap: 6px; }
 .c-zoom-key { width: 40px; height: 40px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--c-btn); border: 2px solid var(--c-line); border-radius: 0; }
@@ -800,7 +813,7 @@ text { white-space: nowrap; }
 .c-map-img { position: absolute; left: 0; top: 0; width: 416.5px; height: 333.2px; }
 .c-mark-link { position: absolute; width: 27.77px; height: 27.77px; transform: translate(-13.88px, -13.88px); }
 .c-insp-name-s { font-size: 15px; line-height: 18px; }
-.c-map-row .c-insp-body { padding: 10px 8px; }
+.c-map-row .c-insp-body { padding: 10px 5px; }
 .c-map-tabs { gap: 6px; flex-shrink: 0; }
 .c-map-tabs .c-fbtn { flex: 0; height: 40px; min-height: 40px; }
 .c-map-tabs .c-fbtn-t { font-size: 15px; }
@@ -809,16 +822,29 @@ text { white-space: nowrap; }
 .c-say:pressed { background-color: var(--c-sel); }
 .c-say-ezlo { width: 41.65px; height: 41.65px; flex-shrink: 0; }
 .c-say-t { flex: 1; min-width: 0; font-size: 15px; line-height: 19px; color: var(--c-text); white-space: normal; }
-.c-hearts { flex-direction: row; flex-wrap: wrap; gap: 2px; flex-shrink: 0; }
-.c-heart { width: 13.88px; height: 13.88px; }
+.c-hearts { width: 100%; flex-direction: row; flex-wrap: wrap; gap: 1.5px; flex-shrink: 0; }
+.c-heart { width: 12px; height: 12px; }
 .c-dmap { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: row; gap: 8px; padding: 8px; background-color: var(--c-bg); }
-.c-dfloors { width: 170px; flex-shrink: 0; justify-content: center; gap: 6px; }
-.c-dfloor { flex-direction: row; align-items: center; height: 52px; padding: 0 10px; background-color: var(--c-cell); border: 1px solid var(--c-line); }
+.c-dfloors { width: 86px; flex-shrink: 0; justify-content: center; gap: 6px; }
+.c-dfloor { flex-direction: row; align-items: center; height: 46px; padding: 0 6px; background-color: var(--c-cell); border: 1px solid var(--c-line); }
+.c-dfloor.c-selected { border: 2px solid var(--c-dim); }
 .c-dfloor.c-here { background-color: var(--c-sel); border: 2px solid var(--c-acc); }
-.c-dfloor-name { font-family: "NunitoB"; font-size: 22px; color: var(--c-dim); }
-.c-dfloor.c-here .c-dfloor-name { color: var(--c-text); }
-.c-dfloor-boss, .c-dfloor-link { width: 27.77px; height: 27.77px; }
-.c-ditems { flex: 1; min-width: 0; justify-content: center; gap: 6px; }
+.c-dfloor-name { font-family: "NunitoB"; font-size: 19px; color: var(--c-dim); }
+.c-dfloor.c-here .c-dfloor-name, .c-dfloor.c-selected .c-dfloor-name { color: var(--c-text); }
+.c-dfloor-boss, .c-dfloor-link { width: 20px; height: 20px; }
+.c-ditems { flex: 1; min-width: 0; justify-content: center; align-items: center; gap: 8px; }
+.c-dauto-wrap { width: 306px; height: 260px; flex-shrink: 0; position: relative; background-color: var(--c-cell); border: 1px solid var(--c-line); overflow: hidden; }
+.c-dauto-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.c-dauto-zoom-ctl { right: 3px; bottom: 3px; gap: 3px; }
+.c-dauto-zoom-key { width: 22px; height: 22px; }
+.c-dauto-zoom-key-t { font-size: 15px; line-height: 15px; }
+.c-dauto-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
+.c-dauto-chests { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.c-dauto-chest { position: absolute; width: 10px; height: 10px; background-color: #F6C84C; border: 1.5px solid #3A2504; transform: translate(-5px, -5px); }
+.c-dauto-boss { position: absolute; width: 22px; height: 22px; transform: translate(-11px, -11px); }
+.c-dauto-link { position: absolute; width: 24px; height: 24px; transform: translate(-12px, -12px); }
+.c-dauto-link-dim { opacity: 0.45; }
+.c-dbar { flex-direction: row; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; }
 .c-ditem-row { flex-direction: row; gap: 6px; }
 .c-dcell { width: 54px; height: 54px; position: relative; align-items: center; justify-content: center; background-color: var(--c-cell); border: 1px solid var(--c-line); }
 .c-dcell.c-missing .c-dcell-icon { opacity: 0.22; }
