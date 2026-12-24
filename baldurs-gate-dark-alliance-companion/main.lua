@@ -1263,7 +1263,7 @@ function update(ui)
     end
     if name then
       d.popOn, d.popIcon = true, icon
-      d.popName = textImg(name, 148, "white", "c")
+      d.popName = textImg(name, 152, "white", "c")
       d.popKind = textImg(kind, 96, "yellow", "c")
       for i = 0, 3 do d["pop" .. i] = lines[i + 1] and textImg(lines[i + 1], 136, "white", "c") or false end
     else

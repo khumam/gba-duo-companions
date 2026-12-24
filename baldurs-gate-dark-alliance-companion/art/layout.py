@@ -158,7 +158,7 @@ popup = layer(
     image("popup", 6, 45, 160, 112),
     tap(6, 45, 156, 112, call("keepPop")),
     image("$popIcon", 4, 51, 64, 32, visibleIf="$popIcon"),
-    strip("$popName", 10, 76, 148),
+    strip("$popName", 8, 76, 152),
     strip("$popKind", 62, 57, 96),
     *[strip(f"$pop{i}", 16, 92 + i * 11, 136) for i in range(4)],
     image("brBtn", 42, 135, 88, 24), strip("$tClose", 40, 140, 88),
