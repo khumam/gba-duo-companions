@@ -198,6 +198,7 @@ palette and fonts (its design identity). Do one pack as a pilot, show it, then t
   selection band (Fire Emblem), leather straps (Mario & Luigi), the pause screen's plates (FFVI, Golden Sun), word
   pills in the menu's colour (Mother 3, Harvest Moon). Never paste one pack's bar into another. A pass may also change
   text sizes, fonts within the game's look, and spacing, not only the nav.
+- The candidate nav styles with their trade-offs are in section 9 (catalogue); start there when a pack's bar feels generic.
 - **The Settings gear is the same icon in every pack:** `skills/assets/cog.svg`, made into the pack's PNG with
   `python3 skills/tools/packkit/svgicon.py skills/assets/cog.svg PACK/assets/img/gear.png --color <the game's text colour>`
   (72 px, flat fill), shown at about 32 px with `image-rendering: auto`.
@@ -400,6 +401,43 @@ windows in the right colours is still generic. Pages without a single sprite fro
   game has it loaded) rather than leaving the pack without sprites. Drawn originals are a stopgap, and NOTES.md says so.
 - **Missing or not-yet-earned things** stay as a silhouette or `?` in the same slot (no spoilers), so the grid keeps
   its shape.
+
+### 9. Nav style catalogue (Tales of Phantasia mockups, 2026-12-22)
+
+The bottom bar of a pack should not be a generic row of plates (section 1: every game gets its own nav style). These are
+the candidates mocked up for Tales of Phantasia, with the game's window palette (window `#5ab4f6`, edge `#d8ffff` top /
+left and `#2f6fd0` bottom / right, selected navy `#2e5dbb`, label yellow `#fff35a`, Press Start 2P). Pick the one that
+copies something **that game's own menu already shows**, then redraw it in that game's palette. All keep the structure
+from section 1: <= 5 page tabs + a square gear, the open tab marked by colour, every page one tap away.
+
+| # | Name | Look | Open tab is marked by | Cost / watch out |
+|---|------|------|-----------------------|------------------|
+| 1 | Command window | one shared window, words spread across it (the game's "Equip Remve Best" header) | yellow word + glove pointer at its left | closest to the game; glove sprite only on the open tab |
+| 2 | Icon plates | one plate per tab, icon only | navy plate + yellow icon | no labels (section 2: name goes in the page header); less readable at a glance |
+| 3 | Folder tabs | tabs hang from the page window above | tab fuses with the page (same colour, no seam), others darker | shows the page relation best; needs the page window's bottom edge open |
+| 4 | Raised plates | separate plates, the open one taller | navy fill + gold corner diamonds | busiest; the taller plate breaks "nothing moves" (section 2): draw all plates at the tall height and show idle ones in a shorter frame instead |
+| 5 | Page cycler | `<` title window with page pips `>` + gear | the title shows the page, pips show the position | only for a short page list; no direct jump |
+| 7 | Sliding track | one window, segments inside | navy block + gold frame + pointer notch above | like 1 but the open tab is unmistakable |
+| 9 | Plain text bar | no plates, words on a navy strip | gold underline | lightest; least "game" |
+| 10 | Category strip | icon cells in one bar (the Items page's category row), page name on the right | gold cursor box around the cell | **recommended for ToP**: copies a real game element; no labels under icons because the name sits in the bar |
+| 11 | Ring buttons | round plates (the pendant) | navy fill + double gold / cyan ring | round = smaller tap area, keep >= 25 ap; bake the circles as PNG |
+| 12 | Chevron chain | arrow-shaped segments pointing right (command ribbon) | navy + gold edge | `clip-path` does not exist in the engine: draw the chevrons in `art/ui.py` as one PNG per state; check "STATUS" fits |
+| 13 | Skit bubbles | rounded speech-bubble tabs | white bubble + navy text + tail toward the page | highest contrast, furthest from the game's windows |
+| 14 | Key caps | bevelled raised keys | pressed (navy, gold rim) | the pressed key moves: make both states the same box size and swap PNGs, never shift the layout |
+| 15 | Gauge tabs | plate with a thin HP-style bar under the word | full gold bar | needs enough plate height for word + bar (>= 28 ap) |
+
+Used so far: ToP = 7 Sliding track. Boktai = "Solar tabs" (short plate, icon beside a four-cell gauge like the solar gauge, the open
+plate orange with a full yellow gauge). Battle Network 4 = "PET rail" (icon plates on a coloured strip like the PET menu's left
+rail, the open plate cream with a blue frame; icons are 16 x 16 PNGs). The last two are not in the table: they are the same
+recipe (copy an element of that game's menu) applied to Boktai and Battle Network.
+
+Rejected on 2026-12-22 (kept so nobody redraws them): **6 Rune diamonds** (rotated squares waste the tap area and cost
+art) and **8 Side rail** (moves the nav to the left edge: every page layout has to shift, not worth it).
+
+How to use: (1) look at the game's own menu and name the element a nav could copy (a header command row, an item
+category strip, folder-like tabs, a ribbon); (2) take the matching row, draw it in the game's palette with `art/ui.py` in
+whole ap, plates the same size in every state; (3) show the mockup to the user before building (feedback: offer mockups
+for nav changes); (4) record the choice and why in the pack's NOTES.md.
 
 ### Waiting and first launch
 

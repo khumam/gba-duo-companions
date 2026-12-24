@@ -147,3 +147,6 @@ Same field engine as Battle Network 1-3, but the area is two 256-colour backgrou
 - Cost: ~58k instructions on the cyber page (160 x 114), ~19k real world.
 - More page: MAP tile with the picture next to NAVI CUST; DELETE TIME and the wallet moved to a row below.
 - Not done: cyberworld areas other than BlackEarth2, BG2 content check (its buffer was empty there), device test.
+
+## Nav (2026-12-22)
+The tab bar is now the PET's icon rail (user's choice, N1 mockup, replacing the BN1-style word bar): a strip in `--edge` (red or purple per variant) with one light plate per page (icons `assets/ui/tab-*.png`, 16 x 16 drawn in `art/ui.py`, shown at 32 px) and the gear at the right; the open page's plate turns cream with a blue frame. Icon-only: the page name is the page head. The overview PNG still shows the old word bar (the dumps for Red Sun / Blue Moon and the VRAM for the map were not at hand); rebuild it with `art/harness/preview.sh`.

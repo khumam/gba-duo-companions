@@ -1,0 +1,25 @@
+# autofind scenario for Boktai (US, sample save). Run: python3 -I skills/tools/autofind/autofind.py run boktai-companion
+# Values are what the game shows / the sample save holds; addresses are what autofind has to find.
+game: {rom: ../ROMs/Boktai - The Sun Is in Your Hand (USA).gba, save: ../ROMs/Boktai - The Sun Is in Your Hand (USA) (Sample).sav, variant: us}
+save:
+  transform: none            # the file boots as it is
+  view: swap8                # EEPROM save: values sit in 8-byte blocks, byte-reversed in the file (sav inspect says so)
+  menu: {from: boot, steps: "st w60 a w60 l w20 a w300"}   # START > SAVE > YES (the prompt starts on NO)
+  checksum: []               # the game accepted every patched save so far; add a recipe if a run says save-rejected
+boot:
+  steps: "w900 st w150 st w150 a w200 a w200 a w300 a w300"   # = art/harness/base.steps
+  ready: {addr: 0x03002A9E, type: u8, equals: 255, timeout: 1200}
+states:
+  item-menu: {from: boot, steps: "sel w60"}          # SELECT opens ITEM (life bar, items)
+  weapon-menu: {from: item-menu, steps: "R w60"}     # R switches to WEAPON (lens/frame wheel)
+fields:
+  # lifeNow and lifeMax are both 5000 in the sample, so values alone cannot tell them apart: autofind reports both as
+  # ambiguous (same address). The game saves from a mirror 0x800 above the live copy (0x0203D840 -> 0x0203E040,
+  # 0x0203D8FA -> 0x0203E0FA): save.menu proves the mirrors (sentinel), the live ones are the read_in menu reads.
+  # Left ambiguous on purpose until a probe (take damage) gives lifeNow another value.
+  - {name: lifeNow, type: u16, known: 5000, range: [1, 9999], read_in: item-menu}
+  - {name: lifeMax, type: u16, known: 5000, range: [1, 9999], read_in: item-menu}
+  # lens and frame: values alone leave a handful of candidates (lens) or a flood (frame, value 1). Probes need an action
+  # that really changes them (equipping did not change them in the sample); a checksum recipe would unlock sentinels.
+  - {name: lens, type: u8, known: 8, range: [0, 23], read_in: weapon-menu}
+  - {name: frame, type: u8, known: 1, range: [0, 23], read_in: weapon-menu}

@@ -16,6 +16,7 @@ Everything used to research and build the Castlevania, Zelda: A Link to the Past
 | `harness/lz77.py` | Strict GBA LZ77 decoder used by gfxfind (good for scanning a ROM) |
 | `packkit/run.lua` | Runs a pack's `main.lua` offline over ROM + dump: print `update()`, write `preview-data.json` from a states list, call `actions` and list their writes (`--writes w.txt`, replay with `play.py ... @w.txt`); `--ticks N` repeats update() and prints each tick's instruction cost (for work spread over ticks, and the 1M budget) |
 | `packkit/gfxmock.py ROM preview-data.json` | Draws the `gfx.decode`, `gfx.sprite` (parts) and `gfx.tilemap` calls run.lua recorded into `assets/_preview/*.png` and points the preview data at them, so previews show the ROM's real portraits / icons (keep `assets/_preview` out of the zip) |
+| `autofind/autofind.py run PACK` | Finds and proves a pack's RAM addresses (u8/u16/u32) from `<pack>/scenarios.yaml` with save sentinels, the game's own Save menu (`save.menu`) and read/write tracing; verdicts `proven` / `likely` / `ambiguous` / `not-found`. Start here, see `autofind/AUTOFIND.md` |
 | `packkit/css.py PACK` | `art/style.src.css` (in `ap`) -> `style.css` |
 | `packkit/overview.sh PACK pages` | Real-engine renders of the pages -> `overview/<pack-id>-overview.png` |
 
@@ -74,6 +75,16 @@ end
 Display registers say which background does what: `DISPCNT` (0) bits 8-11 backgrounds on; `BGxCNT` (0x08 + 2x) priority,
 character base `(c >> 2) & 3` * 0x4000, screenblock `(c >> 8) & 31` * 0x800; `BGxHOFS/VOFS` (0x10 + 4x, +2) scroll;
 `BLDCNT` (0x50) and `BLDALPHA` (0x52) for blends (this is how the Minish Cap clouds were found).
+
+## 1b. One command: `autofind`
+
+`python3 -I skills/tools/autofind/autofind.py run <pack>` automates the search below for fields described in
+`<pack>/scenarios.yaml` (known value, read state, optional save offset or probe) and writes a report with a verdict per
+field. Read `autofind/AUTOFIND.md` before writing a scenario; the workflow is in `SKILL.md` ("Finding addresses with
+autofind"). Beyond values it can: edit the `.sav` (`sav ...`, layers `swap8` / `swap16` / `xor:0xNN`), find where the
+game copies the save in RAM (`save.ram`, automatic), make the game save itself through its menu (`save.menu`) and read
+what it wrote, learn a live/mirror distance, and find a save checksum by asking the game (`sav checksum-find`). Use
+sections 2 and 3 for what it leaves `ambiguous`.
 
 ## 2. Cheat Engine-style search: `gba-harness` + `ramsearch.py`
 

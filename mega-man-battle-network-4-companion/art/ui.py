@@ -53,10 +53,41 @@ def emblem_bm():
     return im
 
 
+INK, BLUE, PALE, SKIN = "#2c3338", "#2a6fe0", "#f7fff7", "#f7c6a0"
+
+
+def icon(ops):
+    """A 16 x 16 tab icon from rectangle ops (x0, y0, x1, y1, colour)."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for x0, y0, x1, y1, c in ops:
+        d.rectangle([x0, y0, x1, y1], fill=hx(c))
+    return im
+
+
+def tab_icons():
+    out = {}
+    out["folder"] = icon([(1, 3, 6, 5, INK), (1, 5, 14, 13, INK), (2, 6, 13, 12, BLUE), (3, 7, 12, 7, PALE)])
+    out["library"] = icon([(1, 2, 14, 13, INK), (2, 3, 7, 12, PALE), (9, 3, 13, 12, PALE), (8, 2, 8, 13, INK),
+                           (3, 5, 6, 5, BLUE), (3, 7, 6, 7, BLUE), (3, 9, 6, 9, BLUE), (10, 5, 12, 5, BLUE), (10, 7, 12, 7, BLUE), (10, 9, 12, 9, BLUE)])
+    out["megaman"] = icon([(3, 1, 12, 8, INK), (4, 2, 11, 7, BLUE), (4, 6, 11, 13, INK), (5, 7, 10, 12, SKIN),
+                           (6, 8, 6, 9, INK), (9, 8, 9, 9, INK), (6, 11, 9, 11, INK), (1, 4, 2, 6, INK), (13, 4, 14, 6, INK), (11, 2, 12, 3, PALE)])
+    mail = [(1, 3, 14, 12, INK), (2, 4, 13, 11, PALE)]
+    for k in range(5):
+        mail += [(2 + k, 4 + k, 2 + k, 4 + k, INK), (13 - k, 4 + k, 13 - k, 4 + k, INK)]
+    out["mail"] = icon(mail)
+    out["items"] = icon([(1, 5, 7, 11, INK), (2, 6, 6, 10, BLUE), (3, 7, 5, 9, (0, 0, 0)) if False else (3, 7, 5, 9, PALE),
+                         (7, 7, 14, 8, INK), (11, 9, 12, 11, INK), (14, 9, 14, 10, INK)])
+    out["more"] = icon([(x, y, x + 2, y + 2, INK if (x, y) != (6, 6) else BLUE) for x in (1, 6, 11) for y in (1, 6, 11)])
+    return out
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     grid().save(os.path.join(OUT, "grid.png"))
     emblem().save(os.path.join(OUT, "emblem.png"))
     grid("#ad73d6", "#9c63c6").save(os.path.join(OUT, "grid-bm.png"))
     emblem_bm().save(os.path.join(OUT, "emblem-bm.png"))
+    for name, im in tab_icons().items():
+        im.save(os.path.join(OUT, f"tab-{name}.png"))
     print("wrote", OUT)

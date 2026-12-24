@@ -339,11 +339,11 @@ SUBPAGES = [("pack", page_pack), ("navicust", page_navicust), ("records", page_r
 
 
 def tabbar():
-    """The series' tab bar (Battle Network 1's): the open page in yellow behind the green cursor."""
-    tabs = [button("ntab", [image("ncur", "asset:ui/cursor-green.png", classIf={"on": "$nav_" + pid}), text("ntab-t", label)],
-                   [{"navigate": pid}], classIf={"on": "$nav_" + pid})
-            for pid, label, _ in PAGES]
-    tabs.append(button("ngear", [image("ngear-i", "asset:ui/gear.png")], [{"navigate": "settings"}], classIf={"on": "$nav_settings"}))
+    """The PET's rail (the menu's icon strip): one plate per page, the open one framed in blue; page names are in the page heads."""
+    tabs = [button("ntab", [image("nico", f"asset:ui/tab-{pid}.png")], [{"navigate": pid}], classIf={"on": "$nav_" + pid})
+            for pid, _, _ in PAGES]
+    tabs.append(box("grow", []))
+    tabs.append(button("ntab ngear", [image("ngear-i", "asset:ui/gear.png")], [{"navigate": "settings"}], classIf={"on": "$nav_settings"}))
     return box("tabbar", tabs)
 
 
