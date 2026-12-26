@@ -52,8 +52,8 @@ Checked on the Thor (US, early Main Deck save, 2026-10-30): all five pages with 
 screen with the real logo, hatches L1-L4 locked (level 0), mission step 9 of 109.
 
 Not checked on a device yet: boss rows and security levels past the first data rooms, downloaded-map flags
-(read as bit n = area n), EU/JP (the decomp and the wiki describe the US build; the manifest also matches
-`AMTP` and `AMTJ`, but the ROM art offsets are US only).
+(read as bit n = area n), and the European release. The USA and European ROMs are supported.
+The Japanese ROM is outside the manifest because its graphics mapping has not been verified.
 
 ## Bottom nav (not versioned yet, previewed only)
 
@@ -62,3 +62,9 @@ upside down), with the page's own name between them; the top bar now only names 
 is gone (its text repeated what the page shows); the story-step line moved into the Mission page's PROGRESS panel.
 Not done: an item / tank tracker per sector, a whole-sector map with item markers, door levels per room. They need
 per-room item data (not in the decompilation as a table) and late-game saves to check against.
+
+## Europe (AMTP) checked and art enabled (2026-11-30, not device-tested)
+- "Metroid Fusion (Europe) (En,Fr,De,Es,It)". RAM: every RAM address the pack reads is used by the same code in both ROMs;
+  a new game in each held the same values (the Europe ROM refuses the USA save).
+- ROM art (pause tiles, palette, status map, minimap tiles, title logo) sits 0x65C further on in Europe (`ART_SHIFT`); before
+  this the European cartridge got the drawn fallback art. Offline: identical output, the art decodes to the same bytes.

@@ -1,980 +1,4664 @@
 {
-  "type": "box",
-  "id": "screen",
-  "children": [
+ "type": "box",
+ "class": "shell",
+ "children": [
+  {
+   "type": "box",
+   "class": "main",
+   "children": [
     {
-      "type": "box",
-      "class": "waiting",
-      "visibleIf": "$waiting",
-      "children": [
-        {
-          "type": "box",
-          "class": "boot",
-          "children": [
-            {
-              "type": "box",
-              "class": "boot-band",
-              "children": []
-            },
-            {
-              "type": "box",
-              "class": "boot-body",
-              "children": [
-                {
-                  "type": "text",
-                  "class": "boot-title",
-                  "text": "GOLDEN SUN"
-                },
-                {
-                  "type": "text",
-                  "class": "boot-sub",
-                  "text": "PARTY LINK"
-                },
-                {
-                  "type": "box",
-                  "class": "boot-dots",
-                  "children": [
-                    {
-                      "type": "box",
-                      "class": "boot-dot venus",
-                      "children": []
-                    },
-                    {
-                      "type": "box",
-                      "class": "boot-dot mercury",
-                      "children": []
-                    },
-                    {
-                      "type": "box",
-                      "class": "boot-dot mars",
-                      "children": []
-                    },
-                    {
-                      "type": "box",
-                      "class": "boot-dot jupiter",
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "type": "box",
-                  "class": "boot-pill",
-                  "children": [
-                    {
-                      "type": "text",
-                      "class": "boot-pill-text",
-                      "text": "GBADUO COMPANION PACK"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "class": "boot-band",
-              "children": []
-            }
-          ]
-        }
-      ]
+     "type": "box",
+     "class": "layer",
+     "children": [
+      {
+       "type": "image",
+       "src": "$boot.picture",
+       "style": {
+        "position": "absolute",
+        "left": "78.048px",
+        "top": "138.752px",
+        "width": "381.568px",
+        "height": "138.752px"
+       }
+      },
+      {
+       "type": "image",
+       "src": "$boot.orb1",
+       "style": {
+        "position": "absolute",
+        "left": "208.128px",
+        "top": "212.464px",
+        "width": "17.344px",
+        "height": "17.344px"
+       }
+      },
+      {
+       "type": "image",
+       "src": "$boot.orb2",
+       "style": {
+        "position": "absolute",
+        "left": "242.816px",
+        "top": "212.464px",
+        "width": "17.344px",
+        "height": "17.344px"
+       }
+      },
+      {
+       "type": "image",
+       "src": "$boot.orb3",
+       "style": {
+        "position": "absolute",
+        "left": "277.504px",
+        "top": "212.464px",
+        "width": "17.344px",
+        "height": "17.344px"
+       }
+      },
+      {
+       "type": "image",
+       "src": "$boot.orb4",
+       "style": {
+        "position": "absolute",
+        "left": "312.192px",
+        "top": "212.464px",
+        "width": "17.344px",
+        "height": "17.344px"
+       }
+      }
+     ],
+     "visibleIf": "$waiting"
     },
     {
-      "type": "box",
-      "class": "main",
-      "visibleIf": "$ready",
-      "children": [
+     "type": "box",
+     "class": "layer",
+     "children": [
+      {
+       "type": "pages",
+       "class": "stage",
+       "state": "page",
+       "initial": "party",
+       "pages": [
         {
-          "type": "pages",
-          "class": "stage",
-          "state": "page",
-          "initial": "party",
-          "pages": [
-            {
-              "name": "party",
-              "child": {
-                "type": "box",
-                "class": "page party-page",
-                "children": [
-                  {
-                    "type": "list",
-                    "class": "roster panel",
-                    "items": "$members",
-                    "template": {
-                      "type": "box",
-                      "class": "rcard",
-                      "classIf": {
-                        "on": "$active",
-                        "down": "$down"
-                      },
-                      "bindStyle": {
-                        "--c": "{color}"
-                      },
-                      "onClick": [
-                        {
-                          "set": {
-                            "member": "{@index}",
-                            "item": 0
-                          }
-                        }
-                      ],
-                      "children": [
-                        {
-                          "type": "box",
-                          "class": "rcard-top",
-                          "children": [
-                            {
-                              "type": "text",
-                              "class": "rcard-name",
-                              "text": "{name}"
-                            },
-                            {
-                              "type": "text",
-                              "class": "rcard-lv",
-                              "text": "L{level}"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "bar",
-                          "class": "hp mini",
-                          "classIf": {
-                            "low": "$low"
-                          },
-                          "value": "$hp",
-                          "maxKey": "$maxHp"
-                        },
-                        {
-                          "type": "text",
-                          "class": "rcard-hp",
-                          "text": "{hp}/{maxHp}"
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "type": "box",
-                    "class": "detail",
-                    "children": [
-                      {
-                        "type": "box",
-                        "class": "hero",
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "portrait",
-                            "bindStyle": {
-                              "--c": "{m.color}"
-                            },
-                            "children": [
-                              {
-                                "type": "image",
-                                "class": "portrait-img",
-                                "src": "$m.portrait",
-                                "visibleIf": "$m.hasPortrait"
-                              },
-                              {
-                                "type": "text",
-                                "class": "portrait-letter",
-                                "text": "{m.initial}",
-                                "visibleIf": "$m.noPortrait"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "box",
-                            "class": "hero-main",
-                            "children": [
-                              {
-                                "type": "box",
-                                "class": "hero-top",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "hero-name",
-                                    "text": "{m.name}"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "hero-lv",
-                                    "text": "L {m.level}"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "hero-class",
-                                    "text": "{m.sub}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "gauges",
-                                "children": [
-                                  {
-                                    "type": "box",
-                                    "class": "gauge",
-                                    "children": [
-                                      {
-                                        "type": "box",
-                                        "class": "gauge-head",
-                                        "children": [
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-key",
-                                            "text": "HP"
-                                          },
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-val",
-                                            "text": "{m.hp}/{m.maxHp}"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "type": "bar",
-                                        "class": "hp",
-                                        "classIf": {
-                                          "low": "$m.low"
-                                        },
-                                        "value": "$m.hp",
-                                        "maxKey": "$m.maxHp"
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "type": "box",
-                                    "class": "gauge",
-                                    "children": [
-                                      {
-                                        "type": "box",
-                                        "class": "gauge-head",
-                                        "children": [
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-key",
-                                            "text": "PP"
-                                          },
-                                          {
-                                            "type": "text",
-                                            "class": "gauge-val",
-                                            "text": "{m.pp}/{m.maxPp}"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "type": "bar",
-                                        "class": "pp",
-                                        "value": "$m.pp",
-                                        "maxKey": "$m.maxPp"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "body",
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "panel stats",
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "panel-title",
-                                "text": "STATS"
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Attack"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.atk}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Defense"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.def}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Agility"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.agi}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Luck"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.lck}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Exp"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val",
-                                    "text": "{m.exp}"
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "box",
-                                "class": "stat-row last",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "stat-key",
-                                    "text": "Coins"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "stat-val gold",
-                                    "text": "{coins}"
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "type": "box",
-                            "class": "right",
-                            "children": [
-                              {
-                                "type": "box",
-                                "class": "panel inventory",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "panel-title",
-                                    "text": "ITEMS"
-                                  },
-                                  {
-                                    "type": "list",
-                                    "class": "item-list",
-                                    "items": "$m.items",
-                                    "empty": "No items",
-                                    "template": {
-                                      "type": "box",
-                                      "class": "item-row",
-                                      "classIf": {
-                                        "sel": "$selected",
-                                        "broken": "$broken"
-                                      },
-                                      "onClick": [
-                                        {
-                                          "set": {
-                                            "item": "{@index}"
-                                          }
-                                        }
-                                      ],
-                                      "children": [
-                                        {
-                                          "type": "image",
-                                          "class": "item-icon",
-                                          "src": "$icon",
-                                          "visibleIf": "$hasIcon"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "class": "item-name",
-                                          "text": "{name}"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "class": "item-qty",
-                                          "text": "{qty}"
-                                        },
-                                        {
-                                          "type": "text",
-                                          "class": "item-eq",
-                                          "text": "E",
-                                          "visibleIf": "$equipped"
-                                        }
-                                      ]
-                                    }
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "name": "djinn",
-              "child": {
-                "type": "box",
-                "class": "page",
-                "children": [
-                  {
-                    "type": "box",
-                    "class": "hero slim",
-                    "children": [
-                      {
-                        "type": "box",
-                        "class": "hero-main",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "hero-name",
-                            "text": "Djinn"
-                          },
-                          {
-                            "type": "text",
-                            "class": "hero-class",
-                            "text": "{djinnNote}"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "list",
-                    "class": "djinn-cols",
-                    "items": "$djinnCols",
-                    "template": {
-                      "type": "box",
-                      "class": "panel djinn-col",
-                      "bindStyle": {
-                        "--c": "{color}"
-                      },
-                      "children": [
-                        {
-                          "type": "text",
-                          "class": "djinn-title",
-                          "text": "{element}"
-                        },
-                        {
-                          "type": "list",
-                          "class": "djinn-list",
-                          "items": "$djinn",
-                          "template": {
-                            "type": "box",
-                            "class": "djinn-row",
-                            "classIf": {
-                              "locked": "$locked",
-                              "standby": "$standby"
-                            },
-                            "children": [
-                              {
-                                "type": "box",
-                                "class": "djinn-dot"
-                              },
-                              {
-                                "type": "text",
-                                "class": "djinn-name",
-                                "text": "{name}"
-                              },
-                              {
-                                "type": "text",
-                                "class": "djinn-tag",
-                                "text": "{holder}"
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "name": "psynergy",
-              "child": {
-                "type": "box",
-                "class": "page party-page",
-                "children": [
-                  {
-                    "type": "list",
-                    "class": "roster panel",
-                    "items": "$members",
-                    "template": {
-                      "type": "box",
-                      "class": "rcard",
-                      "classIf": {
-                        "on": "$active",
-                        "down": "$down"
-                      },
-                      "bindStyle": {
-                        "--c": "{color}"
-                      },
-                      "onClick": [
-                        {
-                          "set": {
-                            "member": "{@index}",
-                            "item": 0
-                          }
-                        }
-                      ],
-                      "children": [
-                        {
-                          "type": "box",
-                          "class": "rcard-top",
-                          "children": [
-                            {
-                              "type": "text",
-                              "class": "rcard-name",
-                              "text": "{name}"
-                            },
-                            {
-                              "type": "text",
-                              "class": "rcard-lv",
-                              "text": "L{level}"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "bar",
-                          "class": "hp mini",
-                          "classIf": {
-                            "low": "$low"
-                          },
-                          "value": "$hp",
-                          "maxKey": "$maxHp"
-                        },
-                        {
-                          "type": "text",
-                          "class": "rcard-hp",
-                          "text": "{hp}/{maxHp}"
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "type": "box",
-                    "class": "detail",
-                    "children": [
-                      {
-                        "type": "box",
-                        "class": "panel hero slim",
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "hero-main",
-                            "children": [
-                              {
-                                "type": "box",
-                                "class": "hero-top",
-                                "children": [
-                                  {
-                                    "type": "text",
-                                    "class": "hero-name",
-                                    "text": "{m.name}"
-                                  },
-                                  {
-                                    "type": "text",
-                                    "class": "hero-class",
-                                    "text": "{m.sub}"
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "panel inventory",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "panel-title",
-                            "text": "PSYNERGY"
-                          },
-                          {
-                            "type": "list",
-                            "class": "item-list",
-                            "items": "$m.spells",
-                            "empty": "No Psynergy learned",
-                            "template": {
-                              "type": "box",
-                              "class": "item-row",
-                              "children": [
-                                {
-                                  "type": "image",
-                                  "class": "item-icon",
-                                  "src": "$icon"
-                                },
-                                {
-                                  "type": "text",
-                                  "class": "item-name",
-                                  "text": "{name}"
-                                },
-                                {
-                                  "type": "text",
-                                  "class": "item-qty",
-                                  "text": "{pp}"
-                                }
-                              ],
-                              "classIf": {
-                                "noicon": "$noIcon"
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "name": "maps",
-              "child": {
-                "type": "box",
-                "class": "page maps-page",
-                "children": [
-                  {
-                    "type": "box",
-                    "class": "panel map-panel",
-                    "children": [
-                      {
-                        "type": "text",
-                        "class": "panel-title",
-                        "text": "AREA MAP"
-                      },
-                      {
-                        "type": "box",
-                        "class": "map-stage",
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "map-frame",
-                            "visibleIf": "$map.on",
-                            "bindStyle": {
-                              "aspect-ratio": "{map.ratio}"
-                            },
-                            "children": [
-                              {
-                                "type": "image",
-                                "class": "map-img",
-                                "src": "$map.image"
-                              },
-                              {
-                                "type": "box",
-                                "class": "map-me",
-                                "visibleIf": "$map.hasMe",
-                                "bindStyle": {
-                                  "left": "{map.mx}",
-                                  "top": "{map.my}"
-                                },
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "type": "text",
-                            "class": "map-off",
-                            "text": "No map here",
-                            "visibleIf": "$map.off"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              "name": "options",
-              "child": {
-                "type": "box",
-                "class": "page",
-                "children": [
-                  {
-                    "type": "box",
-                    "class": "hero slim",
-                    "children": [
-                      {
-                        "type": "box",
-                        "class": "hero-main",
-                        "children": [
-                          {
-                            "type": "text",
-                            "class": "hero-name",
-                            "text": "Options"
-                          },
-                          {
-                            "type": "text",
-                            "class": "hero-class",
-                            "text": "Settings for this game"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "box",
-                    "class": "panel options",
-                    "children": [
-                      {
-                        "type": "text",
-                        "class": "panel-title",
-                        "text": "DISPLAY"
-                      },
-                      {
-                        "type": "box",
-                        "class": "opt-row",
-                        "onClick": {
-                          "call": "wideView",
-                          "args": [
-                            "toggle"
-                          ]
-                        },
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "opt-text",
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "opt-title",
-                                "text": "Wide view"
-                              },
-                              {
-                                "type": "text",
-                                "class": "opt-desc",
-                                "text": "Paint the world beyond the frame. Tap again for extra wide."
-                              }
-                            ]
-                          },
-                          {
-                            "type": "box",
-                            "class": "opt-pill",
-                            "classIf": {
-                              "on": "$_wide"
-                            },
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "opt-state",
-                                "text": "{_wideLabel}"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "opt-row",
-                        "onClick": {
-                          "call": "ambientView",
-                          "args": [
-                            "toggle"
-                          ]
-                        },
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "opt-text",
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "opt-title",
-                                "text": "Color ambient"
-                              },
-                              {
-                                "type": "text",
-                                "class": "opt-desc",
-                                "text": "Richer color with soft shadows, sunlit edges and drifting clouds."
-                              }
-                            ]
-                          },
-                          {
-                            "type": "box",
-                            "class": "opt-pill",
-                            "classIf": {
-                              "on": "$_ambient"
-                            },
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "opt-state",
-                                "text": "{_ambientLabel}"
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "fill",
-                        "children": []
-                      }
-                    ]
-                  }
-                ]
-              }
+         "name": "party",
+         "child": {
+          "type": "box",
+          "class": "layer",
+          "children": [
+           {
+            "type": "image",
+            "src": "$party.sel",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "0",
+             "width": "537.664px",
+             "height": "86.72px"
             }
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "8.672px",
+             "width": "117.072px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "member": "{party.pick0}",
+               "item": 0,
+               "spell": 0
+              }
+             }
+            ],
+            "visibleIf": "$party.has0"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "138.752px",
+             "top": "8.672px",
+             "width": "117.072px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "member": "{party.pick1}",
+               "item": 0,
+               "spell": 0
+              }
+             }
+            ],
+            "visibleIf": "$party.has1"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "260.16px",
+             "top": "8.672px",
+             "width": "117.072px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "member": "{party.pick2}",
+               "item": 0,
+               "spell": 0
+              }
+             }
+            ],
+            "visibleIf": "$party.has2"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "381.568px",
+             "top": "8.672px",
+             "width": "117.072px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "member": "{party.pick3}",
+               "item": 0,
+               "spell": 0
+              }
+             }
+            ],
+            "visibleIf": "$party.has3"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "498.64px",
+             "top": "8.672px",
+             "width": "39.024px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "member": "{party.otherFirst}",
+               "item": 0,
+               "spell": 0
+              }
+             }
+            ],
+            "visibleIf": "$party.hasMore"
+           },
+           {
+            "type": "image",
+            "src": "$party.tabs",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "86.72px",
+             "width": "537.664px",
+             "height": "52.032px"
+            }
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "91.056px",
+             "width": "164.768px",
+             "height": "43.36px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "ptab": "status"
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "186.448px",
+             "top": "91.056px",
+             "width": "164.768px",
+             "height": "43.36px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "ptab": "items"
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "355.552px",
+             "top": "91.056px",
+             "width": "164.768px",
+             "height": "43.36px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "ptab": "psy"
+              }
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "layer",
+            "children": [
+             {
+              "type": "image",
+              "src": "$party.body",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "138.752px",
+               "width": "537.664px",
+               "height": "277.504px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$party.portrait",
+              "style": {
+               "position": "absolute",
+               "left": "17.344px",
+               "top": "156.096px",
+               "width": "69.376px",
+               "height": "69.376px"
+              },
+              "visibleIf": "$party.hasPortrait"
+             },
+             {
+              "type": "image",
+              "src": "$party.orb1",
+              "style": {
+               "position": "absolute",
+               "left": "299.184px",
+               "top": "273.168px",
+               "width": "17.344px",
+               "height": "17.344px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$party.orb2",
+              "style": {
+               "position": "absolute",
+               "left": "359.888px",
+               "top": "273.168px",
+               "width": "17.344px",
+               "height": "17.344px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$party.orb3",
+              "style": {
+               "position": "absolute",
+               "left": "420.592px",
+               "top": "273.168px",
+               "width": "17.344px",
+               "height": "17.344px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$party.orb4",
+              "style": {
+               "position": "absolute",
+               "left": "481.296px",
+               "top": "273.168px",
+               "width": "17.344px",
+               "height": "17.344px"
+              }
+             }
+            ],
+            "visibleIf": "$ptStatus"
+           },
+           {
+            "type": "box",
+            "class": "layer",
+            "children": [
+             {
+              "type": "image",
+              "src": "$party.box",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "138.752px",
+               "width": "537.664px",
+               "height": "225.472px"
+              }
+             },
+             {
+              "type": "box",
+              "style": {
+               "position": "absolute",
+               "left": "17.344px",
+               "top": "156.096px",
+               "width": "502.976px",
+               "height": "190.784px"
+              },
+              "children": [
+               {
+                "type": "box",
+                "class": "sheet",
+                "children": [
+                 {
+                  "type": "image",
+                  "src": "$party.list",
+                  "class": "strip",
+                  "bindStyle": {
+                   "height": "{party.listH}"
+                  }
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "0",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 0
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it0.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it0.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it0.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it0.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it0.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it0.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it0.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "0",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 1
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it1.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it1.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it1.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it1.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it1.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it1.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it1.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "34.688px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 2
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it2.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it2.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it2.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it2.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it2.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it2.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it2.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "34.688px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 3
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it3.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it3.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it3.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it3.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it3.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it3.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it3.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "69.376px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 4
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it4.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it4.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it4.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it4.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it4.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it4.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it4.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "69.376px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 5
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it5.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it5.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it5.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it5.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it5.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it5.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it5.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "104.064px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 6
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it6.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it6.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it6.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it6.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it6.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it6.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it6.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "104.064px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 7
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it7.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it7.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it7.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it7.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it7.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it7.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it7.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "138.752px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 8
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it8.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it8.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it8.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it8.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it8.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it8.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it8.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "138.752px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 9
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it9.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it9.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it9.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it9.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it9.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it9.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it9.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "173.44px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 10
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it10.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it10.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it10.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it10.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it10.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it10.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it10.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "173.44px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 11
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it11.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it11.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it11.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it11.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it11.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it11.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it11.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "208.128px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 12
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it12.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it12.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it12.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it12.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it12.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it12.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it12.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "208.128px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 13
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it13.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it13.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it13.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it13.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it13.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it13.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it13.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "242.816px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 14
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it14.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it14.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it14.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it14.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it14.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it14.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it14.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "242.816px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "item": 15
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it15.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.it15.hasIcon"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it15.mark",
+                    "style": {
+                     "position": "absolute",
+                     "left": "19.512px",
+                     "top": "17.344px",
+                     "width": "17.344px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it15.equipped"
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.it15.qty",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "17.344px",
+                     "width": "34.688px",
+                     "height": "17.344px"
+                    },
+                    "visibleIf": "$party.it15.stacked"
+                   }
+                  ],
+                  "visibleIf": "$party.it15.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "0",
+                   "top": "0",
+                   "width": "34.688px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "image",
+                    "src": "$party.hand",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    }
+                   }
+                  ],
+                  "visibleIf": "$party.hasHand",
+                  "bindStyle": {
+                   "left": "{party.handX}",
+                   "top": "{party.handY}"
+                  },
+                  "class": "hand"
+                 }
+                ]
+               }
+              ],
+              "class": "scroll"
+             },
+             {
+              "type": "image",
+              "src": "$party.desc",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "364.224px",
+               "width": "537.664px",
+               "height": "52.032px"
+              }
+             }
+            ],
+            "visibleIf": "$ptItems"
+           },
+           {
+            "type": "box",
+            "class": "layer",
+            "children": [
+             {
+              "type": "image",
+              "src": "$party.box",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "138.752px",
+               "width": "537.664px",
+               "height": "225.472px"
+              }
+             },
+             {
+              "type": "box",
+              "style": {
+               "position": "absolute",
+               "left": "17.344px",
+               "top": "156.096px",
+               "width": "502.976px",
+               "height": "190.784px"
+              },
+              "children": [
+               {
+                "type": "box",
+                "class": "sheet",
+                "children": [
+                 {
+                  "type": "image",
+                  "src": "$party.list",
+                  "class": "strip",
+                  "bindStyle": {
+                   "height": "{party.listH}"
+                  }
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "0",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 0
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp0.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp0.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp0.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "0",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 1
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp1.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp1.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp1.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "34.688px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 2
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp2.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp2.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp2.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "34.688px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 3
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp3.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp3.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp3.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "69.376px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 4
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp4.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp4.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp4.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "69.376px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 5
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp5.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp5.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp5.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "104.064px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 6
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp6.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp6.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp6.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "104.064px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 7
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp7.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp7.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp7.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "138.752px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 8
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp8.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp8.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp8.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "138.752px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 9
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp9.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp9.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp9.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "173.44px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 10
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp10.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp10.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp10.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "173.44px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 11
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp11.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp11.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp11.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "208.128px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 12
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp12.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp12.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp12.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "208.128px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 13
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp13.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp13.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp13.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "242.816px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 14
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp14.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp14.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp14.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "242.816px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 15
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp15.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp15.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp15.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "277.504px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 16
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp16.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp16.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp16.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "277.504px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 17
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp17.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp17.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp17.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "312.192px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 18
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp18.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp18.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp18.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "312.192px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 19
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp19.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp19.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp19.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "346.88px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 20
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp20.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp20.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp20.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "346.88px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 21
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp21.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp21.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp21.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "381.568px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 22
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp22.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp22.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp22.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "381.568px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 23
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp23.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp23.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp23.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "416.256px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 24
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp24.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp24.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp24.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "416.256px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 25
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp25.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp25.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp25.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "450.944px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 26
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp26.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp26.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp26.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "450.944px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 27
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp27.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp27.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp27.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "485.632px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 28
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp28.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp28.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp28.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "485.632px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 29
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp29.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp29.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp29.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "17.344px",
+                   "top": "520.32px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 30
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp30.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp30.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp30.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "260.16px",
+                   "top": "520.32px",
+                   "width": "242.816px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "button",
+                    "class": "tap",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "242.816px",
+                     "height": "34.688px"
+                    },
+                    "onClick": [
+                     {
+                      "set": {
+                       "spell": 31
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "type": "image",
+                    "src": "$party.sp31.icon",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    },
+                    "visibleIf": "$party.sp31.hasIcon"
+                   }
+                  ],
+                  "visibleIf": "$party.sp31.on"
+                 },
+                 {
+                  "type": "box",
+                  "style": {
+                   "position": "absolute",
+                   "left": "0",
+                   "top": "0",
+                   "width": "34.688px",
+                   "height": "34.688px"
+                  },
+                  "children": [
+                   {
+                    "type": "image",
+                    "src": "$party.hand",
+                    "style": {
+                     "position": "absolute",
+                     "left": "0",
+                     "top": "0",
+                     "width": "34.688px",
+                     "height": "34.688px"
+                    }
+                   }
+                  ],
+                  "visibleIf": "$party.hasHand",
+                  "bindStyle": {
+                   "left": "{party.handX}",
+                   "top": "{party.handY}"
+                  },
+                  "class": "hand"
+                 }
+                ]
+               }
+              ],
+              "class": "scroll"
+             },
+             {
+              "type": "image",
+              "src": "$party.desc",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "364.224px",
+               "width": "537.664px",
+               "height": "52.032px"
+              }
+             }
+            ],
+            "visibleIf": "$ptPsy"
+           }
           ]
+         }
         },
         {
+         "name": "djinn",
+         "child": {
           "type": "box",
-          "class": "nav",
+          "class": "layer",
           "children": [
-            {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navParty"
-              },
-              "onClick": [
-                {
-                  "set": {
-                    "page": "party"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Party"
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navDjinn"
-              },
-              "onClick": [
-                {
-                  "set": {
-                    "page": "djinn"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Djinn"
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navPsynergy"
-              },
-              "onClick": [
-                {
-                  "set": {
-                    "page": "psynergy"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Psynergy"
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navMaps"
-              },
-              "onClick": [
-                {
-                  "set": {
-                    "page": "maps"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Maps"
-                }
-              ]
-            },
-            {
-              "type": "box",
-              "class": "nav-btn",
-              "classIf": {
-                "on": "$navOptions"
-              },
-              "onClick": [
-                {
-                  "set": {
-                    "page": "options"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "class": "nav-text",
-                  "text": "Options"
-                }
-              ]
+           {
+            "type": "image",
+            "src": "$djinn.body",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "0",
+             "width": "537.664px",
+             "height": "346.88px"
             }
+           },
+           {
+            "type": "image",
+            "src": "$djinn.orb1",
+            "style": {
+             "position": "absolute",
+             "left": "21.68px",
+             "top": "19.512px",
+             "width": "17.344px",
+             "height": "17.344px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$djinn.orb2",
+            "style": {
+             "position": "absolute",
+             "left": "147.424px",
+             "top": "19.512px",
+             "width": "17.344px",
+             "height": "17.344px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$djinn.orb3",
+            "style": {
+             "position": "absolute",
+             "left": "273.168px",
+             "top": "19.512px",
+             "width": "17.344px",
+             "height": "17.344px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$djinn.orb4",
+            "style": {
+             "position": "absolute",
+             "left": "398.912px",
+             "top": "19.512px",
+             "width": "17.344px",
+             "height": "17.344px"
+            }
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "43.36px",
+             "width": "502.976px",
+             "height": "286.176px"
+            },
+            "children": [
+             {
+              "type": "box",
+              "class": "sheet",
+              "children": [
+               {
+                "type": "image",
+                "src": "$djinn.list0",
+                "class": "strip",
+                "bindStyle": {
+                 "height": "{djinn.list0H}"
+                }
+               },
+               {
+                "type": "image",
+                "src": "$djinn.list1",
+                "class": "strip",
+                "bindStyle": {
+                 "height": "{djinn.list1H}"
+                }
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "0",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 1
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "34.688px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 2
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "69.376px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 3
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "104.064px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 4
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "138.752px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 5
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "173.44px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 6
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "208.128px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 7
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "242.816px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 8
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "277.504px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 9
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "312.192px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 10
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "346.88px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 11
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "381.568px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 12
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "416.256px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 13
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "450.944px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 14
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "485.632px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 15
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "520.32px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 16
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "555.008px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 17
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "0",
+                 "top": "589.696px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 18
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "0",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 33
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "34.688px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 34
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "69.376px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 35
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "104.064px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 36
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "138.752px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 37
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "173.44px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 38
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "208.128px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 39
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "242.816px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 40
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "277.504px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 41
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "312.192px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 42
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "346.88px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 43
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "381.568px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 44
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "416.256px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 45
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "450.944px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 46
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "485.632px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 47
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "520.32px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 48
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "555.008px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 49
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "125.744px",
+                 "top": "589.696px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 50
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "0",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 65
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "34.688px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 66
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "69.376px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 67
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "104.064px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 68
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "138.752px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 69
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "173.44px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 70
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "208.128px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 71
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "242.816px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 72
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "277.504px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 73
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "312.192px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 74
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "346.88px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 75
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "381.568px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 76
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "416.256px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 77
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "450.944px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 78
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "485.632px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 79
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "520.32px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 80
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "555.008px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 81
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "251.488px",
+                 "top": "589.696px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 82
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "0",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 97
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "34.688px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 98
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "69.376px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 99
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "104.064px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 100
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "138.752px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 101
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "173.44px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 102
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "208.128px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 103
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "242.816px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 104
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "277.504px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 105
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "312.192px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 106
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "346.88px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 107
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "381.568px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 108
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "416.256px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 109
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "450.944px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 110
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "485.632px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 111
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "520.32px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 112
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "555.008px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 113
+                  }
+                 }
+                ]
+               },
+               {
+                "type": "button",
+                "class": "tap",
+                "style": {
+                 "position": "absolute",
+                 "left": "377.232px",
+                 "top": "589.696px",
+                 "width": "121.408px",
+                 "height": "34.688px"
+                },
+                "onClick": [
+                 {
+                  "set": {
+                   "djinn": 114
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ],
+            "class": "scroll"
+           },
+           {
+            "type": "image",
+            "src": "$djinn.desc",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "346.88px",
+             "width": "537.664px",
+             "height": "69.376px"
+            }
+           }
           ]
+         }
+        },
+        {
+         "name": "maps",
+         "child": {
+          "type": "box",
+          "class": "layer",
+          "children": [
+           {
+            "type": "image",
+            "src": "$maps.frame",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "0",
+             "width": "537.664px",
+             "height": "416.256px"
+            }
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "17.344px",
+             "width": "502.976px",
+             "height": "381.568px"
+            },
+            "children": [
+             {
+              "type": "box",
+              "class": "map-frame",
+              "visibleIf": "$map.on",
+              "bindStyle": {
+               "aspect-ratio": "{map.ratio}"
+              },
+              "children": [
+               {
+                "type": "image",
+                "class": "map-img",
+                "src": "$map.image"
+               },
+               {
+                "type": "box",
+                "class": "map-me",
+                "visibleIf": "$map.hasMe",
+                "bindStyle": {
+                 "left": "{map.mx}",
+                 "top": "{map.my}"
+                }
+               }
+              ]
+             }
+            ],
+            "zoom": {
+             "min": 1,
+             "max": 4,
+             "state": "mapZoom"
+            },
+            "class": "map-stage"
+           },
+           {
+            "type": "image",
+            "src": "$maps.zoomOut",
+            "style": {
+             "position": "absolute",
+             "left": "416.256px",
+             "top": "355.552px",
+             "width": "52.032px",
+             "height": "52.032px"
+            },
+            "visibleIf": "$map.on"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "416.256px",
+             "top": "355.552px",
+             "width": "52.032px",
+             "height": "52.032px"
+            },
+            "onClick": [
+             {
+              "zoom": "out",
+              "state": "mapZoom"
+             }
+            ],
+            "visibleIf": "$map.on"
+           },
+           {
+            "type": "image",
+            "src": "$maps.zoomIn",
+            "style": {
+             "position": "absolute",
+             "left": "468.288px",
+             "top": "355.552px",
+             "width": "52.032px",
+             "height": "52.032px"
+            },
+            "visibleIf": "$map.on"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "468.288px",
+             "top": "355.552px",
+             "width": "52.032px",
+             "height": "52.032px"
+            },
+            "onClick": [
+             {
+              "zoom": "in",
+              "state": "mapZoom"
+             }
+            ],
+            "visibleIf": "$map.on"
+           }
+          ]
+         }
+        },
+        {
+         "name": "options",
+         "child": {
+          "type": "box",
+          "class": "layer",
+          "children": [
+           {
+            "type": "image",
+            "src": "$options.frame",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "0",
+             "width": "537.664px",
+             "height": "416.256px"
+            }
+           },
+           {
+            "type": "text",
+            "class": "value",
+            "style": {
+             "position": "absolute",
+             "left": "364.224px",
+             "top": "78.048px",
+             "width": "147.424px",
+             "height": "30.352px"
+            },
+            "text": "{_wideLabel}"
+           },
+           {
+            "type": "text",
+            "class": "value",
+            "style": {
+             "position": "absolute",
+             "left": "364.224px",
+             "top": "186.448px",
+             "width": "147.424px",
+             "height": "30.352px"
+            },
+            "text": "{_ambientLabel}"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "60.704px",
+             "width": "502.976px",
+             "height": "99.728px"
+            },
+            "onClick": [
+             {
+              "call": "wideView",
+              "args": [
+               "toggle"
+              ]
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "169.104px",
+             "width": "502.976px",
+             "height": "99.728px"
+            },
+            "onClick": [
+             {
+              "call": "ambientView",
+              "args": [
+               "toggle"
+              ]
+             }
+            ]
+           }
+          ]
+         }
         }
-      ]
+       ]
+      },
+      {
+       "type": "image",
+       "src": "$nav",
+       "style": {
+        "position": "absolute",
+        "left": "0",
+        "top": "416.256px",
+        "width": "537.664px",
+        "height": "52.032px"
+       }
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "0",
+        "top": "416.256px",
+        "width": "156.096px",
+        "height": "52.032px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "page": "party"
+         }
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "156.096px",
+        "top": "416.256px",
+        "width": "138.752px",
+        "height": "52.032px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "page": "djinn"
+         }
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "294.848px",
+        "top": "416.256px",
+        "width": "121.408px",
+        "height": "52.032px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "page": "maps"
+         }
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "416.256px",
+        "top": "416.256px",
+        "width": "121.408px",
+        "height": "52.032px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "page": "options"
+         }
+        }
+       ]
+      }
+     ],
+     "visibleIf": "$ready"
     }
-  ]
+   ]
+  }
+ ]
 }

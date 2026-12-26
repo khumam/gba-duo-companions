@@ -2,19 +2,24 @@
 -- https://gsdata.fandom.com/wiki/RAM_Map (written for The Lost Age)
 -- Checked on a Golden Sun ROM (AGSI): the save block starts at 0x02000000 with the
 -- same layout, but the party blocks begin at 0x02000500, 0x20 lower than in TLA.
+local romText = pack.require("rom_text")
 local item_names = pack.require("item_names")
 local djinn_names = pack.require("djinn_names")
 local psynergy_names = pack.require("psynergy_names")
+local art = pack.require("art")
+local screens = pack.require("screens")
 
 -- ---- Save block (EWRAM) ---------------------------------------------------------
 local COINS = 0x02000014      -- u32
-local PC_ORDER = 0x0200001C   -- one byte per party slot, 0xFF ends the list
+local PC_ORDER = 0x0200001C   -- saved order, when populated
+local PARTY_MASK = 0x02000040 -- live membership and active roster flags
+local ACTIVE_MASK = 0x02000044
 local PC_BASE = 0x02000500     -- first character block
 local PC_SIZE = 0x14C
 
 -- Offsets inside a character block
 local NAME = 0x00             -- 12 bytes ASCII
-local LEVEL = 0x0F            -- u8, not checked on a device yet
+local LEVEL = 0x0F            -- u8 (checked 2026-12-12: written 37, the status screen shows Lv 37)
 local MAX_HP, MAX_PP = 0x34, 0x36
 local HP, PP = 0x38, 0x3A
 local ATK, DEF, AGI, LCK = 0x3C, 0x3E, 0x40, 0x42
@@ -25,7 +30,11 @@ local SPELLS = 0x58           -- u32 each, 0 ends the list; low 15 bits are the 
 local SPELL_SLOTS = 32
 local DJINN = 0xF8        -- 4 x u32 (Venus, Mercury, Mars, Jupiter): the djinn this character holds, one bit each, in ROM order
 local DJINN_SET = 0x108   -- 4 x u32, same layout: the held djinn that are in Set (the others are on Standby)
+local DJINN_PER_ELEMENT = 7
 local EXP = 0x124             -- u32, not checked on a device yet
+local CLASS = 0x129           -- u8, the class id the status screen names
+-- each character's own element (by block index): its level starts at 5, every djinn in Set adds 1 to its element's
+local OWN_ELEMENT = { [0] = 1, 3, 4, 2, 1, 3, 4, 2 }
 
 -- ---- Area map (the same RAM map game.lua's wide view reads) ----------------------
 local MAP_GRID = 0x02010000      -- 128 x 128 u32 cells, the BG1..BG3 layers side by side
@@ -37,6 +46,8 @@ local MAP_PIC_W, MAP_PIC_H = 256, 184 -- the picture: 512 x 368 map px, the card
 local MAP_REDRAW = 12            -- ticks between redraws of an unchanged view (the tiles load a little late)
 
 local mapShot = { sig = nil, image = nil, age = 0 }
+
+local TITLE = "Party Link"
 
 local function clamp(v, lo, hi) return math.max(lo, math.min(hi, v)) end
 
@@ -102,17 +113,13 @@ local function areaMap()
   }
 end
 
-local ELEMENT_INFO = {
-  { "Venus", "#C98B3C" }, { "Mercury", "#4AA3E0" }, { "Mars", "#E5584B" }, { "Jupiter", "#B58CE0" },
-}
-
 -- Face art cropped from the game's own status screen; only the members seen so far.
 local PORTRAITS = {
-  Isaac = "asset:img/portrait-isaac.png",
-  Garet = "asset:img/portrait-garet.png",
-  Ivan = "asset:img/portrait-ivan.png",
-  Mia = "asset:img/portrait-mia.png",
-  Jenna = "asset:img/portrait-jenna.png",
+  [0] = "asset:img/portrait-isaac.png",
+  [1] = "asset:img/portrait-garet.png",
+  [2] = "asset:img/portrait-ivan.png",
+  [3] = "asset:img/portrait-mia.png",
+  [5] = "asset:img/portrait-jenna.png",
 }
 
 local function readName(base)
@@ -123,35 +130,45 @@ local function readName(base)
 end
 
 local function validName(name)
-  return #name >= 2 and name:match("^[%w%s%-']+$") ~= nil
+  return #name > 0 and name:match("^[%w%s%-']+$") ~= nil
 end
 
-local function readElements(base)
-  local list, best, bestPower = {}, 1, -1
-  for i = 1, 4 do
-    local power = mem.u16(base + ELEMENTS + (i - 1) * 4)
-    local resist = mem.u16(base + ELEMENTS + (i - 1) * 4 + 2)
-    list[i] = { name = ELEMENT_INFO[i][1], color = ELEMENT_INFO[i][2], power = power, resist = resist }
-    if power > bestPower then best, bestPower = i, power end
+local function bits(word)
+  local n = 0
+  while word ~= 0 do n, word = n + (word & 1), word >> 1 end
+  return n
+end
+
+local function readElements(base, index)
+  local list = {}
+  for e = 1, 4 do
+    local set = bits(mem.u32(base + DJINN_SET + (e - 1) * 4))
+    list[e] = {
+      power = mem.u16(base + ELEMENTS + (e - 1) * 4), resist = mem.u16(base + ELEMENTS + (e - 1) * 4 + 2),
+      set = set, held = bits(mem.u32(base + DJINN + (e - 1) * 4)),
+      lv = (OWN_ELEMENT[index] == e and 5 or 0) + set,
+    }
   end
-  return list, ELEMENT_INFO[best][1]
+  return list
 end
 
-local function readItems(base, selected)
+local function readItems(base)
   local items = {}
   for slot = 0, ITEM_SLOTS - 1 do
     local word = mem.u16(base + ITEMS + slot * 2)
     local id = word & 0x1FF
     if id ~= 0 then
-      local qty = ((word >> 11) & 0x1F) + 1 -- stored as count - 1 (Isaac's 3 Herbs read 2)
+      local bundledName = item_names[id]
+      local name = bundledName
+      if romText.hasBank then name = romText.item(id) end
       items[#items + 1] = {
-        name = item_names[id] or string.format("Item %02X", id),
-        id = string.format("%02X", id),
-        icon = string.format("asset:img/items/%03x.png", id), hasIcon = item_names[id] ~= nil,
-        qty = qty > 1 and ("×" .. qty) or "",
+        id = id,
+        name = name or string.format("Item %02X", id),
+        icon = string.format("asset:img/items/%03x.png", id),
+        hasIcon = name and bundledName and name:lower() == bundledName:lower() or false,
+        qty = ((word >> 11) & 0x1F) + 1, -- stored as count - 1 (Isaac's 3 Herbs read 2)
         equipped = (word & 0x200) ~= 0,
         broken = (word & 0x400) ~= 0,
-        selected = (#items) == selected,
       }
     end
   end
@@ -175,144 +192,203 @@ local function readSpells(base)
     local word = mem.u32(base + SPELLS + slot * 4)
     if word == 0 then break end
     local id = word & 0x3FFF -- 0x8000 and 0x4000 are flags (class Psynergy, granted by an item)
+    local romName, romPp = romText.psynergy(id)
     local info = psynergy_names[id]
+    local pp = romPp or (info and info[2])
     spells[#spells + 1] = {
-      name = info and info[1] or ("Psynergy " .. id), pp = info and tostring(info[2]) or "—",
+      id = id,
+      name = romName or (info and info[1]) or ("Psynergy " .. id), pp = pp and tostring(pp) or "-",
       icon = string.format("asset:img/psy/%03d.png", id), hasIcon = PSY_ICONS[id] == true,
-      noIcon = PSY_ICONS[id] ~= true,
     }
   end
   return spells
 end
 
--- Every djinn, per element column: who holds it and whether it is Set or on Standby. A djinn nobody holds isn't
--- collected yet. Read off all eight character blocks, so a djinn held by someone outside the party still shows.
-local function readDjinn()
-  local holders = {}
-  for index = 0, 7 do
-    local base = PC_BASE + index * PC_SIZE
-    local name = readName(base)
-    if validName(name) then holders[#holders + 1] = { base = base, tag = name:sub(1, 2):upper() } end
-  end
-  local cols, total = {}, 0
+-- Djinn are owned by the current party, including members in reserve after the reunion.
+-- The Lost Age preloads the other team's character blocks before those characters join.
+local function readDjinn(party)
+  local cols = {}
   for e, col in ipairs(djinn_names) do
-    local list, found, setN, standbyN = {}, 0, 0, 0
-    for i, d in ipairs(col.djinn) do
+    local list = {}
+    for i = 1, DJINN_PER_ELEMENT do
+      local d = col.djinn[i]
       local bit = 1 << (i - 1)
       local owner, inSet
-      for _, h in ipairs(holders) do
+      for _, h in ipairs(party) do
         if mem.u32(h.base + DJINN + (e - 1) * 4) & bit ~= 0 then
-          owner = h.tag
+          owner = h.name
           inSet = mem.u32(h.base + DJINN_SET + (e - 1) * 4) & bit ~= 0
           break
         end
       end
-      if owner then
-        total = total + 1
-        found = found + 1
-        if inSet then setN = setN + 1 else standbyN = standbyN + 1 end
-      end
-      list[i] = { name = d.name, locked = owner == nil, standby = owner ~= nil and not inSet, holder = owner or "" }
+      list[i] = { name = romText.djinn(e, i) or (d and d.name) or ("Djinni " .. i), locked = owner == nil,
+                  standby = owner ~= nil and not inSet, owner = owner }
     end
-    cols[e] = { element = col.element, color = col.color, djinn = list,
-      count = found .. "/" .. #col.djinn, setN = tostring(setN), standbyN = tostring(standbyN) }
+    cols[e] = { djinn = list }
   end
-  return cols, total
+  return cols
 end
 
-local function fraction(value, max)
-  if max <= 0 then return 0 end
-  return math.min(1, value / max)
+local function readMember(index)
+  local base = PC_BASE + index * PC_SIZE
+  local name = readName(base)
+  local level, maxHp = mem.u8(base + LEVEL), mem.u16(base + MAX_HP)
+  if validName(name) and level >= 1 and level <= 99 and maxHp >= 1 and maxHp <= 9999 then
+    return { index = index, base = base, name = name }
+  end
 end
 
--- The order list is only valid once a save is loaded: unique slots, ended by 0xFF
--- (or four members). Before that (title, intro) the bytes are all 0 and repeat.
 local function readParty()
-  local party, seen, ended = {}, {}, false
-  for slot = 0, 3 do
+  local ordered, seen = {}, 0
+  for slot = 0, 4 - 1 do
     local index = mem.u8(PC_ORDER + slot)
-    if index == 0xFF then ended = true break end
-    if index >= 8 or seen[index] then return {} end
-    seen[index] = true
-    local base = PC_BASE + index * PC_SIZE
-    local name = readName(base)
-    if not validName(name) then return {} end
-    party[#party + 1] = { index = index, base = base, name = name }
+    if index == 0xFF then break end
+    if index >= 8 or seen & (1 << index) ~= 0 then
+      ordered = {}
+      break
+    end
+    local member = readMember(index)
+    if not member then
+      ordered = {}
+      break
+    end
+    seen = seen | (1 << index)
+    ordered[#ordered + 1] = member
   end
-  if not ended and #party < 4 then return {} end
+
+  if #ordered > 0 then return ordered end
+
+  local active = mem.u8(ACTIVE_MASK)
+  local mask = mem.u8(PARTY_MASK) | active
+
+  -- Title and naming screens preload character stats. A field actor with a
+  -- world position distinguishes live play from those preloaded records.
+  if mask == 0 or mem.u32(LEADER + 8) == 0 then return ordered end
+  local party = {}
+  for index = 0, 7 do
+    if mask & (1 << index) ~= 0 then
+      local member = readMember(index)
+      if member then party[#party + 1] = member end
+    end
+  end
   return party
 end
 
+local function vitals(base)
+  local maxHp, maxPp = mem.u16(base + MAX_HP), mem.u16(base + MAX_PP)
+  return math.min(mem.u16(base + HP), maxHp), maxHp, math.min(mem.u16(base + PP), maxPp), maxPp
+end
+
+-- what the Party page shows of the selected member
+local function partyModel(model, ui, p)
+  local b = p.base
+  model.ptab = ui.ptab or "status"
+  if model.ptab == "items" then
+    local items = readItems(b)
+    model.items = items
+    model.itemSel = clamp(math.floor(tonumber(ui.item) or 0), 0, math.max(0, #items - 1))
+    local it = items[model.itemSel + 1]
+    if it then it.desc = romText.itemDescription(it.id) end
+  elseif model.ptab == "psy" then
+    local spells = readSpells(b)
+    model.spells = spells
+    model.spellSel = clamp(math.floor(tonumber(ui.spell) or 0), 0, math.max(0, #spells - 1))
+    local s = spells[model.spellSel + 1]
+    if s then s.desc = romText.psyDescription(s.id) end
+  else
+    local hp, maxHp, pp, maxPp = vitals(b)
+    local class = romText.class(mem.u8(b + CLASS))
+    model.m = {
+      name = p.name, level = mem.u8(b + LEVEL), exp = mem.u32(b + EXP),
+      hp = hp, maxHp = maxHp, pp = pp, maxPp = maxPp,
+      atk = mem.u16(b + ATK), def = mem.u16(b + DEF), agi = mem.u16(b + AGI), lck = mem.u8(b + LCK),
+      class = class or (romText.hasBank and "?" or "Adept"),
+      elements = readElements(b, p.index),
+      portrait = PORTRAITS[p.index],
+    }
+  end
+end
+
+local wasWaiting = false
 function update(ui)
+  ui = ui or {}
   local party = readParty()
   local page = ui.page or "party"
-  local out = {
-    ready = false, waiting = true,
-    navParty = page == "party", navDjinn = page == "djinn", navPsynergy = page == "psynergy", navMaps = page == "maps", navOptions = page == "options",
-  }
-  if #party == 0 then return out end
+  local returningHome = wasWaiting and #party > 0 and page ~= "party"
+  if returningHome then page = "party" end
+  local out = { ready = false, waiting = true }
+  if #party == 0 then
+    wasWaiting = true
+    local picture, orbs = screens.waiting(TITLE)
+    out.boot = { picture = picture, orb1 = orbs[1], orb2 = orbs[2], orb3 = orbs[3], orb4 = orbs[4] }
+    return out
+  end
+  wasWaiting = false
+  if returningHome then out.ui = { set = { page = "party" } } end
+  out.ready, out.waiting = true, false
 
-  local sel = math.min(tonumber(ui.member) or 0, #party - 1)
+  local sel = clamp(math.floor(tonumber(ui.member) or 0), 0, #party - 1)
   local members = {}
   for i, p in ipairs(party) do
-    local elements, adept = readElements(p.base)
-    local mmax = mem.u16(p.base + MAX_HP)
-    local mhp = math.min(mem.u16(p.base + HP), mmax)
-    members[i] = {
-      name = p.name, active = (i - 1) == sel, adept = adept, color = elements[1].color,
-      level = mem.u8(p.base + LEVEL), hp = mhp, maxHp = mmax,
-      low = mhp > 0 and mhp * 4 <= mmax, down = mhp == 0,
-    }
-    for _, e in ipairs(elements) do if e.name == adept then members[i].color = e.color end end
+    local hp, maxHp, pp, maxPp = vitals(p.base)
+    members[i] = { name = p.name, hp = hp, maxHp = maxHp, pp = pp, maxPp = maxPp }
   end
+  local model = { page = page, sel = sel, group = sel // 4, members = members, coins = mem.u32(COINS) }
 
-  local p = party[sel + 1]
-  local b = p.base
-  local maxHp, maxPp = mem.u16(b + MAX_HP), mem.u16(b + MAX_PP)
-  if maxHp == 0 or maxHp > 9999 then return out end
-  local hp, pp = math.min(mem.u16(b + HP), maxHp), math.min(mem.u16(b + PP), maxPp)
-  local elements, adept = readElements(b)
-  local itemSel = tonumber(ui.item) or 0
-  local items = readItems(b, itemSel)
-  local current = items[itemSel + 1] or items[1] or { name = "—", id = "—", qty = "", equipped = false, broken = false }
-
-  out.ready, out.waiting = true, false
-  out.members = members
-  out.coins = mem.u32(COINS)
-  out.m = {
-    name = p.name,
-    initial = p.name:sub(1, 1):upper(),
-    portrait = PORTRAITS[p.name], hasPortrait = PORTRAITS[p.name] ~= nil, noPortrait = PORTRAITS[p.name] == nil,
-    color = members[sel + 1].color,
-    level = mem.u8(b + LEVEL),
-    adept = adept,
-    sub = adept .. " Adept",
-    hp = hp, maxHp = maxHp, hpPct = fraction(hp, maxHp),
-    pp = pp, maxPp = maxPp, ppPct = fraction(pp, maxPp),
-    exp = mem.u32(b + EXP),
-    atk = mem.u16(b + ATK), def = mem.u16(b + DEF), agi = mem.u16(b + AGI), lck = mem.u8(b + LCK),
-    elements = elements,
-    items = items,
-    spells = readSpells(b),
-    low = hp > 0 and hp * 4 <= maxHp,
-    down = hp == 0,
-  }
-  out.item = {
-    name = current.name, id = current.id,
-    qty = current.qty ~= "" and current.qty or "×1",
-    equipped = current.equipped and "Yes" or "No",
-    broken = current.broken and "Yes" or "No",
-    slot = tostring(itemSel + 1),
-  }
-  local cols, owned = readDjinn()
-  out.djinnCols = cols
-  out.djinnNote = owned .. " of " .. (#djinn_names * 7) .. " collected"
-  out.map = { on = false, off = true, hasMe = false }
-  if page == "maps" then
+  if page == "party" then
+    partyModel(model, ui, party[sel + 1])
+    out.ptStatus, out.ptItems, out.ptPsy = model.ptab == "status", model.ptab == "items", model.ptab == "psy"
+  elseif page == "djinn" then
+    local cols = readDjinn(party)
+    model.djinn, model.perElement = cols, DJINN_PER_ELEMENT
+    model.djinnSel = math.floor(tonumber(ui.djinn) or 0)
+    local e, i = (model.djinnSel - 1) // 32 + 1, (model.djinnSel - 1) % 32 + 1
+    if model.djinnSel > 0 and cols[e] and cols[e].djinn[i] then model.djinnDesc = romText.djinnDescription(e, i) end
+  elseif page == "maps" then
+    out.map = { on = false }
     local ok, area = pcall(areaMap)
     if ok and area then
-      out.map = { on = true, off = false, hasMe = area.inside, image = area.image, ratio = area.ratio, mx = area.mx, my = area.my }
+      out.map = { on = true, hasMe = area.inside, image = area.image, ratio = area.ratio, mx = area.mx, my = area.my }
+    end
+    model.mapOn = out.map.on
+  end
+
+  local v = {}
+  screens.draw(v, model)
+  out.nav, v.nav = v.nav, nil
+  out[page] = v
+  return out
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Golden Sun (USA, Europe), AGSE v0, CRC32 E1FB68E8); another revision, region or a patched ROM that moved them is turned down.
+-- PROBE_TRUSTED: other releases the pack was made for, let through on their game code (not fingerprinted here).
+local PROBE_BYTES = {
+  ["AGSE"] = {
+    { 0x08013620, "1000000055D60008" },
+    { 0x08010000, "E0B55F4656464D46" },
+    { 0x08100000, "F5F0ECEAE9E8E7E6" },
+  },
+}
+local PROBE_TRUSTED = { ["AGSP"] = true, ["AGSJ"] = true, ["AGSI"] = true }
+
+function probe()
+  if not art.ok then
+    return false, "This pack can't find the menu art in this copy of the game."
+  end
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Golden Sun (USA, Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Golden Sun (USA, Europe)): it may be another "
+        .. "revision, a translation or a romhack."
     end
   end
-  return out
+  return true
 end

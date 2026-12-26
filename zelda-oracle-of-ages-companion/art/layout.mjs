@@ -1,11 +1,12 @@
 // Writes layout.json for the Oracle of Ages pack, laid in brick: two brick pillars and a brick-rimmed window for the
 // page between them. The pillars carry everything else: rupees and the B item on the left, hearts and the A item on the
-// right, and under the A and B buttons upright slabs, one per page (three on the left, two on the right with the era
-// plate below them), so every page is one tap away and the window takes the whole height.
+// right, and under the A and B buttons upright slabs, one per page (three on each side, the era plate under the right
+// ones), so every page is one tap away and the window takes the whole height. OPTIONS switches to the Clean style.
 //
 //   node art/layout.mjs
 
 import fs from "node:fs";
+import { buildClean } from "./clean.mjs";
 
 const box = (cls, children, extra = {}) => ({ type: "box", class: cls, children, ...extra });
 const text = (cls, t, extra = {}) => ({ type: "text", class: cls, text: t, ...extra });
@@ -28,9 +29,9 @@ const heartPlate = box("plate plate-pink", [img("plate-icon plate-heart", ui("he
 
 // ---- the nav: one upright slab per page on the pillars ---------------------------------------------------------
 
-const TABS = [["items", "ITEMS", "navItems"], ["map", "MAP", "navMap"], ["seeds", "SEEDS", "navSeeds"], ["rings", "RINGS", "navRings"], ["status", "STATUS", "navStatus"]];
+const TABS = [["items", "ITEMS", "navItems"], ["map", "MAP", "navMap"], ["seeds", "SEEDS", "navSeeds"], ["rings", "RINGS", "navRings"], ["status", "STATUS", "navStatus"], ["options", "OPTIONS", "navOptions"]];
 const tab = ([page, label, flag]) =>
-  button("vslab", [{ navigate: page }], [text("vslab-label", label)], { classIf: { on: `$${flag}` } });
+  button(label.length > 6 ? "vslab long" : "vslab", [{ navigate: page }], [text("vslab-label", label)], { classIf: { on: `$${flag}` } });
 const eraPlate = box("plate plate-dark", [text("era-plate-label", "ERA"), text("era-plate-text", "{map.era}")]);
 const rim = (part) => box(`rim rim-${part}`, []);
 const page = (name, content) => ({
@@ -52,11 +53,17 @@ const items = box("body body-items", [
 // ---- MAP: the overworld of the current era, rooms Link hasn't visited dimmed -------------------------------------
 
 const map = box("body body-map", [
-  box("map-stack", [
+  // pinch / drag the map, or the - / + keys on its corner (app 1.0.3+; older apps show it at 1x)
+  box("map-wrap", [box("map-stack", [
     img("map-img", ui("map-present"), { visibleIf: "$map.present" }),
     img("map-img", ui("map-past"), { visibleIf: "$map.past" }),
     list("map-rows", "$map.rows", list("map-row", "$cells", box("mcell", [], { classIf: { unseen: "$unseen", here: "$here" } }))),
     box("era-badge", [text("era-text", "{map.era}")]),
+  ], { zoom: { min: 1, max: 4, state: "mapZoom" } }),
+    box("zoom-ctl", [
+      button("zoom-key", { zoom: "out", state: "mapZoom" }, [text("zoom-key-t", "-")]),
+      button("zoom-key", { zoom: "in", state: "mapZoom" }, [text("zoom-key-t", "+")]),
+    ]),
   ]),
 ]);
 
@@ -105,20 +112,74 @@ const status = box("body body-status", [
   list("facts", "$status.facts", box("fact", [text("fact-value", "{value}"), text("fact-label", "{label}")])),
 ]);
 
+// ---- OPTIONS: the style switch (Brick here, Clean is the default look) ----------------------------------------------
+
+const styleChoice = (label, set, flag) =>
+  button("opt-choice", [{ set }], [text("opt-choice-t", label)], { classIf: { on: `$${flag}` } });
+const options = box("body body-options", [
+  text("title", "STYLE"),
+  text("opt-desc", "The look of this companion. It starts as Clean at every launch."),
+  box("opt-choices", [
+    styleChoice("BRICK", { style: "brick" }, "styleBrick"),
+    styleChoice("CLEAN", { style: "clean", page: "coptions" }, "styleClean"),
+  ]),
+]);
+
 const pages = { type: "pages", state: "page", initial: "items", pages: [
-  page("items", items), page("map", map), page("seeds", seeds), page("rings", rings), page("status", status),
+  page("items", items), page("map", map), page("seeds", seeds), page("rings", rings), page("status", status), page("options", options),
 ] };
 
+// Every class of the clean tree gets a c- prefix (class strings and classIf keys), so its css never touches the brick style.
+function prefixed(node, extra = {}) {
+  const pre = (s) => s.split(/\s+/).filter(Boolean).map((t) => "c-" + t).join(" ");
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== "object") return;
+    if (typeof n.class === "string") n.class = pre(n.class);
+    if (n.classIf) n.classIf = Object.fromEntries(Object.entries(n.classIf).map(([k, v]) => ["c-" + k, v]));
+    for (const v of Object.values(n)) walk(v);
+  };
+  walk(node);
+  node.class = "c-root";
+  return Object.assign(node, extra);
+}
+
 const layout = box("screen", [
-  box("waiting", [box("wait", [text("wait-title", "ORACLE OF AGES"), text("wait-sub", "{waitSub}")])], { visibleIf: "$waiting" }),
+  box("waiting", [box("wait", [text("wait-title", "ORACLE OF AGES"), text("wait-sub", "GBA Duo companion pack")])], { visibleIf: "$waiting" }),
   box("shell", [
     box("pages-wrap", [pages]),
     box("pillar pillar-l", []),
     box("pillar pillar-r", []),
     rail("l", [rupeePlate, equip("B", "b"), box("tabs", TABS.slice(0, 3).map(tab))]),
     rail("r", [heartPlate, equip("A", "a"), box("tabs", TABS.slice(3).map(tab)), eraPlate]),
-  ], { visibleIf: "$ready" }),
+  ], { visibleIf: "$showBrick" }),
+  prefixed(buildClean({ box, text, img, button, list, ui }), { visibleIf: "$showClean", classIf: { "theme-past": "$themePast", "theme-night": "$themeNight" } }),
 ], { id: "screen" });
 
+
+// The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages).
+function addOpenButton(root) {
+  const find = (n) => {
+    if (Array.isArray(n)) { for (const v of n) { const r = find(v); if (r) return r; } return null; }
+    if (n && typeof n === "object") {
+      if (n.visibleIf === "$waiting" && n.type === "box" && n.children && n.children.length) return n;
+      for (const v of Object.values(n)) { const r = find(v); if (r) return r; }
+    }
+    return null;
+  };
+  const holder = (n) => {
+    // the box holding the first text (the card with the title), so OPEN sits with it
+    for (const c of n.children || []) if (c && c.type === "text" && c.class) return n;
+    for (const c of n.children || []) if (c && typeof c === "object") { const r = holder(c); if (r) return r; }
+    if (n.child && typeof n.child === "object") return holder(n.child);
+    return null;
+  };
+  let box = find(root);
+  box = box && (holder(box) || box);
+  if (box && !box.children.some((c) => c && c.class === "wait-open"))
+    box.children.push({ type: "button", class: "wait-open", onClick: [{ set: { openEarly: "1" } }],
+                        children: [{ type: "text", class: "wait-title wait-open-t", text: "OPEN" }] });
+}
+addOpenButton(layout);
 fs.writeFileSync(new URL("../layout.json", import.meta.url), JSON.stringify(layout, null, 2) + "\n");
 console.log("wrote layout.json");

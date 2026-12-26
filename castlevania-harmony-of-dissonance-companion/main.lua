@@ -1,8 +1,9 @@
--- Castlevania: Harmony of Dissonance (USA, ACHE) companion.
+-- Castlevania: Harmony of Dissonance (USA ACHE, Europe ACHP) companion.
 -- Names and descriptions are read from the player's ROM (the game's 16-bit text, decoded below); numbers from RAM.
 -- Addresses and how they were found are in NOTES.md.
 
 local CODE = "ACHE"
+local CODES = { ["ACHE"] = true, ["ACHP"] = true }   -- USA and Europe read the same here
 
 -- ROM
 local STR_PTRS = 0x08495498    -- 709 u32 pointers; each string: u16 header, then u16 characters
@@ -43,8 +44,15 @@ local CONFIG_ROWS = { { label = "ATTACK", off = 0 }, { label = "JUMP", off = 2 }
 local CONFIG_DEFAULT = { [0] = 0x0002, [2] = 0x0001, [4] = 0x0200, [6] = 0x0100 }
 
 -- the slot word the game prints for a goods item, by its place in the list
+-- the word the game prints under a goods item's icon (read off the Equip screen for every id 139-224)
+local function goodsLabel(id)
+  if id <= 141 then return "GOODS" elseif id == 142 then return "LEGS" elseif id <= 172 then return "HEAD"
+  elseif id <= 181 then return "HANDS" elseif id <= 193 then return "LEGS" end
+  return "GOODS"
+end
+-- the kind of picture the pack draws for a goods item (its own icon set, finer than the game's words)
 local function goodsKind(id)
-  if id <= 142 then return "GOODS" elseif id <= 172 then return "HEAD" elseif id <= 181 then return "HANDS"
+  if id <= 141 then return "GOODS" elseif id == 142 then return "FEET" elseif id <= 172 then return "HEAD" elseif id <= 181 then return "HANDS"
   elseif id <= 193 then return "FEET" elseif id <= 200 then return "BACK" elseif id <= 205 then return "ARMS"
   elseif id <= 215 then return "NECK" end
   return "FINGER"
@@ -89,7 +97,7 @@ local function buildData()
 end
 
 function init()
-  romOk = mem.read(0x080000AC, 4) == CODE
+  romOk = CODES[mem.read(0x080000AC, 4)] == true
   if romOk then buildData() end
 end
 
@@ -100,7 +108,14 @@ local function b16(o) return b8(o) | (b8(o + 1) << 8) end
 local function b32(o) return b16(o) | (b16(o + 2) << 16) end
 local function clampInt(v, lo, hi) v = tonumber(v) or lo; if v < lo then return lo end; if v > hi then return hi end; return math.floor(v) end
 local function keyText(v) for _, k in ipairs(KEYS) do if k.v == v then return k.t end end return "?" end
-local function nextExp(level) return math.min(499999, 60 * level * (level + 1)) end   -- read off the game for 11 levels
+-- EXP the game asks at this level (its NEXT with 0 EXP): 60 * L * (L + 1) up to level 68, then +7280 a level; the last step is the cap.
+-- Read off the game's status screen at levels 1-3, 5, 10-99 (see NOTES.md).
+local function nextExp(level)
+  if level <= 68 then return 60 * level * (level + 1) end
+  if level >= 99 then return 0 end   -- last level: the game shows no NEXT
+  if level >= 98 then return 499999 end
+  return 281520 + (level - 68) * 7280
+end
 
 local function icon(id)
   if id >= 60 and id <= 66 then return (id == 63 or id == 64) and "asset:ui/ic-mana.png" or ((id == 65 or id == 66) and "asset:ui/ic-food.png" or "asset:ui/ic-potion.png") end
@@ -131,8 +146,8 @@ local function status(out)
   local hp, mp = mem.u16(R_LIVE), mem.u16(R_LIVE + 2)
   local need = nextExp(level)
   out.st = {
-    level = tostring(level), exp = tostring(exp), next = tostring(math.max(0, need - exp)),
-    expIn = math.min(exp, need), expSpan = math.max(1, need),
+    level = tostring(level), exp = tostring(exp), next = need > exp and tostring(need - exp) or "",   -- the game leaves NEXT blank at level 99 and when a level is due
+    expIn = need > 0 and math.min(exp, need) or 1, expSpan = math.max(1, need),
     time = string.format("%d:%02d:%02d", secs // 3600, (secs // 60) % 60, secs % 60), gold = tostring(b32(O.gold)),
     hp = hp, maxHp = b16(O.maxHp), mp = mp, maxMp = b16(O.maxMp), heart = b16(O.heart), maxHeart = b16(O.maxHeart),
     hpText = hp .. "/" .. b16(O.maxHp), mpText = mp .. "/" .. b16(O.maxMp), heartText = b16(O.heart) .. "/" .. b16(O.maxHeart),
@@ -141,7 +156,7 @@ local function status(out)
   }
   local book = b8(O.book)
   out.bookNow = { on = book >= 1 and book <= 5, name = (book >= 1 and book <= 5) and D.name[S_BOOK_FIRST + book - 1] or "",
-                  img = (book >= 1 and book <= 5) and ("asset:ui/book-" .. (book - 1) .. ".png") or "asset:ui/book-none.png" }
+                  img = (book >= 1 and book <= 5) and ("asset:game/book-" .. (book - 1) .. ".png") or "asset:ui/book-none.png" }
   out.menu = MENU
 end
 
@@ -154,7 +169,7 @@ local function slotsView()
   for k = 0, 2 do
     local g = b8(O.goods + k)
     local id = (g >= 42 and g <= 127) and (S_ARMOR_FIRST + g) or -1
-    out[3 + k] = { label = id > 0 and goodsKind(id) or "GOODS", name = id > 0 and D.name[id] or "---", none = id < 0, id = id }
+    out[3 + k] = { label = id > 0 and goodsLabel(id) or "GOODS", name = id > 0 and D.name[id] or "---", none = id < 0, id = id }
   end
   for i, s in ipairs(out) do s.i = i; s.icon = s.id > 0 and icon(s.id) or "asset:ui/ic-none.png" end
   return out
@@ -185,7 +200,7 @@ local function pageEquip(out, ui)
   out.eqEmpty = #list == 0
   local id = pick > 0 and pick or slots[slot].id
   out.eqPick = { name = id > 0 and D.name[id] or "---", desc = id > 0 and D.desc[id] or "Nothing equipped.", icon = id > 0 and icon(id) or "asset:ui/ic-none.png",
-                 kind = id > 138 and goodsKind(id) or (id > 96 and "BODY" or (id > 0 and "WHIP" or "")) }
+                 kind = id > 138 and goodsLabel(id) or (id > 96 and "BODY" or (id > 0 and "WHIP" or "")) }
 end
 
 local function pageItems(out, ui)
@@ -216,13 +231,13 @@ local function pageBook(out, ui)
   for k = 0, 4 do
     local have = (bits >> k) & 1 == 1
     list[k + 1] = { k = k + 1, name = have and D.name[S_BOOK_FIRST + k] or "??????????", have = have, locked = not have, set = set == k + 1,
-                    img = have and ("asset:ui/book-" .. k .. ".png") or "asset:ui/book-none.png" }
+                    img = have and ("asset:game/book-" .. k .. ".png") or "asset:ui/book-none.png" }
   end
   out.bookList = list
   local pick = clampInt(ui.book or (set >= 1 and set or 1), 1, 5)
   local have = (bits >> (pick - 1)) & 1 == 1
   out.bookPick = { name = have and D.name[S_BOOK_FIRST + pick - 1] or "??????????", desc = have and D.desc[S_BOOK_FIRST + pick - 1] or "??????????",
-                   k = pick, canSet = have and set ~= pick, isSet = have and set == pick, img = have and ("asset:ui/bookbig-" .. (pick - 1) .. ".png") or "asset:ui/bookbig-none.png" }
+                   k = pick, canSet = have and set ~= pick, isSet = have and set == pick, img = have and ("asset:game/book-" .. (pick - 1) .. ".png") or "asset:ui/book-none.png" }
 end
 
 local function pageRelics(out, ui)
@@ -257,7 +272,7 @@ end
 -- the explored castle: 64 x 42 cells. Each row is 8 bytes (Castle A word, Castle B word, low bit = left);
 -- the left 32 columns are at R_MAP_L, the right 32 at R_MAP_R (36 rows). 674 cells per castle = 100%.
 local R_MAP_L, R_MAP_R, MAP_TOTAL = 0x02000094, 0x020001E4, 674
-local CELL, AP = 3.6, 2.168
+local CELL, AP = 3.1, 2.168
 
 local function mapWord(castle, col32half, row)
   local base = col32half == 0 and R_MAP_L or R_MAP_R
@@ -278,27 +293,30 @@ end
 
 local function pct(n) return math.floor(n * 1000 / MAP_TOTAL) end   -- tenths, truncated like the game
 
+local GM, MAPDATA = pack.require("gamemap"), pack.require("mapdata")
+local CELLPX = 6.0704   -- 7/8 of the 6.9376 cell (14 device px) so the 60 cropped columns fit the frame; one font glyph per cell
+local EXPLORED = 0x0200008C   -- two blocks of 2560 bits: map columns 0-31, then 32-63; in each 64-bit row bits 0-31 = castle A, 32-63 = castle B
+local mapSig, mapBuilt = {}, {}
 local function pageMap(out, ui)
   local castle = clampInt(ui.castle or 0, 0, 1)
-  local runs = {}
-  for r = 0, 41 do
-    local row = { mapWord(castle, 0, r), mapWord(castle, 1, r) }
-    local function lit(c) return (row[(c >> 5) + 1] >> (c & 31)) & 1 == 1 end
-    local c = 0
-    while c < 64 do
-      if lit(c) then
-        local s = c
-        while c < 64 and lit(c) do c = c + 1 end
-        runs[#runs + 1] = { x = string.format("%.2fpx", s * CELL * AP), y = string.format("%.2fpx", r * CELL * AP),
-                            w = string.format("%.2fpx", ((c - s) * CELL - 0.6) * AP) }
-      else c = c + 1 end
-    end
-  end
-  out.mapRuns = runs
+  local function words(y) return mem.u32(EXPLORED + y * 8 + castle * 4), mem.u32(EXPLORED + 320 + y * 8 + castle * 4) end
+  local sig = GM.signature(MAPDATA, words)
+  if sig ~= mapSig[castle] or not mapBuilt[castle] then mapBuilt[castle], mapSig[castle] = GM.build(MAPDATA, words), sig end
+  local mb = mapBuilt[castle]
+  out.mapFill, out.mapSave, out.mapWarp, out.mapWalls, out.mapDoors = mb.fill, mb.save, mb.warp, mb.walls, mb.doors
+  out.mapB = castle == 1
+  -- Juste's room: the game keeps it at 0x02000070 (bit 0 = castle B, bits 1-7 = map x) and +1 (map y)
+  local pos = mem.u8(0x02000070)
+  local cx, cy, cb = pos >> 1, mem.u8(0x02000071), pos & 1
+  local on = cb == castle and cx >= 1 and cx <= 59 and cy >= 5 and cy <= 35
+  local mx0, my0, mx1, my1 = GM.bounds(MAPDATA)
+  on = on and cx >= mx0 and cx <= mx1 and cy >= my0 and cy <= my1   -- the drawn window is cropped to the rooms (gamemap.bounds)
+  out.me = { on = on, left = string.format("%.2fpx", (cx - mx0 + 0.5) * CELLPX - 4 * 2.168), top = string.format("%.2fpx", (cy - my0 + 0.5) * CELLPX - 4 * 2.168) }
+  out.meText = on and string.format("%d,%d", cx, cy) or "--"
   local na, nb = castleCount(0), castleCount(1)
   local a, b = pct(na), pct(nb)
   out.map = { a = string.format("%.1f%%", a / 10), b = string.format("%.1f%%", b / 10), total = string.format("%.1f%%", pct(na + nb) / 10),
-              isA = castle == 0, isB = castle == 1, name = castle == 0 and "Castle A" or "Castle B", empty = #runs == 0 }
+              isA = castle == 0, isB = castle == 1, name = castle == 0 and "Castle A" or "Castle B", empty = false }
 end
 
 -- live alerts: a relic or spell book found, a level gained
@@ -317,23 +335,23 @@ local function watch(out, ui)
     for k = 0, 4 do
       if (now.books >> k) & 1 == 1 and (prev.books >> k) & 1 == 0 then
         n = n + 1
-        found = { title = "SPELL BOOK", name = D.name[S_BOOK_FIRST + k], sub = D.desc[S_BOOK_FIRST + k], img = "asset:ui/book-" .. k .. ".png", page = "book", relic = -1, book = k + 1 }
+        found = { title = "SPELL BOOK", name = D.name[S_BOOK_FIRST + k], sub = D.desc[S_BOOK_FIRST + k], img = "asset:game/book-" .. k .. ".png", page = "book", relic = -1, book = k + 1 }
       end
     end
     if now.level > prev.level then
       n = n + 1
-      found = { title = "LEVEL UP", name = "LEVEL " .. now.level, sub = "Max HP " .. prev.maxHp .. " > " .. now.maxHp, img = "asset:ui/crest.png", page = "status", relic = -1, book = -1 }
+      found = { title = "LEVEL UP", name = "LEVEL " .. now.level, sub = "Max HP " .. prev.maxHp .. " > " .. now.maxHp, img = "asset:game/portrait-juste.png", page = "status", relic = -1, book = -1 }
     end
     if found and n <= 3 then found.id = tick; found.untilTick = tick + 24; toast = found end
   end
   prev = now
   out.toastOn = toast ~= nil and tick < toast.untilTick and (tonumber(ui.toastHide) or -1) ~= toast.id
-  out.toast = toast or { id = 0, title = "", name = "", sub = "", img = "asset:ui/crest.png", page = "status", relic = -1, book = -1 }
+  out.toast = toast or { id = 0, title = "", name = "", sub = "", img = "asset:game/portrait-juste.png", page = "status", relic = -1, book = -1 }
 end
 
 function update(ui)
   if not romOk then
-    return { ready = false, waiting = true, maxim = false, wrongRom = mem.u32(0x08000000) ~= 0 and mem.read(0x080000AC, 4) ~= CODE }
+    return { ready = false, waiting = true, maxim = false, wrongRom = mem.u32(0x08000000) ~= 0 and not CODES[mem.read(0x080000AC, 4)] }
   end
   B = mem.read(R, BLOCK_N)
   local level, maxHp = b8(O.level), b16(O.maxHp)
@@ -364,6 +382,8 @@ function update(ui)
   elseif page == "relics" then pageRelics(out, ui)
   elseif page == "config" then pageConfig(out)
   elseif page == "map" then pageMap(out, ui) end
+  out.onStatus, out.onEquip, out.onItems, out.onBook, out.onRelics, out.onMap = page == "status", page == "equip", page == "items", page == "book", page == "relics", page == "map"
+  out.onConfig = page == "config"
   out.note = ui.note or ""
   watch(out, ui)
   return out
@@ -446,4 +466,50 @@ function actions.defaultKeys()
     if not ok then return fail(why) end
   end
   return { set = { note = "Default settings restored." } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Castlevania - Harmony of Dissonance (USA), ACHE v0, CRC32 88C1B562); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["ACHE"] = {
+    { 0x08495498, "A4560C08A0560C0898560C088C560C08" },
+  },
+  -- Europe (CRC32 521B3091)
+  ["ACHP"] = {
+    { 0x08495498, "A4560C08A0560C0898560C088C560C08" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Castlevania: Harmony of Dissonance (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Castlevania: Harmony of Dissonance (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

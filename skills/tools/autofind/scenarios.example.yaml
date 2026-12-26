@@ -1,0 +1,30 @@
+# <pack>/scenarios.yaml: what autofind needs to find a game's addresses. See AUTOFIND.md.
+game:
+  rom: ../ROMs/My Game (USA).gba            # relative to this file
+  save: ../ROMs/My Game (USA).sav           # optional: omit to boot a new game
+  variant: us                               # label only
+
+save:                                       # optional
+  transform: none                           # file bytes -> what the harness loads: none | swap8 | swap16
+  view: none                                # how values sit in the file: none | swap8 | swap16 | xor:0xNN (join with +)
+  ram: auto                                 # auto | none | {offset: 0x100, addr: 0x02000000, length: 0x7C14}: where the game keeps a copy of the save in RAM
+  menu: {from: boot, steps: "st w60 d w10 a w60 a w300"}   # optional: the button steps that make the GAME save (no checksum needed)
+  checksum: []                              # e.g. [{type: sum16, range: [0x0, 0x7FE], at: 0x7FE}]; find it: sav checksum-find
+
+boot:
+  steps: "w600 st w100 a w200"              # play.py steps: a b sel st r l u d R L wN hold:HEX:N
+  ready: {addr: 0x03002A9E, type: u8, equals: 255, timeout: 1200}   # RAM gate that says "game is playing"
+
+states:                                     # named menus/screens, each reached from another state by steps
+  item-menu: {from: boot, steps: "sel w60"}
+  status: {from: item-menu, steps: "R w60", hold: 0x4}   # hold = key mask kept down while the state is checked
+
+fields:
+  # known: the value the game shows right now. range: values the game accepts (sentinels stay inside it).
+  - {name: hp, type: u16, known: 120, range: [1, 999], read_in: item-menu, sav: {offset: 0x1240}}
+  - {name: gold, type: u32, known: 1500}
+  - {name: level, type: auto, known: 7}      # auto: the widest width that has surviving candidates
+  - name: potions
+    type: u8
+    known: 3
+    probes: [{steps: "d a w40", is: changed}]   # an action that changes only this field (use an item, spend gold)

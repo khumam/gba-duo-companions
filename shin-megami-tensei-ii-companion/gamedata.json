@@ -1,0 +1,216 @@
+{
+  "specVersion": 1,
+  "note": "Shin Megami Tensei II (Japan, A5TJ). Offsets and graphics tables are in NOTES.md; main.lua reads the ones below through G.",
+  "charsets": {},
+  "ram": {
+    "clock": {
+      "addr": "0x030051A4",
+      "type": "u32",
+      "expect": 523843608,
+      "note": "play clock in frames; 0 on the title / load list, so the pack waits while it is 0"
+    },
+    "macca": {
+      "addr": "0x03005198",
+      "type": "u32",
+      "expect": 417221,
+      "note": "Macca (the 't' counter)"
+    },
+    "mag": {
+      "addr": "0x0300519C",
+      "type": "u32",
+      "expect": 99453,
+      "note": "MAG counter"
+    },
+    "capacity": {
+      "addr": "0x03005183",
+      "type": "u8",
+      "expect": 12,
+      "note": "COMP demon capacity (MEMORY n/12)"
+    },
+    "formation": {
+      "addr": "0x030050E0",
+      "type": "u8",
+      "count": 6,
+      "expect": [
+        0,
+        1,
+        11,
+        255,
+        9,
+        255
+      ],
+      "note": "party slot -> member id, FF empty"
+    },
+    "member0Level": {
+      "addr": "0x030046CD",
+      "type": "u8",
+      "expect": 59,
+      "note": "member struct base 0x030046C0, stride 0x80: +0x0D level (ids 0-3 humans, 4-15 demons)"
+    },
+    "member0Hp": {
+      "addr": "0x030046D8",
+      "type": "u16",
+      "expect": 674,
+      "note": "member +0x18 HP, +0x1A max HP, +0x1C MP, +0x1E max MP"
+    },
+    "member0Exp": {
+      "addr": "0x030046C8",
+      "type": "u32",
+      "expect": 347052,
+      "note": "member +0x08 EXP"
+    },
+    "enemyCount": {
+      "addr": "0x0203CB98",
+      "type": "u16",
+      "expect": 0,
+      "note": "EWRAM enemy count; records at 0x0203CBA0 (stride 0x80) stay stale after a fight"
+    },
+    "encounter": {
+      "addr": "0x0203CB9E",
+      "type": "u16",
+      "expect": 0,
+      "note": "1 while an encounter is on screen"
+    },
+    "battleCursor": {
+      "addr": "0x03006498",
+      "type": "u8",
+      "note": "battle command index 0-3 (FIGHT TALK ESCAPE AUTO): the pack's only write, gated by the checks in commandIndex()"
+    }
+  },
+  "rom": {
+    "nextLevel": {
+      "kind": "table",
+      "addr": "0x081A60B4",
+      "type": "u32",
+      "count": 99,
+      "stride": 4,
+      "expect": [
+        0,
+        10,
+        40,
+        100,
+        200,
+        350,
+        560,
+        840,
+        1200,
+        1650,
+        2200,
+        2860,
+        3640,
+        4550,
+        5600,
+        6800,
+        8160,
+        9690,
+        11400,
+        13300,
+        15400,
+        17710,
+        20240,
+        23000,
+        26000,
+        29250,
+        32760,
+        36540,
+        40600,
+        44950,
+        49600,
+        54560,
+        59840,
+        65450,
+        71400,
+        77700,
+        84360,
+        91390,
+        98800,
+        106600,
+        114800,
+        123410,
+        132440,
+        141900,
+        151800,
+        162150,
+        172960,
+        184249,
+        196000,
+        208250,
+        221000,
+        234260,
+        248040,
+        262350,
+        277200,
+        292600,
+        308560,
+        325090,
+        342200,
+        359900,
+        378200,
+        397110,
+        416640,
+        436800,
+        457600,
+        479050,
+        501160,
+        523940,
+        547400,
+        571550,
+        596400,
+        621960,
+        648240,
+        675250,
+        703000,
+        731500,
+        760760,
+        790790,
+        821600,
+        853200,
+        885600,
+        918810,
+        962840,
+        997700,
+        1033400,
+        1069950,
+        1107360,
+        1145640,
+        1184800,
+        1224850,
+        1264800,
+        1307660,
+        1350440,
+        1394150,
+        1438800,
+        1484400,
+        1530960,
+        1578490,
+        1627000
+      ],
+      "note": "EXP to reach level n+1 (indexed by level)"
+    }
+  },
+  "builds": [
+    {
+      "id": "jp",
+      "gameCode": [
+        "A5TJ"
+      ],
+      "version": [
+        0
+      ],
+      "crc32": [
+        "0xaf40cc99"
+      ],
+      "probe": [
+        {
+          "addr": "0x080000A0",
+          "text": "DDS_2"
+        },
+        {
+          "addr": "0x080000AC",
+          "text": "A5TJ"
+        }
+      ],
+      "note": "Japan ROM, game code A5TJ, header version 0, CRC32 af40cc99."
+    }
+  ]
+}

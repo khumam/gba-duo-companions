@@ -42,3 +42,14 @@ Harness path from the title (`base`): `w200 a w300 st w200 st w200 a w200 a w500
 
 Device check; Europe / Japan releases; B / W / L record; the world map (FE8's overworld) as a page; Glen-style
 equip check in the harness.
+
+## Europe (BE8P) support (2026-11-30, not device-tested)
+- Europe ROM used: "2215 - Fire Emblem - The Sacred Stones (E)(Rising Sun)", CRC32 B3005195 (32 MB, En/De/Fr/Es/It;
+  boots into a language menu). The USA Virtual Console dump differs from the cartridge by 66 bytes of code only.
+- RAM: the same; every RAM address the pack reads is used by the same code in both ROMs.
+- ROM addresses (`RELEASES` in main.lua) from the literal pools of the same functions in the Europe ROM: Huffman tree
+  0x08356004, root pointer 0x0835B8A8, text 0x0835B8AC, characters 0x08EFFFCC (entry 0 is a blank placeholder; the rows
+  match the USA ones apart from Europe's own text ids), items 0x08F05DAC, portraits 0x08FA8E60, icons 0x087A39C0 / palette
+  0x087AA9C0 / symbols 0x087AA9E0, chapters 0x08FACB2C.
+- Checked offline with a new game in both ROMs (prologue): identical output on every page, every ROM-drawn picture decodes
+  to the same bytes. probe() accepts the USA cartridge, the USA Virtual Console dump and Europe.

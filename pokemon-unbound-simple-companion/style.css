@@ -1,0 +1,35 @@
+/* Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skills/tools/packkit/css.py .   Everything seen is drawn from the player's ROM; this only places it. */
+image { image-rendering: pixelated; }
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; background-color: #000000; }
+/* the margin round each page: black, the colour the game's own screens end in */
+#screen.page-card { background-color: #737373; }
+
+/* GAME CHANGES: the app says whether writes are allowed */
+.gc-on { opacity: 0; }
+.gc-on.granted { opacity: 1; }
+.gc-off.granted { opacity: 0; }
+/* WIDE VIEW's value: a window onto a strip */
+.clip { position: absolute; overflow: hidden; }
+.strip { position: absolute; }
+
+.abs { position: absolute; }
+.full { left: 0; top: 0; width: 100%; height: 100%; }
+.fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+.ready, .waiting { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.gba-pic { left: 8.672px; top: 17.344px; width: 520.32px; height: 346.88px; }
+.stage { position: absolute; left: 8.672px; top: 17.344px; width: 520.32px; height: 346.88px; }
+.gba { position: relative; width: 520.32px; height: 346.88px; overflow: hidden; }
+/* BATTLE needs more rows: it starts at the top, and the arrow row of the tabs covers its last 8 */
+#screen.page-battle .stage { top: 0; height: 381.568px; }
+.gba.tall { height: 381.568px; }
+/* the tab row: the game's start menu bar, an arrow row above it */
+.nav { position: absolute; left: 8.672px; top: 364.224px; width: 520.32px; height: 104.064px; }
+/* the party's boxes carry a faint grid in the game */
+.grid { opacity: 0.16; }
+
+.hit { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; }
+.hit:pressed { background-color: #ffffff55; }

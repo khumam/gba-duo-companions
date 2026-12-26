@@ -43,11 +43,9 @@ bag = dict(
            it("REPEL", "x3", 86, "Repels weak wild POKéMON for 100 steps.", "350"), it("ESCAPE ROPE", "x1", 85, "Use to escape instantly from a cave or dungeon.", "550"),
            it("SUPER POTION", "x4", 22, "Restores the HP of one POKéMON by 50 points.", "700"), it("AWAKENING", "x1", 17, "Wakes up one sleeping POKéMON.", "250")],
     balls=[it("POKé BALL", "x12", 4, "A tool used for catching wild POKéMON.", "200"), it("GREAT BALL", "x3", 3, "A good, high-performance BALL.", "600")],
-    tmHm=[it("TM01 FOCUS PUNCH", "x1", 0, "Powerful, but may flinch.", "3000"), it("HM01 CUT", "x1", 0, "Cuts down thin trees.", "0")],
+    tmHm=[it("TM01 FOCUS PUNCH", "x1", 289, "Powerful, but may flinch.", "3000"), it("HM01 CUT", "x1", 339, "Cuts down thin trees.", "0")],
     berries=[it("ORAN BERRY", "x6", 139, "Restores 10 HP when held.", "20"), it("CHERI BERRY", "x2", 133, "Heals paralysis when held.", "20")],
-    keyItems=[dict(it("BIKE", "", 0, "A folding bike that lets you travel faster.", "0"), hasIcon=False)], total="24", used="12", capacity="186", hasAny=True, isEmpty=False)
-for k in ("tmHm",): 
-    for x in bag[k]: x["icon"] = "asset:items/tm.png"
+    keyItems=[it("MACH BIKE", "", 259, "A folding bike that lets you travel faster.", "0")], total="24", used="12", capacity="186", slotsPct=round(12/186, 3), hasAny=True, isEmpty=False)
 youmon = dict(party[0]); youmon["sprite"] = "asset:pokemon/back/258.png"
 foe = mon(261, "POOCHYENA", 3, 12, 15, ["dark"], status="", moves=[])
 foe["sprite"] = "asset:pokemon/261.png"
@@ -66,8 +64,11 @@ d = dict(ready=True, waiting=False, time="12:41", money="3,000", dexSeen="5", de
          badges=[dict(src=f"asset:ui/badge{i + 1}.png", locked=i >= 3, earned=i < 3, name=n) for i, n in enumerate(["STONE", "KNUCKLE", "DYNAMO", "HEAT", "BALANCE", "FEATHER", "MIND", "RAIN"])],
          trainer=dict(name="KIRA", id="22447"), partyCount="6", party=party,
          team=dict(hp=str(tot), maxHp=str(mx), hpPct=round(tot / mx, 3), hpHigh=tot / mx > .5, hpMid=.2 < tot / mx <= .5, hpLow=tot / mx <= .2, avg="8"),
-         bag=bag, dex=dexd, map=dict(image="asset:ui/map.png", route="LITTLEROOT TOWN", kind="TOWN", px="9", py="8", live=True, off=False, hasMe=True, ratio="1.9300", mx="40.00%", my="55.00%"),
+         bag=bag, dex=dexd, map=dict(image="asset:ui/map.png", route="LITTLEROOT TOWN", kind="TOWN", px="9", py="8", live=True, off=False, hasMe=True, ratio="1.9300", mx="40.00%", my="55.00%", hasWild=True, noWild=False, wildMethod="GRASS", wild=[dict(name="ZIGZAGOON", level="Lv2-3", chance="45%", sprite="asset:pokemon/263.png"), dict(name="POOCHYENA", level="Lv2-3", chance="45%", sprite="asset:pokemon/261.png"), dict(name="WURMPLE", level="Lv2-3", chance="10%", sprite="asset:pokemon/265.png")]),
          battle=dict(inBattle=True, noBattle=False, balls="12", bagText="24 ITEMS", runText="OK", best="BEST: WATER GUN x2", bestName="BEST: WATER GUN", actFight=True, actBag=False, actMon=False, actRun=False, you=youmon, foe=foe, youMon=party[0], foeMon=mon(261, "POOCHYENA", 3, 12, 15, ["dark"], moves=MOVES[:2], ability="RUN AWAY", at="Makes escaping easier."), moves=bm),
          ui={"set": {k: party[0][k] for k in ["name", "level", "dex", "sprite", "types", "hp", "maxHp", "hpPct", "hpHigh", "hpMid", "hpLow", "male", "female", "ot", "id", "ability", "abilityText", "nature", "metLevel", "metPlace", "toNext", "expPct", "item", "ribbon", "heldIcon", "hasHeld", "friendPct", "statRows", "exp", "friendship", "moves", "moveDesc", "contestDesc", "condition", "sheen", "sheenPct", "status", "hasStatus"]} | dict(selName="POTION", selDesc="Restores the HP of one POKéMON by 20 points.", selIcon="asset:items/13.png", selHasIcon=True, selQty="x5", selPrice="300")})
+rest = [dict(p, wide=False) for p in party[1:]]
+if len(rest) % 2: rest[-1]["wide"] = True
+d.update(hasParty=True, lead=party[0], rest=rest, _ambientLabel="ON", _writePermLabel="OFF", nav_bag=True)
 json.dump(d, open(os.path.join(os.path.dirname(__file__), "..", "preview-data.json"), "w"), indent=1, ensure_ascii=False)
 print("ok")

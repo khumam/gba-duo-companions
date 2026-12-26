@@ -1,0 +1,249 @@
+"""Writes layout.json: the game's own menus on the second screen, 1 GBA pixel = 1 ap.
+
+    python3 art/layout.py        (from the pack folder)
+
+The screen is 248 x 216 ap. Each page is a 240 x 160 game screen (at 4, 10) built from the player's ROM by the Lua,
+as up to four stacked pictures, with tap areas over the game's own spots. Under it, the tab row (240 x 24 at 4, 182).
+Coordinates below are GBA pixels inside the game screen (see NOTES.md).
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+AP = 2.168
+
+
+def px(v):
+    return "%.3fpx" % (v * AP)
+
+
+def rect(x, y, w, h):
+    return {"left": px(x), "top": px(y), "width": px(w), "height": px(h)}
+
+
+def box(cls, children=(), at=None, **kw):
+    n = {"type": "box", "class": cls, "children": list(children), **kw}
+    if at:
+        n["style"] = rect(*at)
+    return n
+
+
+def image(cls, src, at=None, **kw):
+    n = {"type": "image", "class": cls, "src": src, **kw}
+    if at:
+        n["style"] = rect(*at)
+    return n
+
+
+def hit(at, on_click, **kw):
+    return {"type": "button", "class": "hit", "style": rect(*at), "children": [], "onClick": on_click, **kw}
+
+
+def go(page):
+    return {"navigate": page}
+
+
+def setv(**kw):
+    return {"set": kw}
+
+
+def call(name, *args):
+    return {"call": name, "args": list(args)}
+
+
+def layers(prefix, names=("bg", "box", "txt", "obj", "win")):
+    return [image("abs full", "$%s.%s" % (prefix, n)) for n in names]
+
+
+CLEAR = setv(menu="", swap=-1, note="", move="")
+
+
+def page_party():
+    kids = layers("party")
+    kids.append(hit((8, 24, 80, 56), call("slot", 0, "{ui.swap}"), visibleIf="$party.s0"))
+    for i in range(1, 6):
+        kids.append(hit((96, 8 + (i - 1) * 24, 144, 24), call("slot", i, "{ui.swap}"), visibleIf="$party.s%d" % i))
+    kids.append(hit((184, 132, 56, 24), CLEAR, visibleIf="$party.cancel"))
+    # the action menu: SUMMARY, SWITCH, CANCEL, in a window whose first line is at y 105
+    kids.append(box("abs fill", [
+        hit((144, 104, 96, 16), [setv(**{"menu": "", "note": "", "tab": "0", "move": "", "from": "", "foe": ""}),
+                                 go("summary")]),
+        hit((144, 120, 96, 16), call("switch", "{ui.sel}")),
+        hit((144, 136, 96, 16), CLEAR),
+    ], visibleIf="$party.menu"))
+    return kids
+
+
+def page_bag():
+    kids = layers("bag")
+    # the pocket arrows beside the pocket's name, and the bag itself
+    kids.append(hit((0, 0, 56, 32), call("pocket", -1, "{bag.pocket}")))
+    kids.append(hit((56, 0, 56, 32), call("pocket", 1, "{bag.pocket}")))
+    kids.append(hit((36, 34, 64, 64), call("pocket", 1, "{bag.pocket}")))
+    for i in range(8):
+        kids.append(hit((112, 16 + i * 16, 128, 16), call("bagRow", i, "{bag.pocket}", "{bag.top}")))
+    # the list arrows (nothing happens at an end of the list)
+    kids.append(hit((148, 0, 48, 16), call("bagScroll", -1, "{bag.pocket}", "{bag.row}", "{bag.top}")))
+    kids.append(hit((148, 144, 48, 16), call("bagScroll", 1, "{bag.pocket}", "{bag.row}", "{bag.top}")))
+    return kids
+
+
+def page_dex():
+    kids = layers("dex")
+    # the rows of the list, three above the cursor and four below
+    for k in range(-3, 5):
+        kids.append(hit((132, 73 + k * 16, 100, 16), call("dexRow", k, "{dex.sel}")))
+    # the pictures: the one above, the cursor's own, the one below
+    kids.append(hit((64, 0, 64, 46), call("dexRow", -1, "{dex.sel}")))
+    kids.append(hit((64, 48, 64, 64), call("dexRow", 0, "{dex.sel}")))
+    kids.append(hit((64, 114, 64, 46), call("dexRow", 1, "{dex.sel}")))
+    # the arrows: seven entries at a time
+    kids.append(hit((160, 0, 48, 20), call("dexJump", -7, "{dex.sel}")))
+    kids.append(hit((160, 146, 48, 14), call("dexJump", 7, "{dex.sel}")))
+    return kids
+
+
+def page_entry():
+    kids = layers("entry", ("bg", "box", "txt")) + [image("abs", "$entry.obj", (0, 0, 240, 24))]
+    kids.append(hit((176, 0, 64, 18), go("dex")))
+    kids.append(hit((16, 24, 64, 64), call("dexNext", "{entry.sel}")))
+    return kids
+
+
+def page_card():
+    kids = layers("card", ("bg", "box", "txt", "obj"))
+    kids.append(hit((8, 8, 224, 144), call("flip", "{ui.flip}")))
+    return kids
+
+
+# The region map's sections: (id, x, y, w, h) in the game's 28 x 15 cells; routes first, the towns on top of them.
+SPOTS = [(16, 4, 10, 1, 1), (17, 2, 9, 2, 1), (18, 4, 8, 4, 1), (19, 0, 7, 1, 3), (20, 0, 10, 1, 3), (21, 0, 13, 3, 1),
+         (22, 3, 14, 3, 1), (23, 6, 14, 2, 1), (24, 8, 12, 1, 3), (25, 8, 7, 1, 3), (26, 8, 0, 1, 6), (27, 6, 3, 2, 1),
+         (28, 4, 0, 4, 1), (29, 1, 0, 2, 3), (30, 0, 2, 1, 3), (31, 1, 5, 4, 1), (32, 5, 6, 3, 1), (33, 10, 6, 2, 1),
+         (34, 11, 0, 1, 6), (35, 13, 0, 1, 4), (36, 14, 3, 4, 1), (37, 16, 4, 1, 2), (38, 12, 6, 5, 1), (39, 20, 3, 4, 3),
+         (40, 24, 3, 2, 2), (41, 20, 6, 3, 3), (42, 23, 6, 3, 3), (43, 23, 9, 4, 1), (44, 24, 10, 2, 1),
+         (45, 21, 10, 3, 1), (46, 18, 10, 3, 1), (47, 15, 10, 2, 1), (48, 12, 10, 3, 1), (49, 9, 10, 3, 1),
+         (0, 4, 11, 1, 1), (1, 4, 9, 1, 1), (2, 2, 14, 1, 1), (3, 5, 3, 1, 1), (4, 3, 0, 1, 1), (5, 4, 6, 1, 1),
+         (6, 17, 10, 1, 1), (7, 1, 9, 1, 1), (8, 8, 10, 1, 2), (9, 8, 6, 2, 1), (10, 0, 5, 1, 2), (11, 12, 0, 1, 1),
+         (12, 18, 3, 2, 1), (13, 24, 5, 2, 1), (14, 21, 7, 1, 1), (15, 27, 8, 1, 2), (56, 6, 1, 2, 2),
+         (57, 16, 2, 1, 1), (58, 22, 12, 1, 1), (73, 12, 14, 1, 1)]
+
+
+def page_map():
+    kids = layers("map", ("bg", "box", "txt", "obj", "win"))
+    for sec, x, y, w, h in SPOTS:
+        grow = 3 if sec < 16 else 0  # a town is one cell: a little more for a fingertip
+        kids.append(hit((8 * x + 8 - grow, 8 * y + 16 - grow, 8 * w + 2 * grow, 8 * h + 2 * grow),
+                        call("spot", str(sec))))
+    kids.append(hit((128, 120, 112, 24), call("spot", "")))
+    return kids
+
+
+def page_option():
+    kids = layers("option", ("bg", "txt"))
+    kids += [image("abs full gc-on", "$option.changesOn", classIf={"granted": "$_writePerm"}),
+             image("abs full gc-off", "$option.changesOff", classIf={"granted": "$_writePerm"})]
+    values = {0: ("speed", [(116, 36), (154, 30), (186, 32)]), 1: ("scene", [(116, 40), (184, 32)]),
+              2: ("style", [(116, 48), (184, 32)]), 4: ("button", [(116, 46), (164, 24), (190, 28)])}
+    for row in range(6):
+        y = 40 + 16 * row
+        kids.append(hit((16, y, 208, 16), call("option", str(row))))
+        if row in values:
+            field, at = values[row]
+            for value, (x, w) in enumerate(at):
+                kids.append(hit((x, y, w, 16), call("option", str(row), field, str(value))))
+    kids.append(hit((112, 120, 104, 16), call("option", "5", "frame")))
+    kids.append(hit((16, 136, 208, 16), call("writePermission")))
+    # WIDE VIEW, the last row: the app's own action. Its value is a strip of three, slid by the app's state
+    # (0 off, 1 wide, 2 XL)
+    strip = box("strip", [image("abs full", "$option.wide")], (0, 0, 72, 48),
+                bindStyle={"top": "calc({_wideMode} * -%s)" % px(16)})
+    kids.append(box("clip", [strip], (120, 152, 72, 16)))
+    pick = setv(opt="7")  # the cursor goes to the row too
+    kids.append(hit((16, 152, 100, 16), [call("wideView", "toggle"), pick]))
+    for mode, x, w in (("off", 118, 28), ("on", 146, 24), ("extra", 170, 24)):
+        kids.append(hit((x, 152, w, 16), [call("wideView", mode), pick]))
+    return kids
+
+
+def page_battle():
+    # 240 x 176: the windows, the cards (top 104), the commands (under it)
+    kids = [image("abs full", "$battle.frame")]
+    kids += [image("abs", "$battle.%s" % n, (0, 0, 240, 104)) for n in ("cards", "bits", "mons")]
+    kids += [image("abs", "$battle.%s" % n, (0, 104, 240, 72)) for n in ("cmd", "icons")]
+    # a card opens that Pokemon's summary
+    kids.append(hit((0, 0, 120, 104), call("peek", "foe")))
+    kids.append(hit((120, 0, 120, 104), call("peek", "own")))
+    # FIGHT, POKe BALL / BAG, POKeMON, RUN
+    kids.append(hit((0, 104, 176, 40), call("setAction", "0"), visibleIf="$battle.action"))
+    kids.append(hit((176, 104, 64, 40), call("ball"), visibleIf="$battle.canBall"))
+    for i in range(1, 4):
+        kids.append(hit((80 * (i - 1), 144, 80, 32), call("setAction", str(i)), visibleIf="$battle.action"))
+    # the four moves and BACK
+    for i in range(4):
+        kids.append(hit((8 + 98 * (i % 2), 106 + 34 * (i // 2), 98, 34), call("setMove", str(i)), visibleIf="$battle.moves"))
+    kids.append(hit((208, 104, 32, 72), call("back"), visibleIf="$battle.moves"))
+    return kids
+
+
+def page_summary():
+    kids = layers("summary")
+    # the page dots of the header
+    for i in range(4):
+        kids.append(hit((88 + i * 16, 0, 16, 18), setv(tab=str(i), move=""), visibleIf="$summary.tabs"))
+    # the button at the top right: CANCEL / INFO, as the screen says
+    top = (176, 0, 64, 18)
+    kids.append(hit(top, [CLEAR, go("party")], visibleIf="$summary.back"))
+    kids.append(hit(top, [CLEAR, setv(**{"from": "", "foe": ""}), go("battle")], visibleIf="$summary.fight"))
+    kids.append(hit(top, setv(move="1"), visibleIf="$summary.pick"))
+    kids.append(hit(top, setv(move=""), visibleIf="$summary.drop"))
+    # the portrait: next Pokemon
+    kids.append(hit((8, 32, 64, 64), call("next", "{ui.sel}"), visibleIf="$summary.own"))
+    for i in range(4):
+        kids.append(hit((80, 32 + i * 16, 160, 16), setv(move=str(i + 1)), visibleIf="$summary.m%d" % i))
+    kids.append(hit((80, 96, 160, 16), setv(move=""), visibleIf="$summary.drop"))
+    return kids
+
+
+TALL = ("battle", "option")  # these pages are 176 high instead of 160 (style.src.css)
+
+PAGES = [("party", page_party()), ("battle", page_battle()), ("summary", page_summary()), ("bag", page_bag()), ("dex", page_dex()),
+         ("entry", page_entry()), ("card", page_card()), ("map", page_map()), ("option", page_option())]
+
+# the tab row's cells, the same numbers as NAV in main.lua
+NAV = [("party", 9, 43), ("bag", 57, 23), ("dex", 85, 43), ("card", 133, 28), ("map", 166, 23), ("option", 194, 37)]
+
+
+def nav():
+    kids = [image("abs full", "$nav")]
+    for page, x, w in NAV:
+        if page in ("card", "map"):  # during a battle BATTLE takes their cells (main.lua BATTLE_NAV)
+            kids.append(hit((x, 0, w, 24), [CLEAR, go(page)], visibleIf="$noBattle"))
+        else:
+            kids.append(hit((x, 0, w, 24), [CLEAR, go(page)]))
+    kids.append(hit((133, 0, 56, 24), [CLEAR, go("battle")], visibleIf="$inBattle"))
+    return box("nav", kids)
+
+
+layout = {
+    "type": "box", "id": "screen",
+    "classIf": {"page-party": "$onParty", "page-summary": "$onSummary", "page-bag": "$onBag", "girl": "$onBagGirl",
+                "page-dex": "$onDex", "page-card": "$onCard", "page-map": "$onMap", "page-option": "$onOption", "page-entry": "$onEntry", "national": "$onNat",
+                "page-battle": "$onBattle"},
+    "children": [
+        box("waiting", [
+            image("abs gba-pic", "$wait"),
+            hit((4 + 88, 10 + 104, 64, 24), setv(openEarly="1")),
+        ], visibleIf="$waiting"),
+        box("ready", [
+            {"type": "pages", "class": "stage", "state": "page", "initial": "party",
+             "pages": [{"name": n, "child": box("gba tall" if n in TALL else "gba", kids)} for n, kids in PAGES]},
+            nav(),
+        ], visibleIf="$ready"),
+    ],
+}
+
+with open(os.path.join(HERE, "..", "layout.json"), "w") as f:
+    json.dump(layout, f, separators=(",", ":"))
+    f.write("\n")
+print("ok layout.json")

@@ -1,0 +1,137 @@
+/* Drill Dozer companion, 2026-12-01, built from the Red Dozer Trailer screens in art/ref/.
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the orange ring backdrop is the surface, white / dark-red windows and the red / blue pills the structure,
+   and the game's blue tag the one accent (open tab, chosen treasure / stage / row). */
+:root {
+  --orange: #ffad18; --orange-d: #ff9c52; --peach: #ffd6ce; --red: #ce0800; --red-d: #941818; --red-l: #ff5252;
+  --wine: #a53142; --wine-l: #ff8c8c; --cream: #f7ffce; --white: #ffffff; --grey: #636363;
+  --green: #73ce63; --green-l: #adefa5; --tan: #c6a573;
+  --blue: #2973a5; --blue-m: #398cc6; --blue-l: #52adef; --sky: #84bdff; --sky-l: #ceefff; --purple: #63529c; --lilac: #c67bef;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--grey); }
+.grow { flex: 1; }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--orange); background-image: url("assets/ui/rings.png"); background-size: cover; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 3ap 4ap 3ap; gap: 3ap; }
+
+/* the blue title tag ("Equipment"), white letters with a dark edge */
+.top { flex-direction: row; align-items: center; height: 15ap; flex-shrink: 0; }
+.btag { height: 15ap; padding: 0 8ap; justify-content: center; background-color: var(--blue-m); border: 1ap solid var(--blue);
+  border-radius: 7ap; box-shadow: 0 2ap 0 var(--blue); }
+.btag-t { font-size: 13ap; color: var(--white); text-shadow: 1ap 1ap 0 var(--blue); }
+.count { font-size: 13ap; color: var(--white); text-shadow: 1ap 1ap 0 var(--red-d); }
+
+/* dark-red message window with cream text */
+.msg { height: 34ap; flex-shrink: 0; justify-content: center; padding: 3ap 7ap; background-color: var(--wine);
+  border: 1ap solid var(--wine-l); border-radius: 3ap; }
+.msg-t { font-size: 11ap; color: var(--cream); white-space: normal; line-height: 1.1; }
+.minfo { flex-direction: row; align-items: center; gap: 4ap; }
+
+/* ---- Equipment: the bento ------------------------------------------------------------------------------------- */
+.bento { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.hero { width: 86ap; flex-shrink: 0; align-items: center; justify-content: center; gap: 4ap;
+  background-color: var(--red); border: 1ap solid var(--red-d); border-radius: 6ap; box-shadow: 0 2ap 0 var(--red-d); }
+.jill { width: 64ap; height: 64ap; }
+.where { padding: 2ap 5ap; background-color: var(--lilac); border: 1ap solid var(--white); border-radius: 2ap; }
+.where-t { font-size: 10ap; color: var(--white); text-shadow: 1ap 1ap 0 var(--purple); }
+.bright { flex: 1; min-width: 0; gap: 3ap; }
+.stats { flex: 1; min-height: 0; justify-content: center; gap: 2ap; padding: 3ap 4ap; background-color: var(--peach);
+  border: 1ap solid var(--white); border-radius: 6ap; }
+.srow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 3ap; height: 19ap; padding: 0 2ap; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 9ap; }
+.srow:pressed { background-color: var(--white); }
+.srow.on { background-color: var(--white); }
+.lpill { width: 54ap; height: 13ap; justify-content: center; align-items: center; background-color: var(--red);
+  border: 1ap solid var(--white); border-radius: 7ap; flex-shrink: 0; }
+.lpill-t { font-size: 11ap; color: var(--white); text-shadow: 1ap 1ap 0 var(--red-d); }
+.sicon { width: 16ap; height: 16ap; flex-shrink: 0; }
+.vpill { flex: 1; height: 13ap; justify-content: center; padding: 0 5ap; background-color: var(--sky); border-radius: 2ap; }
+.vpill-t { font-size: 12ap; color: var(--white); text-shadow: 1ap 1ap 0 var(--blue); }
+.tpips { flex-direction: row; gap: 2ap; padding-left: 78ap; margin-top: -1ap; }
+.tpip { width: 7ap; height: 4ap; background-color: var(--white); border: 1ap solid var(--green); }
+.tpip.on { background-color: var(--green); }
+.pair { flex-direction: row; gap: 3ap; height: 32ap; flex-shrink: 0; }
+.cnt { flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; padding: 0 6ap; margin: 0; background-color: var(--white); border: 1ap solid var(--green);
+  border-radius: 4ap; box-shadow: 0 2ap 0 var(--green); }
+.cnt:pressed { box-shadow: none; transform: translate(0, 2ap); }
+.cnt.wide { flex: 3; }
+.cnt.narrow { flex: 2; }
+.cnt-l { font-size: 9ap; color: var(--grey); letter-spacing: 0.5ap; }
+.cnt-v { font-size: 15ap; color: var(--red); }
+.bchips { flex-direction: row; gap: 3ap; }
+.bchip { height: 13ap; padding: 0 4ap; justify-content: center; border: 1ap solid var(--wine-l); border-radius: 2ap; opacity: 0.45; }
+.bchip.got { opacity: 1; }
+.bchip.on { background-color: var(--blue-m); border-color: var(--white); }
+.bchip-t { font-size: 11ap; color: var(--cream); }
+
+/* ---- Treasures: a white list window with a green edge, and the chosen treasure big ------------------------------ */
+.tsplit { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.twin { flex: 1; min-width: 0; padding: 3ap; background-color: var(--white); border: 2ap solid var(--green); border-radius: 4ap; }
+.tgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2ap; }
+.ttile { position: relative; height: 36ap; align-items: center; justify-content: center; padding: 0; margin: 0; background-color: var(--white);
+  border: 1ap solid var(--green-l); border-radius: 3ap; }
+.ttile:pressed { background-color: var(--green-l); }
+.ttile.on { background-color: var(--sky-l); border-color: var(--blue-m); }
+.tq { font-size: 20ap; color: var(--green-l); }
+.tq.big { font-size: 44ap; color: var(--red-l); }
+.tpic { width: 32ap; height: 32ap; }
+.tno { position: absolute; left: 1ap; top: 1ap; height: 8ap; padding: 0 1ap; justify-content: center; background-color: var(--orange);
+  border-radius: 1ap; }
+.tno.big { position: relative; left: 0; top: 0; height: 12ap; padding: 0 2ap; }
+.tno-t { font-size: 8ap; color: var(--white); }
+.tno.big .tno-t { font-size: 11ap; }
+.tdetail { width: 82ap; flex-shrink: 0; align-items: center; justify-content: center; gap: 4ap; padding: 4ap;
+  background-color: var(--red); border: 1ap solid var(--red-d); border-radius: 6ap; }
+.tbig { width: 64ap; height: 64ap; align-items: center; justify-content: center; }
+.tbig-i { width: 64ap; height: 64ap; }
+.tname { flex-direction: row; align-items: center; gap: 3ap; }
+.tname-t { font-size: 12ap; color: var(--white); white-space: normal; text-shadow: 1ap 1ap 0 var(--red-d); }
+
+/* ---- Map: the areas as the game names them, cleared ones flagged ----------------------------------------------- */
+.mwin { flex: 1; min-height: 0; padding: 3ap; background-color: var(--white); border: 2ap solid var(--green); border-radius: 4ap; }
+.mrows { flex: 1; min-height: 0; overflow: auto; }
+.mrow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 5ap; height: 16ap; flex-shrink: 0; padding: 0 4ap;
+  margin: 0; background-color: var(--white); border-width: 0; border-radius: 2ap; }
+.mrow.odd { background-color: #f4fbf2; }
+.mrow:pressed { background-color: var(--green-l); }
+.mrow.on { background-color: var(--sky-l); }
+.m-area { width: 58ap; font-size: 11ap; color: var(--tan); }
+.mrow.secret .m-area { color: var(--lilac); }
+.m-place { font-size: 13ap; color: var(--grey); }
+.mflag { height: 11ap; padding: 0 3ap; justify-content: center; background-color: var(--red); border-radius: 2ap; }
+.mflag.todo { background-color: var(--green-l); }
+.mflag-t { font-size: 9ap; color: var(--white); }
+
+/* ---- alerts and the tab bar ------------------------------------------------------------------------------------ */
+.alert { height: 16ap; flex-shrink: 0; justify-content: center; padding: 0 6ap; margin: 0 4ap 2ap;
+  background-color: var(--blue-m); border: 1ap solid var(--white); border-radius: 8ap; }
+.alert:pressed { background-color: var(--blue); }
+.alert-t { font-size: 12ap; color: var(--white); }
+/* the trailer menu's pale-blue bar with purple words; the open page is the blue tag */
+.tabbar { flex-direction: row; align-items: center; height: 26ap; padding: 3ap 5ap 5ap; gap: 4ap; flex-shrink: 0;
+  background-color: var(--sky-l); border-top: 2ap solid var(--blue-m); }
+.ntab { flex: 1; height: 17ap; justify-content: center; align-items: center; padding: 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 8ap; }
+.ntab:pressed { background-color: var(--white); }
+.ntab.on { background-color: var(--blue-m); border: 1ap solid var(--blue); box-shadow: 0 2ap 0 var(--blue); }
+.ntab-t { font-size: 13ap; color: var(--purple); }
+.ntab.on .ntab-t { color: var(--white); text-shadow: 1ap 1ap 0 var(--blue); }
+
+/* ---- waiting screen ---------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 170ap; align-items: center; gap: 4ap; padding: 8ap 10ap; background-color: var(--wine);
+  border: 1ap solid var(--wine-l); border-radius: 4ap; }
+.w1 { font-size: 24ap; color: var(--orange); text-shadow: 1ap 1ap 0 var(--red-d); }
+.w2 { font-size: 11ap; color: var(--cream); }
+.wait-open { height: 17ap; padding: 0 14ap; justify-content: center; align-self: center; background-color: var(--blue-m);
+  border: 1ap solid var(--white); border-radius: 8ap; }
+.wait-open:pressed { background-color: var(--blue); }
+.wait-open-t { font-size: 13ap; color: var(--white); }

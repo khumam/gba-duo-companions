@@ -74,3 +74,8 @@ upside down), with the page's own name between them; the top bar now only names 
 is gone (its text repeated what the page shows); the Log page already shows its counts.
 Not done: an item / tank tracker per sector, a whole-sector map with item markers, door levels per room. They need
 per-room item data (not in the decompilation as a table) and late-game saves to check against.
+
+## Europe (BMXP) re-checked (2026-11-30)
+- Against "Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Virtual Console)": the BMXP art table is right (tiles decode
+  byte-equal to the USA ones, palettes and minimap tiles equal; the status-screen tilemap is Europe's own). probe() lets
+  BMXP through (PROBE_TRUSTED); the USA ROM passes its fingerprint.

@@ -96,6 +96,7 @@ end
 -- (pauseMenu.c: x * 160 / 0xF90 + 40), so Link's world position maps straight onto
 -- it. An unknown release falls back to the pack's drawn map.
 local rom_gfx = pack.require("rom_gfx")
+local dungeon_map = pack.require("dungeon_map")
 local FALLBACK_MAP = "asset:ui/map-terrain.png"
 
 -- Where each dungeon sits on that map, in %.
@@ -316,6 +317,11 @@ local function readDungeonMap(ui, inDungeon, idx, location)
   local meta = FLOORS[idx] or { 1, 3, 3 }
   local count, top, bossFloor = meta[1], meta[2], meta[3]
   local row = math.min(mem.u16(DUNGEON_MAP_Y) >> 11, count - 1)
+  local viewRow = row
+  if ui ~= nil and tonumber(ui.dungeonFloorVisit) == visit and tonumber(ui.dungeonFloorFrom) == row then
+    local picked = tonumber(ui.dungeonFloor)
+    if picked ~= nil then viewRow = math.max(0, math.min(count - 1, picked)) end
+  end
   local cleared = idx >= 1 and flag(idx + 1)
   local floors = {}
   for i = 0, count - 1 do
@@ -323,10 +329,13 @@ local function readDungeonMap(ui, inDungeon, idx, location)
     floors[#floors + 1] = {
       name = floorName(n),
       here = i == row,
+      selected = i == viewRow,
       -- The compass shows the boss's floor until the boss is beaten, as in the game.
       boss = hasCompass and not cleared and n == bossFloor,
     }
   end
+
+  local auto = dungeon_map.read(idx, viewRow, row, hasMap, hasCompass, cleared)
 
   local function item(kind, name, owned)
     return { name = name, icon = rom_gfx.dungeonItem(kind) or "", owned = owned, missing = not owned }
@@ -341,9 +350,16 @@ local function readDungeonMap(ui, inDungeon, idx, location)
     showWorld = showWorld,
     showDungeon = not showWorld,
     visit = visit,
+    linkRow = row,
     name = (entry and entry[2] or location):upper(),
-    floor = floorName(top - row),
+    floor = floorName(top - viewRow),
     floors = floors,
+    hasAutomap = auto ~= nil,
+    automap = auto or {
+      image = "", showLink = false, showLinkDim = false, linkX = "50", linkY = "50",
+      chests = {}, hasBoss = false, bossX = "50", bossY = "50",
+      hasEntry = false, entryX = "50", entryY = "50",
+    },
     items = {
       item("map", "MAP", hasMap),
       item("compass", "COMPASS", hasCompass),
@@ -524,4 +540,94 @@ function actions.equip(button, itemId)
     return { set = { menu = false, pick = "CAN'T CHANGE: " .. tostring(why), picked = true } }
   end
   return { set = { menu = false, pick = item_names.equip[id]:upper() .. " > " .. button, picked = true } }
+end
+
+-- Fields only the clean (slate) style binds: the selection in each grid, which button an item is on, and the inspector's lines.
+-- Layouts can't compare values, so the comparisons are made here.
+local function cleanFields(out, ui)
+  local a, b = mem.u8(EQUIPPED_A), mem.u8(EQUIPPED_B)
+  for _, s in ipairs(out.items or {}) do
+    local id = tonumber(s.equipKey)
+    s.onKey = (id and id == a and "A") or (id and id == b and "B") or ""
+    s.sel = ui.picked == true and s.name ~= "" and s.name == ui.pick
+  end
+  local pid = tonumber(ui.pickKey)
+  out.pickNone = ui.picked ~= true
+  out.pickNoEquip = pid == nil
+  if ui.picked ~= true then
+    out.pickOn, out.pickHelp = "Tap an item", "Pick an item, then Set to A or Set to B. You can also drag it onto A or B at the top."
+  elseif not pid then
+    out.pickOn, out.pickHelp = "Can't be equipped", "This one works on its own: there's nothing to put on a button."
+  else
+    out.pickOn = (pid == a and "On A") or (pid == b and "On B") or "Not equipped"
+    out.pickHelp = "Set it to A or B. If the other button holds it, the two swap."
+  end
+  for _, p in ipairs((out.kinstone and out.kinstone.pieces) or {}) do
+    p.sel = ui.kinPicked == true and p.name == ui.kinName and p.id == ui.kinId
+  end
+  out.kinNone = ui.kinPicked ~= true
+  local done = 0
+  for _, d in ipairs((out.quest and out.quest.dungeons) or {}) do if d.cleared then done = done + 1 end end
+  out.questDone = done .. " of 6 cleared"
+  for _, e in ipairs((out.quest and out.quest.elements) or {}) do e.state = e.owned and "Found" or "Not found yet" end
+  out.qNone = ui.qPicked ~= true
+end
+
+-- Style and theme switch (the Options page sets ui.style / ui.theme; UI state is not remembered, so every launch starts as Clean / Forest).
+local baseUpdate = update
+function update(ui)
+  local out = baseUpdate(ui)
+  local clean = (ui.style ~= "stone")
+  out.styleClean, out.styleStone = clean, not clean
+  out.showClean, out.showStone = (out.ready == true and clean), (out.ready == true and not clean)
+  local t = ui.theme
+  out.themeParchment, out.themeNight = (t == "parchment"), (t == "night")
+  out.themeForest = not (out.themeParchment or out.themeNight)
+  if clean and out.ready == true then cleanFields(out, ui) end
+  return out
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Legend of Zelda, The - The Minish Cap (USA), BZME v0, CRC32 ABCEBBB1); another revision, region or a patched ROM that moved them is turned down.
+-- PROBE_TRUSTED: other releases the pack was made for, let through on their game code (not fingerprinted here).
+local PROBE_BYTES = {
+  ["BZME"] = {
+    { 0x08935010, "0F0F000F0FF0FF00" },
+    { 0x082F3D78, "34080000280C0000" },
+    { 0x0811B588, "0400040005000800" },
+  },
+}
+local PROBE_TRUSTED = { ["BZMP"] = true, ["BZMJ"] = true }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for The Legend of Zelda: The Minish Cap. This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (The Legend of Zelda: The Minish Cap): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

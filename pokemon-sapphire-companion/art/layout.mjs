@@ -307,11 +307,14 @@ const badge = box("badge", [img("badge-img", "$src", { classIf: { off: "$locked"
 const optionsPage = box("options-area", [
   win("card-win", "TRAINER CARD", [
     box("id-card", [
-      box("id-band", [text("id-band-text", "{trainer.name}"), grow, text("id-band-no", "ID No.{trainer.id}")]),
-      idRow("MONEY", "¥{money}", "coin"),
-      idRow("TIME", "{time}", "clock"),
-      idRow("POKéDEX", "{dexCaught} OWN", "dex"),
-      idRow("BADGES", "{badgeCount}/8", "badge1"),
+      box("id-band", [text("id-band-text", "IDNo."), grow, text("id-no", "{trainer.id}")]),
+      box("id-rows", [
+        idRow("NAME", "{trainer.name}", "ball"),
+        idRow("MONEY", "{money}", "coin"),
+        idRow("TIME", "{time}", "clock"),
+        idRow("DEX", "{dexCaught}", "dex"),
+        idRow("BADGES", "{badgeCount}/8", "badge1"),
+      ]),
     ]),
   ]),
   box("side-col", [
@@ -392,7 +395,7 @@ const battleBar = box("bar", [{ type: "button", class: "bar-btn bar-full", onCli
 const layout = box(
   "screen-root",
   [
-    box("waiting", [box("boot", [img("boot-ball", ui("ball")), text("boot-title", "POKéMON"), text("boot-sub", "SAPPHIRE VERSION"), text("boot-pill", "GBA DUO COMPANION PACK")])], { classIf: { gone: "$ready" } }),
+    box("waiting", [box("boot", [img("boot-ball", ui("ball")), text("boot-title", "POKéMON"), text("boot-sub", "SAPPHIRE VERSION"), text("boot-pill", "GBA Duo companion pack")])], { classIf: { gone: "$ready" } }),
     box("shell", [
       {
         type: "pages",
@@ -413,5 +416,30 @@ const layout = box(
   { id: "screen" },
 );
 
+
+// The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages).
+function addOpenButton(root) {
+  const find = (n) => {
+    if (Array.isArray(n)) { for (const v of n) { const r = find(v); if (r) return r; } return null; }
+    if (n && typeof n === "object") {
+      if (n.type === "box" && n.children && n.children.length && (n.visibleIf === "$waiting" || (n.classIf && n.classIf.gone === "$ready"))) return n;
+      for (const v of Object.values(n)) { const r = find(v); if (r) return r; }
+    }
+    return null;
+  };
+  const holder = (n) => {
+    // the box holding the first text (the card with the title), so OPEN sits with it
+    for (const c of n.children || []) if (c && c.type === "text" && c.class) return n;
+    for (const c of n.children || []) if (c && typeof c === "object") { const r = holder(c); if (r) return r; }
+    if (n.child && typeof n.child === "object") return holder(n.child);
+    return null;
+  };
+  let box = find(root);
+  box = box && (holder(box) || box);
+  if (box && !box.children.some((c) => c && c.class === "wait-open"))
+    box.children.push({ type: "button", class: "wait-open", onClick: [{ set: { openEarly: "1" } }],
+                        children: [{ type: "text", class: "boot-title wait-open-t", text: "OPEN" }] });
+}
+addOpenButton(layout);
 fs.writeFileSync(new URL("../layout.json", import.meta.url), JSON.stringify(layout, null, 2) + "\n");
 console.log("ok");

@@ -1,0 +1,2277 @@
+{
+ "type": "box",
+ "class": "shell",
+ "children": [
+  {
+   "type": "box",
+   "class": "main",
+   "children": [
+    {
+     "type": "box",
+     "class": "layer",
+     "classIf": {
+      "hidden": "$ready"
+     },
+     "children": [
+      {
+       "type": "image",
+       "src": "$v.wait.wall",
+       "style": {
+        "position": "absolute",
+        "left": "8.672px",
+        "top": "0",
+        "width": "520.32px",
+        "height": "433.6px"
+       }
+      },
+      {
+       "type": "image",
+       "src": "$v.wait.box",
+       "style": {
+        "position": "absolute",
+        "left": "43.36px",
+        "top": "104.064px",
+        "width": "450.944px",
+        "height": "138.752px"
+       }
+      },
+      {
+       "type": "text",
+       "class": "notice",
+       "style": {
+        "position": "absolute",
+        "left": "43.36px",
+        "top": "281.84px",
+        "width": "450.944px",
+        "height": "86.72px"
+       },
+       "visibleIf": "$unsupported",
+       "text": "Use the USA release of The Eternal Duelist Soul."
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "class": "layer",
+     "visibleIf": "$ready",
+     "children": [
+      {
+       "type": "pages",
+       "class": "stage",
+       "initial": "cards",
+       "pages": [
+        {
+         "name": "cards",
+         "child": {
+          "type": "box",
+          "class": "page",
+          "children": [
+           {
+            "type": "image",
+            "src": "$v.cards.wall",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "input",
+            "class": "search",
+            "style": {
+             "position": "absolute",
+             "left": "10.84px",
+             "top": "2.168px",
+             "width": "299.184px",
+             "height": "30.352px"
+            },
+            "state": "query",
+            "placeholder": "Search cards",
+            "maxLength": 40,
+            "onSubmit": {
+             "set": {
+              "cardPage": 1,
+              "card": 0
+             }
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.prev",
+            "style": {
+             "position": "absolute",
+             "left": "316.528px",
+             "top": "0",
+             "width": "52.032px",
+             "height": "34.688px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.page",
+            "style": {
+             "position": "absolute",
+             "left": "368.56px",
+             "top": "0",
+             "width": "104.064px",
+             "height": "34.688px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.next",
+            "style": {
+             "position": "absolute",
+             "left": "474.792px",
+             "top": "0",
+             "width": "52.032px",
+             "height": "34.688px"
+            }
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "316.528px",
+             "top": "0",
+             "width": "52.032px",
+             "height": "34.688px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "cardPage": "{prevCardPage}",
+               "cardPageQuery": "{cardQuery}",
+               "card": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "474.792px",
+             "top": "0",
+             "width": "52.032px",
+             "height": "34.688px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "cardPage": "{nextCardPage}",
+               "cardPageQuery": "{cardQuery}",
+               "card": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "class": "list-box scroll",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "34.688px",
+             "width": "312.192px",
+             "height": "294.848px"
+            },
+            "children": [
+             {
+              "type": "list",
+              "class": "card-list",
+              "items": "$cards",
+              "template": {
+               "type": "row",
+               "class": "card-row",
+               "onClick": {
+                "set": {
+                 "card": "{id}"
+                }
+               },
+               "classIf": {
+                "chosen": "{selected}"
+               },
+               "children": [
+                {
+                 "type": "image",
+                 "src": "$mini",
+                 "class": "mini"
+                },
+                {
+                 "type": "image",
+                 "src": "$img",
+                 "class": "row-name"
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.art",
+            "style": {
+             "position": "absolute",
+             "left": "338.208px",
+             "top": "52.032px",
+             "width": "156.096px",
+             "height": "173.44px"
+            },
+            "visibleIf": "$hasCard"
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.frame",
+            "style": {
+             "position": "absolute",
+             "left": "320.864px",
+             "top": "34.688px",
+             "width": "190.784px",
+             "height": "208.128px"
+            },
+            "visibleIf": "$hasCard"
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.info",
+            "style": {
+             "position": "absolute",
+             "left": "327.368px",
+             "top": "255.824px",
+             "width": "208.128px",
+             "height": "69.376px"
+            },
+            "visibleIf": "$hasCard"
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.empty",
+            "style": {
+             "position": "absolute",
+             "left": "338.208px",
+             "top": "86.72px",
+             "width": "173.44px",
+             "height": "104.064px"
+            },
+            "visibleIf": "$emptyCards"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "320.864px",
+             "top": "34.688px",
+             "width": "208.128px",
+             "height": "294.848px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "view": "card"
+              }
+             }
+            ],
+            "visibleIf": "$hasCard"
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.strip",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "329.536px",
+             "width": "520.32px",
+             "height": "104.064px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.cards.fusion",
+            "style": {
+             "position": "absolute",
+             "left": "433.6px",
+             "top": "364.224px",
+             "width": "86.72px",
+             "height": "17.344px"
+            }
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "329.536px",
+             "width": "136.584px",
+             "height": "104.064px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "scope": 1,
+               "cardPage": 1,
+               "card": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "145.256px",
+             "top": "329.536px",
+             "width": "138.752px",
+             "height": "104.064px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "scope": 2,
+               "cardPage": 1,
+               "card": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "284.008px",
+             "top": "329.536px",
+             "width": "136.584px",
+             "height": "104.064px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "scope": 3,
+               "cardPage": 1,
+               "card": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "424.928px",
+             "top": "329.536px",
+             "width": "104.064px",
+             "height": "104.064px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "scope": 4,
+               "cardPage": 1,
+               "card": 0
+              }
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "name": "battle",
+         "child": {
+          "type": "box",
+          "class": "page",
+          "children": [
+           {
+            "type": "box",
+            "class": "slot",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            },
+            "children": [
+             {
+              "type": "image",
+              "src": "$v.duel.wall",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "0",
+               "width": "520.32px",
+               "height": "433.6px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.lp",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "0",
+               "width": "520.32px",
+               "height": "86.72px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.mine",
+              "style": {
+               "position": "absolute",
+               "left": "95.392px",
+               "top": "52.032px",
+               "width": "121.408px",
+               "height": "17.344px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.theirs",
+              "style": {
+               "position": "absolute",
+               "left": "320.864px",
+               "top": "34.688px",
+               "width": "121.408px",
+               "height": "17.344px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.hand",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "86.72px",
+               "width": "520.32px",
+               "height": "138.752px"
+              }
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.art",
+              "style": {
+               "position": "absolute",
+               "left": "8.672px",
+               "top": "225.472px",
+               "width": "156.096px",
+               "height": "173.44px"
+              },
+              "visibleIf": "$showHand"
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.name",
+              "style": {
+               "position": "absolute",
+               "left": "173.44px",
+               "top": "225.472px",
+               "width": "329.536px",
+               "height": "69.376px"
+              },
+              "visibleIf": "$showHand"
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.info",
+              "style": {
+               "position": "absolute",
+               "left": "173.44px",
+               "top": "294.848px",
+               "width": "208.128px",
+               "height": "69.376px"
+              },
+              "visibleIf": "$showHand"
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.kind",
+              "style": {
+               "position": "absolute",
+               "left": "173.44px",
+               "top": "364.224px",
+               "width": "329.536px",
+               "height": "34.688px"
+              },
+              "visibleIf": "$showHand"
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.none",
+              "style": {
+               "position": "absolute",
+               "left": "86.72px",
+               "top": "173.44px",
+               "width": "346.88px",
+               "height": "34.688px"
+              },
+              "visibleIf": "$noHand"
+             },
+             {
+              "type": "image",
+              "src": "$v.duel.bar",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "398.912px",
+               "width": "520.32px",
+               "height": "34.688px"
+              }
+             }
+            ],
+            "visibleIf": "$activeBattle"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "225.472px",
+             "width": "520.32px",
+             "height": "173.44px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "view": "card"
+              }
+             }
+            ],
+            "visibleIf": "$showHand"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 1
+              }
+             }
+            ],
+            "visibleIf": "$slots.s1"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "80.216px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 2
+              }
+             }
+            ],
+            "visibleIf": "$slots.s2"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "143.088px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 3
+              }
+             }
+            ],
+            "visibleIf": "$slots.s3"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "205.96px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 4
+              }
+             }
+            ],
+            "visibleIf": "$slots.s4"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "268.832px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 5
+              }
+             }
+            ],
+            "visibleIf": "$slots.s5"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "331.704px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 6
+              }
+             }
+            ],
+            "visibleIf": "$slots.s6"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "394.576px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 7
+              }
+             }
+            ],
+            "visibleIf": "$slots.s7"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "457.448px",
+             "top": "86.72px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 8
+              }
+             }
+            ],
+            "visibleIf": "$slots.s8"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "17.344px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 9
+              }
+             }
+            ],
+            "visibleIf": "$slots.s9"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "80.216px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 10
+              }
+             }
+            ],
+            "visibleIf": "$slots.s10"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "143.088px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 11
+              }
+             }
+            ],
+            "visibleIf": "$slots.s11"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "205.96px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 12
+              }
+             }
+            ],
+            "visibleIf": "$slots.s12"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "268.832px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 13
+              }
+             }
+            ],
+            "visibleIf": "$slots.s13"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "331.704px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 14
+              }
+             }
+            ],
+            "visibleIf": "$slots.s14"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "394.576px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 15
+              }
+             }
+            ],
+            "visibleIf": "$slots.s15"
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "457.448px",
+             "top": "156.096px",
+             "width": "62.872px",
+             "height": "69.376px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "handSlot": 16
+              }
+             }
+            ],
+            "visibleIf": "$slots.s16"
+           },
+           {
+            "type": "text",
+            "class": "notice",
+            "style": {
+             "position": "absolute",
+             "left": "43.36px",
+             "top": "173.44px",
+             "width": "450.944px",
+             "height": "69.376px"
+            },
+            "visibleIf": "$battleInactive",
+            "text": "No duel in progress."
+           }
+          ]
+         }
+        },
+        {
+         "name": "record",
+         "child": {
+          "type": "box",
+          "class": "page",
+          "children": [
+           {
+            "type": "image",
+            "src": "$v.record.board",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "box",
+            "class": "list-box scroll",
+            "style": {
+             "position": "absolute",
+             "left": "60.704px",
+             "top": "69.376px",
+             "width": "450.944px",
+             "height": "338.208px"
+            },
+            "children": [
+             {
+              "type": "list",
+              "class": "score-list",
+              "items": "$records",
+              "template": {
+               "type": "image",
+               "src": "$img",
+               "class": "score-row"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        },
+        {
+         "name": "calendar",
+         "child": {
+          "type": "box",
+          "class": "page",
+          "children": [
+           {
+            "type": "image",
+            "src": "$v.calendar.board",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.head",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "86.72px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.cursor",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.days",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.days2",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.marks",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.marks2",
+            "style": {
+             "position": "absolute",
+             "left": "8.672px",
+             "top": "0",
+             "width": "520.32px",
+             "height": "433.6px"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "36.856px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day1.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day1.number",
+            "classIf": {
+             "today": "$calendar.days.day1.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "106.232px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day2.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day2.number",
+            "classIf": {
+             "today": "$calendar.days.day2.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "175.608px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day3.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day3.number",
+            "classIf": {
+             "today": "$calendar.days.day3.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "244.984px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day4.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day4.number",
+            "classIf": {
+             "today": "$calendar.days.day4.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "314.36px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day5.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day5.number",
+            "classIf": {
+             "today": "$calendar.days.day5.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day6.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day6.number",
+            "classIf": {
+             "today": "$calendar.days.day6.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "453.112px",
+             "top": "80.216px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day7.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day7.number",
+            "classIf": {
+             "today": "$calendar.days.day7.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "36.856px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day8.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day8.number",
+            "classIf": {
+             "today": "$calendar.days.day8.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "106.232px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day9.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day9.number",
+            "classIf": {
+             "today": "$calendar.days.day9.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "175.608px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day10.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day10.number",
+            "classIf": {
+             "today": "$calendar.days.day10.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "244.984px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day11.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day11.number",
+            "classIf": {
+             "today": "$calendar.days.day11.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "314.36px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day12.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day12.number",
+            "classIf": {
+             "today": "$calendar.days.day12.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day13.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day13.number",
+            "classIf": {
+             "today": "$calendar.days.day13.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "453.112px",
+             "top": "127.912px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day14.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day14.number",
+            "classIf": {
+             "today": "$calendar.days.day14.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "36.856px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day15.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day15.number",
+            "classIf": {
+             "today": "$calendar.days.day15.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "106.232px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day16.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day16.number",
+            "classIf": {
+             "today": "$calendar.days.day16.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "175.608px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day17.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day17.number",
+            "classIf": {
+             "today": "$calendar.days.day17.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "244.984px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day18.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day18.number",
+            "classIf": {
+             "today": "$calendar.days.day18.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "314.36px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day19.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day19.number",
+            "classIf": {
+             "today": "$calendar.days.day19.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day20.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day20.number",
+            "classIf": {
+             "today": "$calendar.days.day20.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "453.112px",
+             "top": "175.608px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day21.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day21.number",
+            "classIf": {
+             "today": "$calendar.days.day21.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "36.856px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day22.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day22.number",
+            "classIf": {
+             "today": "$calendar.days.day22.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "106.232px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day23.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day23.number",
+            "classIf": {
+             "today": "$calendar.days.day23.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "175.608px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day24.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day24.number",
+            "classIf": {
+             "today": "$calendar.days.day24.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "244.984px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day25.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day25.number",
+            "classIf": {
+             "today": "$calendar.days.day25.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "314.36px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day26.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day26.number",
+            "classIf": {
+             "today": "$calendar.days.day26.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day27.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day27.number",
+            "classIf": {
+             "today": "$calendar.days.day27.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "453.112px",
+             "top": "223.304px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day28.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day28.number",
+            "classIf": {
+             "today": "$calendar.days.day28.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "36.856px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day29.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day29.number",
+            "classIf": {
+             "today": "$calendar.days.day29.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "106.232px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day30.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day30.number",
+            "classIf": {
+             "today": "$calendar.days.day30.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "175.608px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day31.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day31.number",
+            "classIf": {
+             "today": "$calendar.days.day31.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "244.984px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day32.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day32.number",
+            "classIf": {
+             "today": "$calendar.days.day32.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "314.36px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day33.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day33.number",
+            "classIf": {
+             "today": "$calendar.days.day33.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day34.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day34.number",
+            "classIf": {
+             "today": "$calendar.days.day34.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "453.112px",
+             "top": "271px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day35.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day35.number",
+            "classIf": {
+             "today": "$calendar.days.day35.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "36.856px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day36.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day36.number",
+            "classIf": {
+             "today": "$calendar.days.day36.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "106.232px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day37.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day37.number",
+            "classIf": {
+             "today": "$calendar.days.day37.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "175.608px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day38.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day38.number",
+            "classIf": {
+             "today": "$calendar.days.day38.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "244.984px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day39.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day39.number",
+            "classIf": {
+             "today": "$calendar.days.day39.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "314.36px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day40.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day40.number",
+            "classIf": {
+             "today": "$calendar.days.day40.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day41.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day41.number",
+            "classIf": {
+             "today": "$calendar.days.day41.todayMark"
+            }
+           },
+           {
+            "type": "button",
+            "class": "day",
+            "style": {
+             "position": "absolute",
+             "left": "453.112px",
+             "top": "318.696px",
+             "width": "69.376px",
+             "height": "47.696px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarDay": "{calendar.days.day42.number}"
+              }
+             }
+            ],
+            "visibleIf": "$calendar.days.day42.number",
+            "classIf": {
+             "today": "$calendar.days.day42.todayMark"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.prev",
+            "style": {
+             "position": "absolute",
+             "left": "286.176px",
+             "top": "15.176px",
+             "width": "52.032px",
+             "height": "34.688px"
+            }
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.next",
+            "style": {
+             "position": "absolute",
+             "left": "351.216px",
+             "top": "15.176px",
+             "width": "52.032px",
+             "height": "34.688px"
+            }
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "277.504px",
+             "top": "0",
+             "width": "65.04px",
+             "height": "65.04px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarMonth": "{calendar.previous}",
+               "calendarDay": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "346.88px",
+             "top": "0",
+             "width": "65.04px",
+             "height": "65.04px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarMonth": "{calendar.next}",
+               "calendarDay": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "button",
+            "class": "tap",
+            "style": {
+             "position": "absolute",
+             "left": "34.688px",
+             "top": "0",
+             "width": "216.8px",
+             "height": "54.2px"
+            },
+            "onClick": [
+             {
+              "set": {
+               "calendarMonth": 0,
+               "calendarDay": 0
+              }
+             }
+            ]
+           },
+           {
+            "type": "image",
+            "src": "$v.calendar.event",
+            "style": {
+             "position": "absolute",
+             "left": "26.016px",
+             "top": "379.4px",
+             "width": "485.632px",
+             "height": "52.032px"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "layer",
+       "visibleIf": "$viewCard",
+       "children": [
+        {
+         "type": "box",
+         "class": "shade",
+         "style": {
+          "position": "absolute",
+          "left": "0",
+          "top": "0",
+          "width": "537.664px",
+          "height": "433.6px"
+         },
+         "children": []
+        },
+        {
+         "type": "image",
+         "src": "$v.view.head",
+         "style": {
+          "position": "absolute",
+          "left": "8.672px",
+          "top": "0",
+          "width": "520.32px",
+          "height": "34.688px"
+         }
+        },
+        {
+         "type": "image",
+         "src": "$v.view.frame",
+         "style": {
+          "position": "absolute",
+          "left": "8.672px",
+          "top": "34.688px",
+          "width": "225.472px",
+          "height": "312.192px"
+         }
+        },
+        {
+         "type": "image",
+         "src": "$v.view.art",
+         "style": {
+          "position": "absolute",
+          "left": "43.36px",
+          "top": "104.064px",
+          "width": "156.096px",
+          "height": "173.44px"
+         }
+        },
+        {
+         "type": "image",
+         "src": "$v.view.over",
+         "style": {
+          "position": "absolute",
+          "left": "8.672px",
+          "top": "34.688px",
+          "width": "225.472px",
+          "height": "312.192px"
+         }
+        },
+        {
+         "type": "image",
+         "src": "$v.view.kind",
+         "style": {
+          "position": "absolute",
+          "left": "234.144px",
+          "top": "34.688px",
+          "width": "294.848px",
+          "height": "34.688px"
+         }
+        },
+        {
+         "type": "box",
+         "class": "list-box scroll",
+         "style": {
+          "position": "absolute",
+          "left": "234.144px",
+          "top": "69.376px",
+          "width": "294.848px",
+          "height": "294.848px"
+         },
+         "children": [
+          {
+           "type": "image",
+           "src": "$v.view.text",
+           "class": "desc",
+           "bindStyle": {
+            "height": "{v.view.textCss}"
+           }
+          }
+         ]
+        },
+        {
+         "type": "image",
+         "src": "$v.view.copies",
+         "style": {
+          "position": "absolute",
+          "left": "8.672px",
+          "top": "364.224px",
+          "width": "520.32px",
+          "height": "69.376px"
+         }
+        },
+        {
+         "type": "button",
+         "class": "tap",
+         "style": {
+          "position": "absolute",
+          "left": "8.672px",
+          "top": "0",
+          "width": "225.472px",
+          "height": "364.224px"
+         },
+         "onClick": [
+          {
+           "set": {
+            "view": ""
+           }
+          }
+         ]
+        },
+        {
+         "type": "button",
+         "class": "tap",
+         "style": {
+          "position": "absolute",
+          "left": "234.144px",
+          "top": "0",
+          "width": "294.848px",
+          "height": "34.688px"
+         },
+         "onClick": [
+          {
+           "set": {
+            "view": ""
+           }
+          }
+         ]
+        },
+        {
+         "type": "button",
+         "class": "tap",
+         "style": {
+          "position": "absolute",
+          "left": "8.672px",
+          "top": "364.224px",
+          "width": "520.32px",
+          "height": "69.376px"
+         },
+         "onClick": [
+          {
+           "set": {
+            "view": ""
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "src": "$v.nav",
+       "style": {
+        "position": "absolute",
+        "left": "8.672px",
+        "top": "433.6px",
+        "width": "520.32px",
+        "height": "34.688px"
+       }
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "8.672px",
+        "top": "424.928px",
+        "width": "130.08px",
+        "height": "43.36px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "view": ""
+         }
+        },
+        {
+         "navigate": "cards"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "138.752px",
+        "top": "424.928px",
+        "width": "130.08px",
+        "height": "43.36px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "view": ""
+         }
+        },
+        {
+         "navigate": "battle"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "268.832px",
+        "top": "424.928px",
+        "width": "130.08px",
+        "height": "43.36px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "view": ""
+         }
+        },
+        {
+         "navigate": "record"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "class": "tap",
+       "style": {
+        "position": "absolute",
+        "left": "398.912px",
+        "top": "424.928px",
+        "width": "130.08px",
+        "height": "43.36px"
+       },
+       "onClick": [
+        {
+         "set": {
+          "view": ""
+         }
+        },
+        {
+         "navigate": "calendar"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

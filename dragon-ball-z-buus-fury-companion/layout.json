@@ -1,0 +1,3696 @@
+{
+ "type": "box",
+ "id": "screen",
+ "class": "stage",
+ "children": [
+  {
+   "type": "box",
+   "class": "waiting",
+   "visibleIf": "$waiting",
+   "children": [
+    {
+     "type": "box",
+     "class": "page",
+     "children": [
+      {
+       "type": "image",
+       "class": "p1 full",
+       "src": "asset:ui/waiting_bg.png"
+      },
+      {
+       "type": "text",
+       "class": "txt buutitle yellow wt1",
+       "text": "DRAGON BALL Z"
+      },
+      {
+       "type": "text",
+       "class": "txt buutitle red wt2",
+       "text": "BUU'S FURY"
+      },
+      {
+       "type": "text",
+       "class": "txt grey wt3",
+       "text": "Start or load a game"
+      },
+      {
+       "type": "text",
+       "class": "txt grey2 wt4",
+       "text": "Pages open when the game is running"
+      },
+      {
+       "type": "button",
+       "class": "waitopen hot",
+       "onClick": [
+        {
+         "set": {
+          "openEarly": "1"
+         }
+        }
+       ],
+       "children": [
+        {
+         "type": "text",
+         "class": "txt yellow waitopent",
+         "text": "OPEN"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "class": "ready",
+   "visibleIf": "$ready",
+   "children": [
+    {
+     "type": "pages",
+     "class": "stagepages",
+     "initial": "status",
+     "pages": [
+      {
+       "name": "status",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p1 full",
+          "src": "$stBg"
+         },
+         {
+          "type": "image",
+          "class": "portrait absimg",
+          "src": "$stPortrait"
+         },
+         {
+          "type": "button",
+          "class": "tab hot",
+          "bindStyle": {
+           "left": "{tab0X}px",
+           "width": "{tab0W}px"
+          },
+          "visibleIf": "$tab0On",
+          "classIf": {
+           "sel": "$tab0Sel"
+          },
+          "onClick": [
+           {
+            "call": "pickChar",
+            "args": [
+             "{tab0C}"
+            ]
+           }
+          ],
+          "children": [
+           {
+            "type": "text",
+            "class": "tabtxt",
+            "text": "{tab0Name}"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "tab hot",
+          "bindStyle": {
+           "left": "{tab1X}px",
+           "width": "{tab1W}px"
+          },
+          "visibleIf": "$tab1On",
+          "classIf": {
+           "sel": "$tab1Sel"
+          },
+          "onClick": [
+           {
+            "call": "pickChar",
+            "args": [
+             "{tab1C}"
+            ]
+           }
+          ],
+          "children": [
+           {
+            "type": "text",
+            "class": "tabtxt",
+            "text": "{tab1Name}"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "tab hot",
+          "bindStyle": {
+           "left": "{tab2X}px",
+           "width": "{tab2W}px"
+          },
+          "visibleIf": "$tab2On",
+          "classIf": {
+           "sel": "$tab2Sel"
+          },
+          "onClick": [
+           {
+            "call": "pickChar",
+            "args": [
+             "{tab2C}"
+            ]
+           }
+          ],
+          "children": [
+           {
+            "type": "text",
+            "class": "tabtxt",
+            "text": "{tab2Name}"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "tab hot",
+          "bindStyle": {
+           "left": "{tab3X}px",
+           "width": "{tab3W}px"
+          },
+          "visibleIf": "$tab3On",
+          "classIf": {
+           "sel": "$tab3Sel"
+          },
+          "onClick": [
+           {
+            "call": "pickChar",
+            "args": [
+             "{tab3C}"
+            ]
+           }
+          ],
+          "children": [
+           {
+            "type": "text",
+            "class": "tabtxt",
+            "text": "{tab3Name}"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "arrowL hot",
+          "onClick": [
+           {
+            "call": "stepChar",
+            "args": [
+             "{c}",
+             "-1",
+             "{roster}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "arrowR hot",
+          "onClick": [
+           {
+            "call": "stepChar",
+            "args": [
+             "{c}",
+             "1",
+             "{roster}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p7 txt buutitle yellow",
+          "text": "{stName}"
+         },
+         {
+          "type": "text",
+          "class": "p8 txt buutitle red",
+          "text": "{stLevel}",
+          "bindStyle": {
+           "left": "{stLevelX}px"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p9 txt grey",
+          "text": "{stHpA}"
+         },
+         {
+          "type": "text",
+          "class": "p10 txt yellow",
+          "text": "/",
+          "bindStyle": {
+           "left": "{stHpSlashX}px"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p11 txt grey",
+          "text": "{stHpB}",
+          "bindStyle": {
+           "left": "{stHpBX}px"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p12 txt grey",
+          "text": "{stEpA}"
+         },
+         {
+          "type": "text",
+          "class": "p13 txt yellow",
+          "text": "/",
+          "bindStyle": {
+           "left": "{stEpSlashX}px"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p14 txt grey",
+          "text": "{stEpB}",
+          "bindStyle": {
+           "left": "{stEpBX}px"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p15 txt grey",
+          "text": "{stXp}"
+         },
+         {
+          "type": "text",
+          "class": "p16 txt grey",
+          "text": "{stNext}"
+         },
+         {
+          "type": "text",
+          "class": "p17 txt grey",
+          "text": "{stZenie}"
+         },
+         {
+          "type": "text",
+          "class": "p18 txt grey",
+          "text": "{stTime}"
+         },
+         {
+          "type": "text",
+          "class": "p19 txt grey2 right",
+          "text": "{stStr}",
+          "classIf": {
+           "up": "$stStrUp",
+           "dn": "$stStrDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p20 txt grey2 right",
+          "text": "{stPow}",
+          "classIf": {
+           "up": "$stPowUp",
+           "dn": "$stPowDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p21 txt grey2 right",
+          "text": "{stEnd}",
+          "classIf": {
+           "up": "$stEndUp",
+           "dn": "$stEndDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p22 txt grey2 right",
+          "text": "{stSpd}",
+          "classIf": {
+           "up": "$stSpdUp",
+           "dn": "$stSpdDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p23 txt white",
+          "text": "LevelUp!",
+          "visibleIf": "$stLevelUpOn"
+         },
+         {
+          "type": "text",
+          "class": "p24 txt yellow",
+          "text": "Pts.",
+          "visibleIf": "$stPtsOn",
+          "classIf": {
+           "green": "$stFooterAlloc"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p25 txt grey2 right",
+          "text": "{stPts}",
+          "visibleIf": "$stPtsOn"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "161px",
+           "top": "71px"
+          },
+          "visibleIf": "$stAllocCur0"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "161px",
+           "top": "83px"
+          },
+          "visibleIf": "$stAllocCur1"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "161px",
+           "top": "95px"
+          },
+          "visibleIf": "$stAllocCur2"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "161px",
+           "top": "107px"
+          },
+          "visibleIf": "$stAllocCur3"
+         },
+         {
+          "type": "image",
+          "class": "p30 absimg",
+          "src": "asset:ui/btn_b.png",
+          "visibleIf": "$stFooterNormal"
+         },
+         {
+          "type": "text",
+          "class": "p31 txt yellow",
+          "text": "Cancel",
+          "visibleIf": "$stFooterNormal"
+         },
+         {
+          "type": "image",
+          "class": "p32 absimg",
+          "src": "asset:ui/btn_down.png",
+          "visibleIf": "$stFooterNormal"
+         },
+         {
+          "type": "text",
+          "class": "p33 txt yellow",
+          "text": "Skills",
+          "visibleIf": "$stFooterNormal"
+         },
+         {
+          "type": "image",
+          "class": "p36 absimg",
+          "src": "asset:ui/btn_a.png",
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "text",
+          "class": "p37 txt yellow",
+          "text": "Use Points",
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "image",
+          "class": "p38 absimg",
+          "src": "asset:ui/btn_b.png",
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "text",
+          "class": "p39 txt yellow",
+          "text": "Cancel",
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "image",
+          "class": "p40 absimg",
+          "src": "asset:ui/btn_down.png",
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "text",
+          "class": "p41 txt yellow",
+          "text": "Skills",
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "image",
+          "class": "p45 absimg",
+          "src": "asset:ui/btn_a.png",
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "text",
+          "class": "p46 txt yellow",
+          "text": "Accept",
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "image",
+          "class": "p47 absimg",
+          "src": "asset:ui/btn_b.png",
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "text",
+          "class": "p48 txt yellow",
+          "text": "Cancel",
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "image",
+          "class": "p49 absimg",
+          "src": "asset:ui/btn_down.png",
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "text",
+          "class": "p50 txt yellow",
+          "text": "Skills",
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p26 hot",
+          "onClick": [
+           {
+            "call": "allocAdd",
+            "args": [
+             "{c}",
+             "0",
+             "{p0}",
+             "{ptsLeft}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p27 hot",
+          "onClick": [
+           {
+            "call": "allocAdd",
+            "args": [
+             "{c}",
+             "1",
+             "{p1}",
+             "{ptsLeft}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p28 hot",
+          "onClick": [
+           {
+            "call": "allocAdd",
+            "args": [
+             "{c}",
+             "2",
+             "{p2}",
+             "{ptsLeft}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p29 hot",
+          "onClick": [
+           {
+            "call": "allocAdd",
+            "args": [
+             "{c}",
+             "3",
+             "{p3}",
+             "{ptsLeft}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p34 hot",
+          "onClick": [
+           {
+            "navigate": "map_local"
+           }
+          ],
+          "visibleIf": "$stFooterNormal"
+         },
+         {
+          "type": "button",
+          "class": "p35 hot",
+          "onClick": [
+           {
+            "navigate": "skills"
+           }
+          ],
+          "visibleIf": "$stFooterNormal"
+         },
+         {
+          "type": "button",
+          "class": "p42 hot",
+          "onClick": [
+           {
+            "call": "enterAlloc",
+            "args": [
+             "{c}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "button",
+          "class": "p43 hot",
+          "onClick": [
+           {
+            "navigate": "map_local"
+           }
+          ],
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "button",
+          "class": "p44 hot",
+          "onClick": [
+           {
+            "navigate": "skills"
+           }
+          ],
+          "visibleIf": "$stFooterPts"
+         },
+         {
+          "type": "button",
+          "class": "p51 hot",
+          "onClick": [
+           {
+            "call": "allocAccept",
+            "args": [
+             "{c}",
+             "{b0}",
+             "{b1}",
+             "{b2}",
+             "{b3}",
+             "{p0}",
+             "{p1}",
+             "{p2}",
+             "{p3}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p52 hot",
+          "onClick": [
+           {
+            "call": "allocCancel",
+            "args": [
+             "{c}"
+            ]
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p53 hot",
+          "onClick": [
+           {
+            "navigate": "skills"
+           }
+          ],
+          "visibleIf": "$stFooterAlloc"
+         },
+         {
+          "type": "button",
+          "class": "p54 hot",
+          "onClick": [
+           {
+            "navigate": "journal"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p55 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "skills",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p56 full",
+          "src": "$skBg"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "{skCurX}px",
+           "top": "{skCurY}px"
+          },
+          "visibleIf": "$skCurOn"
+         },
+         {
+          "type": "text",
+          "class": "p57 txt white center skwrap",
+          "text": "{sk0Name}",
+          "bindStyle": {
+           "top": "{sk0NameTop}px"
+          },
+          "classIf": {
+           "on": "$sk0Sel",
+           "wrap": "$sk0Wrap"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p58 txt red center",
+          "text": "{sk0Level}",
+          "bindStyle": {
+           "top": "{sk0LevelTop}px"
+          },
+          "visibleIf": "$sk0LevelOn"
+         },
+         {
+          "type": "text",
+          "class": "p59 txt white center skwrap",
+          "text": "{sk1Name}",
+          "bindStyle": {
+           "top": "{sk1NameTop}px"
+          },
+          "classIf": {
+           "on": "$sk1Sel",
+           "wrap": "$sk1Wrap"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p60 txt red center",
+          "text": "{sk1Level}",
+          "bindStyle": {
+           "top": "{sk1LevelTop}px"
+          },
+          "visibleIf": "$sk1LevelOn"
+         },
+         {
+          "type": "text",
+          "class": "p61 txt white center skwrap",
+          "text": "{sk2Name}",
+          "bindStyle": {
+           "top": "{sk2NameTop}px"
+          },
+          "classIf": {
+           "on": "$sk2Sel",
+           "wrap": "$sk2Wrap"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p62 txt red center",
+          "text": "{sk2Level}",
+          "bindStyle": {
+           "top": "{sk2LevelTop}px"
+          },
+          "visibleIf": "$sk2LevelOn"
+         },
+         {
+          "type": "text",
+          "class": "p63 txt white center skwrap",
+          "text": "{sk3Name}",
+          "bindStyle": {
+           "top": "{sk3NameTop}px"
+          },
+          "classIf": {
+           "on": "$sk3Sel",
+           "wrap": "$sk3Wrap"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p64 txt red center",
+          "text": "{sk3Level}",
+          "bindStyle": {
+           "top": "{sk3LevelTop}px"
+          },
+          "visibleIf": "$sk3LevelOn"
+         },
+         {
+          "type": "image",
+          "class": "p65 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p66 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p67 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p68 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p69 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "{skSel}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p70 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p71 hot",
+          "onClick": [
+           {
+            "navigate": "journal"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p72 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p73 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "0"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p74 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "1"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p75 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "2"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p76 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "3"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "skill_detail",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p77 full",
+          "src": "$skBg"
+         },
+         {
+          "type": "text",
+          "class": "p78 txt white center skwrap",
+          "text": "{sk0Name}",
+          "bindStyle": {
+           "top": "{sk0NameTop}px"
+          },
+          "classIf": {
+           "on": "$sk0Sel",
+           "wrap": "$sk0Wrap"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p79 txt red center",
+          "text": "{sk0Level}",
+          "bindStyle": {
+           "top": "{sk0LevelTop}px"
+          },
+          "visibleIf": "$sk0LevelOn"
+         },
+         {
+          "type": "text",
+          "class": "p80 txt white center skwrap",
+          "text": "{sk1Name}",
+          "bindStyle": {
+           "top": "{sk1NameTop}px"
+          },
+          "classIf": {
+           "on": "$sk1Sel",
+           "wrap": "$sk1Wrap"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p81 txt red center",
+          "text": "{sk1Level}",
+          "bindStyle": {
+           "top": "{sk1LevelTop}px"
+          },
+          "visibleIf": "$sk1LevelOn"
+         },
+         {
+          "type": "image",
+          "class": "p82 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p83 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p84 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p85 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "image",
+          "class": "p94 full",
+          "src": "asset:ui/popup_big.png"
+         },
+         {
+          "type": "image",
+          "class": "p95 absimg",
+          "src": "$detSkillIcon"
+         },
+         {
+          "type": "text",
+          "class": "p96 txt yellow",
+          "text": "{detSkillTitle}"
+         },
+         {
+          "type": "text",
+          "class": "p97 txt grey2 wrapline",
+          "text": "{detSkillDesc}"
+         },
+         {
+          "type": "text",
+          "class": "p98 txt red",
+          "text": "<",
+          "visibleIf": "$detLevelOn"
+         },
+         {
+          "type": "text",
+          "class": "p99 txt white center",
+          "text": "{detLevel}",
+          "visibleIf": "$detLevelOn"
+         },
+         {
+          "type": "text",
+          "class": "p100 txt red",
+          "text": ">",
+          "visibleIf": "$detLevelOn"
+         },
+         {
+          "type": "image",
+          "class": "p101 absimg",
+          "src": "asset:ui/popup_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p102 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p86 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "{skSel}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p87 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p88 hot",
+          "onClick": [
+           {
+            "navigate": "journal"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p89 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p90 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "0"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p91 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "1"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p92 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "2"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p93 hot",
+          "onClick": [
+           {
+            "call": "openSkill",
+            "args": [
+             "3"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p103 hot",
+          "onClick": [
+           {
+            "navigate": "skills"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p104 hot",
+          "onClick": [
+           {
+            "call": "skillLevel",
+            "args": [
+             "{c}",
+             "{skDetail}",
+             "{detLevel}",
+             -1
+            ]
+           }
+          ],
+          "visibleIf": "$detLevelOn"
+         },
+         {
+          "type": "button",
+          "class": "p105 hot",
+          "onClick": [
+           {
+            "call": "skillLevel",
+            "args": [
+             "{c}",
+             "{skDetail}",
+             "{detLevel}",
+             1
+            ]
+           }
+          ],
+          "visibleIf": "$detLevelOn"
+         },
+         {
+          "type": "button",
+          "class": "p106 hot",
+          "onClick": [
+           {
+            "navigate": "skills"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "inventory",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p107 full",
+          "src": "$invBg"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "49px"
+          },
+          "visibleIf": "$i0Sel"
+         },
+         {
+          "type": "box",
+          "class": "p108 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i0Icon",
+            "bindStyle": {
+             "width": "{i0IconW}px",
+             "height": "{i0IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i0On"
+         },
+         {
+          "type": "text",
+          "class": "p109 txt white",
+          "text": "{i0Text}",
+          "visibleIf": "$i0On",
+          "classIf": {
+           "on": "$i0Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "67px"
+          },
+          "visibleIf": "$i1Sel"
+         },
+         {
+          "type": "box",
+          "class": "p111 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i1Icon",
+            "bindStyle": {
+             "width": "{i1IconW}px",
+             "height": "{i1IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i1On"
+         },
+         {
+          "type": "text",
+          "class": "p112 txt white",
+          "text": "{i1Text}",
+          "visibleIf": "$i1On",
+          "classIf": {
+           "on": "$i1Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "85px"
+          },
+          "visibleIf": "$i2Sel"
+         },
+         {
+          "type": "box",
+          "class": "p114 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i2Icon",
+            "bindStyle": {
+             "width": "{i2IconW}px",
+             "height": "{i2IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i2On"
+         },
+         {
+          "type": "text",
+          "class": "p115 txt white",
+          "text": "{i2Text}",
+          "visibleIf": "$i2On",
+          "classIf": {
+           "on": "$i2Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "103px"
+          },
+          "visibleIf": "$i3Sel"
+         },
+         {
+          "type": "box",
+          "class": "p117 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i3Icon",
+            "bindStyle": {
+             "width": "{i3IconW}px",
+             "height": "{i3IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i3On"
+         },
+         {
+          "type": "text",
+          "class": "p118 txt white",
+          "text": "{i3Text}",
+          "visibleIf": "$i3On",
+          "classIf": {
+           "on": "$i3Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "121px"
+          },
+          "visibleIf": "$i4Sel"
+         },
+         {
+          "type": "box",
+          "class": "p120 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i4Icon",
+            "bindStyle": {
+             "width": "{i4IconW}px",
+             "height": "{i4IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i4On"
+         },
+         {
+          "type": "text",
+          "class": "p121 txt white",
+          "text": "{i4Text}",
+          "visibleIf": "$i4On",
+          "classIf": {
+           "on": "$i4Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "p123 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p124 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p125 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p126 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p110 hot",
+          "onClick": [
+           {
+            "call": "openItem",
+            "args": [
+             "{iAbs0}"
+            ]
+           }
+          ],
+          "visibleIf": "$i0On"
+         },
+         {
+          "type": "button",
+          "class": "p113 hot",
+          "onClick": [
+           {
+            "call": "openItem",
+            "args": [
+             "{iAbs1}"
+            ]
+           }
+          ],
+          "visibleIf": "$i1On"
+         },
+         {
+          "type": "button",
+          "class": "p116 hot",
+          "onClick": [
+           {
+            "call": "openItem",
+            "args": [
+             "{iAbs2}"
+            ]
+           }
+          ],
+          "visibleIf": "$i2On"
+         },
+         {
+          "type": "button",
+          "class": "p119 hot",
+          "onClick": [
+           {
+            "call": "openItem",
+            "args": [
+             "{iAbs3}"
+            ]
+           }
+          ],
+          "visibleIf": "$i3On"
+         },
+         {
+          "type": "button",
+          "class": "p122 hot",
+          "onClick": [
+           {
+            "call": "openItem",
+            "args": [
+             "{iAbs4}"
+            ]
+           }
+          ],
+          "visibleIf": "$i4On"
+         },
+         {
+          "type": "button",
+          "class": "p127 hot",
+          "onClick": [
+           {
+            "call": "invOpen",
+            "args": [
+             "{invSel}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p128 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p129 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p130 hot",
+          "onClick": [
+           {
+            "navigate": "equip"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p131 hot",
+          "onClick": [
+           {
+            "set": {
+             "itab": "1",
+             "invSel": "0",
+             "itop": "0"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p132 hot",
+          "onClick": [
+           {
+            "set": {
+             "itab": "2",
+             "invSel": "0",
+             "itop": "0"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p133 hot",
+          "onClick": [
+           {
+            "call": "invScroll",
+            "args": [
+             "{itab}",
+             "{itop}",
+             -1,
+             "{invCount}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p134 hot",
+          "onClick": [
+           {
+            "call": "invScroll",
+            "args": [
+             "{itab}",
+             "{itop}",
+             1,
+             "{invCount}"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "item_detail",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p135 full",
+          "src": "$invBg"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "49px"
+          },
+          "visibleIf": "$i0Sel"
+         },
+         {
+          "type": "box",
+          "class": "p136 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i0Icon",
+            "bindStyle": {
+             "width": "{i0IconW}px",
+             "height": "{i0IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i0On"
+         },
+         {
+          "type": "text",
+          "class": "p137 txt white",
+          "text": "{i0Text}",
+          "visibleIf": "$i0On",
+          "classIf": {
+           "on": "$i0Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "67px"
+          },
+          "visibleIf": "$i1Sel"
+         },
+         {
+          "type": "box",
+          "class": "p138 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i1Icon",
+            "bindStyle": {
+             "width": "{i1IconW}px",
+             "height": "{i1IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i1On"
+         },
+         {
+          "type": "text",
+          "class": "p139 txt white",
+          "text": "{i1Text}",
+          "visibleIf": "$i1On",
+          "classIf": {
+           "on": "$i1Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "85px"
+          },
+          "visibleIf": "$i2Sel"
+         },
+         {
+          "type": "box",
+          "class": "p140 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i2Icon",
+            "bindStyle": {
+             "width": "{i2IconW}px",
+             "height": "{i2IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i2On"
+         },
+         {
+          "type": "text",
+          "class": "p141 txt white",
+          "text": "{i2Text}",
+          "visibleIf": "$i2On",
+          "classIf": {
+           "on": "$i2Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "103px"
+          },
+          "visibleIf": "$i3Sel"
+         },
+         {
+          "type": "box",
+          "class": "p142 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i3Icon",
+            "bindStyle": {
+             "width": "{i3IconW}px",
+             "height": "{i3IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i3On"
+         },
+         {
+          "type": "text",
+          "class": "p143 txt white",
+          "text": "{i3Text}",
+          "visibleIf": "$i3On",
+          "classIf": {
+           "on": "$i3Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "4px",
+           "top": "121px"
+          },
+          "visibleIf": "$i4Sel"
+         },
+         {
+          "type": "box",
+          "class": "p144 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$i4Icon",
+            "bindStyle": {
+             "width": "{i4IconW}px",
+             "height": "{i4IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$i4On"
+         },
+         {
+          "type": "text",
+          "class": "p145 txt white",
+          "text": "{i4Text}",
+          "visibleIf": "$i4On",
+          "classIf": {
+           "on": "$i4Sel"
+          }
+         },
+         {
+          "type": "image",
+          "class": "p146 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p147 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p148 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p149 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "image",
+          "class": "p158 full",
+          "src": "asset:ui/popup_big.png"
+         },
+         {
+          "type": "box",
+          "class": "p159 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$detIcon",
+            "bindStyle": {
+             "width": "{detIconW}px",
+             "height": "{detIconH}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p160 txt yellow",
+          "text": "{detName}"
+         },
+         {
+          "type": "text",
+          "class": "p161 txt grey2 wrapline",
+          "text": "{detDesc}"
+         },
+         {
+          "type": "image",
+          "class": "p162 absimg",
+          "src": "asset:ui/popup_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p163 txt yellow",
+          "text": "Use"
+         },
+         {
+          "type": "image",
+          "class": "p164 absimg",
+          "src": "asset:ui/popup_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p165 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p150 hot",
+          "onClick": [
+           {
+            "call": "invOpen",
+            "args": [
+             "{invSel}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p151 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p152 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p153 hot",
+          "onClick": [
+           {
+            "navigate": "equip"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p154 hot",
+          "onClick": [
+           {
+            "set": {
+             "itab": "1",
+             "invSel": "0",
+             "itop": "0"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p155 hot",
+          "onClick": [
+           {
+            "set": {
+             "itab": "2",
+             "invSel": "0",
+             "itop": "0"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p156 hot",
+          "onClick": [
+           {
+            "call": "invScroll",
+            "args": [
+             "{itab}",
+             "{itop}",
+             -1,
+             "{invCount}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p157 hot",
+          "onClick": [
+           {
+            "call": "invScroll",
+            "args": [
+             "{itab}",
+             "{itop}",
+             1,
+             "{invCount}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p166 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p167 hot",
+          "onClick": [
+           {
+            "call": "useSupply",
+            "args": [
+             "{itab}",
+             "{invDetail}",
+             "{iUsed}",
+             "{c}",
+             "{iHealHp}",
+             "{iHealEp}",
+             "{iCount}",
+             "{iSlot}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p168 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "equip",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p169 full",
+          "src": "asset:ui/equip_main.png"
+         },
+         {
+          "type": "box",
+          "class": "p170 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$slot1Icon",
+            "bindStyle": {
+             "width": "{slot1IconW}px",
+             "height": "{slot1IconH}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p171 txt white",
+          "text": "{slot1Name}"
+         },
+         {
+          "type": "box",
+          "class": "p173 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$slot2Icon",
+            "bindStyle": {
+             "width": "{slot2IconW}px",
+             "height": "{slot2IconH}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p174 txt white",
+          "text": "{slot2Name}"
+         },
+         {
+          "type": "box",
+          "class": "p176 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$slot3Icon",
+            "bindStyle": {
+             "width": "{slot3IconW}px",
+             "height": "{slot3IconH}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p177 txt white",
+          "text": "{slot3Name}"
+         },
+         {
+          "type": "box",
+          "class": "p179 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$slot4Icon",
+            "bindStyle": {
+             "width": "{slot4IconW}px",
+             "height": "{slot4IconH}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p180 txt white",
+          "text": "{slot4Name}"
+         },
+         {
+          "type": "text",
+          "class": "p182 txt yellow",
+          "text": "STR:"
+         },
+         {
+          "type": "text",
+          "class": "p183 txt grey",
+          "text": "{mainStr}",
+          "classIf": {
+           "up": "$mainStrUp",
+           "dn": "$mainStrDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p184 txt yellow",
+          "text": "POW:"
+         },
+         {
+          "type": "text",
+          "class": "p185 txt grey",
+          "text": "{mainPow}",
+          "classIf": {
+           "up": "$mainPowUp",
+           "dn": "$mainPowDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p186 txt yellow",
+          "text": "END:"
+         },
+         {
+          "type": "text",
+          "class": "p187 txt grey",
+          "text": "{mainEnd}",
+          "classIf": {
+           "up": "$mainEndUp",
+           "dn": "$mainEndDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p188 txt yellow",
+          "text": "SPD:"
+         },
+         {
+          "type": "text",
+          "class": "p189 txt grey",
+          "text": "{mainSpd}",
+          "classIf": {
+           "up": "$mainSpdUp",
+           "dn": "$mainSpdDn"
+          }
+         },
+         {
+          "type": "image",
+          "class": "p190 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p191 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p192 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p193 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p172 hot",
+          "onClick": [
+           {
+            "call": "equipOpen",
+            "args": [
+             "1"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p175 hot",
+          "onClick": [
+           {
+            "call": "equipOpen",
+            "args": [
+             "2"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p178 hot",
+          "onClick": [
+           {
+            "call": "equipOpen",
+            "args": [
+             "3"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p181 hot",
+          "onClick": [
+           {
+            "call": "equipOpen",
+            "args": [
+             "4"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p194 hot",
+          "onClick": [
+           {
+            "call": "equipOpen",
+            "args": [
+             "{eslot}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p195 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p196 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p197 hot",
+          "onClick": [
+           {
+            "navigate": "options"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "equip_list",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p198 full",
+          "src": "asset:ui/equip_list.png"
+         },
+         {
+          "type": "box",
+          "class": "p199 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow0Icon",
+            "bindStyle": {
+             "width": "{eqRow0IconW}px",
+             "height": "{eqRow0IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow0On"
+         },
+         {
+          "type": "text",
+          "class": "p200 txt white",
+          "text": "{eqRow0Name}",
+          "visibleIf": "$eqRow0On",
+          "classIf": {
+           "on": "$eqRow0Sel"
+          }
+         },
+         {
+          "type": "box",
+          "class": "p202 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow1Icon",
+            "bindStyle": {
+             "width": "{eqRow1IconW}px",
+             "height": "{eqRow1IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow1On"
+         },
+         {
+          "type": "text",
+          "class": "p203 txt white",
+          "text": "{eqRow1Name}",
+          "visibleIf": "$eqRow1On",
+          "classIf": {
+           "on": "$eqRow1Sel"
+          }
+         },
+         {
+          "type": "box",
+          "class": "p205 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow2Icon",
+            "bindStyle": {
+             "width": "{eqRow2IconW}px",
+             "height": "{eqRow2IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow2On"
+         },
+         {
+          "type": "text",
+          "class": "p206 txt white",
+          "text": "{eqRow2Name}",
+          "visibleIf": "$eqRow2On",
+          "classIf": {
+           "on": "$eqRow2Sel"
+          }
+         },
+         {
+          "type": "box",
+          "class": "p208 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow3Icon",
+            "bindStyle": {
+             "width": "{eqRow3IconW}px",
+             "height": "{eqRow3IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow3On"
+         },
+         {
+          "type": "text",
+          "class": "p209 txt white",
+          "text": "{eqRow3Name}",
+          "visibleIf": "$eqRow3On",
+          "classIf": {
+           "on": "$eqRow3Sel"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p211 txt yellow",
+          "text": "STR:"
+         },
+         {
+          "type": "text",
+          "class": "p212 txt grey",
+          "text": "{eqStr}",
+          "classIf": {
+           "up": "$eqStrUp",
+           "dn": "$eqStrDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p213 txt yellow",
+          "text": "POW:"
+         },
+         {
+          "type": "text",
+          "class": "p214 txt grey",
+          "text": "{eqPow}",
+          "classIf": {
+           "up": "$eqPowUp",
+           "dn": "$eqPowDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p215 txt yellow",
+          "text": "END:"
+         },
+         {
+          "type": "text",
+          "class": "p216 txt grey",
+          "text": "{eqEnd}",
+          "classIf": {
+           "up": "$eqEndUp",
+           "dn": "$eqEndDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p217 txt yellow",
+          "text": "SPD:"
+         },
+         {
+          "type": "text",
+          "class": "p218 txt grey",
+          "text": "{eqSpd}",
+          "classIf": {
+           "up": "$eqSpdUp",
+           "dn": "$eqSpdDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p219 txt yellow",
+          "text": "RqLvl:",
+          "visibleIf": "$eqReqOn"
+         },
+         {
+          "type": "text",
+          "class": "p220 txt green",
+          "text": "{eqReq}",
+          "visibleIf": "$eqReqOn"
+         },
+         {
+          "type": "text",
+          "class": "p221 txt white wrapline",
+          "text": "{eqDesc}",
+          "visibleIf": "$eqDescOn"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "2px",
+           "top": "{eqCurY}px"
+          },
+          "visibleIf": "$eqCurOn"
+         },
+         {
+          "type": "image",
+          "class": "p222 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p223 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p224 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p225 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p201 hot",
+          "onClick": [
+           {
+            "call": "equipPick",
+            "args": [
+             "{eqAbs0}"
+            ]
+           }
+          ],
+          "visibleIf": "$eqRow0On"
+         },
+         {
+          "type": "button",
+          "class": "p204 hot",
+          "onClick": [
+           {
+            "call": "equipPick",
+            "args": [
+             "{eqAbs1}"
+            ]
+           }
+          ],
+          "visibleIf": "$eqRow1On"
+         },
+         {
+          "type": "button",
+          "class": "p207 hot",
+          "onClick": [
+           {
+            "call": "equipPick",
+            "args": [
+             "{eqAbs2}"
+            ]
+           }
+          ],
+          "visibleIf": "$eqRow2On"
+         },
+         {
+          "type": "button",
+          "class": "p210 hot",
+          "onClick": [
+           {
+            "call": "equipPick",
+            "args": [
+             "{eqAbs3}"
+            ]
+           }
+          ],
+          "visibleIf": "$eqRow3On"
+         },
+         {
+          "type": "button",
+          "class": "p226 hot",
+          "onClick": [
+           {
+            "call": "equipOpenConfirm",
+            "args": [
+             "{eqCount}",
+             "{erow}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p227 hot",
+          "onClick": [
+           {
+            "navigate": "equip"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p228 hot",
+          "onClick": [
+           {
+            "call": "equipMove",
+            "args": [
+             "{eslot}",
+             "{erow}",
+             "{eqCount}",
+             -1
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p229 hot",
+          "onClick": [
+           {
+            "call": "equipMove",
+            "args": [
+             "{eslot}",
+             "{erow}",
+             "{eqCount}",
+             1
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p230 hot",
+          "onClick": [
+           {
+            "navigate": "inventory"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p231 hot",
+          "onClick": [
+           {
+            "navigate": "options"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "equip_confirm",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p232 full",
+          "src": "asset:ui/equip_list.png"
+         },
+         {
+          "type": "box",
+          "class": "p233 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow0Icon",
+            "bindStyle": {
+             "width": "{eqRow0IconW}px",
+             "height": "{eqRow0IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow0On"
+         },
+         {
+          "type": "text",
+          "class": "p234 txt white",
+          "text": "{eqRow0Name}",
+          "visibleIf": "$eqRow0On",
+          "classIf": {
+           "on": "$eqRow0Sel"
+          }
+         },
+         {
+          "type": "box",
+          "class": "p235 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow1Icon",
+            "bindStyle": {
+             "width": "{eqRow1IconW}px",
+             "height": "{eqRow1IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow1On"
+         },
+         {
+          "type": "text",
+          "class": "p236 txt white",
+          "text": "{eqRow1Name}",
+          "visibleIf": "$eqRow1On",
+          "classIf": {
+           "on": "$eqRow1Sel"
+          }
+         },
+         {
+          "type": "box",
+          "class": "p237 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow2Icon",
+            "bindStyle": {
+             "width": "{eqRow2IconW}px",
+             "height": "{eqRow2IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow2On"
+         },
+         {
+          "type": "text",
+          "class": "p238 txt white",
+          "text": "{eqRow2Name}",
+          "visibleIf": "$eqRow2On",
+          "classIf": {
+           "on": "$eqRow2Sel"
+          }
+         },
+         {
+          "type": "box",
+          "class": "p239 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$eqRow3Icon",
+            "bindStyle": {
+             "width": "{eqRow3IconW}px",
+             "height": "{eqRow3IconH}px"
+            }
+           }
+          ],
+          "visibleIf": "$eqRow3On"
+         },
+         {
+          "type": "text",
+          "class": "p240 txt white",
+          "text": "{eqRow3Name}",
+          "visibleIf": "$eqRow3On",
+          "classIf": {
+           "on": "$eqRow3Sel"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p241 txt yellow",
+          "text": "STR:"
+         },
+         {
+          "type": "text",
+          "class": "p242 txt grey",
+          "text": "{eqStr}",
+          "classIf": {
+           "up": "$eqStrUp",
+           "dn": "$eqStrDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p243 txt yellow",
+          "text": "POW:"
+         },
+         {
+          "type": "text",
+          "class": "p244 txt grey",
+          "text": "{eqPow}",
+          "classIf": {
+           "up": "$eqPowUp",
+           "dn": "$eqPowDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p245 txt yellow",
+          "text": "END:"
+         },
+         {
+          "type": "text",
+          "class": "p246 txt grey",
+          "text": "{eqEnd}",
+          "classIf": {
+           "up": "$eqEndUp",
+           "dn": "$eqEndDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p247 txt yellow",
+          "text": "SPD:"
+         },
+         {
+          "type": "text",
+          "class": "p248 txt grey",
+          "text": "{eqSpd}",
+          "classIf": {
+           "up": "$eqSpdUp",
+           "dn": "$eqSpdDn"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p249 txt yellow",
+          "text": "RqLvl:",
+          "visibleIf": "$eqReqOn"
+         },
+         {
+          "type": "text",
+          "class": "p250 txt green",
+          "text": "{eqReq}",
+          "visibleIf": "$eqReqOn"
+         },
+         {
+          "type": "text",
+          "class": "p251 txt white wrapline",
+          "text": "{eqDesc}",
+          "visibleIf": "$eqDescOn"
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "2px",
+           "top": "{eqCurY}px"
+          },
+          "visibleIf": "$eqCurOn"
+         },
+         {
+          "type": "image",
+          "class": "p252 full",
+          "src": "asset:ui/popup_small.png"
+         },
+         {
+          "type": "box",
+          "class": "p253 absbox flexc",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat",
+            "src": "$confIcon",
+            "bindStyle": {
+             "width": "{confIconW}px",
+             "height": "{confIconH}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "class": "p254 txt yellow",
+          "text": "{confName}"
+         },
+         {
+          "type": "text",
+          "class": "p255 txt green",
+          "text": "Equip to Goku"
+         },
+         {
+          "type": "text",
+          "class": "p256 txt white",
+          "text": "Drop"
+         },
+         {
+          "type": "image",
+          "class": "p257 absimg",
+          "src": "asset:ui/popup_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p258 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p259 absimg",
+          "src": "asset:ui/popup_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p260 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "image",
+          "class": "p261 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p262 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p263 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p264 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p265 hot",
+          "onClick": [
+           {
+            "call": "equipApply",
+            "args": [
+             "{eslot}",
+             "{eqSelItem}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p266 hot",
+          "onClick": [
+           {
+            "call": "equipDrop",
+            "args": [
+             "{eslot}",
+             "{eqSelItem}",
+             "{eqDropMask}",
+             "{eqEquipped}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p267 hot",
+          "onClick": [
+           {
+            "call": "equipApply",
+            "args": [
+             "{eslot}",
+             "{eqSelItem}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p268 hot",
+          "onClick": [
+           {
+            "navigate": "equip_list"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "options",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p269 full",
+          "src": "asset:ui/options_bg.png"
+         },
+         {
+          "type": "text",
+          "class": "p270 txt white",
+          "text": "Sound FX Volume",
+          "classIf": {
+           "on": "$optSel0"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p272 txt white",
+          "text": "Music Volume",
+          "classIf": {
+           "on": "$optSel1"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p274 txt white",
+          "text": "Text Speed",
+          "classIf": {
+           "on": "$optSel2"
+          }
+         },
+         {
+          "type": "image",
+          "class": "p276 absimg",
+          "src": "asset:ui/bar_track.png"
+         },
+         {
+          "type": "box",
+          "class": "p277 absbox barclip",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat barfill",
+            "src": "asset:ui/bar_fill.png"
+           }
+          ],
+          "bindStyle": {
+           "width": "{optW0}px"
+          }
+         },
+         {
+          "type": "image",
+          "class": "p280 absimg",
+          "src": "asset:ui/bar_track.png"
+         },
+         {
+          "type": "box",
+          "class": "p281 absbox barclip",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat barfill",
+            "src": "asset:ui/bar_fill.png"
+           }
+          ],
+          "bindStyle": {
+           "width": "{optW1}px"
+          }
+         },
+         {
+          "type": "image",
+          "class": "p284 absimg",
+          "src": "asset:ui/bar_track.png"
+         },
+         {
+          "type": "box",
+          "class": "p285 absbox barclip",
+          "children": [
+           {
+            "type": "image",
+            "class": "nat barfill",
+            "src": "asset:ui/bar_fill.png"
+           }
+          ],
+          "bindStyle": {
+           "width": "{optW2}px"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p288 txt white",
+          "text": "Credits",
+          "classIf": {
+           "on": "$optSel3"
+          }
+         },
+         {
+          "type": "text",
+          "class": "p289 txt white",
+          "text": "Sleep",
+          "classIf": {
+           "on": "$optSel4"
+          }
+         },
+         {
+          "type": "image",
+          "class": "absimg curimg",
+          "src": "asset:ui/cursor_arrow.png",
+          "bindStyle": {
+           "left": "{optCurX}px",
+           "top": "{optCurY}px"
+          },
+          "visibleIf": "$optCurOn"
+         },
+         {
+          "type": "image",
+          "class": "p292 absimg",
+          "src": "asset:ui/btn_a.png"
+         },
+         {
+          "type": "text",
+          "class": "p293 txt yellow",
+          "text": "Select"
+         },
+         {
+          "type": "image",
+          "class": "p294 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p295 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p271 hot",
+          "onClick": [
+           {
+            "call": "optRow",
+            "args": [
+             "0"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p273 hot",
+          "onClick": [
+           {
+            "call": "optRow",
+            "args": [
+             "1"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p275 hot",
+          "onClick": [
+           {
+            "call": "optRow",
+            "args": [
+             "2"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p278 hot",
+          "onClick": [
+           {
+            "call": "optAdj",
+            "args": [
+             "0",
+             "{opt0}",
+             -6
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p279 hot",
+          "onClick": [
+           {
+            "call": "optAdj",
+            "args": [
+             "0",
+             "{opt0}",
+             6
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p282 hot",
+          "onClick": [
+           {
+            "call": "optAdj",
+            "args": [
+             "1",
+             "{opt1}",
+             -6
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p283 hot",
+          "onClick": [
+           {
+            "call": "optAdj",
+            "args": [
+             "1",
+             "{opt1}",
+             6
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p286 hot",
+          "onClick": [
+           {
+            "call": "optAdj",
+            "args": [
+             "2",
+             "{opt2}",
+             -6
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p287 hot",
+          "onClick": [
+           {
+            "call": "optAdj",
+            "args": [
+             "2",
+             "{opt2}",
+             6
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p290 hot",
+          "onClick": [
+           {
+            "call": "optRow",
+            "args": [
+             "3"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p291 hot",
+          "onClick": [
+           {
+            "call": "optRow",
+            "args": [
+             "4"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p296 hot",
+          "onClick": [
+           {
+            "call": "optSelect",
+            "args": [
+             "{optSel}",
+             "{opt0}",
+             "{opt1}",
+             "{opt2}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p297 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p298 hot",
+          "onClick": [
+           {
+            "navigate": "equip"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p299 hot",
+          "onClick": [
+           {
+            "navigate": "journal"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "journal",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "class": "p300 full",
+          "src": "$jBg"
+         },
+         {
+          "type": "image",
+          "class": "p301 absimg",
+          "src": "asset:ui/star.png",
+          "visibleIf": "$j0On"
+         },
+         {
+          "type": "text",
+          "class": "p302 txt white",
+          "text": "{j0Text}",
+          "visibleIf": "$j0On"
+         },
+         {
+          "type": "image",
+          "class": "p303 absimg",
+          "src": "asset:ui/star.png",
+          "visibleIf": "$j1On"
+         },
+         {
+          "type": "text",
+          "class": "p304 txt white",
+          "text": "{j1Text}",
+          "visibleIf": "$j1On"
+         },
+         {
+          "type": "image",
+          "class": "p305 absimg",
+          "src": "asset:ui/star.png",
+          "visibleIf": "$j2On"
+         },
+         {
+          "type": "text",
+          "class": "p306 txt white",
+          "text": "{j2Text}",
+          "visibleIf": "$j2On"
+         },
+         {
+          "type": "image",
+          "class": "p307 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p308 txt yellow",
+          "text": "Cancel"
+         },
+         {
+          "type": "button",
+          "class": "p309 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p310 hot",
+          "onClick": [
+           {
+            "navigate": "options"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p311 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p312 hot",
+          "onClick": [
+           {
+            "set": {
+             "jtab": "0",
+             "jtop": "0"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p313 hot",
+          "onClick": [
+           {
+            "set": {
+             "jtab": "1",
+             "jtop": "0"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p314 hot",
+          "onClick": [
+           {
+            "call": "jMove",
+            "args": [
+             "{jtab}",
+             "{jtop}",
+             -1
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p315 hot",
+          "onClick": [
+           {
+            "call": "jMove",
+            "args": [
+             "{jtab}",
+             "{jtop}",
+             1
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "credits",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "blackbg"
+         },
+         {
+          "type": "text",
+          "class": "p316 txt white center crtitle",
+          "text": "{crTitle}"
+         },
+         {
+          "type": "text",
+          "class": "p317 txt white center crbody",
+          "text": "{cr0}",
+          "visibleIf": "$cr0On"
+         },
+         {
+          "type": "text",
+          "class": "p318 txt white center crbody",
+          "text": "{cr1}",
+          "visibleIf": "$cr1On"
+         },
+         {
+          "type": "text",
+          "class": "p319 txt white center crbody",
+          "text": "{cr2}",
+          "visibleIf": "$cr2On"
+         },
+         {
+          "type": "text",
+          "class": "p320 txt white center crbody",
+          "text": "{cr3}",
+          "visibleIf": "$cr3On"
+         },
+         {
+          "type": "text",
+          "class": "p321 txt white center crbody",
+          "text": "{cr4}",
+          "visibleIf": "$cr4On"
+         },
+         {
+          "type": "button",
+          "class": "p322 hot",
+          "onClick": [
+           {
+            "call": "creditsNext",
+            "args": [
+             "{credit}"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p323 hot",
+          "onClick": [
+           {
+            "navigate": "options"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "sleep",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "class": "blackbg"
+         },
+         {
+          "type": "text",
+          "class": "p324 txt white center",
+          "text": "SLEEP MODE"
+         },
+         {
+          "type": "text",
+          "class": "p325 txt grey2 center",
+          "text": "Tap to wake"
+         },
+         {
+          "type": "image",
+          "class": "p326 absimg",
+          "src": "asset:ui/btn_b.png"
+         },
+         {
+          "type": "text",
+          "class": "p327 txt yellow",
+          "text": "Back"
+         },
+         {
+          "type": "button",
+          "class": "p328 hot",
+          "onClick": [
+           {
+            "navigate": "options"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "map_local",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "style": {
+           "left": "16px",
+           "top": "16px",
+           "width": "208px",
+           "height": "128px"
+          },
+          "class": "mapclip",
+          "children": [
+           {
+            "type": "image",
+            "class": "absimg",
+            "src": "asset:ui/map_local_content.png",
+            "bindStyle": {
+             "left": "{mapLImgX}px",
+             "top": "{mapLImgY}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "image",
+          "class": "p329 full",
+          "src": "asset:ui/map_local_frame.png"
+         },
+         {
+          "type": "button",
+          "class": "p330 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p331 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "local",
+             "{mapLX}",
+             "{mapLY}",
+             0,
+             -10
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p332 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "local",
+             "{mapLX}",
+             "{mapLY}",
+             0,
+             10
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p333 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "local",
+             "{mapLX}",
+             "{mapLY}",
+             0,
+             -10
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p334 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "local",
+             "{mapLX}",
+             "{mapLY}",
+             0,
+             10
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p335 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "local",
+             "{mapLX}",
+             "{mapLY}",
+             -12,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p336 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "local",
+             "{mapLX}",
+             "{mapLY}",
+             12,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p337 hot",
+          "onClick": [
+           {
+            "navigate": "map_local"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p338 hot",
+          "onClick": [
+           {
+            "navigate": "map_world"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "name": "map_world",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "box",
+          "style": {
+           "left": "16px",
+           "top": "29px",
+           "width": "208px",
+           "height": "101px"
+          },
+          "class": "mapclip",
+          "children": [
+           {
+            "type": "image",
+            "class": "absimg",
+            "src": "asset:ui/map_world_content.png",
+            "bindStyle": {
+             "left": "{mapWImgX}px",
+             "top": "{mapWImgY}px"
+            }
+           }
+          ]
+         },
+         {
+          "type": "image",
+          "class": "p339 full",
+          "src": "asset:ui/map_world_frame.png"
+         },
+         {
+          "type": "button",
+          "class": "p340 hot",
+          "onClick": [
+           {
+            "navigate": "status"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p341 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "world",
+             "{mapWX}",
+             "{mapWY}",
+             -12,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p342 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "world",
+             "{mapWX}",
+             "{mapWY}",
+             12,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p343 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "world",
+             "{mapWX}",
+             "{mapWY}",
+             0,
+             -10
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p344 hot",
+          "onClick": [
+           {
+            "call": "mapPan",
+            "args": [
+             "world",
+             "{mapWX}",
+             "{mapWY}",
+             0,
+             10
+            ]
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p345 hot",
+          "onClick": [
+           {
+            "navigate": "map_local"
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "class": "p346 hot",
+          "onClick": [
+           {
+            "navigate": "map_world"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

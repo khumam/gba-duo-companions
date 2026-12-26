@@ -1,0 +1,231 @@
+/* Tactics Ogre: The Knight of Lodis companion, 2026-12-01, built from the game's Organize and Data screens (art/ref/).
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the olive brushed cloth is the quiet surface, the parchment windows with their ink edge the structure,
+   and light is the one accent: the chosen unit / item / tab is lit parchment, the rest stays dimmed (as the game does). */
+:root {
+  --cloth: #6f7346; --cloth-d: #535631; --cloth-l: #807f46;
+  --paper: #ffff8c; --paper-d: #dee78c; --paper-l: #ffffef;
+  --dim: #a5ad63; --dim-d: #7b844a; --dim-l: #b8bf74;
+  --ink: #101008; --ink-2: #312921; --olive: #525231; --olive-l: #6b6b4a;
+  --hp: #5263ff; --hp-d: #29317f; --mp: #ff94b5; --mp-d: #b04a6a; --sp: #4ac24a; --sp-d: #2a7a2a;
+  --gold: #f7f739; --red: #ff4a10;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--ink); }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--cloth); background-image: url("assets/ui/cloth.png"); background-size: 24ap 24ap; }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 4ap 4ap 2ap; gap: 3ap; }
+
+/* the game's window: parchment, a dark ink edge, a lit inner rim, rounded 3 px corners */
+.win { background-color: var(--paper); background-image: url("assets/ui/paper.png"); background-size: 24ap 24ap;
+  border: 1ap solid var(--ink); border-radius: 3ap; padding: 3ap 4ap; box-shadow: 1ap 1ap 0 var(--cloth-d); }
+.win.fill { flex: 1; min-height: 0; }
+.whead { flex-direction: row; align-items: center; gap: 3ap; height: 9ap; flex-shrink: 0; margin-bottom: 2ap; }
+.grow-sp { flex: 1; }
+.wh-v { font-size: 11ap; }
+
+/* the black tag chip: "EQUIP.", "TALENT", "POW" */
+.tag { height: 8ap; padding: 0 2ap; justify-content: center; background-color: var(--ink); border-radius: 1ap;
+  box-shadow: 1ap 1ap 0 var(--dim-d); flex-shrink: 0; }
+.tag-t { font-family: "Silk"; font-size: 6ap; color: var(--paper-l); letter-spacing: 0.3ap; }
+.tag.sub { align-self: flex-start; margin-top: 3ap; }
+
+/* names: text, or the picture the ROM draws for a long name (16 px tall, drawn 1:1) */
+.nm { flex-direction: row; align-items: center; min-width: 0; }
+.nm-t { font-size: 14ap; }
+.nm-i { height: 16ap; flex-shrink: 0; }
+
+/* icons from the ROM, 16 x 16, drawn 1:1 in a recessed slot like the game's EQUIP. squares */
+.icobox { width: 18ap; height: 18ap; align-items: center; justify-content: center; flex-shrink: 0;
+  background-color: var(--paper-d); border: 1ap solid var(--dim); border-radius: 1ap; }
+.ico-i { width: 16ap; height: 16ap; }
+
+/* ---- ARMY: status bar + the Organize grid -------------------------------------------------------------------- */
+.bar-top { flex-direction: row; align-items: center; gap: 6ap; height: 26ap; flex-shrink: 0; padding: 2ap 5ap; }
+.st-place { flex: 1; min-width: 0; }
+.st-where { font-size: 15ap; }
+.st-date { font-size: 10ap; color: var(--olive); margin-top: -2ap; }
+.st-cell { align-items: flex-end; gap: 1ap; }
+.st-val { flex-direction: row; align-items: baseline; gap: 2ap; }
+.st-v { font-size: 13ap; }
+.st-goth { font-family: "Silk"; font-size: 6ap; color: var(--olive); }
+
+.alert { height: 15ap; flex-shrink: 0; justify-content: center; padding: 0 6ap; margin: 0;
+  background-color: var(--gold); border: 1ap solid var(--ink); border-radius: 3ap; box-shadow: 1ap 1ap 0 var(--cloth-d); }
+.alert:pressed { background-color: var(--paper-l); }
+.alert-t { font-size: 12ap; }
+
+.ugrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3ap; }
+/* a unit's slot: dimmed like the game's unchosen ones, lit when it is the one on the UNIT page */
+.utile { flex-direction: row; justify-content: flex-start; height: 36ap; padding: 2ap; margin: 0; gap: 2ap;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 24ap 24ap;
+  border: 1ap solid var(--olive); border-radius: 2ap; box-shadow: 0 2ap 0 var(--dim-d); }
+.utile:pressed { box-shadow: none; transform: translate(0, 2ap); }
+.utile.on { background-color: var(--paper-l); background-image: none; border-color: var(--ink); }
+/* the vertical HP gauge at the slot's left, as on the Organize grid */
+.uhp { width: 3ap; height: 30ap; justify-content: flex-end; background-color: var(--hp-d); border: 1ap solid var(--ink); flex-shrink: 0; }
+.uhp-fill { width: 100%; background-color: var(--hp); }
+.utile.low .uhp-fill { background-color: var(--red); }
+.ubody { flex: 1; min-width: 0; gap: 1ap; }
+.urow { flex-direction: row; align-items: center; gap: 2ap; }
+.uico { width: 16ap; height: 16ap; background-color: transparent; border-width: 0; }
+.uname { font-size: 14ap; flex: 1; text-overflow: ellipsis; overflow: hidden; }
+.urow2 { flex-direction: row; align-items: center; gap: 2ap; height: 12ap; overflow: hidden; }
+.ulv { font-size: 11ap; color: var(--olive); flex-shrink: 0; }
+.ujob { flex: 1; min-width: 0; overflow: hidden; }
+.ujob .nm-t { font-size: 11ap; color: var(--olive); }
+.ujob .nm-i { height: 12ap; }
+.uel { width: 3ap; height: 3ap; border: 1ap solid var(--ink); flex-shrink: 0; }
+
+/* ---- UNIT: the Data screen ------------------------------------------------------------------------------------ */
+.uhead { flex-direction: row; align-items: center; gap: 4ap; height: 26ap; flex-shrink: 0; padding: 2ap 3ap; }
+.step { width: 20ap; height: 18ap; padding: 0; margin: 0; justify-content: center; align-items: center; flex-shrink: 0;
+  background-color: var(--dim); border: 1ap solid var(--ink); border-radius: 2ap; box-shadow: 0 2ap 0 var(--dim-d); }
+.step:pressed { background-color: var(--paper-l); box-shadow: none; transform: translate(0, 2ap); }
+.step-t { font-size: 14ap; }
+.uh-id { flex: 1; min-width: 0; }
+.uh-name { font-size: 17ap; }
+.uh-pos { font-size: 9ap; color: var(--olive); margin-top: -3ap; }
+.uh-job { align-items: flex-end; }
+.uh-cls .nm-t { font-size: 15ap; }
+
+.udata { flex-direction: row; gap: 6ap; flex-shrink: 0; height: 52ap; padding: 4ap 6ap; }
+.ud-col { justify-content: center; gap: 2ap; }
+.ud-col.id { width: 54ap; }
+.ud-col.stats { width: 56ap; }
+.ud-col.vit { flex: 1; gap: 4ap; }
+.ud-el { flex-direction: row; align-items: center; gap: 3ap; }
+.eldot { width: 6ap; height: 6ap; border: 1ap solid var(--ink); border-radius: 1ap; flex-shrink: 0; }
+.ud-elt { font-size: 11ap; }
+.ud-al { font-family: "Silk"; font-size: 6ap; color: var(--hp-d); }
+.ud-lv { flex-direction: row; align-items: baseline; gap: 4ap; }
+.lab { font-family: "Silk"; font-size: 7ap; color: var(--gold); text-shadow: 1ap 1ap 0 var(--ink); width: 20ap; }
+.big { font-size: 13ap; }
+.stat { flex-direction: row; align-items: baseline; gap: 3ap; }
+.stat-l { font-family: "Silk"; font-size: 7ap; width: 24ap; }
+.stat-v { font-size: 14ap; }
+.vital { gap: 1ap; }
+.vrow { flex-direction: row; align-items: baseline; justify-content: space-between; }
+.vl { font-family: "Silk"; font-size: 7ap; text-shadow: 1ap 1ap 0 var(--ink); }
+.vl.hp { color: var(--hp); }
+.vl.mp { color: var(--mp); }
+.vl.mp.sp { color: var(--sp); }
+.vn { font-size: 13ap; }
+bar { height: 5ap; background-color: var(--paper-l); border: 1ap solid var(--ink); border-radius: 0; }
+bar > fill { background-color: var(--hp); }
+bar.mp > fill { background-color: var(--mp); }
+.vital.sp bar.mp > fill { background-color: var(--sp); }
+
+.ulow { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.half { flex: 1; min-width: 0; }
+/* ui-principle 7 (no twins): EQUIP. is tapped most, so it gets 3/5 of the row and TALENT 2/5 */
+.half.wide { flex: 3; }
+.half.narrow { flex: 2; }
+.glist, .slist { flex: 1; gap: 2ap; }
+.grow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 3ap; height: 22ap; padding: 0; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 2ap; }
+.grow:pressed { background-color: var(--paper-l); }
+.grow.empty { opacity: 0.45; }
+.gname .nm-t { font-size: 13ap; }
+.srow { flex-direction: row; align-items: center; gap: 3ap; height: 22ap; }
+.srow.empty { opacity: 0.45; }
+.sdot { width: 6ap; height: 6ap; border: 1ap solid var(--ink); border-radius: 3ap; flex-shrink: 0; }
+.sdot.big { width: 10ap; height: 10ap; border-radius: 5ap; }
+.sname { flex: 1; }
+.sname .nm-t { font-size: 13ap; }
+.spow { font-size: 13ap; width: 16ap; text-align: right; }
+
+/* ---- ITEMS / SPELLS: the game's item list, with a detail window ------------------------------------------- */
+.kchips { flex-shrink: 0; }
+.kchips-l { flex-direction: row; gap: 3ap; }
+.kchip { flex: 1; height: 24ap; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 24ap 24ap;
+  border: 1ap solid var(--olive); border-radius: 2ap; box-shadow: 0 2ap 0 var(--dim-d); }
+.kchip:pressed { box-shadow: none; transform: translate(0, 2ap); }
+.kchip.on { background-color: var(--paper-l); background-image: none; border-color: var(--ink); box-shadow: none; transform: translate(0, 2ap); }
+.kchip-i { width: 16ap; height: 16ap; }
+
+.split { flex: 1; min-height: 0; flex-direction: row; gap: 3ap; }
+.list { flex: 1; min-width: 0; }
+.ilist { flex: 1; min-height: 0; overflow: auto; gap: 1ap; }
+.irow { flex-direction: row; align-items: center; justify-content: flex-start; gap: 3ap; height: 21ap; flex-shrink: 0; padding: 0 2ap; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 2ap; }
+.irow:pressed { background-color: var(--paper-l); }
+.irow.on { background-color: var(--paper-l); border: 1ap solid var(--ink); }
+.iname { flex: 1; }
+.iname .nm-t { font-size: 13ap; }
+.iphys { font-size: 13ap; width: 18ap; text-align: right; }
+.iown { font-size: 12ap; width: 26ap; text-align: right; color: var(--olive); }
+.iown.worn { color: var(--red); }
+.empty { flex: 1; align-items: center; justify-content: center; }
+.empty-t { font-size: 12ap; color: var(--olive); }
+
+.dpane { width: 94ap; flex-shrink: 0; gap: 2ap; }
+.dtop { flex-direction: row; align-items: center; gap: 3ap; min-height: 22ap; }
+.dtop.grow { flex: 1; min-width: 0; }
+.dname { flex: 1; }
+.dname .nm-t { font-size: 13ap; white-space: normal; }
+.dico { width: 20ap; height: 20ap; }
+.drow { flex-direction: row; align-items: baseline; gap: 3ap; height: 11ap; }
+.dl { font-family: "Silk"; font-size: 6ap; color: var(--olive); width: 46ap; }
+.dv { font-size: 12ap; }
+.drow .eldot { align-self: center; }
+.dwho { font-size: 11ap; white-space: normal; color: var(--ink-2); }
+
+/* ---- SUPPLY: icon slots with a count badge, no labels ---------------------------------------------------- */
+.pgrid { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4ap; padding-top: 2ap; }
+.pslot { position: relative; height: 32ap; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 24ap 24ap;
+  border: 1ap solid var(--olive); border-radius: 2ap; box-shadow: 0 2ap 0 var(--dim-d); }
+.pslot:pressed { box-shadow: none; transform: translate(0, 2ap); }
+.pslot.on { background-color: var(--paper-l); background-image: none; border-color: var(--ink); }
+.pico { width: 20ap; height: 20ap; background-color: transparent; border-width: 0; }
+.pico .ico-i { width: 16ap; height: 16ap; }
+.pbadge { position: absolute; right: 1ap; bottom: 1ap; height: 9ap; padding: 0 1ap; justify-content: center;
+  background-color: var(--ink); border-radius: 1ap; }
+.pbadge-t { font-size: 9ap; color: var(--paper-l); }
+
+/* ---- the tab bar: dimmed plates, the open one lit like the game's chosen slot ---------------------------------- */
+.tabbar { flex-direction: row; align-items: center; height: 26ap; padding: 1ap 4ap 4ap; gap: 3ap; flex-shrink: 0; }
+.ntab { flex: 1; height: 19ap; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background-color: var(--dim); background-image: url("assets/ui/slot.png"); background-size: 24ap 24ap;
+  border: 1ap solid var(--olive); border-radius: 3ap; box-shadow: 0 2ap 0 var(--dim-d); }
+.ntab:pressed { box-shadow: none; transform: translate(0, 2ap); }
+.ntab.on { background-color: var(--paper); background-image: url("assets/ui/paper.png"); border-color: var(--ink);
+  box-shadow: none; transform: translate(0, 2ap); }
+.ntab-t { font-family: "Silk"; font-size: 7ap; color: var(--olive); letter-spacing: 0.1ap; }
+.ntab.on .ntab-t { color: var(--ink); }
+
+/* ---- waiting screen ---------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wcard { width: 170ap; align-items: center; gap: 3ap; padding: 8ap 10ap; }
+.w1 { font-size: 24ap; }
+.w2 { font-size: 14ap; color: var(--olive); margin-top: -4ap; }
+.w3 { font-size: 11ap; color: var(--ink-2); }
+.wait-open { height: 18ap; padding: 0 12ap; margin-top: 3ap; justify-content: center; align-self: center;
+  background-color: var(--dim); border: 1ap solid var(--ink); border-radius: 3ap; box-shadow: 0 2ap 0 var(--dim-d); }
+.wait-open:pressed { box-shadow: none; transform: translate(0, 2ap); }
+.wait-open-t { font-family: "Silk"; font-size: 7ap; }
+
+/* ---- MAP: the world map copied off the game's screen, 1:1 (one GBA pixel = 1 ap), nodes as the game's own sprites ---- */
+.mapwin { padding: 2ap 3ap 3ap; }
+.wm-zoom { flex: 1; min-height: 0; overflow: hidden; align-items: center; justify-content: center; }
+.wm-stage { width: 224ap; height: 160ap; position: relative; flex-shrink: 0; border: 1ap solid var(--ink); }
+.wm-img { position: absolute; left: 0; top: 0; width: 224ap; height: 160ap; }
+.wm-nodes { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* a node: the 8 x 8 sprite, inside a bigger tap target centred on it */
+.wnode { position: absolute; width: 16ap; height: 16ap; transform: translate(-4ap, -4ap); padding: 0; margin: 0;
+  align-items: center; justify-content: center; background-color: transparent; border-width: 0; border-radius: 3ap; }
+.wnode-i { width: 8ap; height: 8ap; }
+.wnode.on { border: 1ap solid var(--ink); background-color: #fff8d080; }
+.wm-note { width: 170ap; white-space: normal; text-align: center; font-size: 12ap; }
+.wm-sel .nm-t { font-size: 13ap; }
+.mapwin .whead { height: 15ap; margin-bottom: 1ap; }

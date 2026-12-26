@@ -1,0 +1,291 @@
+/* Pokémon Mystery Dungeon: Red Rescue Team companion, from the game's menus in art/ref/ (2026-12-01).
+   Source of style.css: write here in ap (1 ap = one GBA pixel = 2.168 dp; the screen is 248 x 216 ap), then run
+   python3 ../skill/tools/packkit/css.py . && python3 ../skill/tools/packkit/readability.py .
+   60 / 30 / 10: the base's dark red floor is the surface, the navy windows with pink frames the structure, cyan (the
+   game's colour for numbers) the one accent: the open tab, the chosen row, the points. Yellow = types, green = moves
+   and the Toolbox, as in the game. */
+:root {
+  --floor: #4a1810; --floor-d: #2e0c08; --brick: #5a1010; --navy: #214a6b; --navy-d: #163650; --navy-l: #2f6390;
+  --pink: #ff73c6; --pink-l: #ffc6ff; --pink-d: #a53173; --ink: #000000; --white: #ffffff; --cyan: #00ffff;
+  --yellow: #ffff00; --green: #5aff5a; --green-l: #a5ffad; --green-d: #10c618; --orange: #ff845a; --grey: #adc6e7;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+@font-face { font-family: "Silk"; src: url("assets/fonts/Silkscreen-Bold.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); }
+.grow { flex: 1; }
+
+/* ---- the surface ---------------------------------------------------------------------------------------------- */
+#screen { width: 100%; height: 100%; background-color: var(--floor); }
+.waiting, .ready { width: 100%; height: 100%; }
+.ready { flex-direction: column; }
+.stage { flex: 1; min-height: 0; }
+.page { width: 100%; height: 100%; padding: 6.504px 8.672px 6.504px; gap: 6.504px; }
+
+/* the game's window: navy, a rounded pink frame with a black edge */
+.win { background-color: var(--navy); border: 4.336px solid var(--pink); border-radius: 8.672px; padding: 6.504px 10.84px;
+  box-shadow: 0 0 0 2.168px var(--ink); }
+.k { font-size: 21.68px; color: var(--pink-l); }
+.v { font-size: 32.52px; }
+.v.big, .big { font-size: 41.192px; }
+.cyan { color: var(--cyan); }
+
+/* the title tab that sits on a window ("Leoni", "Mosse di Giallo") */
+.top { flex-direction: row; align-items: flex-end; height: 32.52px; flex-shrink: 0; gap: 8.672px; }
+.ttab { height: 32.52px; padding: 0 17.344px; justify-content: center; background-color: var(--navy); border: 4.336px solid var(--pink);
+  border-radius: 8.672px 8.672px 0 0; border-bottom-width: 0; }
+.ttab-t { font-size: 26.016px; }
+.count { font-size: 28.184px; color: var(--cyan); margin-bottom: 2.168px; }
+
+/* the message window along the bottom */
+.msg { height: 82.384px; flex-shrink: 0; justify-content: center; padding: 6.504px 15.176px; }
+.msg-t { font-size: 23.848px; white-space: normal; line-height: 1.05; }
+.msg-t.small { font-size: 21.68px; }
+
+/* ---- TEAM: chips, the hero + stats pair, the moves, the move's text ------------------------------------------------- */
+.chips { flex-direction: row; gap: 6.504px; }
+.chip { flex-direction: row; align-items: center; gap: 4.336px; height: 30.352px; padding: 0 10.84px; margin: 0; background-color: var(--navy);
+  border: 2.168px solid var(--pink-d); border-radius: 6.504px; }
+.chip.on { border-color: var(--cyan); }
+.chip:pressed { background-color: var(--navy-l); }
+.chip-cur { width: 10.84px; height: 15.176px; }
+.chip-t { font-size: 23.848px; }
+.chip.on .chip-t { color: var(--cyan); }
+
+.bento { flex: 1; min-height: 0; flex-direction: row; gap: 8.672px; }
+.hero { flex: 5; min-width: 0; flex-direction: row; align-items: center; gap: 10.84px; padding: 6.504px 8.672px; }
+.face { width: 95.392px; height: 95.392px; flex-shrink: 0; align-items: center; justify-content: center; background-color: var(--navy-d);
+  border: 4.336px solid var(--pink-l); border-radius: 4.336px; }
+.face-i { width: 86.72px; height: 86.72px; }
+.body-i { width: 104.064px; height: 86.72px; }
+.htext { flex: 1; min-width: 0; gap: 2.168px; justify-content: center; }
+.hname { flex-direction: row; align-items: baseline; }
+.nick { font-size: 36.856px; color: var(--cyan); }
+.lv { font-size: 30.352px; }
+.species { font-size: 26.016px; color: var(--pink-l); }
+.types { flex-direction: row; gap: 4.336px; }
+.type { height: 28.184px; flex-shrink: 0; padding: 0 4.336px; justify-content: center; background-color: var(--navy-d); border: 2.168px solid var(--c);
+  border-radius: 4.336px; }
+.type-t { font-size: 21.68px; flex-shrink: 0; color: var(--yellow); }
+.held { flex-direction: row; align-items: baseline; gap: 8.672px; }
+.held-v { font-size: 26.016px; }
+.held-v.has { color: var(--green); }
+.stats { flex: 4; min-width: 0; justify-content: center; gap: 0; padding: 6.504px 13.008px; }
+.kv { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8.672px; }
+.stats .k { font-size: 21.68px; }
+.kv .v { font-size: 28.184px; }
+.moves { height: 95.392px; flex-shrink: 0; padding: 6.504px 8.672px; }
+.mvgrid { flex: 1; flex-direction: row; flex-wrap: wrap; gap: 4.336px 8.672px; }
+.mv { width: 49%; height: 34.688px; flex-direction: row; align-items: center; gap: 6.504px; padding: 0 8.672px; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 4.336px; }
+.mv:pressed { background-color: var(--navy-l); }
+.mv.on { background-color: var(--navy-d); }
+.mv-cur { width: 10.84px; height: 15.176px; }
+.mv-t { font-size: 28.184px; color: var(--green); }
+.mv.linked .mv-t { text-decoration: underline; }
+
+/* ---- FRIENDS: a friend area, each recruit as its dungeon sprite ------------------------------------------------- */
+.flist { flex: 1; min-height: 0; padding: 6.504px 6.504px; }
+.fscroll { flex: 1; min-height: 0; overflow: auto; }
+.fgrid { flex-direction: row; flex-wrap: wrap; gap: 6.504px; }
+.ftile { width: 160.432px; height: 125.744px; flex-direction: column; align-items: center; gap: 0; padding: 2.168px 6.504px 4.336px; margin: 0; background-color: var(--navy-d);
+  border: 2.168px solid var(--navy-l); border-radius: 6.504px; position: relative; }
+.ftile:pressed { background-color: var(--navy-l); }
+.ftile.on { border-color: var(--cyan); }
+.f-spr { width: 104.064px; height: 69.376px; align-items: center; justify-content: center; }
+.f-img { width: 104.064px; height: 69.376px; }
+.f-line { flex-direction: row; align-items: center; gap: 4.336px; align-self: stretch; }
+.f-cur { width: 10.84px; height: 15.176px; }
+.f-name { font-size: 26.016px; }
+.ftile.on .f-name { color: var(--cyan); }
+.f-sp { font-size: 19.512px; color: var(--pink-l); }
+.f-lv { font-size: 23.848px; color: var(--cyan); }
+.f-team { position: absolute; top: 4.336px; right: 4.336px; height: 21.68px; width: 21.68px; align-items: center; justify-content: center;
+  background-color: var(--pink-d); border-radius: 4.336px; }
+.f-team-t { font-family: "Silk"; font-size: 10.84px; }
+
+/* ---- ITEMS: the green Toolbox beside the pink Storage, 2 : 3 ----------------------------------------------------------- */
+.isplit { flex: 1; min-height: 0; flex-direction: row; gap: 8.672px; }
+.icol { min-width: 0; }
+.icol.narrow { flex: 2; }
+.icol.wide { flex: 3; }
+.tool, .store { flex: 1; min-height: 0; padding: 4.336px 6.504px; }
+.tool { border-color: var(--green); }
+.icol.narrow .ttab { border-color: var(--green); }
+.iscroll { flex: 1; min-height: 0; overflow: auto; }
+.foot { font-size: 23.848px; color: var(--cyan); align-self: flex-end; }
+.irow { flex-direction: row; align-items: center; gap: 6.504px; height: 32.52px; padding: 0 6.504px; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 4.336px; flex-shrink: 0; }
+.irow:pressed { background-color: var(--navy-l); }
+.irow.on { background-color: var(--navy-d); }
+.i-cur { width: 10.84px; height: 15.176px; }
+.i-name { font-size: 26.016px; }
+.irow.on .i-name { color: var(--cyan); }
+.i-q { font-size: 26.016px; color: var(--cyan); }
+.empty { font-size: 28.184px; color: var(--pink-l); align-self: center; margin-top: 17.344px; }
+.ihead { flex-direction: row; align-items: center; gap: 8.672px; }
+.iname { font-size: 28.184px; color: var(--cyan); }
+.ibtn { height: 30.352px; padding: 0 15.176px; margin: 0; justify-content: center; background-color: var(--navy-d); border: 2.168px solid var(--cyan);
+  border-radius: 6.504px; }
+.ibtn:pressed { background-color: var(--cyan); }
+.ibtn-t { font-family: "Silk"; font-size: 13.008px; color: var(--cyan); }
+.ibtn:pressed .ibtn-t { color: var(--navy); }
+.note { font-size: 21.68px; color: var(--orange); }
+.items .msg { height: 130.08px; justify-content: flex-start; gap: 2.168px; }
+
+/* ---- BASE: rank window big, money / bank / friends stacked, jobs + time uneven --------------------------------------- */
+.bcol { min-width: 0; gap: 8.672px; }
+.bcol.wide { flex: 3; }
+.bcol.narrow { flex: 2; }
+.rank { flex: 1; min-height: 0; justify-content: center; gap: 4.336px; }
+.rname { font-size: 36.856px; color: var(--yellow); }
+.rpts { flex-direction: row; align-items: baseline; gap: 6.504px; }
+.unit { font-size: 26.016px; }
+.rsegs { flex-direction: row; gap: 4.336px; }
+.rseg { flex: 1; height: 15.176px; background-color: var(--navy-d); border: 2.168px solid var(--ink); }
+.rseg.on { background-color: var(--cyan); }
+.rnext { font-size: 23.848px; color: var(--pink-l); }
+.brow { height: 86.72px; flex-shrink: 0; flex-direction: row; gap: 8.672px; }
+.jobs { flex: 2; justify-content: center; }
+.ptime { flex: 3; justify-content: center; }
+.money { height: 82.384px; flex-shrink: 0; justify-content: center; }
+.bank { flex: 1; min-height: 0; justify-content: center; }
+.recs { height: 73.712px; flex-shrink: 0; margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; }
+.recs:pressed { background-color: var(--navy-l); }
+
+/* ---- Settings ---------------------------------------------------------------------------------------------------- */
+.setwin { flex: 1; padding: 8.672px 15.176px; }
+.setrow { flex-direction: row; align-items: center; gap: 13.008px; padding: 10.84px 0; margin: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; border-bottom: 2.168px solid var(--pink-d); }
+.setrow:pressed { background-color: var(--navy-l); }
+.set-text { flex: 1; min-width: 0; gap: 4.336px; }
+.set-l { font-family: "Silk"; font-size: 15.176px; color: var(--pink-l); }
+.set-c { font-size: 23.848px; white-space: normal; }
+.set-v { font-size: 30.352px; color: var(--cyan); }
+
+/* ---- alert + the tab bar: the base menu laid along the bottom ---------------------------------------------------- */
+.alert { height: 39.024px; flex-shrink: 0; justify-content: center; align-items: center; padding: 0; margin: 0 8.672px 6.504px;
+  background-color: var(--navy); border: 4.336px solid var(--cyan); border-radius: 8.672px; font-family: "Jersey"; }
+.alert:pressed { background-color: var(--navy-l); }
+.alert-t { font-size: 28.184px; color: var(--cyan); }
+.tabbar { flex-direction: row; align-items: center; justify-content: space-between; height: 52.032px; margin: 0 6.504px 6.504px; padding: 0 8.672px; gap: 4.336px; flex-shrink: 0;
+  background-color: var(--navy); border: 4.336px solid var(--pink); border-radius: 8.672px; box-shadow: 0 0 0 2.168px var(--ink); }
+.ntab { height: 39.024px; flex-shrink: 0; flex-direction: row; justify-content: center; align-items: center; gap: 4.336px; padding: 0 4.336px; margin: 0;
+  background-color: transparent; border-width: 0; border-radius: 6.504px; }
+.ntab:pressed { background-color: var(--navy-l); }
+.ntab-cur { width: 10.84px; height: 15.176px; opacity: 0; }   /* always there, so the tabs keep their places */
+.ntab.on .ntab-cur { opacity: 1; }
+.ntab-t { font-size: 23.848px; flex-shrink: 0; }
+.ntab.on .ntab-t { color: var(--cyan); }
+.ngear { width: 47.696px; height: 39.024px; flex-shrink: 0; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: transparent;
+  border-width: 0; border-radius: 6.504px; }
+.ngear:pressed, .ngear.on { background-color: var(--navy-d); }
+.ngear-i { width: 28.184px; height: 28.184px; image-rendering: auto; }
+
+/* ---- waiting --------------------------------------------------------------------------------------------------- */
+.waiting { align-items: center; justify-content: center; }
+.wait-open { height: 36.856px; padding: 0 30.352px; justify-content: center; align-self: center; background-color: var(--navy-d);
+  border: 2.168px solid var(--cyan); border-radius: 6.504px; }
+.wait-open-t { font-family: "Silk"; font-size: 15.176px; color: var(--cyan); }
+
+/* TEAM keeps its windows' sizes when the alert banner takes room; the message window gives way */
+.tbento { flex-direction: row; gap: 8.672px; height: 143.088px; flex-shrink: 0; }
+.team .msg { flex: 1; height: auto; min-height: 47.696px; }
+.kv { height: 23.848px; }
+
+/* the game's sprites beside the words: Kangaskhan on Storage, the team on the rank window */
+.keeper { flex-direction: row; align-items: center; gap: 8.672px; height: 73.712px; flex-shrink: 0; border-bottom: 2.168px solid var(--pink-d); }
+.keeper-i { width: 104.064px; height: 86.72px; }
+.keeper-t { font-size: 26.016px; color: var(--pink-l); }
+.crew { flex-direction: row; gap: 4.336px; }
+.crew-i { width: 138.752px; height: 104.064px; }
+
+/* ---- MAP: the world map from the ROM, or the floor being explored; World / Dungeon pills on the title row ---------- */
+.mtab { flex-direction: row; align-items: center; gap: 10.84px; }
+.mfloor { font-size: 26.016px; color: var(--yellow); }
+.mseg { flex-direction: row; gap: 4.336px; margin-bottom: 2.168px; }
+.mpill { height: 30.352px; padding: 0 13.008px; margin: 0; justify-content: center; background-color: var(--navy-d); border: 2.168px solid var(--pink-d);
+  border-radius: 6.504px; }
+.mpill:pressed { background-color: var(--navy-l); }
+.mpill.on { border-color: var(--cyan); }
+.mpill-t { font-size: 23.848px; }
+.mpill.on .mpill-t { color: var(--cyan); }
+.mapwin { flex: 1; min-height: 0; padding: 4.336px; position: relative; background-color: var(--navy-d); }
+.mzoom { flex: 1; min-height: 0; overflow: hidden; align-items: center; justify-content: center; }
+.mview { flex: 1; align-self: stretch; align-items: center; justify-content: center; }
+.mnote { font-size: 26.016px; color: var(--pink-l); }
+.mnote.wrap { width: 368.56px; white-space: normal; text-align: center; }
+/* world: 480 x 320 at 2 device px a pixel (0.4 ap), four quarters of two layers each */
+.wstage { width: 416.256px; height: 277.504px; position: relative; flex-shrink: 0; border: 2.168px solid var(--ink); }
+.wq { position: absolute; width: 208.128px; height: 138.752px; }
+.q1 { left: 0; top: 0; }
+.q2 { left: 208.128px; top: 0; }
+.q3 { left: 0; top: 138.752px; }
+.q4 { left: 208.128px; top: 138.752px; }
+.wq-i { position: absolute; left: 0; top: 0; width: 208.128px; height: 138.752px; }
+.wdots, .fmarks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.wdot { position: absolute; width: 26.016px; height: 26.016px; transform: translate(-13.008px, -13.008px); padding: 0; margin: 0; align-items: center;
+  justify-content: center; background-color: transparent; border-width: 0; }
+.wdot-i { width: 10.84px; height: 10.84px; border-radius: 6.504px; background-color: var(--yellow); border: 2.168px solid var(--ink); }
+.wdot.job .wdot-i { background-color: var(--cyan); }
+.wdot.on .wdot-i, .wdot.here .wdot-i { width: 15.176px; height: 15.176px; border-radius: 8.672px; background-color: #ff3a3a; border-color: var(--white); }
+/* dungeon: 56 x 32 cells of 4 px at 1 ap a pixel; the floor picture is drawn in Lua */
+.dstage { width: 485.632px; height: 277.504px; position: relative; flex-shrink: 0; border: 2.168px solid var(--navy-l); }
+.floor-i { position: absolute; left: 0; top: 0; width: 485.632px; height: 277.504px; }
+.fmark { position: absolute; width: 8.672px; height: 8.672px; transform: translate(-4.336px, -4.336px); border-radius: 4.336px; background-color: var(--cyan);
+  border: 2.168px solid var(--ink); }
+.fmark.team { background-color: var(--white); }
+.fmark.foe { background-color: #ff3a3a; }
+.fmark.trap { width: 6.504px; height: 6.504px; transform: translate(-3.252px, -3.252px); border-radius: 0; border-width: 0; background-color: var(--green-l); }
+/* the leader: its dungeon sprite, feet on the spot */
+.me { position: absolute; width: 41.626px; height: 41.626px; transform: translate(-20.813px, -36.422px); align-items: center; justify-content: flex-end; }
+.me-i { width: 41.626px; height: 41.626px; }
+.me-dot { width: 13.008px; height: 13.008px; margin-bottom: 2.168px; border-radius: 6.504px; background-color: var(--white); border: 2.168px solid var(--ink); }
+.minfo { position: absolute; left: 8.672px; bottom: 8.672px; height: 34.688px; padding: 0 10.84px; flex-direction: row; align-items: center; gap: 13.008px;
+  background-color: var(--navy); border: 2.168px solid var(--pink-d); border-radius: 6.504px; }
+.minfo-t { font-size: 23.848px; }
+.minfo-t.stairs { color: var(--grey); }
+.minfo-t.stairs.found { color: var(--green); }
+.mkey { flex-direction: row; align-items: center; gap: 6.504px; }
+.mk-dot { width: 10.84px; height: 10.84px; border-radius: 6.504px; border: 2.168px solid var(--ink); background-color: var(--yellow); }
+.mk-dot.k2 { background-color: var(--cyan); }
+.minfo.dun .mk-dot { background-color: var(--cyan); }
+.minfo.dun .mk-dot.k2 { background-color: #ff3a3a; }
+.zkeys { position: absolute; right: 8.672px; bottom: 8.672px; flex-direction: row; gap: 6.504px; }
+.zkey { width: 34.688px; height: 34.688px; padding: 0; margin: 0; align-items: center; justify-content: center; background-color: var(--navy);
+  border: 2.168px solid var(--cyan); border-radius: 6.504px; }
+.zkey:pressed { background-color: var(--cyan); }
+.zkey-t { font-size: 30.352px; color: var(--cyan); }
+.zkey:pressed .zkey-t { color: var(--navy); }
+
+/* ---- 2026-12-01 polish (ui-principle 7b / 7c): BASE windows filled, TEAM's moves beside their text ---------------- */
+.huge { font-size: 52.032px; }
+.sub { font-size: 21.68px; color: var(--pink-l); }
+.money { height: 73.712px; }
+.jobs, .ptime { justify-content: center; }
+.brow { height: 99.728px; }
+.bank { justify-content: flex-end; gap: 2.168px; position: relative; padding-bottom: 10.84px; }
+.banker { position: absolute; right: 4.336px; top: 4.336px; width: 104.064px; height: 86.72px; }
+.banker-i { width: 104.064px; height: 86.72px; }
+.recs { height: 99.728px; align-items: stretch; }
+.recs-top { flex-direction: row; align-items: baseline; }
+.trow { flex: 1; min-height: 0; flex-direction: row; gap: 8.672px; }
+.trow .moves { flex: 2; height: auto; min-width: 0; }
+.trow .mvgrid { flex-direction: column; flex-wrap: nowrap; gap: 2.168px; }
+.trow .mv { width: 100%; }
+.trow .msg { flex: 3; height: auto; min-width: 0; justify-content: flex-start; padding-top: 10.84px; }
+.team .trow .msg-t { font-size: 26.016px; }
+.crew-row { flex-direction: row; align-items: center; gap: 17.344px; }
+.crew-t { flex: 1; min-width: 0; gap: 2.168px; }
+.cname { font-size: 41.192px; color: var(--cyan); }
+.rank .rname { font-size: 45.528px; }
+.rank .rpts .big { font-size: 52.032px; }
+
+/* ---- waiting: ui-principle "Waiting and first launch" (waitkit.py) ---- */
+.wt { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.wt-title, .wt-sub { max-width: 92%; }
+.wt-title { font-size: 28px; line-height: 31px; text-align: center; white-space: normal; width: 100%; color: var(--cyan); }
+.wt-sub { font-size: 18px; text-align: center; white-space: normal; width: 100%; color: #ffffff; }
+.wt .wait-open { background-color: transparent; border: 2px solid var(--cyan); box-shadow: none; }
+.wt .wait-open .wait-open-t, .wt .wait-open-t { color: var(--cyan); }

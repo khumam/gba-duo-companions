@@ -1,7 +1,8 @@
--- The Legend of Zelda: A Link to the Past (GBA, USA AZLE) companion: the item screen, Link's status and the dungeons.
+-- The Legend of Zelda: A Link to the Past (GBA, USA AZLE, Europe AZLP) companion: the item screen, Link's status and the dungeons.
 -- Reads the save block the GBA port keeps in EWRAM; addresses and how they were found are in NOTES.md.
 
 local CODE = "AZLE"
+local CODES = { ["AZLE"] = true, ["AZLP"] = true }   -- USA and Europe read the same here
 local R = 0x02002320     -- save block: items in item-screen order, then the SNES layout from +0x20
 local N = 0x40
 
@@ -74,7 +75,7 @@ local AP = 2.168
 local lastOut = nil
 
 local romOk = false
-function init() romOk = mem.read(0x080000AC, 4) == CODE end
+function init() romOk = CODES[mem.read(0x080000AC, 4)] == true end
 
 local B = ""
 local function b8(o) return B:byte(o + 1) or 0 end
@@ -208,4 +209,65 @@ function update(ui)
   out.dungeons = rows
   out.dungeonTally = string.format("PENDANTS %d/3   CRYSTALS %d/7", (pend & 1) + (pend >> 1 & 1) + (pend >> 2 & 1), nCry)
   return out
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Legend of Zelda, The - A Link to the Past & Four Swords (USA), AZLE v0, CRC32 8E91CD13); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["AZLE"] = {
+    { 0x08000400, "01D2802200E02022" },
+    { 0x08010000, "FC0B0003032000F0" },
+    { 0x08100000, "D20E0000A20F0000" },
+  },
+  -- Europe (CRC32 5A164321)
+  ["AZLP"] = {
+    { 0x08000400, "01D2802200E02022" },
+    { 0x08010000, "10D1020200020001" },
+    { 0x08100000, "00291AD044496818" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for The Legend of Zelda: A Link to the Past & Four Swords (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (The Legend of Zelda: A Link to the Past & Four Swords (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): light the open page's tab -----------------------------------------------------------
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then out["nav_" .. ((ui and ui.page) or "items")] = true end
+    return out
+  end
 end

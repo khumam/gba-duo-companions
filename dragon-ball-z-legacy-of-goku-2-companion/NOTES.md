@@ -92,3 +92,15 @@ Not done: NPC / enemy markers (the actor lists are not mapped), BG0's leaves in 
 - Pages now cycle JOURNAL, STATUS, ITEMS, OPTIONS (the WIDE pill is gone). OPTIONS holds the **WIDE VIEW** row: tap to step OFF, WIDE, XL (the app's reserved `wideView` action; `_wideLabel` shows the state).
 - **Margin sprites:** `wide()` also returns `markers` read from OAM (0x07000000): every normal sprite (not affine, hidden, blended or window) that sticks out of the 240x160 frame is drawn whole in the margin, from its tiles in OBJ VRAM (0x06010000 + tile * 32; the game's sprites are 8bpp, 256-colour OBJ palette 0x05000200). Needs the app's `bpp` / `vflip` marker fields. The game puts a sprite in OAM only while it is on or near the screen and loads its tiles then, so nothing farther out can be drawn; the y of an OAM sprite is 8 bits, so 192..255 is read as above the screen and 160..191 as below it (a guess, unverified live).
 - **Edge clamp:** the map is the bounding box of the ground layer's non-empty tiles (`trimBounds = 1` on the bottom layer; tile 0 is empty), not the descriptor's size: every descriptor in the ROM says 1024 x 1024 (+4 / +8), outdoors and indoors, so indoors that made the clamp pin the frame to the left of the picture. The ground tiles give the real extent (outdoors world 0..1024; rooms e.g. 256 x 160, 240 x 104, found by decoding every map in the ROM). Near an edge the wide picture stops scrolling and the frame slides toward it; a room smaller than the picture stays centred with black around it (margins outside the map are blanked). Checked on a faked corner camera outdoors (frame lands at 20,30); indoors only through the ROM survey and unit tests, not yet on the Thor.
+
+## Europe (ALFP) support (2026-11-30, not device-tested)
+- "Dragon Ball Z - The Legacy of Goku II (Europe) (En,Fr,De,Es,It)". The USA save loads in it (it then shows the save's
+  language; the pack always reads the English texts).
+- RAM: the save block (characters, event flags, finished quests, inventory) sits 0x21C later in IWRAM; game.lua's layer
+  pointers and camera 0x160 earlier (0x03000F1C / F34 / F38), its layer vtable is 0x08023D18.
+- ROM text holds five languages side by side, English first: items 40 bytes each from 0x086C94F4 (5 names, 5 descriptions),
+  technique tables 20 bytes per character (0x086C9C88 ...; locked texts 0x086C9C24 / C38 / C4C / C60), quests 32 bytes from
+  0x086D129C (start, end, 5 texts; the kind sits 4 bytes before the record); EXP table 0x0802A69C. Every item, technique,
+  quest text, quest condition and kind matched the USA ones.
+- Offline with the save loaded in both: identical output on Status, Items, Journal and Options. Wide view on Europe was not
+  checked (if its addresses were off the margins just stay hidden).

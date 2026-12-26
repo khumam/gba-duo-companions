@@ -1,0 +1,6473 @@
+{
+ "type": "column",
+ "class": "screen",
+ "classIf": {
+  "castle": "$theme_castle",
+  "garden": "$theme_garden",
+  "fire": "$theme_fire",
+  "air": "$theme_air",
+  "water": "$theme_water",
+  "plum": "$theme_plum",
+  "illustrated": "$styleArt",
+  "art": "$art"
+ },
+ "children": [
+  {
+   "type": "image",
+   "class": "backdrop",
+   "src": "$siaFrame",
+   "visibleIf": "$hasSiaFrame"
+  },
+  {
+   "type": "box",
+   "class": "head",
+   "children": [
+    {
+     "type": "box",
+     "class": "portrait-frame",
+     "children": [
+      {
+       "type": "image",
+       "class": "head-portrait",
+       "src": "$iconSia",
+       "visibleIf": "$hasSia"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "class": "head-copy",
+     "children": [
+      {
+       "type": "box",
+       "class": "title-wrap",
+       "children": [
+        {
+         "type": "image",
+         "class": "title-img",
+         "src": "$titleImg",
+         "visibleIf": "$hasTitleImg",
+         "bindStyle": {
+          "width": "{titleW}"
+         }
+        },
+        {
+         "type": "text",
+         "text": "{stageName}",
+         "class": "title-text",
+         "visibleIf": "$noTitleImg"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "class": "head-sub",
+       "children": [
+        {
+         "type": "text",
+         "text": "{regionName}  \u00b7  {trackingStatus}",
+         "class": "head-region"
+        },
+        {
+         "type": "box",
+         "class": "grow",
+         "children": []
+        },
+        {
+         "type": "text",
+         "text": "Royal Chronicle {version}",
+         "class": "head-brand"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "class": "hud",
+       "children": [
+        {
+         "type": "row",
+         "class": "hud-group",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconHealth",
+           "class": "hud-icon",
+           "visibleIf": "$hasHealth"
+          },
+          {
+           "type": "text",
+           "text": "HP {healthLabel}",
+           "class": "hudtext"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "hud-group",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconMagic",
+           "class": "hud-icon",
+           "visibleIf": "$hasMagic"
+          },
+          {
+           "type": "text",
+           "text": "MP {magicLabel}",
+           "class": "hudtext"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "hud-group",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconDiamond",
+           "class": "hud-icon",
+           "visibleIf": "$hasDiamond"
+          },
+          {
+           "type": "text",
+           "text": "GEM {gemsLabel}",
+           "class": "hudtext"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "hud-group",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconPrisoner",
+           "class": "hud-icon",
+           "visibleIf": "$hasPrisoner"
+          },
+          {
+           "type": "text",
+           "text": "RES {rescuesLabel}",
+           "class": "hudtext"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "{scoreLabel}",
+         "class": "hudtext"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "row",
+   "class": "nav",
+   "children": [
+    {
+     "type": "button",
+     "class": "tab",
+     "onClick": {
+      "call": "page",
+      "args": [
+       "play"
+      ]
+     },
+     "classIf": {
+      "active": "$nav_play"
+     },
+     "children": [
+      {
+       "type": "image",
+       "class": "tab-img",
+       "src": "$tabImg_play",
+       "visibleIf": "$tabImages",
+       "bindStyle": {
+        "width": "{tabW_play}"
+       }
+      },
+      {
+       "type": "text",
+       "text": "PLAY",
+       "class": "tab-label",
+       "visibleIf": "$tabTexts"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "class": "tab",
+     "onClick": {
+      "call": "page",
+      "args": [
+       "quest"
+      ]
+     },
+     "classIf": {
+      "active": "$nav_quest"
+     },
+     "children": [
+      {
+       "type": "image",
+       "class": "tab-img",
+       "src": "$tabImg_quest",
+       "visibleIf": "$tabImages",
+       "bindStyle": {
+        "width": "{tabW_quest}"
+       }
+      },
+      {
+       "type": "text",
+       "text": "QUEST",
+       "class": "tab-label",
+       "visibleIf": "$tabTexts"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "class": "tab",
+     "onClick": {
+      "call": "page",
+      "args": [
+       "map"
+      ]
+     },
+     "classIf": {
+      "active": "$nav_map"
+     },
+     "children": [
+      {
+       "type": "image",
+       "class": "tab-img",
+       "src": "$tabImg_map",
+       "visibleIf": "$tabImages",
+       "bindStyle": {
+        "width": "{tabW_map}"
+       }
+      },
+      {
+       "type": "text",
+       "text": "MAP",
+       "class": "tab-label",
+       "visibleIf": "$tabTexts"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "class": "tab",
+     "onClick": {
+      "call": "page",
+      "args": [
+       "guide"
+      ]
+     },
+     "classIf": {
+      "active": "$nav_guide"
+     },
+     "children": [
+      {
+       "type": "image",
+       "class": "tab-img",
+       "src": "$tabImg_guide",
+       "visibleIf": "$tabImages",
+       "bindStyle": {
+        "width": "{tabW_guide}"
+       }
+      },
+      {
+       "type": "text",
+       "text": "GUIDE",
+       "class": "tab-label",
+       "visibleIf": "$tabTexts"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "class": "tab",
+     "onClick": {
+      "call": "page",
+      "args": [
+       "settings"
+      ]
+     },
+     "classIf": {
+      "active": "$nav_settings"
+     },
+     "children": [
+      {
+       "type": "image",
+       "class": "tab-img",
+       "src": "$tabImg_settings",
+       "visibleIf": "$tabImages",
+       "bindStyle": {
+        "width": "{tabW_settings}"
+       }
+      },
+      {
+       "type": "text",
+       "text": "SETTINGS",
+       "class": "tab-label",
+       "visibleIf": "$tabTexts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "class": "content",
+   "children": [
+    {
+     "type": "box",
+     "class": "page",
+     "children": [
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "PERFECT RUN",
+           "class": "section"
+          },
+          {
+           "type": "text",
+           "text": "{scoreLabel}",
+           "class": "score"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "{lostLabel}",
+         "class": "sub"
+        },
+        {
+         "type": "row",
+         "class": "score-segments",
+         "children": [
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg1"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg2"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg3"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg4"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg5"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg6"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg7"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg8"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg9"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg10"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg11"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg12"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg13"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg14"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg15"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg16"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg17"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg18"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg19"
+           }
+          },
+          {
+           "type": "box",
+           "class": "score-seg",
+           "children": [],
+           "classIf": {
+            "filled": "$scoreSeg20"
+           }
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "box",
+           "class": "metric",
+           "children": [
+            {
+             "type": "row",
+             "class": "line",
+             "children": [
+              {
+               "type": "image",
+               "src": "$iconHealth",
+               "class": "metric-icon",
+               "visibleIf": "$hasHealth"
+              },
+              {
+               "type": "text",
+               "text": "HEALTH",
+               "class": "label"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "{healthLabel}",
+             "class": "big"
+            },
+            {
+             "type": "text",
+             "text": "{hpPoints} pts",
+             "class": "sub"
+            }
+           ]
+          },
+          {
+           "type": "box",
+           "class": "metric",
+           "children": [
+            {
+             "type": "row",
+             "class": "line",
+             "children": [
+              {
+               "type": "image",
+               "src": "$iconMagic",
+               "class": "metric-icon",
+               "visibleIf": "$hasMagic"
+              },
+              {
+               "type": "text",
+               "text": "MAGIC",
+               "class": "label"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "{magicLabel}",
+             "class": "big"
+            },
+            {
+             "type": "text",
+             "text": "{magicPoints} pts",
+             "class": "sub"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "box",
+           "class": "metric",
+           "children": [
+            {
+             "type": "row",
+             "class": "line",
+             "children": [
+              {
+               "type": "image",
+               "src": "$iconDiamond",
+               "class": "metric-icon",
+               "visibleIf": "$hasDiamond"
+              },
+              {
+               "type": "text",
+               "text": "DIAMONDS",
+               "class": "label"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "{gemsLabel}",
+             "class": "big"
+            },
+            {
+             "type": "text",
+             "text": "{gemPoints} pts",
+             "class": "sub"
+            }
+           ]
+          },
+          {
+           "type": "box",
+           "class": "metric",
+           "children": [
+            {
+             "type": "row",
+             "class": "line",
+             "children": [
+              {
+               "type": "image",
+               "src": "$iconPrisoner",
+               "class": "metric-icon",
+               "visibleIf": "$hasPrisoner"
+              },
+              {
+               "type": "text",
+               "text": "PRISONERS",
+               "class": "label"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "{rescuesLabel}",
+             "class": "big"
+            },
+            {
+             "type": "text",
+             "text": "{rescuePoints} pts",
+             "class": "sub"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "{runAdvice}",
+         "class": "run-advice"
+        }
+       ],
+       "visibleIf": "$showScore"
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "text",
+         "text": "BOSS ENCOUNTER",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconBoss",
+           "class": "guide-icon",
+           "visibleIf": "$hasBoss"
+          },
+          {
+           "type": "text",
+           "text": "{bossTip}",
+           "class": "body"
+          }
+         ]
+        }
+       ],
+       "visibleIf": "$showBoss"
+      }
+     ],
+     "visibleIf": "$page_play"
+    },
+    {
+     "type": "box",
+     "class": "page",
+     "children": [
+      {
+       "type": "box",
+       "class": "quest-list",
+       "children": [
+        {
+         "type": "box",
+         "class": "header",
+         "children": [
+          {
+           "type": "text",
+           "text": "Quest journal",
+           "class": "title"
+          },
+          {
+           "type": "text",
+           "text": "{overallProgress}",
+           "class": "sub"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "button",
+           "text": "<",
+           "class": "btn",
+           "onClick": {
+            "call": "region",
+            "args": [
+             -1
+            ]
+           }
+          },
+          {
+           "type": "text",
+           "text": "{questRegionName}",
+           "class": "region"
+          },
+          {
+           "type": "button",
+           "text": ">",
+           "class": "btn",
+           "onClick": {
+            "call": "region",
+            "args": [
+             1
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "{regionProgress} | {bonusStatus}",
+         "class": "notice"
+        },
+        {
+         "type": "button",
+         "text": "{questName1}   |   {questResult1}   >",
+         "class": "quest-button",
+         "onClick": {
+          "call": "openQuest",
+          "args": [
+           1
+          ]
+         },
+         "classIf": {
+          "chosen": "$questCurrent1"
+         }
+        },
+        {
+         "type": "button",
+         "text": "{questName2}   |   {questResult2}   >",
+         "class": "quest-button",
+         "onClick": {
+          "call": "openQuest",
+          "args": [
+           2
+          ]
+         },
+         "classIf": {
+          "chosen": "$questCurrent2"
+         }
+        },
+        {
+         "type": "button",
+         "text": "{questName3}   |   {questResult3}   >",
+         "class": "quest-button",
+         "onClick": {
+          "call": "openQuest",
+          "args": [
+           3
+          ]
+         },
+         "classIf": {
+          "chosen": "$questCurrent3"
+         }
+        },
+        {
+         "type": "button",
+         "text": "{questName4}   |   {questResult4}   >",
+         "class": "quest-button",
+         "onClick": {
+          "call": "openQuest",
+          "args": [
+           4
+          ]
+         },
+         "classIf": {
+          "chosen": "$questCurrent4"
+         }
+        },
+        {
+         "type": "button",
+         "text": "{questName6}   |   {questResult6}   >",
+         "class": "quest-button",
+         "onClick": {
+          "call": "openQuest",
+          "args": [
+           6
+          ]
+         },
+         "classIf": {
+          "chosen": "$questCurrent6"
+         }
+        },
+        {
+         "type": "button",
+         "text": "{questName5}   |   {questResult5}   >",
+         "class": "quest-button",
+         "onClick": {
+          "call": "openQuest",
+          "args": [
+           5
+          ]
+         },
+         "classIf": {
+          "chosen": "$questCurrent5"
+         }
+        }
+       ],
+       "visibleIf": "$questList"
+      },
+      {
+       "type": "box",
+       "class": "quest-list",
+       "children": [
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "button",
+           "text": "Back",
+           "class": "btn",
+           "onClick": {
+            "call": "questBack",
+            "args": []
+           }
+          },
+          {
+           "type": "text",
+           "text": "{questRegionName}",
+           "class": "region"
+          }
+         ]
+        },
+        {
+         "type": "box",
+         "class": "header",
+         "children": [
+          {
+           "type": "text",
+           "text": "{detailName}",
+           "class": "title"
+          },
+          {
+           "type": "text",
+           "text": "{detailResult}",
+           "class": "sub"
+          }
+         ]
+        },
+        {
+         "type": "box",
+         "class": "panel",
+         "children": [
+          {
+           "type": "text",
+           "text": "OBJECTIVES",
+           "class": "section"
+          },
+          {
+           "type": "row",
+           "class": "line",
+           "children": [
+            {
+             "type": "image",
+             "src": "$iconDiamond",
+             "class": "metric-icon",
+             "visibleIf": "$hasDiamond"
+            },
+            {
+             "type": "text",
+             "text": "Collect 25 diamonds.",
+             "class": "body"
+            }
+           ]
+          },
+          {
+           "type": "row",
+           "class": "line",
+           "children": [
+            {
+             "type": "image",
+             "src": "$iconPrisoner",
+             "class": "metric-icon",
+             "visibleIf": "$hasPrisoner"
+            },
+            {
+             "type": "text",
+             "text": "Rescue 5 prisoners.",
+             "class": "body"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": "Finish with full health and magic for the projected 100-point score.",
+           "class": "sub"
+          }
+         ],
+         "visibleIf": "$detailRegular"
+        },
+        {
+         "type": "box",
+         "class": "panel",
+         "children": [
+          {
+           "type": "text",
+           "text": "BOSS STRATEGY",
+           "class": "section"
+          },
+          {
+           "type": "row",
+           "class": "line",
+           "children": [
+            {
+             "type": "image",
+             "src": "$iconBoss",
+             "class": "guide-icon",
+             "visibleIf": "$hasBoss"
+            },
+            {
+             "type": "text",
+             "text": "{detailBossTip}",
+             "class": "body"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "text": "{detailBossLabel}",
+           "class": "widebtn",
+           "onClick": {
+            "call": "markBoss",
+            "args": []
+           }
+          }
+         ],
+         "visibleIf": "$detailBoss"
+        },
+        {
+         "type": "box",
+         "class": "panel",
+         "children": [
+          {
+           "type": "text",
+           "text": "EXPLORATION HINT",
+           "class": "section"
+          },
+          {
+           "type": "text",
+           "text": "{detailHint}",
+           "class": "body"
+          }
+         ],
+         "visibleIf": "$detailRegular"
+        },
+        {
+         "type": "text",
+         "text": "{linkLabel}",
+         "class": "notice"
+        },
+        {
+         "type": "box",
+         "class": "panel",
+         "children": [
+          {
+           "type": "text",
+           "text": "MANUAL FINAL RESULT",
+           "class": "section"
+          },
+          {
+           "type": "text",
+           "text": "After seeing the game results, mark a confirmed perfect run. Session only.",
+           "class": "sub"
+          },
+          {
+           "type": "button",
+           "text": "Record confirmed 100/100",
+           "class": "widebtn",
+           "onClick": {
+            "call": "recordFinal",
+            "args": [
+             100
+            ]
+           }
+          }
+         ],
+         "visibleIf": "$detailRegular"
+        }
+       ],
+       "visibleIf": "$questDetail"
+      }
+     ],
+     "visibleIf": "$page_quest"
+    },
+    {
+     "type": "box",
+     "class": "page",
+     "children": [
+      {
+       "type": "row",
+       "class": "map-toolbar",
+       "children": [
+        {
+         "type": "text",
+         "text": "LIVE MAP",
+         "class": "section"
+        },
+        {
+         "type": "button",
+         "text": "2X",
+         "class": "btn mode-btn",
+         "classIf": {
+          "active": "$mode1"
+         },
+         "onClick": {
+          "call": "mode",
+          "args": [
+           1
+          ]
+         }
+        },
+        {
+         "type": "button",
+         "text": "1X",
+         "class": "btn mode-btn",
+         "classIf": {
+          "active": "$mode2"
+         },
+         "onClick": {
+          "call": "mode",
+          "args": [
+           2
+          ]
+         }
+        },
+        {
+         "type": "button",
+         "text": "EXPLORE",
+         "class": "btn mode-btn",
+         "classIf": {
+          "active": "$mode3"
+         },
+         "onClick": {
+          "call": "mode",
+          "args": [
+           3
+          ]
+         }
+        },
+        {
+         "type": "button",
+         "text": "\u2212",
+         "class": "btn zoom-btn",
+         "visibleIf": "$exploreMode",
+         "onClick": {
+          "zoom": "out",
+          "state": "mapz"
+         }
+        },
+        {
+         "type": "button",
+         "text": "+",
+         "class": "btn zoom-btn",
+         "visibleIf": "$exploreMode",
+         "onClick": {
+          "zoom": "in",
+          "state": "mapz"
+         }
+        },
+        {
+         "type": "button",
+         "text": "FIT",
+         "class": "btn zoom-btn",
+         "visibleIf": "$exploreMode",
+         "onClick": {
+          "zoom": "reset",
+          "state": "mapz"
+         }
+        },
+        {
+         "type": "text",
+         "text": "{mapZoom}",
+         "class": "label zoom-label",
+         "visibleIf": "$exploreMode"
+        },
+        {
+         "type": "box",
+         "class": "grow",
+         "children": []
+        },
+        {
+         "type": "button",
+         "text": "{hintLabel}",
+         "class": "widebtn",
+         "onClick": {
+          "call": "toggleHint",
+          "args": []
+         }
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "world-viewport",
+       "children": [
+        {
+         "type": "image",
+         "src": "$mapImage",
+         "class": "world-base",
+         "visibleIf": "$mapReady",
+         "bindStyle": {
+          "left": "{mapImgL}",
+          "top": "{mapImgT}",
+          "width": "{mapImgW}",
+          "height": "{mapImgH}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-cam",
+         "src": "asset:blank.png",
+         "visibleIf": "$camVisible",
+         "bindStyle": {
+          "left": "{camL}",
+          "top": "{camT}",
+          "width": "{camW}",
+          "height": "{camH}",
+          "border-width": "{camB}"
+         }
+        },
+        {
+         "type": "text",
+         "text": "{mapNote}",
+         "class": "notice",
+         "visibleIf": "$mapMissing"
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor1Ring",
+         "classIf": {
+          "sia": "$actor1Sia",
+          "enemy": "$actor1Enemy",
+          "hazard": "$actor1Hazard",
+          "gem": "$actor1Gem",
+          "prisoner": "$actor1Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor1RX}",
+          "top": "{actor1RY}",
+          "width": "{actor1RW}",
+          "height": "{actor1RH}",
+          "border-width": "{actor1RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor2Ring",
+         "classIf": {
+          "sia": "$actor2Sia",
+          "enemy": "$actor2Enemy",
+          "hazard": "$actor2Hazard",
+          "gem": "$actor2Gem",
+          "prisoner": "$actor2Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor2RX}",
+          "top": "{actor2RY}",
+          "width": "{actor2RW}",
+          "height": "{actor2RH}",
+          "border-width": "{actor2RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor3Ring",
+         "classIf": {
+          "sia": "$actor3Sia",
+          "enemy": "$actor3Enemy",
+          "hazard": "$actor3Hazard",
+          "gem": "$actor3Gem",
+          "prisoner": "$actor3Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor3RX}",
+          "top": "{actor3RY}",
+          "width": "{actor3RW}",
+          "height": "{actor3RH}",
+          "border-width": "{actor3RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor4Ring",
+         "classIf": {
+          "sia": "$actor4Sia",
+          "enemy": "$actor4Enemy",
+          "hazard": "$actor4Hazard",
+          "gem": "$actor4Gem",
+          "prisoner": "$actor4Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor4RX}",
+          "top": "{actor4RY}",
+          "width": "{actor4RW}",
+          "height": "{actor4RH}",
+          "border-width": "{actor4RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor5Ring",
+         "classIf": {
+          "sia": "$actor5Sia",
+          "enemy": "$actor5Enemy",
+          "hazard": "$actor5Hazard",
+          "gem": "$actor5Gem",
+          "prisoner": "$actor5Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor5RX}",
+          "top": "{actor5RY}",
+          "width": "{actor5RW}",
+          "height": "{actor5RH}",
+          "border-width": "{actor5RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor6Ring",
+         "classIf": {
+          "sia": "$actor6Sia",
+          "enemy": "$actor6Enemy",
+          "hazard": "$actor6Hazard",
+          "gem": "$actor6Gem",
+          "prisoner": "$actor6Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor6RX}",
+          "top": "{actor6RY}",
+          "width": "{actor6RW}",
+          "height": "{actor6RH}",
+          "border-width": "{actor6RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor7Ring",
+         "classIf": {
+          "sia": "$actor7Sia",
+          "enemy": "$actor7Enemy",
+          "hazard": "$actor7Hazard",
+          "gem": "$actor7Gem",
+          "prisoner": "$actor7Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor7RX}",
+          "top": "{actor7RY}",
+          "width": "{actor7RW}",
+          "height": "{actor7RH}",
+          "border-width": "{actor7RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor8Ring",
+         "classIf": {
+          "sia": "$actor8Sia",
+          "enemy": "$actor8Enemy",
+          "hazard": "$actor8Hazard",
+          "gem": "$actor8Gem",
+          "prisoner": "$actor8Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor8RX}",
+          "top": "{actor8RY}",
+          "width": "{actor8RW}",
+          "height": "{actor8RH}",
+          "border-width": "{actor8RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor9Ring",
+         "classIf": {
+          "sia": "$actor9Sia",
+          "enemy": "$actor9Enemy",
+          "hazard": "$actor9Hazard",
+          "gem": "$actor9Gem",
+          "prisoner": "$actor9Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor9RX}",
+          "top": "{actor9RY}",
+          "width": "{actor9RW}",
+          "height": "{actor9RH}",
+          "border-width": "{actor9RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor10Ring",
+         "classIf": {
+          "sia": "$actor10Sia",
+          "enemy": "$actor10Enemy",
+          "hazard": "$actor10Hazard",
+          "gem": "$actor10Gem",
+          "prisoner": "$actor10Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor10RX}",
+          "top": "{actor10RY}",
+          "width": "{actor10RW}",
+          "height": "{actor10RH}",
+          "border-width": "{actor10RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor11Ring",
+         "classIf": {
+          "sia": "$actor11Sia",
+          "enemy": "$actor11Enemy",
+          "hazard": "$actor11Hazard",
+          "gem": "$actor11Gem",
+          "prisoner": "$actor11Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor11RX}",
+          "top": "{actor11RY}",
+          "width": "{actor11RW}",
+          "height": "{actor11RH}",
+          "border-width": "{actor11RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor12Ring",
+         "classIf": {
+          "sia": "$actor12Sia",
+          "enemy": "$actor12Enemy",
+          "hazard": "$actor12Hazard",
+          "gem": "$actor12Gem",
+          "prisoner": "$actor12Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor12RX}",
+          "top": "{actor12RY}",
+          "width": "{actor12RW}",
+          "height": "{actor12RH}",
+          "border-width": "{actor12RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor13Ring",
+         "classIf": {
+          "sia": "$actor13Sia",
+          "enemy": "$actor13Enemy",
+          "hazard": "$actor13Hazard",
+          "gem": "$actor13Gem",
+          "prisoner": "$actor13Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor13RX}",
+          "top": "{actor13RY}",
+          "width": "{actor13RW}",
+          "height": "{actor13RH}",
+          "border-width": "{actor13RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor14Ring",
+         "classIf": {
+          "sia": "$actor14Sia",
+          "enemy": "$actor14Enemy",
+          "hazard": "$actor14Hazard",
+          "gem": "$actor14Gem",
+          "prisoner": "$actor14Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor14RX}",
+          "top": "{actor14RY}",
+          "width": "{actor14RW}",
+          "height": "{actor14RH}",
+          "border-width": "{actor14RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor15Ring",
+         "classIf": {
+          "sia": "$actor15Sia",
+          "enemy": "$actor15Enemy",
+          "hazard": "$actor15Hazard",
+          "gem": "$actor15Gem",
+          "prisoner": "$actor15Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor15RX}",
+          "top": "{actor15RY}",
+          "width": "{actor15RW}",
+          "height": "{actor15RH}",
+          "border-width": "{actor15RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor16Ring",
+         "classIf": {
+          "sia": "$actor16Sia",
+          "enemy": "$actor16Enemy",
+          "hazard": "$actor16Hazard",
+          "gem": "$actor16Gem",
+          "prisoner": "$actor16Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor16RX}",
+          "top": "{actor16RY}",
+          "width": "{actor16RW}",
+          "height": "{actor16RH}",
+          "border-width": "{actor16RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor17Ring",
+         "classIf": {
+          "sia": "$actor17Sia",
+          "enemy": "$actor17Enemy",
+          "hazard": "$actor17Hazard",
+          "gem": "$actor17Gem",
+          "prisoner": "$actor17Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor17RX}",
+          "top": "{actor17RY}",
+          "width": "{actor17RW}",
+          "height": "{actor17RH}",
+          "border-width": "{actor17RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor18Ring",
+         "classIf": {
+          "sia": "$actor18Sia",
+          "enemy": "$actor18Enemy",
+          "hazard": "$actor18Hazard",
+          "gem": "$actor18Gem",
+          "prisoner": "$actor18Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor18RX}",
+          "top": "{actor18RY}",
+          "width": "{actor18RW}",
+          "height": "{actor18RH}",
+          "border-width": "{actor18RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor19Ring",
+         "classIf": {
+          "sia": "$actor19Sia",
+          "enemy": "$actor19Enemy",
+          "hazard": "$actor19Hazard",
+          "gem": "$actor19Gem",
+          "prisoner": "$actor19Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor19RX}",
+          "top": "{actor19RY}",
+          "width": "{actor19RW}",
+          "height": "{actor19RH}",
+          "border-width": "{actor19RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor20Ring",
+         "classIf": {
+          "sia": "$actor20Sia",
+          "enemy": "$actor20Enemy",
+          "hazard": "$actor20Hazard",
+          "gem": "$actor20Gem",
+          "prisoner": "$actor20Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor20RX}",
+          "top": "{actor20RY}",
+          "width": "{actor20RW}",
+          "height": "{actor20RH}",
+          "border-width": "{actor20RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor21Ring",
+         "classIf": {
+          "sia": "$actor21Sia",
+          "enemy": "$actor21Enemy",
+          "hazard": "$actor21Hazard",
+          "gem": "$actor21Gem",
+          "prisoner": "$actor21Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor21RX}",
+          "top": "{actor21RY}",
+          "width": "{actor21RW}",
+          "height": "{actor21RH}",
+          "border-width": "{actor21RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor22Ring",
+         "classIf": {
+          "sia": "$actor22Sia",
+          "enemy": "$actor22Enemy",
+          "hazard": "$actor22Hazard",
+          "gem": "$actor22Gem",
+          "prisoner": "$actor22Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor22RX}",
+          "top": "{actor22RY}",
+          "width": "{actor22RW}",
+          "height": "{actor22RH}",
+          "border-width": "{actor22RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor23Ring",
+         "classIf": {
+          "sia": "$actor23Sia",
+          "enemy": "$actor23Enemy",
+          "hazard": "$actor23Hazard",
+          "gem": "$actor23Gem",
+          "prisoner": "$actor23Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor23RX}",
+          "top": "{actor23RY}",
+          "width": "{actor23RW}",
+          "height": "{actor23RH}",
+          "border-width": "{actor23RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor24Ring",
+         "classIf": {
+          "sia": "$actor24Sia",
+          "enemy": "$actor24Enemy",
+          "hazard": "$actor24Hazard",
+          "gem": "$actor24Gem",
+          "prisoner": "$actor24Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor24RX}",
+          "top": "{actor24RY}",
+          "width": "{actor24RW}",
+          "height": "{actor24RH}",
+          "border-width": "{actor24RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor25Ring",
+         "classIf": {
+          "sia": "$actor25Sia",
+          "enemy": "$actor25Enemy",
+          "hazard": "$actor25Hazard",
+          "gem": "$actor25Gem",
+          "prisoner": "$actor25Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor25RX}",
+          "top": "{actor25RY}",
+          "width": "{actor25RW}",
+          "height": "{actor25RH}",
+          "border-width": "{actor25RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor26Ring",
+         "classIf": {
+          "sia": "$actor26Sia",
+          "enemy": "$actor26Enemy",
+          "hazard": "$actor26Hazard",
+          "gem": "$actor26Gem",
+          "prisoner": "$actor26Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor26RX}",
+          "top": "{actor26RY}",
+          "width": "{actor26RW}",
+          "height": "{actor26RH}",
+          "border-width": "{actor26RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor27Ring",
+         "classIf": {
+          "sia": "$actor27Sia",
+          "enemy": "$actor27Enemy",
+          "hazard": "$actor27Hazard",
+          "gem": "$actor27Gem",
+          "prisoner": "$actor27Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor27RX}",
+          "top": "{actor27RY}",
+          "width": "{actor27RW}",
+          "height": "{actor27RH}",
+          "border-width": "{actor27RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor28Ring",
+         "classIf": {
+          "sia": "$actor28Sia",
+          "enemy": "$actor28Enemy",
+          "hazard": "$actor28Hazard",
+          "gem": "$actor28Gem",
+          "prisoner": "$actor28Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor28RX}",
+          "top": "{actor28RY}",
+          "width": "{actor28RW}",
+          "height": "{actor28RH}",
+          "border-width": "{actor28RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor29Ring",
+         "classIf": {
+          "sia": "$actor29Sia",
+          "enemy": "$actor29Enemy",
+          "hazard": "$actor29Hazard",
+          "gem": "$actor29Gem",
+          "prisoner": "$actor29Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor29RX}",
+          "top": "{actor29RY}",
+          "width": "{actor29RW}",
+          "height": "{actor29RH}",
+          "border-width": "{actor29RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor30Ring",
+         "classIf": {
+          "sia": "$actor30Sia",
+          "enemy": "$actor30Enemy",
+          "hazard": "$actor30Hazard",
+          "gem": "$actor30Gem",
+          "prisoner": "$actor30Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor30RX}",
+          "top": "{actor30RY}",
+          "width": "{actor30RW}",
+          "height": "{actor30RH}",
+          "border-width": "{actor30RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor31Ring",
+         "classIf": {
+          "sia": "$actor31Sia",
+          "enemy": "$actor31Enemy",
+          "hazard": "$actor31Hazard",
+          "gem": "$actor31Gem",
+          "prisoner": "$actor31Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor31RX}",
+          "top": "{actor31RY}",
+          "width": "{actor31RW}",
+          "height": "{actor31RH}",
+          "border-width": "{actor31RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor32Ring",
+         "classIf": {
+          "sia": "$actor32Sia",
+          "enemy": "$actor32Enemy",
+          "hazard": "$actor32Hazard",
+          "gem": "$actor32Gem",
+          "prisoner": "$actor32Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor32RX}",
+          "top": "{actor32RY}",
+          "width": "{actor32RW}",
+          "height": "{actor32RH}",
+          "border-width": "{actor32RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor33Ring",
+         "classIf": {
+          "sia": "$actor33Sia",
+          "enemy": "$actor33Enemy",
+          "hazard": "$actor33Hazard",
+          "gem": "$actor33Gem",
+          "prisoner": "$actor33Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor33RX}",
+          "top": "{actor33RY}",
+          "width": "{actor33RW}",
+          "height": "{actor33RH}",
+          "border-width": "{actor33RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor34Ring",
+         "classIf": {
+          "sia": "$actor34Sia",
+          "enemy": "$actor34Enemy",
+          "hazard": "$actor34Hazard",
+          "gem": "$actor34Gem",
+          "prisoner": "$actor34Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor34RX}",
+          "top": "{actor34RY}",
+          "width": "{actor34RW}",
+          "height": "{actor34RH}",
+          "border-width": "{actor34RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor35Ring",
+         "classIf": {
+          "sia": "$actor35Sia",
+          "enemy": "$actor35Enemy",
+          "hazard": "$actor35Hazard",
+          "gem": "$actor35Gem",
+          "prisoner": "$actor35Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor35RX}",
+          "top": "{actor35RY}",
+          "width": "{actor35RW}",
+          "height": "{actor35RH}",
+          "border-width": "{actor35RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor36Ring",
+         "classIf": {
+          "sia": "$actor36Sia",
+          "enemy": "$actor36Enemy",
+          "hazard": "$actor36Hazard",
+          "gem": "$actor36Gem",
+          "prisoner": "$actor36Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor36RX}",
+          "top": "{actor36RY}",
+          "width": "{actor36RW}",
+          "height": "{actor36RH}",
+          "border-width": "{actor36RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor37Ring",
+         "classIf": {
+          "sia": "$actor37Sia",
+          "enemy": "$actor37Enemy",
+          "hazard": "$actor37Hazard",
+          "gem": "$actor37Gem",
+          "prisoner": "$actor37Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor37RX}",
+          "top": "{actor37RY}",
+          "width": "{actor37RW}",
+          "height": "{actor37RH}",
+          "border-width": "{actor37RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor38Ring",
+         "classIf": {
+          "sia": "$actor38Sia",
+          "enemy": "$actor38Enemy",
+          "hazard": "$actor38Hazard",
+          "gem": "$actor38Gem",
+          "prisoner": "$actor38Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor38RX}",
+          "top": "{actor38RY}",
+          "width": "{actor38RW}",
+          "height": "{actor38RH}",
+          "border-width": "{actor38RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor39Ring",
+         "classIf": {
+          "sia": "$actor39Sia",
+          "enemy": "$actor39Enemy",
+          "hazard": "$actor39Hazard",
+          "gem": "$actor39Gem",
+          "prisoner": "$actor39Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor39RX}",
+          "top": "{actor39RY}",
+          "width": "{actor39RW}",
+          "height": "{actor39RH}",
+          "border-width": "{actor39RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor40Ring",
+         "classIf": {
+          "sia": "$actor40Sia",
+          "enemy": "$actor40Enemy",
+          "hazard": "$actor40Hazard",
+          "gem": "$actor40Gem",
+          "prisoner": "$actor40Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor40RX}",
+          "top": "{actor40RY}",
+          "width": "{actor40RW}",
+          "height": "{actor40RH}",
+          "border-width": "{actor40RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor41Ring",
+         "classIf": {
+          "sia": "$actor41Sia",
+          "enemy": "$actor41Enemy",
+          "hazard": "$actor41Hazard",
+          "gem": "$actor41Gem",
+          "prisoner": "$actor41Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor41RX}",
+          "top": "{actor41RY}",
+          "width": "{actor41RW}",
+          "height": "{actor41RH}",
+          "border-width": "{actor41RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor42Ring",
+         "classIf": {
+          "sia": "$actor42Sia",
+          "enemy": "$actor42Enemy",
+          "hazard": "$actor42Hazard",
+          "gem": "$actor42Gem",
+          "prisoner": "$actor42Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor42RX}",
+          "top": "{actor42RY}",
+          "width": "{actor42RW}",
+          "height": "{actor42RH}",
+          "border-width": "{actor42RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor43Ring",
+         "classIf": {
+          "sia": "$actor43Sia",
+          "enemy": "$actor43Enemy",
+          "hazard": "$actor43Hazard",
+          "gem": "$actor43Gem",
+          "prisoner": "$actor43Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor43RX}",
+          "top": "{actor43RY}",
+          "width": "{actor43RW}",
+          "height": "{actor43RH}",
+          "border-width": "{actor43RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor44Ring",
+         "classIf": {
+          "sia": "$actor44Sia",
+          "enemy": "$actor44Enemy",
+          "hazard": "$actor44Hazard",
+          "gem": "$actor44Gem",
+          "prisoner": "$actor44Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor44RX}",
+          "top": "{actor44RY}",
+          "width": "{actor44RW}",
+          "height": "{actor44RH}",
+          "border-width": "{actor44RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor45Ring",
+         "classIf": {
+          "sia": "$actor45Sia",
+          "enemy": "$actor45Enemy",
+          "hazard": "$actor45Hazard",
+          "gem": "$actor45Gem",
+          "prisoner": "$actor45Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor45RX}",
+          "top": "{actor45RY}",
+          "width": "{actor45RW}",
+          "height": "{actor45RH}",
+          "border-width": "{actor45RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor46Ring",
+         "classIf": {
+          "sia": "$actor46Sia",
+          "enemy": "$actor46Enemy",
+          "hazard": "$actor46Hazard",
+          "gem": "$actor46Gem",
+          "prisoner": "$actor46Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor46RX}",
+          "top": "{actor46RY}",
+          "width": "{actor46RW}",
+          "height": "{actor46RH}",
+          "border-width": "{actor46RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor47Ring",
+         "classIf": {
+          "sia": "$actor47Sia",
+          "enemy": "$actor47Enemy",
+          "hazard": "$actor47Hazard",
+          "gem": "$actor47Gem",
+          "prisoner": "$actor47Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor47RX}",
+          "top": "{actor47RY}",
+          "width": "{actor47RW}",
+          "height": "{actor47RH}",
+          "border-width": "{actor47RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor48Ring",
+         "classIf": {
+          "sia": "$actor48Sia",
+          "enemy": "$actor48Enemy",
+          "hazard": "$actor48Hazard",
+          "gem": "$actor48Gem",
+          "prisoner": "$actor48Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor48RX}",
+          "top": "{actor48RY}",
+          "width": "{actor48RW}",
+          "height": "{actor48RH}",
+          "border-width": "{actor48RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor49Ring",
+         "classIf": {
+          "sia": "$actor49Sia",
+          "enemy": "$actor49Enemy",
+          "hazard": "$actor49Hazard",
+          "gem": "$actor49Gem",
+          "prisoner": "$actor49Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor49RX}",
+          "top": "{actor49RY}",
+          "width": "{actor49RW}",
+          "height": "{actor49RH}",
+          "border-width": "{actor49RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor50Ring",
+         "classIf": {
+          "sia": "$actor50Sia",
+          "enemy": "$actor50Enemy",
+          "hazard": "$actor50Hazard",
+          "gem": "$actor50Gem",
+          "prisoner": "$actor50Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor50RX}",
+          "top": "{actor50RY}",
+          "width": "{actor50RW}",
+          "height": "{actor50RH}",
+          "border-width": "{actor50RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor51Ring",
+         "classIf": {
+          "sia": "$actor51Sia",
+          "enemy": "$actor51Enemy",
+          "hazard": "$actor51Hazard",
+          "gem": "$actor51Gem",
+          "prisoner": "$actor51Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor51RX}",
+          "top": "{actor51RY}",
+          "width": "{actor51RW}",
+          "height": "{actor51RH}",
+          "border-width": "{actor51RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor52Ring",
+         "classIf": {
+          "sia": "$actor52Sia",
+          "enemy": "$actor52Enemy",
+          "hazard": "$actor52Hazard",
+          "gem": "$actor52Gem",
+          "prisoner": "$actor52Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor52RX}",
+          "top": "{actor52RY}",
+          "width": "{actor52RW}",
+          "height": "{actor52RH}",
+          "border-width": "{actor52RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor53Ring",
+         "classIf": {
+          "sia": "$actor53Sia",
+          "enemy": "$actor53Enemy",
+          "hazard": "$actor53Hazard",
+          "gem": "$actor53Gem",
+          "prisoner": "$actor53Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor53RX}",
+          "top": "{actor53RY}",
+          "width": "{actor53RW}",
+          "height": "{actor53RH}",
+          "border-width": "{actor53RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor54Ring",
+         "classIf": {
+          "sia": "$actor54Sia",
+          "enemy": "$actor54Enemy",
+          "hazard": "$actor54Hazard",
+          "gem": "$actor54Gem",
+          "prisoner": "$actor54Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor54RX}",
+          "top": "{actor54RY}",
+          "width": "{actor54RW}",
+          "height": "{actor54RH}",
+          "border-width": "{actor54RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor55Ring",
+         "classIf": {
+          "sia": "$actor55Sia",
+          "enemy": "$actor55Enemy",
+          "hazard": "$actor55Hazard",
+          "gem": "$actor55Gem",
+          "prisoner": "$actor55Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor55RX}",
+          "top": "{actor55RY}",
+          "width": "{actor55RW}",
+          "height": "{actor55RH}",
+          "border-width": "{actor55RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor56Ring",
+         "classIf": {
+          "sia": "$actor56Sia",
+          "enemy": "$actor56Enemy",
+          "hazard": "$actor56Hazard",
+          "gem": "$actor56Gem",
+          "prisoner": "$actor56Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor56RX}",
+          "top": "{actor56RY}",
+          "width": "{actor56RW}",
+          "height": "{actor56RH}",
+          "border-width": "{actor56RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor57Ring",
+         "classIf": {
+          "sia": "$actor57Sia",
+          "enemy": "$actor57Enemy",
+          "hazard": "$actor57Hazard",
+          "gem": "$actor57Gem",
+          "prisoner": "$actor57Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor57RX}",
+          "top": "{actor57RY}",
+          "width": "{actor57RW}",
+          "height": "{actor57RH}",
+          "border-width": "{actor57RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor58Ring",
+         "classIf": {
+          "sia": "$actor58Sia",
+          "enemy": "$actor58Enemy",
+          "hazard": "$actor58Hazard",
+          "gem": "$actor58Gem",
+          "prisoner": "$actor58Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor58RX}",
+          "top": "{actor58RY}",
+          "width": "{actor58RW}",
+          "height": "{actor58RH}",
+          "border-width": "{actor58RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor59Ring",
+         "classIf": {
+          "sia": "$actor59Sia",
+          "enemy": "$actor59Enemy",
+          "hazard": "$actor59Hazard",
+          "gem": "$actor59Gem",
+          "prisoner": "$actor59Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor59RX}",
+          "top": "{actor59RY}",
+          "width": "{actor59RW}",
+          "height": "{actor59RH}",
+          "border-width": "{actor59RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor60Ring",
+         "classIf": {
+          "sia": "$actor60Sia",
+          "enemy": "$actor60Enemy",
+          "hazard": "$actor60Hazard",
+          "gem": "$actor60Gem",
+          "prisoner": "$actor60Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor60RX}",
+          "top": "{actor60RY}",
+          "width": "{actor60RW}",
+          "height": "{actor60RH}",
+          "border-width": "{actor60RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor61Ring",
+         "classIf": {
+          "sia": "$actor61Sia",
+          "enemy": "$actor61Enemy",
+          "hazard": "$actor61Hazard",
+          "gem": "$actor61Gem",
+          "prisoner": "$actor61Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor61RX}",
+          "top": "{actor61RY}",
+          "width": "{actor61RW}",
+          "height": "{actor61RH}",
+          "border-width": "{actor61RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor62Ring",
+         "classIf": {
+          "sia": "$actor62Sia",
+          "enemy": "$actor62Enemy",
+          "hazard": "$actor62Hazard",
+          "gem": "$actor62Gem",
+          "prisoner": "$actor62Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor62RX}",
+          "top": "{actor62RY}",
+          "width": "{actor62RW}",
+          "height": "{actor62RH}",
+          "border-width": "{actor62RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor63Ring",
+         "classIf": {
+          "sia": "$actor63Sia",
+          "enemy": "$actor63Enemy",
+          "hazard": "$actor63Hazard",
+          "gem": "$actor63Gem",
+          "prisoner": "$actor63Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor63RX}",
+          "top": "{actor63RY}",
+          "width": "{actor63RW}",
+          "height": "{actor63RH}",
+          "border-width": "{actor63RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor64Ring",
+         "classIf": {
+          "sia": "$actor64Sia",
+          "enemy": "$actor64Enemy",
+          "hazard": "$actor64Hazard",
+          "gem": "$actor64Gem",
+          "prisoner": "$actor64Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor64RX}",
+          "top": "{actor64RY}",
+          "width": "{actor64RW}",
+          "height": "{actor64RH}",
+          "border-width": "{actor64RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring ring-player",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor65Ring",
+         "classIf": {
+          "sia": "$actor65Sia",
+          "enemy": "$actor65Enemy",
+          "hazard": "$actor65Hazard",
+          "gem": "$actor65Gem",
+          "prisoner": "$actor65Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor65RX}",
+          "top": "{actor65RY}",
+          "width": "{actor65RW}",
+          "height": "{actor65RH}",
+          "border-width": "{actor65RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor1Image",
+         "visibleIf": "$actor1Visible",
+         "bindStyle": {
+          "left": "{actor1X}",
+          "top": "{actor1Y}",
+          "width": "{actor1W}",
+          "height": "{actor1H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor2Image",
+         "visibleIf": "$actor2Visible",
+         "bindStyle": {
+          "left": "{actor2X}",
+          "top": "{actor2Y}",
+          "width": "{actor2W}",
+          "height": "{actor2H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor3Image",
+         "visibleIf": "$actor3Visible",
+         "bindStyle": {
+          "left": "{actor3X}",
+          "top": "{actor3Y}",
+          "width": "{actor3W}",
+          "height": "{actor3H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor4Image",
+         "visibleIf": "$actor4Visible",
+         "bindStyle": {
+          "left": "{actor4X}",
+          "top": "{actor4Y}",
+          "width": "{actor4W}",
+          "height": "{actor4H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor5Image",
+         "visibleIf": "$actor5Visible",
+         "bindStyle": {
+          "left": "{actor5X}",
+          "top": "{actor5Y}",
+          "width": "{actor5W}",
+          "height": "{actor5H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor6Image",
+         "visibleIf": "$actor6Visible",
+         "bindStyle": {
+          "left": "{actor6X}",
+          "top": "{actor6Y}",
+          "width": "{actor6W}",
+          "height": "{actor6H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor7Image",
+         "visibleIf": "$actor7Visible",
+         "bindStyle": {
+          "left": "{actor7X}",
+          "top": "{actor7Y}",
+          "width": "{actor7W}",
+          "height": "{actor7H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor8Image",
+         "visibleIf": "$actor8Visible",
+         "bindStyle": {
+          "left": "{actor8X}",
+          "top": "{actor8Y}",
+          "width": "{actor8W}",
+          "height": "{actor8H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor9Image",
+         "visibleIf": "$actor9Visible",
+         "bindStyle": {
+          "left": "{actor9X}",
+          "top": "{actor9Y}",
+          "width": "{actor9W}",
+          "height": "{actor9H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor10Image",
+         "visibleIf": "$actor10Visible",
+         "bindStyle": {
+          "left": "{actor10X}",
+          "top": "{actor10Y}",
+          "width": "{actor10W}",
+          "height": "{actor10H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor11Image",
+         "visibleIf": "$actor11Visible",
+         "bindStyle": {
+          "left": "{actor11X}",
+          "top": "{actor11Y}",
+          "width": "{actor11W}",
+          "height": "{actor11H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor12Image",
+         "visibleIf": "$actor12Visible",
+         "bindStyle": {
+          "left": "{actor12X}",
+          "top": "{actor12Y}",
+          "width": "{actor12W}",
+          "height": "{actor12H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor13Image",
+         "visibleIf": "$actor13Visible",
+         "bindStyle": {
+          "left": "{actor13X}",
+          "top": "{actor13Y}",
+          "width": "{actor13W}",
+          "height": "{actor13H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor14Image",
+         "visibleIf": "$actor14Visible",
+         "bindStyle": {
+          "left": "{actor14X}",
+          "top": "{actor14Y}",
+          "width": "{actor14W}",
+          "height": "{actor14H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor15Image",
+         "visibleIf": "$actor15Visible",
+         "bindStyle": {
+          "left": "{actor15X}",
+          "top": "{actor15Y}",
+          "width": "{actor15W}",
+          "height": "{actor15H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor16Image",
+         "visibleIf": "$actor16Visible",
+         "bindStyle": {
+          "left": "{actor16X}",
+          "top": "{actor16Y}",
+          "width": "{actor16W}",
+          "height": "{actor16H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor17Image",
+         "visibleIf": "$actor17Visible",
+         "bindStyle": {
+          "left": "{actor17X}",
+          "top": "{actor17Y}",
+          "width": "{actor17W}",
+          "height": "{actor17H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor18Image",
+         "visibleIf": "$actor18Visible",
+         "bindStyle": {
+          "left": "{actor18X}",
+          "top": "{actor18Y}",
+          "width": "{actor18W}",
+          "height": "{actor18H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor19Image",
+         "visibleIf": "$actor19Visible",
+         "bindStyle": {
+          "left": "{actor19X}",
+          "top": "{actor19Y}",
+          "width": "{actor19W}",
+          "height": "{actor19H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor20Image",
+         "visibleIf": "$actor20Visible",
+         "bindStyle": {
+          "left": "{actor20X}",
+          "top": "{actor20Y}",
+          "width": "{actor20W}",
+          "height": "{actor20H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor21Image",
+         "visibleIf": "$actor21Visible",
+         "bindStyle": {
+          "left": "{actor21X}",
+          "top": "{actor21Y}",
+          "width": "{actor21W}",
+          "height": "{actor21H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor22Image",
+         "visibleIf": "$actor22Visible",
+         "bindStyle": {
+          "left": "{actor22X}",
+          "top": "{actor22Y}",
+          "width": "{actor22W}",
+          "height": "{actor22H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor23Image",
+         "visibleIf": "$actor23Visible",
+         "bindStyle": {
+          "left": "{actor23X}",
+          "top": "{actor23Y}",
+          "width": "{actor23W}",
+          "height": "{actor23H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor24Image",
+         "visibleIf": "$actor24Visible",
+         "bindStyle": {
+          "left": "{actor24X}",
+          "top": "{actor24Y}",
+          "width": "{actor24W}",
+          "height": "{actor24H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor25Image",
+         "visibleIf": "$actor25Visible",
+         "bindStyle": {
+          "left": "{actor25X}",
+          "top": "{actor25Y}",
+          "width": "{actor25W}",
+          "height": "{actor25H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor26Image",
+         "visibleIf": "$actor26Visible",
+         "bindStyle": {
+          "left": "{actor26X}",
+          "top": "{actor26Y}",
+          "width": "{actor26W}",
+          "height": "{actor26H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor27Image",
+         "visibleIf": "$actor27Visible",
+         "bindStyle": {
+          "left": "{actor27X}",
+          "top": "{actor27Y}",
+          "width": "{actor27W}",
+          "height": "{actor27H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor28Image",
+         "visibleIf": "$actor28Visible",
+         "bindStyle": {
+          "left": "{actor28X}",
+          "top": "{actor28Y}",
+          "width": "{actor28W}",
+          "height": "{actor28H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor29Image",
+         "visibleIf": "$actor29Visible",
+         "bindStyle": {
+          "left": "{actor29X}",
+          "top": "{actor29Y}",
+          "width": "{actor29W}",
+          "height": "{actor29H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor30Image",
+         "visibleIf": "$actor30Visible",
+         "bindStyle": {
+          "left": "{actor30X}",
+          "top": "{actor30Y}",
+          "width": "{actor30W}",
+          "height": "{actor30H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor31Image",
+         "visibleIf": "$actor31Visible",
+         "bindStyle": {
+          "left": "{actor31X}",
+          "top": "{actor31Y}",
+          "width": "{actor31W}",
+          "height": "{actor31H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor32Image",
+         "visibleIf": "$actor32Visible",
+         "bindStyle": {
+          "left": "{actor32X}",
+          "top": "{actor32Y}",
+          "width": "{actor32W}",
+          "height": "{actor32H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor33Image",
+         "visibleIf": "$actor33Visible",
+         "bindStyle": {
+          "left": "{actor33X}",
+          "top": "{actor33Y}",
+          "width": "{actor33W}",
+          "height": "{actor33H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor34Image",
+         "visibleIf": "$actor34Visible",
+         "bindStyle": {
+          "left": "{actor34X}",
+          "top": "{actor34Y}",
+          "width": "{actor34W}",
+          "height": "{actor34H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor35Image",
+         "visibleIf": "$actor35Visible",
+         "bindStyle": {
+          "left": "{actor35X}",
+          "top": "{actor35Y}",
+          "width": "{actor35W}",
+          "height": "{actor35H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor36Image",
+         "visibleIf": "$actor36Visible",
+         "bindStyle": {
+          "left": "{actor36X}",
+          "top": "{actor36Y}",
+          "width": "{actor36W}",
+          "height": "{actor36H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor37Image",
+         "visibleIf": "$actor37Visible",
+         "bindStyle": {
+          "left": "{actor37X}",
+          "top": "{actor37Y}",
+          "width": "{actor37W}",
+          "height": "{actor37H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor38Image",
+         "visibleIf": "$actor38Visible",
+         "bindStyle": {
+          "left": "{actor38X}",
+          "top": "{actor38Y}",
+          "width": "{actor38W}",
+          "height": "{actor38H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor39Image",
+         "visibleIf": "$actor39Visible",
+         "bindStyle": {
+          "left": "{actor39X}",
+          "top": "{actor39Y}",
+          "width": "{actor39W}",
+          "height": "{actor39H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor40Image",
+         "visibleIf": "$actor40Visible",
+         "bindStyle": {
+          "left": "{actor40X}",
+          "top": "{actor40Y}",
+          "width": "{actor40W}",
+          "height": "{actor40H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor41Image",
+         "visibleIf": "$actor41Visible",
+         "bindStyle": {
+          "left": "{actor41X}",
+          "top": "{actor41Y}",
+          "width": "{actor41W}",
+          "height": "{actor41H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor42Image",
+         "visibleIf": "$actor42Visible",
+         "bindStyle": {
+          "left": "{actor42X}",
+          "top": "{actor42Y}",
+          "width": "{actor42W}",
+          "height": "{actor42H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor43Image",
+         "visibleIf": "$actor43Visible",
+         "bindStyle": {
+          "left": "{actor43X}",
+          "top": "{actor43Y}",
+          "width": "{actor43W}",
+          "height": "{actor43H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor44Image",
+         "visibleIf": "$actor44Visible",
+         "bindStyle": {
+          "left": "{actor44X}",
+          "top": "{actor44Y}",
+          "width": "{actor44W}",
+          "height": "{actor44H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor45Image",
+         "visibleIf": "$actor45Visible",
+         "bindStyle": {
+          "left": "{actor45X}",
+          "top": "{actor45Y}",
+          "width": "{actor45W}",
+          "height": "{actor45H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor46Image",
+         "visibleIf": "$actor46Visible",
+         "bindStyle": {
+          "left": "{actor46X}",
+          "top": "{actor46Y}",
+          "width": "{actor46W}",
+          "height": "{actor46H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor47Image",
+         "visibleIf": "$actor47Visible",
+         "bindStyle": {
+          "left": "{actor47X}",
+          "top": "{actor47Y}",
+          "width": "{actor47W}",
+          "height": "{actor47H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor48Image",
+         "visibleIf": "$actor48Visible",
+         "bindStyle": {
+          "left": "{actor48X}",
+          "top": "{actor48Y}",
+          "width": "{actor48W}",
+          "height": "{actor48H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor49Image",
+         "visibleIf": "$actor49Visible",
+         "bindStyle": {
+          "left": "{actor49X}",
+          "top": "{actor49Y}",
+          "width": "{actor49W}",
+          "height": "{actor49H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor50Image",
+         "visibleIf": "$actor50Visible",
+         "bindStyle": {
+          "left": "{actor50X}",
+          "top": "{actor50Y}",
+          "width": "{actor50W}",
+          "height": "{actor50H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor51Image",
+         "visibleIf": "$actor51Visible",
+         "bindStyle": {
+          "left": "{actor51X}",
+          "top": "{actor51Y}",
+          "width": "{actor51W}",
+          "height": "{actor51H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor52Image",
+         "visibleIf": "$actor52Visible",
+         "bindStyle": {
+          "left": "{actor52X}",
+          "top": "{actor52Y}",
+          "width": "{actor52W}",
+          "height": "{actor52H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor53Image",
+         "visibleIf": "$actor53Visible",
+         "bindStyle": {
+          "left": "{actor53X}",
+          "top": "{actor53Y}",
+          "width": "{actor53W}",
+          "height": "{actor53H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor54Image",
+         "visibleIf": "$actor54Visible",
+         "bindStyle": {
+          "left": "{actor54X}",
+          "top": "{actor54Y}",
+          "width": "{actor54W}",
+          "height": "{actor54H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor55Image",
+         "visibleIf": "$actor55Visible",
+         "bindStyle": {
+          "left": "{actor55X}",
+          "top": "{actor55Y}",
+          "width": "{actor55W}",
+          "height": "{actor55H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor56Image",
+         "visibleIf": "$actor56Visible",
+         "bindStyle": {
+          "left": "{actor56X}",
+          "top": "{actor56Y}",
+          "width": "{actor56W}",
+          "height": "{actor56H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor57Image",
+         "visibleIf": "$actor57Visible",
+         "bindStyle": {
+          "left": "{actor57X}",
+          "top": "{actor57Y}",
+          "width": "{actor57W}",
+          "height": "{actor57H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor58Image",
+         "visibleIf": "$actor58Visible",
+         "bindStyle": {
+          "left": "{actor58X}",
+          "top": "{actor58Y}",
+          "width": "{actor58W}",
+          "height": "{actor58H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor59Image",
+         "visibleIf": "$actor59Visible",
+         "bindStyle": {
+          "left": "{actor59X}",
+          "top": "{actor59Y}",
+          "width": "{actor59W}",
+          "height": "{actor59H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor60Image",
+         "visibleIf": "$actor60Visible",
+         "bindStyle": {
+          "left": "{actor60X}",
+          "top": "{actor60Y}",
+          "width": "{actor60W}",
+          "height": "{actor60H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor61Image",
+         "visibleIf": "$actor61Visible",
+         "bindStyle": {
+          "left": "{actor61X}",
+          "top": "{actor61Y}",
+          "width": "{actor61W}",
+          "height": "{actor61H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor62Image",
+         "visibleIf": "$actor62Visible",
+         "bindStyle": {
+          "left": "{actor62X}",
+          "top": "{actor62Y}",
+          "width": "{actor62W}",
+          "height": "{actor62H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor63Image",
+         "visibleIf": "$actor63Visible",
+         "bindStyle": {
+          "left": "{actor63X}",
+          "top": "{actor63Y}",
+          "width": "{actor63W}",
+          "height": "{actor63H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor64Image",
+         "visibleIf": "$actor64Visible",
+         "bindStyle": {
+          "left": "{actor64X}",
+          "top": "{actor64Y}",
+          "width": "{actor64W}",
+          "height": "{actor64H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite sprite-player",
+         "src": "$actor65Image",
+         "visibleIf": "$actor65Visible",
+         "bindStyle": {
+          "left": "{actor65X}",
+          "top": "{actor65Y}",
+          "width": "{actor65W}",
+          "height": "{actor65H}"
+         }
+        }
+       ],
+       "visibleIf": "$followMode"
+      },
+      {
+       "type": "box",
+       "class": "world-viewport explore-viewport",
+       "visibleIf": "$exploreMode",
+       "zoom": {
+        "min": 1,
+        "max": 16,
+        "state": "mapz"
+       },
+       "children": [
+        {
+         "type": "text",
+         "text": "{mapNote}",
+         "class": "notice",
+         "visibleIf": "$mapMissing"
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece1Image",
+         "visibleIf": "$piece1Visible",
+         "bindStyle": {
+          "left": "{piece1X}",
+          "top": "{piece1Y}",
+          "width": "{piece1W}",
+          "height": "{piece1H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece2Image",
+         "visibleIf": "$piece2Visible",
+         "bindStyle": {
+          "left": "{piece2X}",
+          "top": "{piece2Y}",
+          "width": "{piece2W}",
+          "height": "{piece2H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece3Image",
+         "visibleIf": "$piece3Visible",
+         "bindStyle": {
+          "left": "{piece3X}",
+          "top": "{piece3Y}",
+          "width": "{piece3W}",
+          "height": "{piece3H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece4Image",
+         "visibleIf": "$piece4Visible",
+         "bindStyle": {
+          "left": "{piece4X}",
+          "top": "{piece4Y}",
+          "width": "{piece4W}",
+          "height": "{piece4H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece5Image",
+         "visibleIf": "$piece5Visible",
+         "bindStyle": {
+          "left": "{piece5X}",
+          "top": "{piece5Y}",
+          "width": "{piece5W}",
+          "height": "{piece5H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece6Image",
+         "visibleIf": "$piece6Visible",
+         "bindStyle": {
+          "left": "{piece6X}",
+          "top": "{piece6Y}",
+          "width": "{piece6W}",
+          "height": "{piece6H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece7Image",
+         "visibleIf": "$piece7Visible",
+         "bindStyle": {
+          "left": "{piece7X}",
+          "top": "{piece7Y}",
+          "width": "{piece7W}",
+          "height": "{piece7H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece8Image",
+         "visibleIf": "$piece8Visible",
+         "bindStyle": {
+          "left": "{piece8X}",
+          "top": "{piece8Y}",
+          "width": "{piece8W}",
+          "height": "{piece8H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece9Image",
+         "visibleIf": "$piece9Visible",
+         "bindStyle": {
+          "left": "{piece9X}",
+          "top": "{piece9Y}",
+          "width": "{piece9W}",
+          "height": "{piece9H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece10Image",
+         "visibleIf": "$piece10Visible",
+         "bindStyle": {
+          "left": "{piece10X}",
+          "top": "{piece10Y}",
+          "width": "{piece10W}",
+          "height": "{piece10H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece11Image",
+         "visibleIf": "$piece11Visible",
+         "bindStyle": {
+          "left": "{piece11X}",
+          "top": "{piece11Y}",
+          "width": "{piece11W}",
+          "height": "{piece11H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece12Image",
+         "visibleIf": "$piece12Visible",
+         "bindStyle": {
+          "left": "{piece12X}",
+          "top": "{piece12Y}",
+          "width": "{piece12W}",
+          "height": "{piece12H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece13Image",
+         "visibleIf": "$piece13Visible",
+         "bindStyle": {
+          "left": "{piece13X}",
+          "top": "{piece13Y}",
+          "width": "{piece13W}",
+          "height": "{piece13H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece14Image",
+         "visibleIf": "$piece14Visible",
+         "bindStyle": {
+          "left": "{piece14X}",
+          "top": "{piece14Y}",
+          "width": "{piece14W}",
+          "height": "{piece14H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece15Image",
+         "visibleIf": "$piece15Visible",
+         "bindStyle": {
+          "left": "{piece15X}",
+          "top": "{piece15Y}",
+          "width": "{piece15W}",
+          "height": "{piece15H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece16Image",
+         "visibleIf": "$piece16Visible",
+         "bindStyle": {
+          "left": "{piece16X}",
+          "top": "{piece16Y}",
+          "width": "{piece16W}",
+          "height": "{piece16H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece17Image",
+         "visibleIf": "$piece17Visible",
+         "bindStyle": {
+          "left": "{piece17X}",
+          "top": "{piece17Y}",
+          "width": "{piece17W}",
+          "height": "{piece17H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece18Image",
+         "visibleIf": "$piece18Visible",
+         "bindStyle": {
+          "left": "{piece18X}",
+          "top": "{piece18Y}",
+          "width": "{piece18W}",
+          "height": "{piece18H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece19Image",
+         "visibleIf": "$piece19Visible",
+         "bindStyle": {
+          "left": "{piece19X}",
+          "top": "{piece19Y}",
+          "width": "{piece19W}",
+          "height": "{piece19H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece20Image",
+         "visibleIf": "$piece20Visible",
+         "bindStyle": {
+          "left": "{piece20X}",
+          "top": "{piece20Y}",
+          "width": "{piece20W}",
+          "height": "{piece20H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece21Image",
+         "visibleIf": "$piece21Visible",
+         "bindStyle": {
+          "left": "{piece21X}",
+          "top": "{piece21Y}",
+          "width": "{piece21W}",
+          "height": "{piece21H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece22Image",
+         "visibleIf": "$piece22Visible",
+         "bindStyle": {
+          "left": "{piece22X}",
+          "top": "{piece22Y}",
+          "width": "{piece22W}",
+          "height": "{piece22H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece23Image",
+         "visibleIf": "$piece23Visible",
+         "bindStyle": {
+          "left": "{piece23X}",
+          "top": "{piece23Y}",
+          "width": "{piece23W}",
+          "height": "{piece23H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-piece",
+         "src": "$piece24Image",
+         "visibleIf": "$piece24Visible",
+         "bindStyle": {
+          "left": "{piece24X}",
+          "top": "{piece24Y}",
+          "width": "{piece24W}",
+          "height": "{piece24H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-cam",
+         "src": "asset:blank.png",
+         "visibleIf": "$camVisible",
+         "bindStyle": {
+          "left": "{camL}",
+          "top": "{camT}",
+          "width": "{camW}",
+          "height": "{camH}",
+          "border-width": "{camB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor1Ring",
+         "classIf": {
+          "sia": "$actor1Sia",
+          "enemy": "$actor1Enemy",
+          "hazard": "$actor1Hazard",
+          "gem": "$actor1Gem",
+          "prisoner": "$actor1Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor1RX}",
+          "top": "{actor1RY}",
+          "width": "{actor1RW}",
+          "height": "{actor1RH}",
+          "border-width": "{actor1RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor2Ring",
+         "classIf": {
+          "sia": "$actor2Sia",
+          "enemy": "$actor2Enemy",
+          "hazard": "$actor2Hazard",
+          "gem": "$actor2Gem",
+          "prisoner": "$actor2Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor2RX}",
+          "top": "{actor2RY}",
+          "width": "{actor2RW}",
+          "height": "{actor2RH}",
+          "border-width": "{actor2RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor3Ring",
+         "classIf": {
+          "sia": "$actor3Sia",
+          "enemy": "$actor3Enemy",
+          "hazard": "$actor3Hazard",
+          "gem": "$actor3Gem",
+          "prisoner": "$actor3Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor3RX}",
+          "top": "{actor3RY}",
+          "width": "{actor3RW}",
+          "height": "{actor3RH}",
+          "border-width": "{actor3RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor4Ring",
+         "classIf": {
+          "sia": "$actor4Sia",
+          "enemy": "$actor4Enemy",
+          "hazard": "$actor4Hazard",
+          "gem": "$actor4Gem",
+          "prisoner": "$actor4Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor4RX}",
+          "top": "{actor4RY}",
+          "width": "{actor4RW}",
+          "height": "{actor4RH}",
+          "border-width": "{actor4RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor5Ring",
+         "classIf": {
+          "sia": "$actor5Sia",
+          "enemy": "$actor5Enemy",
+          "hazard": "$actor5Hazard",
+          "gem": "$actor5Gem",
+          "prisoner": "$actor5Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor5RX}",
+          "top": "{actor5RY}",
+          "width": "{actor5RW}",
+          "height": "{actor5RH}",
+          "border-width": "{actor5RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor6Ring",
+         "classIf": {
+          "sia": "$actor6Sia",
+          "enemy": "$actor6Enemy",
+          "hazard": "$actor6Hazard",
+          "gem": "$actor6Gem",
+          "prisoner": "$actor6Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor6RX}",
+          "top": "{actor6RY}",
+          "width": "{actor6RW}",
+          "height": "{actor6RH}",
+          "border-width": "{actor6RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor7Ring",
+         "classIf": {
+          "sia": "$actor7Sia",
+          "enemy": "$actor7Enemy",
+          "hazard": "$actor7Hazard",
+          "gem": "$actor7Gem",
+          "prisoner": "$actor7Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor7RX}",
+          "top": "{actor7RY}",
+          "width": "{actor7RW}",
+          "height": "{actor7RH}",
+          "border-width": "{actor7RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor8Ring",
+         "classIf": {
+          "sia": "$actor8Sia",
+          "enemy": "$actor8Enemy",
+          "hazard": "$actor8Hazard",
+          "gem": "$actor8Gem",
+          "prisoner": "$actor8Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor8RX}",
+          "top": "{actor8RY}",
+          "width": "{actor8RW}",
+          "height": "{actor8RH}",
+          "border-width": "{actor8RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor9Ring",
+         "classIf": {
+          "sia": "$actor9Sia",
+          "enemy": "$actor9Enemy",
+          "hazard": "$actor9Hazard",
+          "gem": "$actor9Gem",
+          "prisoner": "$actor9Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor9RX}",
+          "top": "{actor9RY}",
+          "width": "{actor9RW}",
+          "height": "{actor9RH}",
+          "border-width": "{actor9RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor10Ring",
+         "classIf": {
+          "sia": "$actor10Sia",
+          "enemy": "$actor10Enemy",
+          "hazard": "$actor10Hazard",
+          "gem": "$actor10Gem",
+          "prisoner": "$actor10Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor10RX}",
+          "top": "{actor10RY}",
+          "width": "{actor10RW}",
+          "height": "{actor10RH}",
+          "border-width": "{actor10RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor11Ring",
+         "classIf": {
+          "sia": "$actor11Sia",
+          "enemy": "$actor11Enemy",
+          "hazard": "$actor11Hazard",
+          "gem": "$actor11Gem",
+          "prisoner": "$actor11Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor11RX}",
+          "top": "{actor11RY}",
+          "width": "{actor11RW}",
+          "height": "{actor11RH}",
+          "border-width": "{actor11RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor12Ring",
+         "classIf": {
+          "sia": "$actor12Sia",
+          "enemy": "$actor12Enemy",
+          "hazard": "$actor12Hazard",
+          "gem": "$actor12Gem",
+          "prisoner": "$actor12Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor12RX}",
+          "top": "{actor12RY}",
+          "width": "{actor12RW}",
+          "height": "{actor12RH}",
+          "border-width": "{actor12RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor13Ring",
+         "classIf": {
+          "sia": "$actor13Sia",
+          "enemy": "$actor13Enemy",
+          "hazard": "$actor13Hazard",
+          "gem": "$actor13Gem",
+          "prisoner": "$actor13Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor13RX}",
+          "top": "{actor13RY}",
+          "width": "{actor13RW}",
+          "height": "{actor13RH}",
+          "border-width": "{actor13RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor14Ring",
+         "classIf": {
+          "sia": "$actor14Sia",
+          "enemy": "$actor14Enemy",
+          "hazard": "$actor14Hazard",
+          "gem": "$actor14Gem",
+          "prisoner": "$actor14Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor14RX}",
+          "top": "{actor14RY}",
+          "width": "{actor14RW}",
+          "height": "{actor14RH}",
+          "border-width": "{actor14RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor15Ring",
+         "classIf": {
+          "sia": "$actor15Sia",
+          "enemy": "$actor15Enemy",
+          "hazard": "$actor15Hazard",
+          "gem": "$actor15Gem",
+          "prisoner": "$actor15Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor15RX}",
+          "top": "{actor15RY}",
+          "width": "{actor15RW}",
+          "height": "{actor15RH}",
+          "border-width": "{actor15RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor16Ring",
+         "classIf": {
+          "sia": "$actor16Sia",
+          "enemy": "$actor16Enemy",
+          "hazard": "$actor16Hazard",
+          "gem": "$actor16Gem",
+          "prisoner": "$actor16Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor16RX}",
+          "top": "{actor16RY}",
+          "width": "{actor16RW}",
+          "height": "{actor16RH}",
+          "border-width": "{actor16RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor17Ring",
+         "classIf": {
+          "sia": "$actor17Sia",
+          "enemy": "$actor17Enemy",
+          "hazard": "$actor17Hazard",
+          "gem": "$actor17Gem",
+          "prisoner": "$actor17Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor17RX}",
+          "top": "{actor17RY}",
+          "width": "{actor17RW}",
+          "height": "{actor17RH}",
+          "border-width": "{actor17RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor18Ring",
+         "classIf": {
+          "sia": "$actor18Sia",
+          "enemy": "$actor18Enemy",
+          "hazard": "$actor18Hazard",
+          "gem": "$actor18Gem",
+          "prisoner": "$actor18Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor18RX}",
+          "top": "{actor18RY}",
+          "width": "{actor18RW}",
+          "height": "{actor18RH}",
+          "border-width": "{actor18RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor19Ring",
+         "classIf": {
+          "sia": "$actor19Sia",
+          "enemy": "$actor19Enemy",
+          "hazard": "$actor19Hazard",
+          "gem": "$actor19Gem",
+          "prisoner": "$actor19Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor19RX}",
+          "top": "{actor19RY}",
+          "width": "{actor19RW}",
+          "height": "{actor19RH}",
+          "border-width": "{actor19RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor20Ring",
+         "classIf": {
+          "sia": "$actor20Sia",
+          "enemy": "$actor20Enemy",
+          "hazard": "$actor20Hazard",
+          "gem": "$actor20Gem",
+          "prisoner": "$actor20Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor20RX}",
+          "top": "{actor20RY}",
+          "width": "{actor20RW}",
+          "height": "{actor20RH}",
+          "border-width": "{actor20RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor21Ring",
+         "classIf": {
+          "sia": "$actor21Sia",
+          "enemy": "$actor21Enemy",
+          "hazard": "$actor21Hazard",
+          "gem": "$actor21Gem",
+          "prisoner": "$actor21Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor21RX}",
+          "top": "{actor21RY}",
+          "width": "{actor21RW}",
+          "height": "{actor21RH}",
+          "border-width": "{actor21RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor22Ring",
+         "classIf": {
+          "sia": "$actor22Sia",
+          "enemy": "$actor22Enemy",
+          "hazard": "$actor22Hazard",
+          "gem": "$actor22Gem",
+          "prisoner": "$actor22Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor22RX}",
+          "top": "{actor22RY}",
+          "width": "{actor22RW}",
+          "height": "{actor22RH}",
+          "border-width": "{actor22RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor23Ring",
+         "classIf": {
+          "sia": "$actor23Sia",
+          "enemy": "$actor23Enemy",
+          "hazard": "$actor23Hazard",
+          "gem": "$actor23Gem",
+          "prisoner": "$actor23Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor23RX}",
+          "top": "{actor23RY}",
+          "width": "{actor23RW}",
+          "height": "{actor23RH}",
+          "border-width": "{actor23RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor24Ring",
+         "classIf": {
+          "sia": "$actor24Sia",
+          "enemy": "$actor24Enemy",
+          "hazard": "$actor24Hazard",
+          "gem": "$actor24Gem",
+          "prisoner": "$actor24Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor24RX}",
+          "top": "{actor24RY}",
+          "width": "{actor24RW}",
+          "height": "{actor24RH}",
+          "border-width": "{actor24RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor25Ring",
+         "classIf": {
+          "sia": "$actor25Sia",
+          "enemy": "$actor25Enemy",
+          "hazard": "$actor25Hazard",
+          "gem": "$actor25Gem",
+          "prisoner": "$actor25Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor25RX}",
+          "top": "{actor25RY}",
+          "width": "{actor25RW}",
+          "height": "{actor25RH}",
+          "border-width": "{actor25RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor26Ring",
+         "classIf": {
+          "sia": "$actor26Sia",
+          "enemy": "$actor26Enemy",
+          "hazard": "$actor26Hazard",
+          "gem": "$actor26Gem",
+          "prisoner": "$actor26Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor26RX}",
+          "top": "{actor26RY}",
+          "width": "{actor26RW}",
+          "height": "{actor26RH}",
+          "border-width": "{actor26RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor27Ring",
+         "classIf": {
+          "sia": "$actor27Sia",
+          "enemy": "$actor27Enemy",
+          "hazard": "$actor27Hazard",
+          "gem": "$actor27Gem",
+          "prisoner": "$actor27Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor27RX}",
+          "top": "{actor27RY}",
+          "width": "{actor27RW}",
+          "height": "{actor27RH}",
+          "border-width": "{actor27RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor28Ring",
+         "classIf": {
+          "sia": "$actor28Sia",
+          "enemy": "$actor28Enemy",
+          "hazard": "$actor28Hazard",
+          "gem": "$actor28Gem",
+          "prisoner": "$actor28Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor28RX}",
+          "top": "{actor28RY}",
+          "width": "{actor28RW}",
+          "height": "{actor28RH}",
+          "border-width": "{actor28RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor29Ring",
+         "classIf": {
+          "sia": "$actor29Sia",
+          "enemy": "$actor29Enemy",
+          "hazard": "$actor29Hazard",
+          "gem": "$actor29Gem",
+          "prisoner": "$actor29Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor29RX}",
+          "top": "{actor29RY}",
+          "width": "{actor29RW}",
+          "height": "{actor29RH}",
+          "border-width": "{actor29RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor30Ring",
+         "classIf": {
+          "sia": "$actor30Sia",
+          "enemy": "$actor30Enemy",
+          "hazard": "$actor30Hazard",
+          "gem": "$actor30Gem",
+          "prisoner": "$actor30Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor30RX}",
+          "top": "{actor30RY}",
+          "width": "{actor30RW}",
+          "height": "{actor30RH}",
+          "border-width": "{actor30RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor31Ring",
+         "classIf": {
+          "sia": "$actor31Sia",
+          "enemy": "$actor31Enemy",
+          "hazard": "$actor31Hazard",
+          "gem": "$actor31Gem",
+          "prisoner": "$actor31Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor31RX}",
+          "top": "{actor31RY}",
+          "width": "{actor31RW}",
+          "height": "{actor31RH}",
+          "border-width": "{actor31RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor32Ring",
+         "classIf": {
+          "sia": "$actor32Sia",
+          "enemy": "$actor32Enemy",
+          "hazard": "$actor32Hazard",
+          "gem": "$actor32Gem",
+          "prisoner": "$actor32Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor32RX}",
+          "top": "{actor32RY}",
+          "width": "{actor32RW}",
+          "height": "{actor32RH}",
+          "border-width": "{actor32RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor33Ring",
+         "classIf": {
+          "sia": "$actor33Sia",
+          "enemy": "$actor33Enemy",
+          "hazard": "$actor33Hazard",
+          "gem": "$actor33Gem",
+          "prisoner": "$actor33Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor33RX}",
+          "top": "{actor33RY}",
+          "width": "{actor33RW}",
+          "height": "{actor33RH}",
+          "border-width": "{actor33RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor34Ring",
+         "classIf": {
+          "sia": "$actor34Sia",
+          "enemy": "$actor34Enemy",
+          "hazard": "$actor34Hazard",
+          "gem": "$actor34Gem",
+          "prisoner": "$actor34Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor34RX}",
+          "top": "{actor34RY}",
+          "width": "{actor34RW}",
+          "height": "{actor34RH}",
+          "border-width": "{actor34RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor35Ring",
+         "classIf": {
+          "sia": "$actor35Sia",
+          "enemy": "$actor35Enemy",
+          "hazard": "$actor35Hazard",
+          "gem": "$actor35Gem",
+          "prisoner": "$actor35Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor35RX}",
+          "top": "{actor35RY}",
+          "width": "{actor35RW}",
+          "height": "{actor35RH}",
+          "border-width": "{actor35RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor36Ring",
+         "classIf": {
+          "sia": "$actor36Sia",
+          "enemy": "$actor36Enemy",
+          "hazard": "$actor36Hazard",
+          "gem": "$actor36Gem",
+          "prisoner": "$actor36Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor36RX}",
+          "top": "{actor36RY}",
+          "width": "{actor36RW}",
+          "height": "{actor36RH}",
+          "border-width": "{actor36RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor37Ring",
+         "classIf": {
+          "sia": "$actor37Sia",
+          "enemy": "$actor37Enemy",
+          "hazard": "$actor37Hazard",
+          "gem": "$actor37Gem",
+          "prisoner": "$actor37Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor37RX}",
+          "top": "{actor37RY}",
+          "width": "{actor37RW}",
+          "height": "{actor37RH}",
+          "border-width": "{actor37RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor38Ring",
+         "classIf": {
+          "sia": "$actor38Sia",
+          "enemy": "$actor38Enemy",
+          "hazard": "$actor38Hazard",
+          "gem": "$actor38Gem",
+          "prisoner": "$actor38Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor38RX}",
+          "top": "{actor38RY}",
+          "width": "{actor38RW}",
+          "height": "{actor38RH}",
+          "border-width": "{actor38RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor39Ring",
+         "classIf": {
+          "sia": "$actor39Sia",
+          "enemy": "$actor39Enemy",
+          "hazard": "$actor39Hazard",
+          "gem": "$actor39Gem",
+          "prisoner": "$actor39Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor39RX}",
+          "top": "{actor39RY}",
+          "width": "{actor39RW}",
+          "height": "{actor39RH}",
+          "border-width": "{actor39RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor40Ring",
+         "classIf": {
+          "sia": "$actor40Sia",
+          "enemy": "$actor40Enemy",
+          "hazard": "$actor40Hazard",
+          "gem": "$actor40Gem",
+          "prisoner": "$actor40Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor40RX}",
+          "top": "{actor40RY}",
+          "width": "{actor40RW}",
+          "height": "{actor40RH}",
+          "border-width": "{actor40RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor41Ring",
+         "classIf": {
+          "sia": "$actor41Sia",
+          "enemy": "$actor41Enemy",
+          "hazard": "$actor41Hazard",
+          "gem": "$actor41Gem",
+          "prisoner": "$actor41Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor41RX}",
+          "top": "{actor41RY}",
+          "width": "{actor41RW}",
+          "height": "{actor41RH}",
+          "border-width": "{actor41RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor42Ring",
+         "classIf": {
+          "sia": "$actor42Sia",
+          "enemy": "$actor42Enemy",
+          "hazard": "$actor42Hazard",
+          "gem": "$actor42Gem",
+          "prisoner": "$actor42Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor42RX}",
+          "top": "{actor42RY}",
+          "width": "{actor42RW}",
+          "height": "{actor42RH}",
+          "border-width": "{actor42RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor43Ring",
+         "classIf": {
+          "sia": "$actor43Sia",
+          "enemy": "$actor43Enemy",
+          "hazard": "$actor43Hazard",
+          "gem": "$actor43Gem",
+          "prisoner": "$actor43Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor43RX}",
+          "top": "{actor43RY}",
+          "width": "{actor43RW}",
+          "height": "{actor43RH}",
+          "border-width": "{actor43RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor44Ring",
+         "classIf": {
+          "sia": "$actor44Sia",
+          "enemy": "$actor44Enemy",
+          "hazard": "$actor44Hazard",
+          "gem": "$actor44Gem",
+          "prisoner": "$actor44Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor44RX}",
+          "top": "{actor44RY}",
+          "width": "{actor44RW}",
+          "height": "{actor44RH}",
+          "border-width": "{actor44RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor45Ring",
+         "classIf": {
+          "sia": "$actor45Sia",
+          "enemy": "$actor45Enemy",
+          "hazard": "$actor45Hazard",
+          "gem": "$actor45Gem",
+          "prisoner": "$actor45Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor45RX}",
+          "top": "{actor45RY}",
+          "width": "{actor45RW}",
+          "height": "{actor45RH}",
+          "border-width": "{actor45RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor46Ring",
+         "classIf": {
+          "sia": "$actor46Sia",
+          "enemy": "$actor46Enemy",
+          "hazard": "$actor46Hazard",
+          "gem": "$actor46Gem",
+          "prisoner": "$actor46Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor46RX}",
+          "top": "{actor46RY}",
+          "width": "{actor46RW}",
+          "height": "{actor46RH}",
+          "border-width": "{actor46RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor47Ring",
+         "classIf": {
+          "sia": "$actor47Sia",
+          "enemy": "$actor47Enemy",
+          "hazard": "$actor47Hazard",
+          "gem": "$actor47Gem",
+          "prisoner": "$actor47Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor47RX}",
+          "top": "{actor47RY}",
+          "width": "{actor47RW}",
+          "height": "{actor47RH}",
+          "border-width": "{actor47RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor48Ring",
+         "classIf": {
+          "sia": "$actor48Sia",
+          "enemy": "$actor48Enemy",
+          "hazard": "$actor48Hazard",
+          "gem": "$actor48Gem",
+          "prisoner": "$actor48Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor48RX}",
+          "top": "{actor48RY}",
+          "width": "{actor48RW}",
+          "height": "{actor48RH}",
+          "border-width": "{actor48RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor49Ring",
+         "classIf": {
+          "sia": "$actor49Sia",
+          "enemy": "$actor49Enemy",
+          "hazard": "$actor49Hazard",
+          "gem": "$actor49Gem",
+          "prisoner": "$actor49Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor49RX}",
+          "top": "{actor49RY}",
+          "width": "{actor49RW}",
+          "height": "{actor49RH}",
+          "border-width": "{actor49RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor50Ring",
+         "classIf": {
+          "sia": "$actor50Sia",
+          "enemy": "$actor50Enemy",
+          "hazard": "$actor50Hazard",
+          "gem": "$actor50Gem",
+          "prisoner": "$actor50Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor50RX}",
+          "top": "{actor50RY}",
+          "width": "{actor50RW}",
+          "height": "{actor50RH}",
+          "border-width": "{actor50RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor51Ring",
+         "classIf": {
+          "sia": "$actor51Sia",
+          "enemy": "$actor51Enemy",
+          "hazard": "$actor51Hazard",
+          "gem": "$actor51Gem",
+          "prisoner": "$actor51Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor51RX}",
+          "top": "{actor51RY}",
+          "width": "{actor51RW}",
+          "height": "{actor51RH}",
+          "border-width": "{actor51RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor52Ring",
+         "classIf": {
+          "sia": "$actor52Sia",
+          "enemy": "$actor52Enemy",
+          "hazard": "$actor52Hazard",
+          "gem": "$actor52Gem",
+          "prisoner": "$actor52Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor52RX}",
+          "top": "{actor52RY}",
+          "width": "{actor52RW}",
+          "height": "{actor52RH}",
+          "border-width": "{actor52RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor53Ring",
+         "classIf": {
+          "sia": "$actor53Sia",
+          "enemy": "$actor53Enemy",
+          "hazard": "$actor53Hazard",
+          "gem": "$actor53Gem",
+          "prisoner": "$actor53Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor53RX}",
+          "top": "{actor53RY}",
+          "width": "{actor53RW}",
+          "height": "{actor53RH}",
+          "border-width": "{actor53RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor54Ring",
+         "classIf": {
+          "sia": "$actor54Sia",
+          "enemy": "$actor54Enemy",
+          "hazard": "$actor54Hazard",
+          "gem": "$actor54Gem",
+          "prisoner": "$actor54Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor54RX}",
+          "top": "{actor54RY}",
+          "width": "{actor54RW}",
+          "height": "{actor54RH}",
+          "border-width": "{actor54RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor55Ring",
+         "classIf": {
+          "sia": "$actor55Sia",
+          "enemy": "$actor55Enemy",
+          "hazard": "$actor55Hazard",
+          "gem": "$actor55Gem",
+          "prisoner": "$actor55Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor55RX}",
+          "top": "{actor55RY}",
+          "width": "{actor55RW}",
+          "height": "{actor55RH}",
+          "border-width": "{actor55RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor56Ring",
+         "classIf": {
+          "sia": "$actor56Sia",
+          "enemy": "$actor56Enemy",
+          "hazard": "$actor56Hazard",
+          "gem": "$actor56Gem",
+          "prisoner": "$actor56Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor56RX}",
+          "top": "{actor56RY}",
+          "width": "{actor56RW}",
+          "height": "{actor56RH}",
+          "border-width": "{actor56RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor57Ring",
+         "classIf": {
+          "sia": "$actor57Sia",
+          "enemy": "$actor57Enemy",
+          "hazard": "$actor57Hazard",
+          "gem": "$actor57Gem",
+          "prisoner": "$actor57Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor57RX}",
+          "top": "{actor57RY}",
+          "width": "{actor57RW}",
+          "height": "{actor57RH}",
+          "border-width": "{actor57RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor58Ring",
+         "classIf": {
+          "sia": "$actor58Sia",
+          "enemy": "$actor58Enemy",
+          "hazard": "$actor58Hazard",
+          "gem": "$actor58Gem",
+          "prisoner": "$actor58Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor58RX}",
+          "top": "{actor58RY}",
+          "width": "{actor58RW}",
+          "height": "{actor58RH}",
+          "border-width": "{actor58RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor59Ring",
+         "classIf": {
+          "sia": "$actor59Sia",
+          "enemy": "$actor59Enemy",
+          "hazard": "$actor59Hazard",
+          "gem": "$actor59Gem",
+          "prisoner": "$actor59Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor59RX}",
+          "top": "{actor59RY}",
+          "width": "{actor59RW}",
+          "height": "{actor59RH}",
+          "border-width": "{actor59RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor60Ring",
+         "classIf": {
+          "sia": "$actor60Sia",
+          "enemy": "$actor60Enemy",
+          "hazard": "$actor60Hazard",
+          "gem": "$actor60Gem",
+          "prisoner": "$actor60Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor60RX}",
+          "top": "{actor60RY}",
+          "width": "{actor60RW}",
+          "height": "{actor60RH}",
+          "border-width": "{actor60RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor61Ring",
+         "classIf": {
+          "sia": "$actor61Sia",
+          "enemy": "$actor61Enemy",
+          "hazard": "$actor61Hazard",
+          "gem": "$actor61Gem",
+          "prisoner": "$actor61Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor61RX}",
+          "top": "{actor61RY}",
+          "width": "{actor61RW}",
+          "height": "{actor61RH}",
+          "border-width": "{actor61RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor62Ring",
+         "classIf": {
+          "sia": "$actor62Sia",
+          "enemy": "$actor62Enemy",
+          "hazard": "$actor62Hazard",
+          "gem": "$actor62Gem",
+          "prisoner": "$actor62Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor62RX}",
+          "top": "{actor62RY}",
+          "width": "{actor62RW}",
+          "height": "{actor62RH}",
+          "border-width": "{actor62RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor63Ring",
+         "classIf": {
+          "sia": "$actor63Sia",
+          "enemy": "$actor63Enemy",
+          "hazard": "$actor63Hazard",
+          "gem": "$actor63Gem",
+          "prisoner": "$actor63Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor63RX}",
+          "top": "{actor63RY}",
+          "width": "{actor63RW}",
+          "height": "{actor63RH}",
+          "border-width": "{actor63RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor64Ring",
+         "classIf": {
+          "sia": "$actor64Sia",
+          "enemy": "$actor64Enemy",
+          "hazard": "$actor64Hazard",
+          "gem": "$actor64Gem",
+          "prisoner": "$actor64Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor64RX}",
+          "top": "{actor64RY}",
+          "width": "{actor64RW}",
+          "height": "{actor64RH}",
+          "border-width": "{actor64RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-ring ring-player",
+         "src": "asset:blank.png",
+         "visibleIf": "$actor65Ring",
+         "classIf": {
+          "sia": "$actor65Sia",
+          "enemy": "$actor65Enemy",
+          "hazard": "$actor65Hazard",
+          "gem": "$actor65Gem",
+          "prisoner": "$actor65Prisoner"
+         },
+         "bindStyle": {
+          "left": "{actor65RX}",
+          "top": "{actor65RY}",
+          "width": "{actor65RW}",
+          "height": "{actor65RH}",
+          "border-width": "{actor65RB}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor1Image",
+         "visibleIf": "$actor1Visible",
+         "bindStyle": {
+          "left": "{actor1X}",
+          "top": "{actor1Y}",
+          "width": "{actor1W}",
+          "height": "{actor1H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor2Image",
+         "visibleIf": "$actor2Visible",
+         "bindStyle": {
+          "left": "{actor2X}",
+          "top": "{actor2Y}",
+          "width": "{actor2W}",
+          "height": "{actor2H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor3Image",
+         "visibleIf": "$actor3Visible",
+         "bindStyle": {
+          "left": "{actor3X}",
+          "top": "{actor3Y}",
+          "width": "{actor3W}",
+          "height": "{actor3H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor4Image",
+         "visibleIf": "$actor4Visible",
+         "bindStyle": {
+          "left": "{actor4X}",
+          "top": "{actor4Y}",
+          "width": "{actor4W}",
+          "height": "{actor4H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor5Image",
+         "visibleIf": "$actor5Visible",
+         "bindStyle": {
+          "left": "{actor5X}",
+          "top": "{actor5Y}",
+          "width": "{actor5W}",
+          "height": "{actor5H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor6Image",
+         "visibleIf": "$actor6Visible",
+         "bindStyle": {
+          "left": "{actor6X}",
+          "top": "{actor6Y}",
+          "width": "{actor6W}",
+          "height": "{actor6H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor7Image",
+         "visibleIf": "$actor7Visible",
+         "bindStyle": {
+          "left": "{actor7X}",
+          "top": "{actor7Y}",
+          "width": "{actor7W}",
+          "height": "{actor7H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor8Image",
+         "visibleIf": "$actor8Visible",
+         "bindStyle": {
+          "left": "{actor8X}",
+          "top": "{actor8Y}",
+          "width": "{actor8W}",
+          "height": "{actor8H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor9Image",
+         "visibleIf": "$actor9Visible",
+         "bindStyle": {
+          "left": "{actor9X}",
+          "top": "{actor9Y}",
+          "width": "{actor9W}",
+          "height": "{actor9H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor10Image",
+         "visibleIf": "$actor10Visible",
+         "bindStyle": {
+          "left": "{actor10X}",
+          "top": "{actor10Y}",
+          "width": "{actor10W}",
+          "height": "{actor10H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor11Image",
+         "visibleIf": "$actor11Visible",
+         "bindStyle": {
+          "left": "{actor11X}",
+          "top": "{actor11Y}",
+          "width": "{actor11W}",
+          "height": "{actor11H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor12Image",
+         "visibleIf": "$actor12Visible",
+         "bindStyle": {
+          "left": "{actor12X}",
+          "top": "{actor12Y}",
+          "width": "{actor12W}",
+          "height": "{actor12H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor13Image",
+         "visibleIf": "$actor13Visible",
+         "bindStyle": {
+          "left": "{actor13X}",
+          "top": "{actor13Y}",
+          "width": "{actor13W}",
+          "height": "{actor13H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor14Image",
+         "visibleIf": "$actor14Visible",
+         "bindStyle": {
+          "left": "{actor14X}",
+          "top": "{actor14Y}",
+          "width": "{actor14W}",
+          "height": "{actor14H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor15Image",
+         "visibleIf": "$actor15Visible",
+         "bindStyle": {
+          "left": "{actor15X}",
+          "top": "{actor15Y}",
+          "width": "{actor15W}",
+          "height": "{actor15H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor16Image",
+         "visibleIf": "$actor16Visible",
+         "bindStyle": {
+          "left": "{actor16X}",
+          "top": "{actor16Y}",
+          "width": "{actor16W}",
+          "height": "{actor16H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor17Image",
+         "visibleIf": "$actor17Visible",
+         "bindStyle": {
+          "left": "{actor17X}",
+          "top": "{actor17Y}",
+          "width": "{actor17W}",
+          "height": "{actor17H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor18Image",
+         "visibleIf": "$actor18Visible",
+         "bindStyle": {
+          "left": "{actor18X}",
+          "top": "{actor18Y}",
+          "width": "{actor18W}",
+          "height": "{actor18H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor19Image",
+         "visibleIf": "$actor19Visible",
+         "bindStyle": {
+          "left": "{actor19X}",
+          "top": "{actor19Y}",
+          "width": "{actor19W}",
+          "height": "{actor19H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor20Image",
+         "visibleIf": "$actor20Visible",
+         "bindStyle": {
+          "left": "{actor20X}",
+          "top": "{actor20Y}",
+          "width": "{actor20W}",
+          "height": "{actor20H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor21Image",
+         "visibleIf": "$actor21Visible",
+         "bindStyle": {
+          "left": "{actor21X}",
+          "top": "{actor21Y}",
+          "width": "{actor21W}",
+          "height": "{actor21H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor22Image",
+         "visibleIf": "$actor22Visible",
+         "bindStyle": {
+          "left": "{actor22X}",
+          "top": "{actor22Y}",
+          "width": "{actor22W}",
+          "height": "{actor22H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor23Image",
+         "visibleIf": "$actor23Visible",
+         "bindStyle": {
+          "left": "{actor23X}",
+          "top": "{actor23Y}",
+          "width": "{actor23W}",
+          "height": "{actor23H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor24Image",
+         "visibleIf": "$actor24Visible",
+         "bindStyle": {
+          "left": "{actor24X}",
+          "top": "{actor24Y}",
+          "width": "{actor24W}",
+          "height": "{actor24H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor25Image",
+         "visibleIf": "$actor25Visible",
+         "bindStyle": {
+          "left": "{actor25X}",
+          "top": "{actor25Y}",
+          "width": "{actor25W}",
+          "height": "{actor25H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor26Image",
+         "visibleIf": "$actor26Visible",
+         "bindStyle": {
+          "left": "{actor26X}",
+          "top": "{actor26Y}",
+          "width": "{actor26W}",
+          "height": "{actor26H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor27Image",
+         "visibleIf": "$actor27Visible",
+         "bindStyle": {
+          "left": "{actor27X}",
+          "top": "{actor27Y}",
+          "width": "{actor27W}",
+          "height": "{actor27H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor28Image",
+         "visibleIf": "$actor28Visible",
+         "bindStyle": {
+          "left": "{actor28X}",
+          "top": "{actor28Y}",
+          "width": "{actor28W}",
+          "height": "{actor28H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor29Image",
+         "visibleIf": "$actor29Visible",
+         "bindStyle": {
+          "left": "{actor29X}",
+          "top": "{actor29Y}",
+          "width": "{actor29W}",
+          "height": "{actor29H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor30Image",
+         "visibleIf": "$actor30Visible",
+         "bindStyle": {
+          "left": "{actor30X}",
+          "top": "{actor30Y}",
+          "width": "{actor30W}",
+          "height": "{actor30H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor31Image",
+         "visibleIf": "$actor31Visible",
+         "bindStyle": {
+          "left": "{actor31X}",
+          "top": "{actor31Y}",
+          "width": "{actor31W}",
+          "height": "{actor31H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor32Image",
+         "visibleIf": "$actor32Visible",
+         "bindStyle": {
+          "left": "{actor32X}",
+          "top": "{actor32Y}",
+          "width": "{actor32W}",
+          "height": "{actor32H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor33Image",
+         "visibleIf": "$actor33Visible",
+         "bindStyle": {
+          "left": "{actor33X}",
+          "top": "{actor33Y}",
+          "width": "{actor33W}",
+          "height": "{actor33H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor34Image",
+         "visibleIf": "$actor34Visible",
+         "bindStyle": {
+          "left": "{actor34X}",
+          "top": "{actor34Y}",
+          "width": "{actor34W}",
+          "height": "{actor34H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor35Image",
+         "visibleIf": "$actor35Visible",
+         "bindStyle": {
+          "left": "{actor35X}",
+          "top": "{actor35Y}",
+          "width": "{actor35W}",
+          "height": "{actor35H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor36Image",
+         "visibleIf": "$actor36Visible",
+         "bindStyle": {
+          "left": "{actor36X}",
+          "top": "{actor36Y}",
+          "width": "{actor36W}",
+          "height": "{actor36H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor37Image",
+         "visibleIf": "$actor37Visible",
+         "bindStyle": {
+          "left": "{actor37X}",
+          "top": "{actor37Y}",
+          "width": "{actor37W}",
+          "height": "{actor37H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor38Image",
+         "visibleIf": "$actor38Visible",
+         "bindStyle": {
+          "left": "{actor38X}",
+          "top": "{actor38Y}",
+          "width": "{actor38W}",
+          "height": "{actor38H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor39Image",
+         "visibleIf": "$actor39Visible",
+         "bindStyle": {
+          "left": "{actor39X}",
+          "top": "{actor39Y}",
+          "width": "{actor39W}",
+          "height": "{actor39H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor40Image",
+         "visibleIf": "$actor40Visible",
+         "bindStyle": {
+          "left": "{actor40X}",
+          "top": "{actor40Y}",
+          "width": "{actor40W}",
+          "height": "{actor40H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor41Image",
+         "visibleIf": "$actor41Visible",
+         "bindStyle": {
+          "left": "{actor41X}",
+          "top": "{actor41Y}",
+          "width": "{actor41W}",
+          "height": "{actor41H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor42Image",
+         "visibleIf": "$actor42Visible",
+         "bindStyle": {
+          "left": "{actor42X}",
+          "top": "{actor42Y}",
+          "width": "{actor42W}",
+          "height": "{actor42H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor43Image",
+         "visibleIf": "$actor43Visible",
+         "bindStyle": {
+          "left": "{actor43X}",
+          "top": "{actor43Y}",
+          "width": "{actor43W}",
+          "height": "{actor43H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor44Image",
+         "visibleIf": "$actor44Visible",
+         "bindStyle": {
+          "left": "{actor44X}",
+          "top": "{actor44Y}",
+          "width": "{actor44W}",
+          "height": "{actor44H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor45Image",
+         "visibleIf": "$actor45Visible",
+         "bindStyle": {
+          "left": "{actor45X}",
+          "top": "{actor45Y}",
+          "width": "{actor45W}",
+          "height": "{actor45H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor46Image",
+         "visibleIf": "$actor46Visible",
+         "bindStyle": {
+          "left": "{actor46X}",
+          "top": "{actor46Y}",
+          "width": "{actor46W}",
+          "height": "{actor46H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor47Image",
+         "visibleIf": "$actor47Visible",
+         "bindStyle": {
+          "left": "{actor47X}",
+          "top": "{actor47Y}",
+          "width": "{actor47W}",
+          "height": "{actor47H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor48Image",
+         "visibleIf": "$actor48Visible",
+         "bindStyle": {
+          "left": "{actor48X}",
+          "top": "{actor48Y}",
+          "width": "{actor48W}",
+          "height": "{actor48H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor49Image",
+         "visibleIf": "$actor49Visible",
+         "bindStyle": {
+          "left": "{actor49X}",
+          "top": "{actor49Y}",
+          "width": "{actor49W}",
+          "height": "{actor49H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor50Image",
+         "visibleIf": "$actor50Visible",
+         "bindStyle": {
+          "left": "{actor50X}",
+          "top": "{actor50Y}",
+          "width": "{actor50W}",
+          "height": "{actor50H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor51Image",
+         "visibleIf": "$actor51Visible",
+         "bindStyle": {
+          "left": "{actor51X}",
+          "top": "{actor51Y}",
+          "width": "{actor51W}",
+          "height": "{actor51H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor52Image",
+         "visibleIf": "$actor52Visible",
+         "bindStyle": {
+          "left": "{actor52X}",
+          "top": "{actor52Y}",
+          "width": "{actor52W}",
+          "height": "{actor52H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor53Image",
+         "visibleIf": "$actor53Visible",
+         "bindStyle": {
+          "left": "{actor53X}",
+          "top": "{actor53Y}",
+          "width": "{actor53W}",
+          "height": "{actor53H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor54Image",
+         "visibleIf": "$actor54Visible",
+         "bindStyle": {
+          "left": "{actor54X}",
+          "top": "{actor54Y}",
+          "width": "{actor54W}",
+          "height": "{actor54H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor55Image",
+         "visibleIf": "$actor55Visible",
+         "bindStyle": {
+          "left": "{actor55X}",
+          "top": "{actor55Y}",
+          "width": "{actor55W}",
+          "height": "{actor55H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor56Image",
+         "visibleIf": "$actor56Visible",
+         "bindStyle": {
+          "left": "{actor56X}",
+          "top": "{actor56Y}",
+          "width": "{actor56W}",
+          "height": "{actor56H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor57Image",
+         "visibleIf": "$actor57Visible",
+         "bindStyle": {
+          "left": "{actor57X}",
+          "top": "{actor57Y}",
+          "width": "{actor57W}",
+          "height": "{actor57H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor58Image",
+         "visibleIf": "$actor58Visible",
+         "bindStyle": {
+          "left": "{actor58X}",
+          "top": "{actor58Y}",
+          "width": "{actor58W}",
+          "height": "{actor58H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor59Image",
+         "visibleIf": "$actor59Visible",
+         "bindStyle": {
+          "left": "{actor59X}",
+          "top": "{actor59Y}",
+          "width": "{actor59W}",
+          "height": "{actor59H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor60Image",
+         "visibleIf": "$actor60Visible",
+         "bindStyle": {
+          "left": "{actor60X}",
+          "top": "{actor60Y}",
+          "width": "{actor60W}",
+          "height": "{actor60H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor61Image",
+         "visibleIf": "$actor61Visible",
+         "bindStyle": {
+          "left": "{actor61X}",
+          "top": "{actor61Y}",
+          "width": "{actor61W}",
+          "height": "{actor61H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor62Image",
+         "visibleIf": "$actor62Visible",
+         "bindStyle": {
+          "left": "{actor62X}",
+          "top": "{actor62Y}",
+          "width": "{actor62W}",
+          "height": "{actor62H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor63Image",
+         "visibleIf": "$actor63Visible",
+         "bindStyle": {
+          "left": "{actor63X}",
+          "top": "{actor63Y}",
+          "width": "{actor63W}",
+          "height": "{actor63H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite",
+         "src": "$actor64Image",
+         "visibleIf": "$actor64Visible",
+         "bindStyle": {
+          "left": "{actor64X}",
+          "top": "{actor64Y}",
+          "width": "{actor64W}",
+          "height": "{actor64H}"
+         }
+        },
+        {
+         "type": "image",
+         "class": "map-sprite sprite-player",
+         "src": "$actor65Image",
+         "visibleIf": "$actor65Visible",
+         "bindStyle": {
+          "left": "{actor65X}",
+          "top": "{actor65Y}",
+          "width": "{actor65W}",
+          "height": "{actor65H}"
+         }
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "class": "map-legend",
+       "children": [
+        {
+         "type": "row",
+         "class": "map-legend-entry",
+         "children": [
+          {
+           "type": "image",
+           "class": "map-legend-swatch sia",
+           "src": "asset:blank.png"
+          },
+          {
+           "type": "text",
+           "class": "map-legend-label",
+           "text": "Sia"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "map-legend-entry",
+         "children": [
+          {
+           "type": "image",
+           "class": "map-legend-swatch enemy",
+           "src": "asset:blank.png"
+          },
+          {
+           "type": "text",
+           "class": "map-legend-label",
+           "text": "{legendEnemy}"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "map-legend-entry",
+         "children": [
+          {
+           "type": "image",
+           "class": "map-legend-swatch gem",
+           "src": "asset:blank.png"
+          },
+          {
+           "type": "text",
+           "class": "map-legend-label",
+           "text": "{legendGem}"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "map-legend-entry",
+         "children": [
+          {
+           "type": "image",
+           "class": "map-legend-swatch prisoner",
+           "src": "asset:blank.png"
+          },
+          {
+           "type": "text",
+           "class": "map-legend-label",
+           "text": "{legendPrisoner}"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "map-legend-entry",
+         "children": [
+          {
+           "type": "image",
+           "class": "map-legend-swatch hazard",
+           "src": "asset:blank.png"
+          },
+          {
+           "type": "text",
+           "class": "map-legend-label",
+           "text": "{legendHazard}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{hintText}",
+       "class": "body",
+       "visibleIf": "$showHint"
+      }
+     ],
+     "visibleIf": "$page_map"
+    },
+    {
+     "type": "box",
+     "class": "page",
+     "children": [
+      {
+       "type": "row",
+       "class": "line",
+       "children": [
+        {
+         "type": "button",
+         "text": "MAGIC",
+         "class": "tab",
+         "onClick": {
+          "call": "guide",
+          "args": [
+           "normal"
+          ]
+         },
+         "classIf": {
+          "active": "$guide_normal"
+         }
+        },
+        {
+         "type": "button",
+         "text": "BEAST",
+         "class": "tab",
+         "onClick": {
+          "call": "guide",
+          "args": [
+           "beast"
+          ]
+         },
+         "classIf": {
+          "active": "$guide_beast"
+         }
+        },
+        {
+         "type": "button",
+         "text": "FLIGHT",
+         "class": "tab",
+         "onClick": {
+          "call": "guide",
+          "args": [
+           "flight"
+          ]
+         },
+         "classIf": {
+          "active": "$guide_flight"
+         }
+        },
+        {
+         "type": "button",
+         "text": "BOSS",
+         "class": "tab",
+         "onClick": {
+          "call": "guide",
+          "args": [
+           "boss"
+          ]
+         },
+         "classIf": {
+          "active": "$guide_boss"
+         }
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconSword",
+           "class": "guide-icon",
+           "visibleIf": "$hasSword"
+          },
+          {
+           "type": "box",
+           "class": "entry-text",
+           "children": [
+            {
+             "type": "text",
+             "text": "Jade Sword",
+             "class": "section"
+            },
+            {
+             "type": "text",
+             "text": "Village Algambiade | B: sword; R: combo slash.",
+             "class": "sub"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconRing",
+           "class": "guide-icon",
+           "visibleIf": "$hasRing"
+          },
+          {
+           "type": "box",
+           "class": "entry-text",
+           "children": [
+            {
+             "type": "text",
+             "text": "Magic Ring",
+             "class": "section"
+            },
+            {
+             "type": "text",
+             "text": "City Merrion | Hold B to charge.",
+             "class": "sub"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "visibleIf": "$guide_normal"
+      },
+      {
+       "type": "box",
+       "class": "guide-list",
+       "children": [
+        {
+         "type": "box",
+         "class": "spell",
+         "children": [
+          {
+           "type": "row",
+           "class": "line",
+           "children": [
+            {
+             "type": "image",
+             "src": "$iconWater",
+             "class": "guide-icon",
+             "visibleIf": "$hasWater"
+            },
+            {
+             "type": "box",
+             "class": "entry-text",
+             "children": [
+              {
+               "type": "text",
+               "text": "Water",
+               "class": "section"
+              },
+              {
+               "type": "text",
+               "text": "LEFT  UP  RIGHT  A+B",
+               "class": "combo"
+              },
+              {
+               "type": "text",
+               "text": "Protection from enemy attacks.",
+               "class": "sub"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "box",
+         "class": "spell",
+         "children": [
+          {
+           "type": "row",
+           "class": "line",
+           "children": [
+            {
+             "type": "image",
+             "src": "$iconFire",
+             "class": "guide-icon",
+             "visibleIf": "$hasFire"
+            },
+            {
+             "type": "box",
+             "class": "entry-text",
+             "children": [
+              {
+               "type": "text",
+               "text": "Fire",
+               "class": "section"
+              },
+              {
+               "type": "text",
+               "text": "UP  LEFT  DOWN  A+B",
+               "class": "combo"
+              },
+              {
+               "type": "text",
+               "text": "Damages enemies on screen.",
+               "class": "sub"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "box",
+         "class": "spell",
+         "children": [
+          {
+           "type": "row",
+           "class": "line",
+           "children": [
+            {
+             "type": "image",
+             "src": "$iconAir",
+             "class": "guide-icon",
+             "visibleIf": "$hasAir"
+            },
+            {
+             "type": "box",
+             "class": "entry-text",
+             "children": [
+              {
+               "type": "text",
+               "text": "Air",
+               "class": "section"
+              },
+              {
+               "type": "text",
+               "text": "LEFT  DOWN  RIGHT  A+B",
+               "class": "combo"
+              },
+              {
+               "type": "text",
+               "text": "Defeats one visible enemy.",
+               "class": "sub"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "visibleIf": "$guide_normal"
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "text",
+         "text": "SASQUATCH",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconSasquatch",
+           "class": "guide-icon",
+           "visibleIf": "$hasSasquatch"
+          },
+          {
+           "type": "text",
+           "text": "Scripted transformation. L: charge. B: swipe. Down + A: stomp. A: jump.",
+           "class": "body"
+          }
+         ]
+        }
+       ],
+       "visibleIf": "$guide_beast"
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "text",
+         "text": "GRIFFIN",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconGriffin",
+           "class": "guide-icon",
+           "visibleIf": "$hasGriffin"
+          },
+          {
+           "type": "text",
+           "text": "D-pad: flight. B: grab / release. Tap A rapidly during racing.",
+           "class": "body"
+          }
+         ]
+        }
+       ],
+       "visibleIf": "$guide_flight"
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "text",
+         "text": "REGIONAL BOSS",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "image",
+           "src": "$iconBoss",
+           "class": "guide-icon",
+           "visibleIf": "$hasBoss"
+          },
+          {
+           "type": "text",
+           "text": "{bossTip}",
+           "class": "body"
+          }
+         ]
+        }
+       ],
+       "visibleIf": "$guide_boss"
+      }
+     ],
+     "visibleIf": "$page_guide"
+    },
+    {
+     "type": "box",
+     "class": "page",
+     "children": [
+      {
+       "type": "box",
+       "class": "header",
+       "children": [
+        {
+         "type": "text",
+         "text": "Settings",
+         "class": "title"
+        },
+        {
+         "type": "text",
+         "text": "Royal Chronicle v0.4.0 | read-only",
+         "class": "sub"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "text",
+         "text": "ENVIRONMENT",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "button",
+           "text": "<",
+           "class": "btn",
+           "onClick": {
+            "call": "theme",
+            "args": [
+             -1
+            ]
+           }
+          },
+          {
+           "type": "text",
+           "text": "{themeLabel}",
+           "class": "region"
+          },
+          {
+           "type": "button",
+           "text": ">",
+           "class": "btn",
+           "onClick": {
+            "call": "theme",
+            "args": [
+             1
+            ]
+           }
+          }
+         ]
+        },
+        {
+         "type": "image",
+         "src": "$themeSwatch",
+         "class": "swatch"
+        },
+        {
+         "type": "button",
+         "text": "{fallbackLabel}",
+         "class": "widebtn",
+         "onClick": {
+          "call": "toggleFallback",
+          "args": []
+         }
+        },
+        {
+         "type": "button",
+         "text": "{frameLabel}",
+         "class": "widebtn",
+         "onClick": {
+          "call": "toggleFrame",
+          "args": []
+         }
+        },
+        {
+         "type": "text",
+         "text": "Optional decorative textures are custom, not original game graphics.",
+         "class": "theme-note"
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "text": "{labLabel}",
+       "class": "widebtn",
+       "onClick": {
+        "call": "toggleLab",
+        "args": []
+       }
+      },
+      {
+       "type": "box",
+       "class": "panel",
+       "children": [
+        {
+         "type": "text",
+         "text": "MEMORY LAB",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "Health 03001E08",
+           "class": "label"
+          },
+          {
+           "type": "text",
+           "text": "{rawHealth}",
+           "class": "raw"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "Magic 03001D58",
+           "class": "label"
+          },
+          {
+           "type": "text",
+           "text": "{rawMagic}",
+           "class": "raw"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "Diamonds 03001E0C",
+           "class": "label"
+          },
+          {
+           "type": "text",
+           "text": "{rawGems}",
+           "class": "raw"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "Prisoners 03001D80",
+           "class": "label"
+          },
+          {
+           "type": "text",
+           "text": "{rawRescues}",
+           "class": "raw"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "Timer 03001DEC",
+           "class": "label"
+          },
+          {
+           "type": "text",
+           "text": "{rawTimer}",
+           "class": "raw"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "text",
+           "text": "Stage 03000B50",
+           "class": "label"
+          },
+          {
+           "type": "text",
+           "text": "{rawStage}",
+           "class": "raw"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "ORIGINAL GRAPHICS INSPECTOR",
+         "class": "section"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "button",
+           "text": "Background",
+           "class": "widebtn",
+           "onClick": {
+            "call": "artMode",
+            "args": [
+             "bg"
+            ]
+           },
+           "classIf": {
+            "active": "$artBg"
+           }
+          },
+          {
+           "type": "button",
+           "text": "Sprite piece",
+           "class": "widebtn",
+           "onClick": {
+            "call": "artMode",
+            "args": [
+             "obj"
+            ]
+           },
+           "classIf": {
+            "active": "$artObj"
+           }
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "button",
+           "text": "<",
+           "class": "btn",
+           "onClick": {
+            "call": "layer",
+            "args": [
+             -1
+            ]
+           }
+          },
+          {
+           "type": "text",
+           "text": "{layerLabel}",
+           "class": "region"
+          },
+          {
+           "type": "button",
+           "text": ">",
+           "class": "btn",
+           "onClick": {
+            "call": "layer",
+            "args": [
+             1
+            ]
+           }
+          }
+         ],
+         "visibleIf": "$artBg"
+        },
+        {
+         "type": "row",
+         "class": "line",
+         "children": [
+          {
+           "type": "button",
+           "text": "-16",
+           "class": "btn",
+           "onClick": {
+            "call": "object",
+            "args": [
+             -16
+            ]
+           }
+          },
+          {
+           "type": "button",
+           "text": "<",
+           "class": "btn",
+           "onClick": {
+            "call": "object",
+            "args": [
+             -1
+            ]
+           }
+          },
+          {
+           "type": "text",
+           "text": "{objLabel}",
+           "class": "region"
+          },
+          {
+           "type": "button",
+           "text": ">",
+           "class": "btn",
+           "onClick": {
+            "call": "object",
+            "args": [
+             1
+            ]
+           }
+          },
+          {
+           "type": "button",
+           "text": "+16",
+           "class": "btn",
+           "onClick": {
+            "call": "object",
+            "args": [
+             16
+            ]
+           }
+          }
+         ],
+         "visibleIf": "$artObj"
+        },
+        {
+         "type": "image",
+         "src": "$artImage",
+         "class": "lab-art",
+         "visibleIf": "$artReady"
+        },
+        {
+         "type": "text",
+         "text": "{artNote}",
+         "class": "notice"
+        },
+        {
+         "type": "box",
+         "class": "panel",
+         "children": [
+          {
+           "type": "text",
+           "text": "ASSIGN ORIGINAL SPRITE",
+           "class": "section"
+          },
+          {
+           "type": "text",
+           "text": "Raw diagnostics only. Live HUD and actor sprites are decoded automatically.",
+           "class": "sub"
+          }
+         ],
+         "visibleIf": "$artObj"
+        }
+       ],
+       "visibleIf": "$lab"
+      }
+     ],
+     "visibleIf": "$page_settings"
+    }
+   ]
+  }
+ ]
+}

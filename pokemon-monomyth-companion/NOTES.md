@@ -69,3 +69,18 @@ descriptions like the Emerald pack. Keep it private: the developers also ask peo
 
 ## Tools
 `art/layout.py` generates layout.json. `test-dump.lua` is the offline test (run it with the harness dumps).
+
+## Wide view + Colour (2026-12-01)
+- `game.lua` = Emerald's wide view with Monomyth's addresses: gMapHeader 0x02038210, gObjectEvents[0] 0x02038280 (current coords +0x10,
+  previous +0x14), gBackupMapLayout 0x0203823C, and `metatileLayers = 3` (needs app 1.0.3+, already released). No markers (object
+  graphics tables not mapped). `ambient.lua` = Emerald's numbers, map type at gMapHeader +0x17.
+- Settings page (gear): WIDE VIEW and COLOR rows. Not device-tested: the app hides the margins if the description doesn't match the frame.
+- Game changes (battle controls) still open: needs gBattleControllerExecFlags, gBattleBufferA/B (expansion keeps them under
+  gBattleResources on the heap) and PlayerBufferRunCommand, found from a save made during a battle.
+
+## ROM icons (2026-12-07)
+- Item icons: 24x24 LZ77 tiles+palette table at 0xAAFA00, 448 entries (`pokemon-mockups/rom-icons.py`, finder `find-item-table.py`), index = item id; written to assets/items/<id>.png. Unused slots (the "?" picture) skipped. Not device-tested.
+- Badges: NOT found: hand-drawn badges kept; bag icons wired in Lua but the sample preview data has no bag rows, so unrendered.
+
+## Background (2026-12-07)
+All pages share the base `.page` stripe background; the per-page overrides for map, party, detail and battle were removed from style.css.

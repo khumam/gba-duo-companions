@@ -7,6 +7,7 @@
 //   node art/layout.mjs
 
 import fs from "node:fs";
+import { buildClean } from "./clean.mjs";
 
 const box = (cls, children, extra = {}) => ({ type: "box", class: cls, children, ...extra });
 const text = (cls, t, extra = {}) => ({ type: "text", class: cls, text: t, ...extra });
@@ -174,11 +175,18 @@ const mapPage = box("content", [
         mapTab("DUNGEON", "", "$map.showDungeon"),
       ], { visibleIf: "$map.inDungeon" }),
     ]),
-    box("map-view", [
-      // The game's own world map, built from the player's ROM by main.lua (or the drawn fallback).
-      img("map-img", "$map.image"),
-      img("mark mark-link", "$icons.linkHead", { bindStyle: { left: "{map.linkX}%", top: "{map.linkY}%" } }),
-      dungeonView,
+    // pinch / drag the map, or the - / + keys on its corner (app 1.0.3+; older apps show it at 1x)
+    box("map-wrap", [
+      box("map-view", [
+        // The game's own world map, built from the player's ROM by main.lua (or the drawn fallback).
+        img("map-img", "$map.image"),
+        img("mark mark-link", "$icons.linkHead", { bindStyle: { left: "{map.linkX}%", top: "{map.linkY}%" } }),
+        dungeonView,
+      ], { zoom: { min: 1, max: 4, state: "mapZoom" } }),
+      box("zoom-ctl", [
+        button("zoom-key", { zoom: "out", state: "mapZoom" }, [text("zoom-key-t", "-")]),
+        button("zoom-key", { zoom: "in", state: "mapZoom" }, [text("zoom-key-t", "+")]),
+      ], { visibleIf: "$map.showWorld" }),
     ]),
   ]),
   // Link and his hearts, as the game draws them (rom_gfx.lua): two rows of ten hold all twenty containers.
@@ -310,9 +318,17 @@ const option = (title, desc, call, onKey, labelKey) =>
       box("opt-pill", [text("num opt-state", `{${labelKey}}`)], { classIf: { on: `$${onKey}` } }),
     ],
   );
+// The look: stone (this style) or clean (art/clean.mjs). UI state only, so it starts as Stone every time the pack loads.
+const styleBtn = (label, key, flag) =>
+  button("style-btn", [{ set: { style: key } }], [text("style-btn-t", label)], { classIf: { on: `$${flag}` } });
+const styleRow = box("opt style-row", [
+  box("opt-text", [text("opt-title", "STYLE"), text("opt-desc", "Stone, or the flat clean look with its own themes. Starts as Clean at every launch.")]),
+  box("style-pills", [styleBtn("STONE", "stone", "styleStone"), styleBtn("CLEAN", "clean", "styleClean")]),
+]);
 const optionsPage = box("content", [
   panel("p-options", [
     box("opt-list", [
+      styleRow,
       option("WIDE VIEW", "Paint the world beyond the game's frame. Tap again for extra wide.", "wideView", "_wide", "_wideLabel"),
       option("COLOR AMBIENT", "A richer grade with soft shadows, sunlit edges and drifting clouds.", "ambientView", "_ambient", "_ambientLabel"),
       option("GAME CHANGES", "Lets this pack hide the game's own HUD and equip items. Tap to be asked again.", "writePermission", "_writePerm", "_writePermLabel"),
@@ -330,6 +346,21 @@ const page = (name, content) => ({
   ]),
 });
 
+// Every class of the clean tree gets a c- prefix (class strings and classIf keys), so its css never touches the stone style.
+function prefixed(node, extra = {}) {
+  const pre = (s) => s.split(/\s+/).filter(Boolean).map((t) => "c-" + t).join(" ");
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== "object") return;
+    if (typeof n.class === "string") n.class = pre(n.class);
+    if (n.classIf) n.classIf = Object.fromEntries(Object.entries(n.classIf).map(([k, v]) => ["c-" + k, v]));
+    for (const v of Object.values(n)) walk(v);
+  };
+  walk(node);
+  node.class = "c-root";
+  return Object.assign(node, extra);
+}
+
 const layout = box(
   "bezel",
   [
@@ -337,7 +368,7 @@ const layout = box(
       box("boot", [
         img("boot-emblem", "$logo", { visibleIf: "$hasLogo" }),
         text("boot-title", "THE MINISH CAP", { visibleIf: "$noLogo" }),
-        box("boot-pill", [text("boot-pill-text", "GBADUO COMPANION PACK")]),
+        box("boot-pill", [text("boot-pill-text", "GBA Duo companion pack")]),
       ]),
     ], { visibleIf: "$waiting" }),
     box("shell", [
@@ -350,18 +381,39 @@ const layout = box(
       }]),
       pillar("l"),
       pillar("r"),
-      // Ivy creeping in from the top and bottom edges, over the pillars but under the plates and buttons.
-      img("vine vine-tl", ui("vine-tl")),
-      img("vine vine-tr", ui("vine-tr")),
-      img("vine vine-bl", ui("vine-bl")),
-      img("vine vine-br", ui("vine-br")),
       box("rail rail-l", [statLeft, ezlo]),
       box("rail rail-r", [statRight, equip("A", "equipA"), equip("B", "equipB")]),
       hint,
-    ], { visibleIf: "$ready" }),
+    ], { visibleIf: "$showStone" }),
+    prefixed(buildClean({ box, text, img, button, list, bar, ui, icon, grow }), { visibleIf: "$showClean", classIf: { "theme-parchment": "$themeParchment", "theme-night": "$themeNight" } }),
   ],
   { id: "screen" },
 );
 
+
+// The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages).
+function addOpenButton(root) {
+  const find = (n) => {
+    if (Array.isArray(n)) { for (const v of n) { const r = find(v); if (r) return r; } return null; }
+    if (n && typeof n === "object") {
+      if (n.visibleIf === "$waiting" && n.type === "box" && n.children && n.children.length) return n;
+      for (const v of Object.values(n)) { const r = find(v); if (r) return r; }
+    }
+    return null;
+  };
+  const holder = (n) => {
+    // the box holding the first text (the card with the title), so OPEN sits with it
+    for (const c of n.children || []) if (c && c.type === "text" && c.class) return n;
+    for (const c of n.children || []) if (c && typeof c === "object") { const r = holder(c); if (r) return r; }
+    if (n.child && typeof n.child === "object") return holder(n.child);
+    return null;
+  };
+  let box = find(root);
+  box = box && (holder(box) || box);
+  if (box && !box.children.some((c) => c && c.class === "wait-open"))
+    box.children.push({ type: "button", class: "wait-open", onClick: [{ set: { openEarly: "1" } }],
+                        children: [{ type: "text", class: "boot-title wait-open-t", text: "OPEN" }] });
+}
+addOpenButton(layout);
 fs.writeFileSync(new URL("../layout.json", import.meta.url), JSON.stringify(layout, null, 2) + "\n");
 console.log("ok");

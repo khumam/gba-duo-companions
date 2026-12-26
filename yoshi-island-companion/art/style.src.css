@@ -1,0 +1,125 @@
+/* Yoshi menu identity, companion ergonomics: one book surface, quiet wells, one green focus.
+   Icons are the game's own, drawn from the player's ROM; the status-screen icons come on black, so they live in
+   the game's black panels (status screen, item bar). Type: Press Start 2P, tracked out a little at every size. */
+:root {--paper:#ffe794;--lime:#e7ffa5;--pink:#ffcee7;--cyan:#a5eff7;--ink:#000;--green:#087b35;--cursor:#38d038;--dim:#70606a;--well:#f4ffcf;--edge:#b6ce91;--pink-well:#f8dceb;--pink-edge:#caa7be;--night:#000;--rim:#f8f8f8;--rim-dim:#8c8c8c;}
+@font-face {font-family:BookPixel;src:url("assets/fonts/PressStart2P-Regular.ttf");}
+image {image-rendering:pixelated;}
+text {color:var(--ink);white-space:nowrap;}
+#screen {width:100%;height:100%;background-color:var(--paper);font-family:BookPixel;font-size:8ap;}
+.main,.ready,.stage,.page,.waiting {width:100%;height:100%;}
+.ready {padding:3ap 7ap;}
+.page {gap:3ap;}
+.grow {flex:1;min-width:0;}
+.book {position:relative;flex:1;min-height:0;background-color:var(--paper);}
+.book-frame {position:absolute;top:0;left:0;width:100%;height:100%;object-fit:fill;pointer-events:none;}
+.book-body {position:relative;flex:1;min-height:0;margin:24ap 11ap 8ap;gap:4ap;}
+.scores .book-body {margin-top:36ap;}
+/* Page tab: a black item-bar box carrying the page's icon. */
+.book-tab {position:absolute;top:0;left:17ap;width:24ap;height:15ap;background-color:var(--night);border:1ap solid var(--ink);align-items:center;justify-content:center;overflow:hidden;}
+.book-tab .gi,.book-tab .nav-sprite {transform:scale(.8);}
+.world-tabs {position:absolute;top:1ap;left:17ap;width:198ap;height:28ap;flex-direction:row;gap:3ap;}
+.world-tab {width:30ap;height:27ap;flex-shrink:0;margin:0;padding:0;align-items:center;justify-content:center;background-color:var(--pink);border:1ap solid var(--pink-edge);border-radius:0;}
+.world-tab.selected {background-color:var(--green);border-color:var(--ink);}
+.world-tab.selected .world-label {color:var(--paper);}
+.world-tab.locked .world-label {opacity:.5;}
+.world-tab:pressed {transform:translateY(1ap);background-color:var(--cyan);}
+.world-label {font-size:10ap;line-height:12ap;}
+
+/* Type scale: 12 title, 9 numbers, 7-8 body, 6 chips. Tracking grows a little with size. */
+.head {height:18ap;flex-shrink:0;flex-direction:row;align-items:center;gap:4ap;}
+.title {font-size:12ap;line-height:15ap;letter-spacing:1ap;}
+.small {font-size:7ap;line-height:10ap;letter-spacing:0.5ap;}
+.badge {height:13ap;flex-shrink:0;padding:0 4ap;align-items:center;justify-content:center;background-color:var(--paper);border:1ap solid var(--ink);}
+.badge-text {font-size:6ap;line-height:8ap;letter-spacing:0.5ap;}
+
+/* ROM icons. .gi = status-screen icon (4 tiles of the 128x64 sheet), .oc = HUD star (window on the 256x256 sheet).
+   1ap per game pixel = 5 device px, so every crop stays on whole pixels. */
+.gi {width:16ap;height:16ap;flex-shrink:0;}
+.gi-rom {width:16ap;height:16ap;}
+.gr {width:16ap;height:8ap;flex-direction:row;}
+.gq {position:relative;width:8ap;height:8ap;flex-shrink:0;overflow:hidden;}
+.gs {position:absolute;width:128ap;height:64ap;}
+.gi-fb {width:16ap;height:16ap;}
+.gi-stars .gq1 .gs,.c-stars .gq1 .gs {left:-64ap;top:-32ap;}
+.gi-stars .gq2 .gs,.c-stars .gq2 .gs {left:-72ap;top:-32ap;}
+.gi-stars .gq3 .gs,.c-stars .gq3 .gs {left:-64ap;top:0;}
+.gi-stars .gq4 .gs,.c-stars .gq4 .gs {left:-64ap;top:-8ap;}
+.gi-coins .gq1 .gs,.c-coins .gq1 .gs {left:-96ap;top:-32ap;}
+.gi-coins .gq2 .gs,.c-coins .gq2 .gs {left:-104ap;top:-32ap;}
+.gi-coins .gq3 .gs,.c-coins .gq3 .gs {left:-120ap;top:-16ap;}
+.gi-coins .gq4 .gs,.c-coins .gq4 .gs {left:-120ap;top:-24ap;}
+.gi-flowers .gq1 .gs,.c-flowers .gq1 .gs {left:-80ap;top:-32ap;}
+.gi-flowers .gq2 .gs,.c-flowers .gq2 .gs {left:-88ap;top:-32ap;}
+.gi-flowers .gq3 .gs,.c-flowers .gq3 .gs {left:-40ap;top:-16ap;}
+.gi-flowers .gq4 .gs,.c-flowers .gq4 .gs {left:-40ap;top:-24ap;}
+.oc {position:relative;width:16ap;height:16ap;flex-shrink:0;overflow:hidden;}
+.os {position:absolute;left:-80ap;top:-80ap;width:256ap;height:256ap;}
+
+/* One navigation bar: the game's item bar. Same-size frames, icon only; the open page wears the green cursor. */
+.navbar {height:27ap;flex-shrink:0;flex-direction:row;justify-content:center;gap:12ap;}
+.nav-key {width:40ap;height:27ap;flex-shrink:0;margin:0;padding:0;align-items:center;justify-content:center;background-color:transparent;border:0;border-radius:0;}
+.nav-frame {width:26ap;height:24ap;align-items:center;justify-content:center;background-color:var(--night);border:2ap solid var(--rim-dim);}
+.nav-frame .gi,.nav-frame .nav-sprite {opacity:.45;}
+.nav-key.active .nav-frame .gi,.nav-key.active .nav-frame .nav-sprite {opacity:1;}
+.nav-key.active .nav-frame {border-color:var(--cursor);}
+.nav-key:pressed .nav-frame {transform:translateY(1ap);border-color:var(--cyan);}
+.nav-sprite {width:16ap;height:16ap;flex-shrink:0;}
+
+/* Collection's one job: glance at progress toward 100, tap a counter for its explanation. */
+.live {flex:1;min-height:0;align-items:center;justify-content:center;gap:5ap;}
+.hero-tag {height:11ap;padding:0 5ap;align-items:center;justify-content:center;background-color:var(--green);}
+.hero-tag-text {font-size:6ap;line-height:8ap;letter-spacing:1ap;color:var(--paper);}
+.hero-row {flex-direction:row;align-items:flex-end;gap:4ap;}
+.score-num {font-size:36ap;line-height:38ap;letter-spacing:2ap;color:var(--green);}
+.score-den {font-size:10ap;line-height:14ap;letter-spacing:0.5ap;color:var(--dim);}
+/* The game's Select status screen: black panel, its own icons, white numbers. */
+.counters {height:36ap;flex-shrink:0;flex-direction:row;gap:3ap;padding:3ap;background-color:var(--night);}
+.counter {flex:1;min-width:0;flex-direction:row;margin:0;padding:0 3ap;gap:6ap;align-items:center;justify-content:center;background-color:var(--night);border:1ap solid var(--night);border-radius:0;}
+.counter:pressed {transform:translateY(1ap);border-color:var(--cyan);}
+.counter.selected {border:1ap solid var(--cursor);}
+.counter-icon {width:22ap;height:22ap;flex-shrink:0;align-items:center;justify-content:center;}
+.counter-icon .gi {transform:scale(1.4);}
+.counter-nums {flex-direction:column;align-items:flex-start;gap:3ap;}
+.counter-value {font-size:11ap;line-height:12ap;letter-spacing:1ap;color:var(--rim);}
+.counter.full .counter-value {color:var(--cursor);}
+.counter-max {font-size:6ap;line-height:8ap;letter-spacing:0.5ap;color:var(--rim-dim);}
+.hint {height:18ap;flex-shrink:0;align-items:center;justify-content:center;}
+.hint-text {font-size:7ap;line-height:11ap;letter-spacing:0.4ap;text-align:center;}
+
+/* Score book: the game's own numbered windows. Selected tile alone carries the green focus. */
+.levels {height:82ap;flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4ap;}
+.level {position:relative;height:39ap;min-width:0;margin:0;padding:0;gap:3ap;flex-direction:column;align-items:center;justify-content:center;background-color:transparent;border:0;border-radius:0;}
+.level-window {width:34ap;height:26ap;flex-shrink:0;align-items:center;justify-content:center;background-color:var(--pink-well);border:1ap solid var(--pink-edge);border-bottom:2ap solid var(--pink-edge);}
+.level-score {font-size:9ap;line-height:11ap;letter-spacing:0.5ap;}
+.level-label {font-size:6ap;line-height:8ap;letter-spacing:0.5ap;}
+.level.locked {opacity:.45;}
+.level.selected .level-window {background-color:var(--green);border-color:var(--ink);}
+.level.selected .level-score {color:var(--paper);}
+.level:pressed {transform:translateY(1ap);}
+.perfect-star {position:absolute;left:-6ap;top:-7ap;width:16ap;height:16ap;pointer-events:none;transform:scale(.8);}
+.glove {position:absolute;width:12ap;height:9ap;right:-3ap;top:19ap;pointer-events:none;}
+.score-footer {flex:1;min-height:0;gap:5ap;justify-content:center;}
+.score-detail,.summary {height:15ap;flex-shrink:0;flex-direction:row;align-items:center;gap:5ap;}
+.detail-title {font-size:9ap;line-height:11ap;letter-spacing:1ap;}
+.detail-score {font-size:9ap;line-height:11ap;letter-spacing:0.5ap;color:var(--green);}
+.sum-text {font-size:7ap;line-height:10ap;letter-spacing:0.5ap;}
+
+/* Item Box: the game's item-bar frames, icon only; the name lives in the one inspector below. */
+.slots {height:100ap;flex-shrink:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5ap;}
+.slot {position:relative;height:30ap;margin:0;padding:0;align-items:center;justify-content:center;background-color:var(--night);border:2ap solid var(--rim);border-radius:0;}
+.slot.empty {background-color:var(--well);border-color:var(--edge);}
+.slot.selected {border-color:var(--cursor);}
+.slot:pressed {transform:translateY(1ap);border-color:var(--cyan);}
+.item-icon {width:25.6ap;height:25.6ap;flex-shrink:0;}
+.slot .glove {top:17ap;right:3ap;}
+.item-info {flex:1;min-height:0;gap:5ap;justify-content:center;}
+.item-name {font-size:8ap;line-height:11ap;letter-spacing:0.5ap;color:var(--green);white-space:normal;}
+.item-desc {font-size:7ap;line-height:11ap;letter-spacing:0.4ap;white-space:normal;}
+
+.waiting {align-items:center;justify-content:center;gap:8ap;background-color:var(--lime);}
+.wait-egg {width:32ap;height:32ap;}
+.wait-title {font-size:12ap;line-height:15ap;letter-spacing:1ap;}
+.wait-text {font-size:7ap;line-height:11ap;letter-spacing:0.4ap;white-space:normal;text-align:center;}
+.toast {position:absolute;top:4ap;left:20ap;right:20ap;height:27ap;font-family:BookPixel;background-color:var(--cyan);border:1ap solid var(--ink);align-items:center;justify-content:center;}
+.toast-text {font-size:8ap;line-height:10ap;letter-spacing:0.5ap;}
+@media (orientation:portrait) {.ready {padding:3ap;}.book-body {margin-left:7ap;margin-right:7ap;}.world-tabs {left:10ap;}.nav-key {height:27ap;}}

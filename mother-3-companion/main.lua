@@ -1,14 +1,20 @@
--- Mother 3 (English fan translation v1.3, game code A3UJ) companion: Goods / Equip / PSI / Status.
+-- Mother 3 companion (game code A3UJ: the Japanese original and the English fan translation v1.3): Goods / Equip / PSI / Status.
 -- Memory map and sources are in NOTES.md. Everything shown is read live from RAM; names, descriptions,
 -- equipment bonuses, PSI costs and the EXP curve come from data.lua (generated from the ROM by art/extract.py).
 
 local D = pack.require("data")
 local ITEMS, PSI, EXP = D.items, D.psi, D.exp
 
-local DP_ADDR     = 0x03006D68   -- u32 money (IWRAM mirror of the save block's 0x02004868)
-local PARTY_ADDR  = 0x03006D72   -- 4 x u8, character record index + 1, in the game's menu order
+local DP_ADDR     = 0x02004868   -- u32 money; the game's menu reads this copy (the IWRAM one at 0x03006D68 is not live)
+local PARTY_ADDR  = 0x02004860   -- 4 x u8, character record index + 1, in the game's menu order (0 ends it); the IWRAM block at 0x03006D72 is stale
 local REC_BASE    = 0x0200417E   -- character record 0 (Flint); 0x6C bytes each
 local REC_SIZE    = 0x6C
+-- live HP / PP of the party (what the menu shows): 3 u16 copies per party slot, slots 12 bytes apart
+local LIVE_HP     = 0x0200DE0E
+local LIVE_PP     = 0x0200DE4A
+-- learned PSI: 13 bytes per character record index, a bit per PSI id (bit id-1, little endian), base = Flint's entry
+local PSI_BASE    = 0x02004F73
+local PSI_STRIDE  = 13
 
 -- record layout (offsets from the record start; the name sits at +0)
 --   +0x00 name, u16 per letter (ascii - 0x20, 0xFFFF ends it), at most 8 letters
@@ -16,7 +22,24 @@ local REC_SIZE    = 0x6C
 --   +0x26 offense u8  +0x27 defense u8  +0x28 IQ u8  +0x29 speed u8   (equipment bonuses are added on top)
 --   +0x32 equipment u8 x4: weapon, body, head, other   +0x3A inventory u8 x16 (0 = empty)
 
-local SKILLS = { lucas = "PSI", kumatora = "PSI", duster = "Thief Tools", boney = "Sniff" }
+-- Characters are told apart by their record index, never by the name: the player can rename them (English ROM), and the
+-- Japanese ROM stores kana codes where the English one stores ascii - 0x20 (so readName() can't read them).
+local KEYS = { [0] = "flint", "lucas", "duster", "kumatora", "boney", "salsa", "wess", "thomas", "ionia", "fuel", "alec", "fassad", "claus" }
+local DEFAULT_NAMES = { [0] = "Flint", "Lucas", "Duster", "Kumatora", "Boney", "Salsa", "Wess", "Thomas", "Ionia", "Fuel", "Alec", "Fassad", "Claus" }
+local SKILLS = { duster = "Thief Tools", boney = "Sniff" }   -- Lucas / Kumatora show "PSI" once they have learned one (see psiKnown)
+
+-- has the character (record index) learned this PSI id?
+local function psiKnown(idx, id)
+  local bit = id - 1
+  local b = mem.u8(PSI_BASE + PSI_STRIDE * idx + bit // 8)
+  return (b // (2 ^ (bit % 8))) % 2 >= 1
+end
+
+local function psiCount(idx)
+  local n = 0
+  for _, p in ipairs(PSI) do if psiKnown(idx, p.id) then n = n + 1 end end
+  return n
+end
 local PORTRAITS = { lucas = "p-lucas", kumatora = "p-kumatora", duster = "p-duster", boney = "p-boney" }
 local SLOT_NAMES = { "Weapon", "Body", "Head", "Other" }
 
@@ -43,16 +66,25 @@ local function num(v, fallback)
   return v
 end
 
+-- The English translation has its item name table at ROM 0x1F8C404 (id 0 = "EMPTY"); the Japanese original leaves it 0xFF.
+local isEnglish
+local function englishRom()
+  if isEnglish == nil then isEnglish = mem.read(0x09F8C404, 2) ~= "\255\255" end
+  return isEnglish
+end
+
 local function party()
   local out = {}
   for i = 0, 3 do
     local v = mem.u8(PARTY_ADDR + i)
     if v >= 1 and v <= 12 then
       local rec = REC_BASE + REC_SIZE * (v - 1)
-      local name = readName(rec)
       local level = mem.u8(rec + 0x10)
+      -- the English ROM keeps the player's name as ascii - 0x20; the Japanese one keeps kana codes (>= 0x100), where the
+      -- character's default English name is shown instead
+      local name = (englishRom() and readName(rec)) or DEFAULT_NAMES[v - 1]
       if name and level >= 1 and level <= 99 then
-        out[#out + 1] = { rec = rec, name = name }
+        out[#out + 1] = { rec = rec, name = name, key = KEYS[v - 1] or "", idx = v - 1, pos = i }
       end
     end
   end
@@ -61,7 +93,7 @@ end
 
 local function member(m)
   local rec = m.rec
-  local key = string.lower(m.name)
+  local key = m.key
   local eq = {}
   local bp = 0
   for k = 0, 3 do
@@ -94,8 +126,8 @@ local function member(m)
     portrait = PORTRAITS[key] and ("asset:ui/" .. PORTRAITS[key] .. ".png") or "",
     hasPortrait = PORTRAITS[key] ~= nil, noPortrait = PORTRAITS[key] == nil,
     initial = string.sub(m.name, 1, 1),
-    skills = SKILLS[key] or "------",
-    level = level, exp = exp,
+    skills = SKILLS[key] or ((key == "lucas" or key == "kumatora") and psiCount(m.idx) > 0 and "PSI") or "------",
+    level = level, exp = math.min(exp, 9999999),   -- the game's EXP display stops at 9999999
     next = nxt and math.max(0, nxt - exp) or 0,
     hp = hp, maxhp = maxhp, pp = pp, maxpp = maxpp,
     hpPct = maxhp > 0 and hp / maxhp or 0,
@@ -165,17 +197,16 @@ local function goods(m, selSlot, ui)
 end
 
 local psiRows = nil
-local function psiList(selId)
-  if not psiRows then
-    psiRows = {}
-    for i, p in ipairs(PSI) do
-      psiRows[i] = { id = p.id, name = p.n, pp = p.pp, desc = p.d }
-    end
+local function psiList(selId, idx)
+  -- only what the character has learned, like the game's PSI tab (the order is the ROM table's, not the game's)
+  psiRows = {}
+  for _, p in ipairs(PSI) do
+    if psiKnown(idx, p.id) then psiRows[#psiRows + 1] = { id = p.id, name = p.n, pp = p.pp, desc = p.d } end
   end
   local sel = selId
   local found = false
   for _, r in ipairs(psiRows) do if r.id == sel then found = true end end
-  if not found then sel = psiRows[1].id end
+  if not found and psiRows[1] then sel = psiRows[1].id end
   local desc, pp, name = "", 0, ""
   for _, r in ipairs(psiRows) do
     r.on = (r.id == sel)
@@ -223,7 +254,7 @@ function update(ui)
   for i, t in ipairs(out.targets) do
     if i - 1 ~= chIdx then out.giveTargets[#out.giveTargets + 1] = t end
   end
-  out.psi = psiList(num(ui.psi, nil))
+  out.psi = psiList(num(ui.psi, nil), p[chIdx + 1].idx)
   out.ppLabel = c.hasPP and (c.pp .. "/" .. c.maxpp) or "0/0"
   return out
 end
@@ -289,12 +320,24 @@ function actions.doUse(target)
   local newPp = math.min(t.maxpp, t.pp + heal.pp)
   if newHp == t.hp and newPp == t.pp then return done("It would have no effect on " .. t.name .. ".") end
   local ids = removeSlot(readInv(sel.src.rec), sel.slot)
-  -- write last, after every check
+  -- write last, after every check. The game's menu shows (and refreshes the record from) the live party-order block
+  -- LIVE_HP / LIVE_PP (3 u16 copies per party slot, 12 bytes apart), so a record-only write is overwritten at once.
+  local slot = dst.pos   -- the game's party position (0-3), also when an entry before it was skipped
   if newHp ~= t.hp then
+    local base = LIVE_HP + 12 * slot
+    for k = 0, 2 do
+      local ok, e = mem.write16(base + 2 * k, newHp)
+      if not ok then return done("Couldn't use it: " .. why(e)) end
+    end
     local ok, e = mem.write16(dst.rec + 0x16, newHp)
     if not ok then return done("Couldn't use it: " .. why(e)) end
   end
   if newPp ~= t.pp then
+    local base = LIVE_PP + 12 * slot
+    for k = 0, 2 do
+      local ok, e = mem.write16(base + 2 * k, newPp)
+      if not ok then return done("Couldn't use it: " .. why(e)) end
+    end
     local ok, e = mem.write16(dst.rec + 0x1A, newPp)
     if not ok then return done("Couldn't use it: " .. why(e)) end
   end
@@ -329,4 +372,55 @@ function actions.doDrop()
   local ok, e = mem.write(sel.src.rec + 0x3A, invBytes(removeSlot(readInv(sel.src.rec), sel.slot)))
   if not ok then return done("Couldn't drop it: " .. why(e)) end
   return done("Dropped " .. sel.row.name .. ".")
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (mother3, A3UJ v0, CRC32 8A3BC5A8); another revision, region or a patched ROM that moved them is turned down.
+-- PROBE_TRUSTED: other releases the pack was made for, let through on their game code (not fingerprinted here).
+local PROBE_BYTES = {
+}
+local PROBE_TRUSTED = { ["A3UJ"] = true }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Mother 3 (Japan), original or with the English fan translation. This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Mother 3 (Japan), original or with the English fan translation): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): light the open page's tab; the gear lights on Settings -------------------------------
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then out["nav_" .. ((ui and ui.page) or "goods")] = true end
+    return out
+  end
 end

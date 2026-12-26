@@ -1,307 +1,240 @@
 #!/usr/bin/env python3
-"""Writes layout.json: Aria of Sorrow's pause menu (Status, Soul Set, Equip, Item Use, Ability, Enemy, Config) for the
-second screen, joined by left / right plates that cycle through the pages, plus an enemy entry page. Also draws every
-window size it uses (art/ui.py). Edit here, not layout.json:
-    python3 art/layout.py
-"""
-import json
-import os
-import sys
+"""Writes layout.json for the Aria of Sorrow companion 0.4.0 (design: .idea/plans/cv-design2 in the app repo, aos-*.png).
+The game's own pause screen, re-laid for a touch screen:
+  * left: the game's command panel (dark red, Soma's portrait, LV, the page words, the white glove on the open page),
+  * top: the silver scroll plaque with the page name,
+  * thin white outlined boxes for data, list rows on full-width dark-red bands (two columns), the quill-cornered message box
+    at the bottom that holds the page's text and its one action.
+Same data as 0.2.x/0.3.x (main.lua only gained two nav flags). The 0.2/0.3 source is in art/v2/.
+    python3 art/layout.py && python3 art/css.py"""
+import json, os
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ui  # noqa: E402
+here = os.path.dirname(os.path.abspath(__file__))
 
 
-def box(cls, ch=(), **kw): return {"type": "box", "class": cls, "children": list(ch), **kw}
-def text(cls, t, **kw): return {"type": "text", "class": cls, "text": t, **kw}
-def img(cls, src, **kw): return {"type": "image", "class": cls, "src": src, **kw}
-def button(cls, on, ch, **kw): return {"type": "button", "class": cls, "onClick": on, "children": list(ch), **kw}
+def box(cls, ch=(), **kw):      return {"type": "box", "class": cls, "children": list(ch), **kw}
+def text(cls, t, **kw):         return {"type": "text", "class": cls, "text": t, **kw}
+def img(cls, src, **kw):        return {"type": "image", "class": cls, "src": src, **kw}
+def button(cls, on, ch, **kw):  return {"type": "button", "class": cls, "onClick": on, "children": list(ch), **kw}
 def lst(cls, items, tpl, **kw): return {"type": "list", "class": cls, "items": items, "template": tpl, **kw}
-def bar(cls, value, mx, **kw): return {"type": "bar", "class": cls, "value": value, "maxKey": mx, **kw}
+def bar(cls, v, mx, **kw):      return {"type": "bar", "class": cls, "value": v, "maxKey": mx, **kw}
 
 
-SIZES = set()
+GLOVE = "asset:game/glove.png"
+grow = lambda: box("grow")
 
 
-def win(w, h, cls):
-    """A window PNG of exactly w x h art px, placed by the CSS class."""
-    if (w, h) not in SIZES:
-        SIZES.add((w, h))
-        ui.window(w, h)
-    return img(f"win {cls}", f"asset:ui/win-{w}x{h}.png")
+def plaque(t, extra=()):
+    return box("phead", [box("plaque", [img("plaque-img", "asset:game/title.png"), text("plaque-t", t)]), grow(), *extra])
 
 
-PAGES = [("status", "Status"), ("soul", "Soul Set"), ("equip", "Equip"), ("items", "Item Use"),
-         ("ability", "Ability"), ("enemy", "Enemy"), ("config", "Config"), ("map", "Map")]
+def obox(cls, ch, **kw):
+    return box("obox " + cls, ch, **kw)
 
 
-def nav(i):
-    prev, nxt = PAGES[(i - 1) % len(PAGES)], PAGES[(i + 1) % len(PAGES)]
-    pips = [img("pip" + (" on" if k == i else ""), "asset:ui/orb-red.png" if k == i else "asset:ui/pip.png") for k in range(len(PAGES))]
-    return [
-        button("nbtn nbtn-l", [{"navigate": prev[0]}], [img("nplate", "asset:ui/nav-l.png"), text("nb nb-l", prev[1].upper())]),
-        box("nmid", [img("nplate-m", "asset:ui/nav-mid.png"), text("ntitle", PAGES[i][1].upper()), box("pips", pips)]),
-        button("nbtn nbtn-r", [{"navigate": nxt[0]}], [img("nplate", "asset:ui/nav-r.png"), text("nb nb-r", nxt[1].upper())]),
-    ]
+def message(kids, actions=()):
+    """the quill-cornered message box: the page's one text zone and its action"""
+    return box("msg", [box("quill-dots"), box("quill-hook"), box("msg-body", kids), box("msg-act", list(actions))])
 
 
-def title(t):
-    return [img("tplate", "asset:ui/title.png"), text("ttext", t)]
+def act(label, on, can, done_label, done):
+    return [button("abtn", on, [text("abtn-t", label)], visibleIf=can), box("abtn off", [text("abtn-t", done_label)], visibleIf=done)]
 
 
-def page(name, children, i=None, extra_cls=""):
-    kids = [img("bg", "asset:ui/bg.png")] + children
-    if i is not None:
-        kids += nav(i)
-    return box(f"page page-{name} {extra_cls}".strip(), kids)
+def glove_row(on, kids, **kw):
+    """a list row on the red band: the glove marks the picked one"""
+    return button("brow", on, [box("bglove-w", [img("bglove", GLOVE, visibleIf="$sel")]), *kids], **kw)
 
 
-# ---- shared pieces ------------------------------------------------------------------------------
-def stat_window(top=18):
-    # the ATT / DEF / STR / CON / INT / LCK window the Soul Set and Equip screens share
-    def v(cls, key):
-        return text(f"num {cls}", "{sw.%s.v}" % key, classIf={"up": "$sw.%s.up" % key, "down": "$sw.%s.down" % key})
-    return [win(92, 44, "w-stats"),
-            text("lab att-l sw1", "ATT"), v("sw1v", "att"),
-            text("lab def-l sw2", "DEF"), v("sw2v", "def"),
-            text("lab sw3", "STR"), v("sw3v", "str"),
-            text("lab sw4", "CON"), v("sw4v", "con"),
-            text("lab sw5", "INT"), v("sw5v", "int"),
-            text("lab sw6", "LCK"), v("sw6v", "lck"),
-            text("lab sw-after", "AFTER", visibleIf="$cmpOn")]
-
-
-def desc_window(icon_src=None, cost=None, name="", desc="", extra=None, btn=None):
-    kids = [win(240, 48, "w-desc")]
-    if cost:
-        kids += [win(34, 26, "w-cost"), text("cost", cost[0]), text("cost-u", cost[1])]
-    if icon_src:
-        kids += [win(34, 26, "w-cost"), img("dicon", icon_src)]
-    kids += [text("dname", name), text("dtext", desc)]
-    if extra:
-        kids += [text("dextra", extra)]
-    if btn:
-        kids += btn
-    kids += [text("note", "{note}")]
-    return kids
-
-
-def act_button(label, on, can, done_label, done):
-    return [button("abtn", on, [img("abtn-p", "asset:ui/btn.png"), text("abtn-t", label)], visibleIf=can),
-            box("abtn abtn-done", [img("abtn-p", "asset:ui/btn-off.png"), text("abtn-t", done_label)], visibleIf=done)]
-
-
-def band(header, count, items, tpl, empty=None, header_kids=None):
-    kids = [box("bandhead", header_kids or [text("bh-t", header)]), text("bh-n", count),
-            box("band", [lst("blist", items, tpl)])]
-    if empty:
-        kids.append(text("band-empty", empty[0], visibleIf=empty[1]))
-    return kids
-
-
-# ---- status -------------------------------------------------------------------------------------
-status = page("status", [
-    img("vortex", "asset:ui/vortex.png"),
-    img("vorb vorb-1", "$orb1"), img("vorb vorb-2", "$orb2"), img("vorb vorb-3", "$orb3"),
-    text("soma", "SOMA"),
-    text("lv-l", "LV."), text("lv", "{st.level}"),
-    button("hbtn", [{"call": "quickHeal"}], [img("hbtn-p", "asset:ui/btn.png"), img("hbtn-i", "asset:ui/ic-potion.png"), text("hbtn-t", "HEAL")],
-           visibleIf="$heal.can"),
-    box("hbtn hbtn-off", [img("hbtn-p", "asset:ui/btn-off.png"), text("hbtn-t", "HEAL")], visibleIf="$heal.full"),
-    box("hbtn hbtn-off", [img("hbtn-p", "asset:ui/btn-off.png"), text("hbtn-t", "HEAL")], visibleIf="$heal.none"),
-    text("hname", "{heal.name}"),
-    win(184, 66, "w-st"),
-    text("lab hp-l", "HP"), text("num hp-v", "{st.hpText}"), bar("hpbar", "$st.hp", "$st.maxHp", classIf={"low": "$st.lowHp"}),
-    text("lab mp-l", "MP"), text("num mp-v", "{st.mpText}"), bar("mpbar", "$st.mp", "$st.maxMp"),
-    text("lab s1", "STR"), text("num s1v", "{st.str}"),
-    text("lab s2", "CON"), text("num s2v", "{st.con}"),
-    text("lab s3", "INT"), text("num s3v", "{st.int}"),
-    text("lab s4", "LCK"), text("num s4v", "{st.lck}"),
-    text("lab att-l s5", "ATT"), text("num s5v", "{st.att}"),
-    text("lab def-l s6", "DEF"), text("num s6v", "{st.def}"),
-    text("lab st-good", "STATUS / GOOD"),
-    win(88, 34, "w-souls"),
-    text("lab so-l", "SOULS"), text("num so-v", "{st.souls}"), text("lab so-r", "RATE"), text("num so-rv", "{st.soulRate}"),
-    win(94, 34, "w-info"),
-    text("lab i1", "TIME"), text("num i1v", "{st.time}"),
-    text("lab i2", "RATE"), text("num i2v", "{st.rate}"),
-    text("lab gold-l i3", "GOLD"), text("num gold i3v", "{st.gold}"),
-    img("expband", "asset:ui/exp.png"),
-    text("lab ex-l", "EXP"), text("num ex-v", "{st.exp}"),
-    text("lab nx-l", "NEXT"), text("num nx-v", "{st.next}"),
-    bar("expbar", "$st.expIn", "$st.expSpan"),
-    # the pause menu: every entry opens its page
-    box("menu", [lst("mlist", "$menu", button("mbtn", [{"navigate": "{page}"}], [text("mtext", "{label}")]))]),
-    win(166, 52, "w-eq"),
-    text("lab eqh", "EQUIPMENT"), text("lab soh", "SOULS"),
-    lst("glist", "$gear", button("grow", [{"set": {"eqSlot": "{i}", "eqItem": -1}}, {"navigate": "equip"}],
-                                [img("gicon", "$icon"), text("gname", "{name}")], classIf={"none": "$none"})),
-    lst("slist", "$souls", button("srow", [{"set": {"soulCat": "{i}", "soul": -1}}, {"navigate": "soul"}],
-                                 [img("sorb", "$orb"), text("sname", "{name}")], classIf={"none": "$off"})),
-], 0)
-
-# ---- soul set ----------------------------------------------------------------------------------
-soul = page("soul", [
-    *title("SOUL SET"),
-    img("vortex-s", "asset:ui/vortex-s.png"),
-    lst("sotabs", "$soulTabs", button("sotab", [{"set": {"soulCat": "{c}", "soul": -1}}],
-                                      [img("sotab-orb", "$orb"), text("sotab-l", "{label}"), text("sotab-n", "{name}"), box("sotab-u", [])],
-                                      classIf={"sel": "$sel"}, bindStyle={"--c": "{hex}"})),
-    img("sobig", "$soulBig"),
-    *stat_window(),
-    *band("{soulCatName}", "{soulOwned}", "$soulList",
-          button("cell", [{"set": {"soul": "{id}"}}],
-                 [img("cur", "asset:ui/cursor.png", visibleIf="$sel"), img("corb", "$orb"), text("cname", "{name}"), text("ccount", "{count}")],
-                 classIf={"sel": "$sel", "eqd": "$equipped"})),
-    *desc_window(cost=("{soulPick.costN}", "{soulPick.costU}"), name="{soulPick.name}", desc="{soulPick.desc}", extra="{soulPick.from}",
-                 btn=act_button("SET", [{"call": "setSoul", "args": ["{soulPick.cat}", "{soulPick.id}"]}], "$soulPick.canSet",
-                                "IN USE", "$soulPick.isSet")),
-], 1)
-
-# ---- equip -------------------------------------------------------------------------------------
-equip = page("equip", [
-    *title("EQUIP"),
-    win(146, 44, "w-slots"),
-    lst("eqslots", "$eqSlots", button("eqslot", [{"set": {"eqSlot": "{i}", "eqItem": -1}}],
-                                      [img("cur", "asset:ui/cursor.png", visibleIf="$sel"), text("eqs-l", "{label}"),
-                                       img("eqs-i", "$icon"), text("eqs-n", "{name}")], classIf={"sel": "$sel"})),
-    *stat_window(),
-    *band("{eqSlotName}", "{eqCount}", "$eqList",
-          button("cell", [{"set": {"eqItem": "{idx}"}}],
-                 [img("cur", "asset:ui/cursor.png", visibleIf="$sel"), img("cicon", "$icon"), text("cname", "{name}"), text("ccount", "{count}")],
-                 classIf={"sel": "$sel"}),
-          empty=("Nothing to change to.", "$eqEmpty")),
-    *desc_window(icon_src="$eqPick.icon", name="{eqPick.name}", desc="{eqPick.desc}", extra="{eqPick.stats}",
-                 btn=act_button("EQUIP", [{"call": "equip", "args": ["{eqPick.slot}", "{eqPick.idx}"]}], "$eqPick.canSet",
-                                "WORN", "$eqPick.isSet")),
-    box("abtn abtn-done", [img("abtn-p", "asset:ui/btn-off.png"), text("abtn-t", "NOT OWNED")], visibleIf="$eqPick.notOwned"),
-], 2)
-
-# ---- item use ----------------------------------------------------------------------------------
-items = page("items", [
-    *title("ITEM USE"),
-    win(240, 40, "w-hpmp"),
-    text("lab ih-l", "HP"), text("num ih-v", "{st.hpText}"), bar("hpbar ihbar", "$st.hp", "$st.maxHp", classIf={"low": "$st.lowHp"}),
-    text("lab im-l", "MP"), text("num im-v", "{st.mpText}"), bar("mpbar imbar", "$st.mp", "$st.maxMp"),
-    text("lab ist", "STATUS / GOOD"),
-    *band("", "{itemCount}", "$itemList",
-          button("cell", [{"set": {"item": "{i}"}}],
-                 [img("cur", "asset:ui/cursor.png", visibleIf="$sel"), img("cicon", "$icon"), text("cname", "{name}"), text("ccount", "{count}")],
-                 classIf={"sel": "$sel"}),
-          empty=("No items here.", "$itemEmpty"),
-          header_kids=[button("itab", [{"set": {"itemTab": "use", "item": -1}}], [text("itab-t", "ITEMS")], classIf={"sel": "$itemUseTab"}),
-                       button("itab", [{"set": {"itemTab": "key", "item": -1}}], [text("itab-t", "KEY ITEMS")], classIf={"sel": "$itemKeyTab"})]),
-    *desc_window(icon_src="$itemPick.icon", name="{itemPick.name}", desc="{itemPick.desc}", extra="{itemPick.effect}",
-                 btn=act_button("USE", [{"call": "useItem", "args": ["{itemPick.i}"]}], "$itemPick.canUse",
-                                "FULL", "$itemPick.full")),
-    box("abtn abtn-done", [img("abtn-p", "asset:ui/btn-off.png"), text("abtn-t", "NOT OWNED")], visibleIf="$itemPick.notOwned"),
-], 3)
-
-# ---- ability -----------------------------------------------------------------------------------
-ability = page("ability", [
-    *title("ABILITY"),
-    win(240, 112, "w-abil"),
-    text("lab ab-h", "ABILITY SOULS  {abilOwned}"),
-    lst("alist", "$abilList", button("acell", [{"set": {"abil": "{i}"}}, {"call": "toggleAbility", "args": ["{i}"]}],
-                                     [img("cur", "asset:ui/cursor.png", visibleIf="$sel"), img("aorb", "$orb"), text("aname", "{name}"),
-                                      box("pill on", [text("pill-t", "ON")], visibleIf="$on"),
-                                      box("pill off", [text("pill-t", "OFF")], visibleIf="$off")],
-                                     classIf={"sel": "$sel", "locked": "$locked"})),
-    text("lab ab-tip", "Tap a soul to switch it on or off."),
-    *desc_window(icon_src="asset:ui/orbbig-grey.png", name="{abilPick.name}", desc="{abilPick.desc}"),
-], 4)
-
-# ---- enemy list --------------------------------------------------------------------------------
-enemy = page("enemy", [
-    img("book", "asset:ui/book.png"),
-    text("bk-h", "ENEMY DATA"),
-    lst("elist", "$enemyRows", button("erow", [{"set": {"enemy": "{k}"}}, {"navigate": "enemyDetail"}],
-                                      [text("eno", "{no}"), text("ename", "{name}")], classIf={"unseen": "$unseen"})),
-    text("bk-lab bk-seen-l", "SEEN"), text("bk-val bk-seen", "{enemySeen}"),
-    text("bk-lab bk-soul-l", "SOUL"), text("bk-val bk-soul", "{st.soulRate}"),
-    button("pgbtn pg-l", [{"set": {"epage": "{epagePrev}"}}], [img("key-i", "asset:ui/key-L.png"), text("pg-t", "PREV")]),
-    text("pg-n", "{epageText}"),
-    button("pgbtn pg-r", [{"set": {"epage": "{epageNext}"}}], [text("pg-t", "NEXT"), img("key-i", "asset:ui/key-R.png")]),
-    text("bk-tip", "Tap an enemy to open its page."),
-], 5)
-
-enemy_detail = page("enemyDetail", [
-    img("book", "asset:ui/book.png"),
-    text("bk-no", "NO. {ed.no}"),
-    img("ed-frame", "asset:ui/book-frame.png"), img("ed-orb", "$ed.orbBig"),
-    text("ed-name", "{ed.name}"),
-    text("bk-lab ed-hp-l", "HP"), text("ed-hp", "{ed.hp}"),
-    text("bk-lab ed-exp-l", "EXP"), text("ed-exp", "{ed.exp}"),
-    text("bk-lab ed-soul-l", "SOUL"), img("ed-sorb", "$ed.orb"),
-    button("ed-link ed-soul-b", [{"set": {"soulCat": "{ed.soulLink.cat}", "soul": "{ed.soulLink.soul}", "abil": "{ed.soulLink.abil}"}},
-                                  {"navigate": "{ed.soulLink.page}"}],
-           [text("ed-soul", "{ed.soul}", classIf={"owned": "$ed.soulOwned"})], classIf={"dead": "$ed.unseen"}),
-    text("ed-check", "OWNED", visibleIf="$ed.soulOwned"),
-    text("bk-lab ed-tol-l", "TOLERANCE"),
-    lst("ed-tol", "$ed.tol", img("el", "$icon")), text("ed-none ed-tol-n", "---", visibleIf="$ed.noTol"),
-    text("bk-lab ed-weak-l", "WEAKNESS"),
-    lst("ed-weak", "$ed.weak", img("el", "$icon")), text("ed-none ed-weak-n", "---", visibleIf="$ed.noWeak"),
-    text("bk-lab ed-drop-l", "DROP"),
-    button("ed-link ed-d1", [{"set": {"eqSlot": "{ed.l1.eqSlot}", "eqItem": "{ed.l1.eqItem}", "item": "{ed.l1.item}", "itemTab": "{ed.l1.itemTab}"}},
-                             {"navigate": "{ed.l1.page}"}], [text("ed-drop", "{ed.drop1}")], visibleIf="$ed.l1.ok"),
-    text("ed-drop ed-d1t", "{ed.drop1}", visibleIf="$ed.l1.off"),
-    button("ed-link ed-d2", [{"set": {"eqSlot": "{ed.l2.eqSlot}", "eqItem": "{ed.l2.eqItem}", "item": "{ed.l2.item}", "itemTab": "{ed.l2.itemTab}"}},
-                             {"navigate": "{ed.l2.page}"}], [text("ed-drop", "{ed.drop2}")], visibleIf="$ed.l2.ok"),
-    text("ed-drop ed-d2t", "{ed.drop2}", visibleIf="$ed.l2.off"),
-    text("bk-tip ed-tip", "Tap the soul or a drop to open it."),
-    text("ed-desc", "{ed.desc}"),
-    button("pgbtn pg-l", [{"set": {"enemy": "{ed.prev}"}}], [text("pg-t", "< NO. {ed.prevNo}")]),
-    button("pgbtn pg-c", [{"set": {"epage": "{ed.page}"}}, {"navigate": "enemy"}], [text("pg-t", "LIST")]),
-    button("pgbtn pg-r", [{"set": {"enemy": "{ed.next}"}}], [text("pg-t", "NO. {ed.nextNo} >")]),
-], 5)
-
-# ---- config ------------------------------------------------------------------------------------
-config = page("config", [
-    *title("CONFIG"),
-    win(240, 92, "w-cfg"),
-    lst("cfglist", "$cfgRows", box("crow", [
-        text("clab", "{label}"),
-        button("carr carr-l", [{"call": "cycleKey", "args": ["{row}", -1]}], [text("carr-t", "<")]),
-        img("ckey", "$keyImg"),
-        button("carr carr-r", [{"call": "cycleKey", "args": ["{row}", 1]}], [text("carr-t", ">")]),
-    ])),
-    text("cfg-clash", "The control settings are conflicting.", visibleIf="$cfgClash"),
-    button("obtn o-def", [{"call": "defaultKeys"}], [img("abtn-p", "asset:ui/btn.png"), text("abtn-t", "DEFAULT")]),
-    button("perm", [{"call": "writePermission"}], [text("perm-t", "GAME CHANGES: {_writePermLabel}")]),
-    *desc_window(icon_src="asset:ui/orbbig-blue.png", name="Buttons", desc="Tap the arrows to change a button. Two actions never share one: they swap.",
-                 extra="Needs Settings > Packs can change games."),
-], 6)
-
-# ---- map (the game's SELECT map) ---------------------------------------------------------------
-cmap = page("map", [
-    *title("MAP"),
-    text("lab mrate-l", "RATE"), text("mrate", "{st.rate}"),
-    text("lab mcell-l", "ROOMS"), text("mcell", "{mapCells}"),
-    box("mapbox", [lst("maprows", "$mapRuns", box("run", [box("run-in", [])], bindStyle={"left": "{x}", "top": "{y}", "width": "{w}"}))]),
-], 7)
-
-# ---- waiting -----------------------------------------------------------------------------------
-waiting = page("waiting", [
-    img("w-vortex", "asset:ui/vortex.png"), img("w-orb", "asset:ui/orbbig-red.png"),
-    text("w-1", "ARIA OF SORROW"), text("w-2", "COMPANION"),
-    text("w-3", "Load a save to see Soma's souls."),
-    text("w-4", "This pack reads the USA cartridge (A2CE).", visibleIf="$wrongRom"),
+# ---- STATUS ------------------------------------------------------------------------------------------------------------------------
+statline = lambda lab, key: box("sline", [text("lab", lab), grow(), text("num", "{st.%s}" % key)])
+status = box("page page-status", [
+    plaque("STATUS"),
+    obox("hp", [
+        box("barrow", [text("lab hp-l", "HP"), bar("hpbar", "$st.hp", "$st.maxHp", classIf={"low": "$st.lowHp"}), text("num bar-n", "{st.hpText}")]),
+        box("barrow", [text("lab mp-l", "MP"), bar("mpbar", "$st.mp", "$st.maxMp"), text("num bar-n", "{st.mpText}")]),
+        box("sline", [text("lab", "STATUS /"), text("lab good", "GOOD")]),
+    ]),
+    obox("stats", [
+        box("stats-l", [statline("STR", "str"), statline("CON", "con"), statline("INT", "int"), statline("LCK", "lck")]),
+        box("stats-r", [box("bigline", [text("lab att-l", "ATT"), grow(), text("big", "{st.att}")]),
+                        box("bigline", [text("lab def-l", "DEF"), grow(), text("big", "{st.def}")])]),
+    ]),
+    box("exp", [box("exp-l", [text("lab", "EXP"), text("lab", "NEXT")]), grow(), box("exp-r", [text("num", "{st.exp}"), text("num", "{st.next}")])]),
+    obox("trg", [box("trg-c", [text("lab", "TIME"), text("num", "{st.time}")]),
+                 box("trg-c", [text("lab", "RATE"), text("num", "{st.rate}")]),
+                 box("trg-c", [text("lab gold-l", "GOLD"), text("num gold", "{st.gold}")])]),
+    message([text("msg-t", "{heal.name}")],
+            [button("abtn", [{"call": "quickHeal"}], [text("abtn-t", "HEAL")], visibleIf="$heal.can"),
+             box("abtn off", [text("abtn-t", "HEAL")], visibleIf="$heal.full"),
+             box("abtn off", [text("abtn-t", "HEAL")], visibleIf="$heal.none")]),
 ])
 
-body = [("status", status), ("soul", soul), ("equip", equip), ("items", items), ("ability", ability),
-        ("enemy", enemy), ("enemyDetail", enemy_detail), ("config", config), ("map", cmap)]
+# ---- SOUL SET: the four sockets (bullet, guardian, enchant, ability), the red band, the message box --------------------------------------
+sw = lambda lab, key, cls="": box("chip", [text("lab " + cls, lab), text("num", "{sw.%s.v}" % key, classIf={"up": "$sw.%s.up" % key, "down": "$sw.%s.down" % key})])
+soul = box("page", [
+    plaque("SOUL SET"),
+    lst("socks", "$soulTabs", button("sock", [{"set": {"soulCat": "{c}", "soul": -1, "abil": -1}}],
+                                     [img("sock-orb", "$big"), text("sock-n", "{badge}")], classIf={"on": "$sel"})),
+    box("band", [
+        lst("blist", "$soulList", glove_row([{"set": {"soul": "{id}"}}],
+                                            [img("borb", "$orb"), text("bname", "{name}"), grow(), text("lab bset", "SET", visibleIf="$equipped"), text("bnum", "{count}")],
+                                            classIf={"sel": "$sel", "eqd": "$equipped"}), visibleIf="$notAbil"),
+        lst("blist", "$abilList", glove_row([{"set": {"abil": "{i}"}}, {"call": "toggleAbility", "args": ["{i}"]}],
+                                            [img("borb", "$orb"), text("bname", "{name}"), grow(),
+                                             box("pill on", [text("pill-t", "ON")], visibleIf="$on"), box("pill off", [text("pill-t", "OFF")], visibleIf="$off")],
+                                            classIf={"sel": "$sel", "locked": "$locked"}), visibleIf="$isAbil"),
+    ]),
+    box("msgwrap", [message([
+        box("mrow", [box("cost", [text("cost-n", "{soulPick.costN}"), text("cost-u", "USE")], visibleIf="$soulPick.hasCost"),
+                     box("mtext", [text("msg-name", "{soulPick.name}"), text("msg-t", "{soulPick.desc}"), text("msg-x", "{soulPick.from}")])]),
+        box("chips", [sw("ATT", "att", "att-l"), sw("DEF", "def", "def-l")]),
+    ], act("SET", [{"call": "setSoul", "args": ["{soulPick.cat}", "{soulPick.id}"]}], "$soulPick.canSet", "IN USE", "$soulPick.isSet"))], visibleIf="$notAbil"),
+    box("msgwrap", [message([box("mtext", [text("msg-name", "{abilPick.name}"), text("msg-t", "{abilPick.desc}")])])], visibleIf="$isAbil"),
+])
+
+# ---- EQUIP ----------------------------------------------------------------------------------------------------------------------------------
+equip = box("page page-equip", [
+    plaque("EQUIP"),
+    lst("socks", "$eqSlots", button("sock", [{"set": {"eqSlot": "{i}", "eqItem": -1}}],
+                                    [img("sock-ic", "$icon"), text("lab sock-l", "{label}")], classIf={"on": "$sel"})),
+    box("band", [
+        lst("blist", "$eqList", glove_row([{"set": {"eqItem": "{idx}"}}], [img("bicon", "$icon"), text("bname", "{name}"), grow(), text("bnum", "{count}")],
+                                          classIf={"sel": "$sel"})),
+        text("empty", "Nothing to change to.", visibleIf="$eqEmpty"),
+    ]),
+    message([
+        box("mrow", [img("micon", "$eqPick.icon"), box("mtext", [text("msg-name", "{eqPick.name}"), text("msg-t", "{eqPick.desc}"), text("msg-x", "{eqPick.stats}")])]),
+        box("chips", [sw("ATT", "att", "att-l"), sw("DEF", "def", "def-l"), sw("STR", "str"), sw("CON", "con"), sw("INT", "int"), sw("LCK", "lck")]),
+    ], [*act("EQUIP", [{"call": "equip", "args": ["{eqPick.slot}", "{eqPick.idx}"]}], "$eqPick.canSet", "WORN", "$eqPick.isSet"),
+        box("abtn off", [text("abtn-t", "NONE")], visibleIf="$eqPick.notOwned")]),
+])
+
+# ---- ITEM USE -----------------------------------------------------------------------------------------------------------------------------
+items = box("page", [
+    plaque("ITEM USE"),
+    obox("hp", [
+        box("barrow", [text("lab hp-l", "HP"), bar("hpbar", "$st.hp", "$st.maxHp", classIf={"low": "$st.lowHp"}), text("num bar-n", "{st.hpText}")]),
+        box("barrow", [text("lab mp-l", "MP"), bar("mpbar", "$st.mp", "$st.maxMp"), text("num bar-n", "{st.mpText}")]),
+    ]),
+    box("tabs", [button("tab", [{"set": {"itemTab": "use", "item": -1}}], [text("lab tab-t", "ITEMS")], classIf={"on": "$itemUseTab"}),
+                 button("tab", [{"set": {"itemTab": "key", "item": -1}}], [text("lab tab-t", "KEY ITEMS")], classIf={"on": "$itemKeyTab"}),
+                 grow(), text("count", "{itemCount}")]),
+    box("band", [
+        lst("blist", "$itemList", glove_row([{"set": {"item": "{i}"}}], [img("bicon", "$icon"), text("bname", "{name}"), grow(), text("bnum", "{count}")],
+                                            classIf={"sel": "$sel"})),
+        text("empty", "No items here.", visibleIf="$itemEmpty"),
+    ]),
+    message([box("mrow", [img("micon", "$itemPick.icon"), box("mtext", [text("msg-name", "{itemPick.name}"), text("msg-t", "{itemPick.desc}"),
+                                                                       text("msg-x", "{itemPick.effect}")])])],
+            [*act("USE", [{"call": "useItem", "args": ["{itemPick.i}"]}], "$itemPick.canUse", "FULL", "$itemPick.full"),
+             box("abtn off", [text("abtn-t", "NONE")], visibleIf="$itemPick.notOwned")]),
+])
+
+# ---- MAP: the game's SELECT map with Soma on it -----------------------------------------------------------------------------------------
+cmap = box("page", [
+    plaque("MAP", [text("num map-rate", "{st.rate}")]),
+    box("mapwrap", [
+        box("mapwin", [box("mapbox", [lst("ml m-fill", "$mapFill", text("mt", "{t}")), lst("ml m-save", "$mapSave", text("mt", "{t}")),
+                                  lst("ml m-warp", "$mapWarp", text("mt", "{t}")), lst("ml m-walls", "$mapWalls", text("mt", "{t}")),
+                                  lst("ml m-doors", "$mapDoors", text("mt", "{t}")),
+                                  box("me", [box("me-in")], bindStyle={"left": "{me.left}", "top": "{me.top}"}, visibleIf="$me.on")])], zoom={"min": 1, "max": 4, "state": "mapZoom"}),
+        # pinch / drag the map, or the - / + keys on its corner (app 1.0.3+; older apps show it at 1x)
+        box("zoom-ctl", [button("zoom-key", {"zoom": "out", "state": "mapZoom"}, [text("zoom-key-t", "-")]),
+                         button("zoom-key", {"zoom": "in", "state": "mapZoom"}, [text("zoom-key-t", "+")])])]),
+    obox("mapfoot", [text("lab", "YOU"), text("num", "{meText}"), grow(), text("lab", "ROOMS"), text("num gold", "{mapCells}")]),
+])
+
+# ---- ENEMY DATA: the parchment book --------------------------------------------------------------------------------------------------
+enemy = box("page", [
+    plaque("ENEMY"),
+    box("paper", [
+        box("bookhead", [text("bk-h", "ENEMY DATA")]),
+        box("bookhead2", [text("bk-lab", "SEEN"), text("bk-val", "{enemySeen}"), grow(), text("bk-lab", "SOUL"), text("bk-val", "{st.soulRate}")]),
+        lst("elist", "$enemyRows", button("erow", [{"set": {"enemy": "{k}"}}, {"navigate": "enemyDetail"}],
+                                          [text("eno", "{no}"), text("ename", "{name}")], classIf={"unseen": "$unseen"})),
+        grow(),
+        box("pager", [button("pgbtn", [{"set": {"epage": "{epagePrev}"}}], [img("key-i", "asset:game/key-L.png"), text("pg-t", "PREV")]),
+                      text("pg-n", "{epageText}"),
+                      button("pgbtn", [{"set": {"epage": "{epageNext}"}}], [text("pg-t", "NEXT"), img("key-i", "asset:game/key-R.png")])]),
+    ]),
+])
+
+enemy_detail = box("page", [
+    plaque("ENEMY"),
+    box("paper", [
+        box("bookhead", [text("bk-h", "NO. {ed.no}"), grow(), text("ed-name", "{ed.name}")]),
+        box("edtop", [
+            box("edframe", [img("ed-frame", "asset:ui/book-frame.png"), img("ed-orb", "$ed.orbBig")]),
+            box("edinfo", [
+                box("pairline", [text("bk-lab", "HP"), text("ed-v", "{ed.hp}"), text("bk-lab", "EXP"), text("ed-v", "{ed.exp}")]),
+                box("pairline", [text("bk-lab", "SOUL"), img("ed-sorb", "$ed.orb"),
+                                 button("ed-link", [{"set": {"soulCat": "{ed.soulLink.cat}", "soul": "{ed.soulLink.soul}", "abil": "{ed.soulLink.abil}"}},
+                                                    {"navigate": "{ed.soulLink.page}"}],
+                                        [text("ed-soul", "{ed.soul}", classIf={"owned": "$ed.soulOwned"})], classIf={"dead": "$ed.unseen"})]),
+                box("pairline", [text("bk-lab", "TOL"), lst("eltags", "$ed.tol", img("el", "$icon")), text("ed-none", "---", visibleIf="$ed.noTol")]),
+                box("pairline", [text("bk-lab", "WEAK"), lst("eltags", "$ed.weak", img("el", "$icon")), text("ed-none", "---", visibleIf="$ed.noWeak")]),
+                box("pairline", [text("bk-lab", "DROP"),
+                                 button("ed-link", [{"set": {"eqSlot": "{ed.l1.eqSlot}", "eqItem": "{ed.l1.eqItem}", "item": "{ed.l1.item}", "itemTab": "{ed.l1.itemTab}"}},
+                                                    {"navigate": "{ed.l1.page}"}], [text("ed-drop", "{ed.drop1}")], visibleIf="$ed.l1.ok"),
+                                 text("ed-drop", "{ed.drop1}", visibleIf="$ed.l1.off"),
+                                 button("ed-link", [{"set": {"eqSlot": "{ed.l2.eqSlot}", "eqItem": "{ed.l2.eqItem}", "item": "{ed.l2.item}", "itemTab": "{ed.l2.itemTab}"}},
+                                                    {"navigate": "{ed.l2.page}"}], [text("ed-drop", "{ed.drop2}")], visibleIf="$ed.l2.ok"),
+                                 text("ed-drop", "{ed.drop2}", visibleIf="$ed.l2.off")]),
+            ]),
+        ]),
+        text("ed-desc", "{ed.desc}"),
+        grow(),
+        box("pager", [button("pgbtn", [{"set": {"enemy": "{ed.prev}"}}], [text("pg-t", "< NO. {ed.prevNo}")]),
+                      button("pgbtn", [{"set": {"epage": "{ed.page}"}}, {"navigate": "enemy"}], [text("pg-t", "LIST")]),
+                      button("pgbtn", [{"set": {"enemy": "{ed.next}"}}], [text("pg-t", "NO. {ed.nextNo} >")])]),
+    ]),
+])
+
+# ---- CONFIG: the game's button screen -----------------------------------------------------------------------------------------------------
+config = box("page", [
+    plaque("CONFIG"),
+    obox("cfg", [lst("cfglist", "$cfgRows", box("crow", [
+        text("lab clab", "{label}"), grow(),
+        button("carr", [{"call": "cycleKey", "args": ["{row}", -1]}], [text("carr-t", "<")]),
+        box("ckey-w", [img("ckey", "$keyImg")]),
+        button("carr", [{"call": "cycleKey", "args": ["{row}", 1]}], [text("carr-t", ">")]),
+    ]))]),
+    text("clash", "The control settings are conflicting.", visibleIf="$cfgClash"),
+    message([box("mtext", [text("msg-t", "Tap the arrows to change a button. Two actions never share one: they swap."),
+                           text("msg-x", "Game changes: {_writePermLabel}")])],
+            [button("abtn", [{"call": "defaultKeys"}], [text("abtn-t", "DEFAULT")]), button("abtn", [{"call": "writePermission"}], [text("abtn-t", "ALLOW")])]),
+])
+
+# ---- shell: the command panel ----------------------------------------------------------------------------------------------------------------
+NAV = [("status", "STATUS", "onStatus"), ("soul", "SOUL SET", "onSoul"), ("equip", "EQUIP", "onEquip"), ("items", "ITEM USE", "onItems"),
+       ("map", "MAP", "onMap"), ("enemy", "ENEMY", "onEnemy"), ("config", "CONFIG", "onConfig")]
+navrow = lambda p, label, flag: button("nrow", [{"navigate": p}], [box("nglove-w", [img("nglove", GLOVE, visibleIf="$" + flag)]), text("nrow-t", label)],
+                                       classIf={"on": "$" + flag})
+command = box("cmd", [
+    box("cmd-top", [img("cmd-port", "asset:game/portrait-soma.png"), text("cmd-lv", "LV.{st.level}", visibleIf="$st.level"),
+                          # Pages opened early (waiting screen's OPEN): no level yet, the game fills it in.
+                          text("cmd-lv early", "WAITING", visibleIf="$notReady")]),
+    *[navrow(*n) for n in NAV],
+])
+
+pages = [("status", status), ("soul", soul), ("equip", equip), ("items", items), ("map", cmap), ("enemy", enemy), ("enemyDetail", enemy_detail), ("config", config)]
+waiting = box("wait", [img("wait-orb", "asset:game/orbbig-red.png"), text("wait-1", "ARIA OF SORROW"), text("wait-2", "COMPANION"),
+                       text("wait-3", "GBA Duo companion pack"), text("wait-4", "This pack reads the USA (A2CE) and Europe (A2CP) cartridges.", visibleIf="$wrongRom"),
+                       # Opens the pages now, empty until the game is ready (never stuck here); the game fills them in by itself.
+                       button("abtn wait-open", [{"set": {"openEarly": "1"}}], [text("abtn-t", "OPEN")])])
 root = box("main", [
     box("waiting", [waiting], visibleIf="$waiting"),
-    box("ready", [{"type": "pages", "class": "stage", "initial": "status",
-                   "pages": [{"name": n, "child": c} for n, c in body]},
-                  button("toast", [{"set": {"toastHide": "{toast.id}", "soulCat": "{toast.cat}", "soul": "{toast.soul}",
-                                            "abil": "{toast.abil}", "enemy": "{toast.enemy}"}}, {"navigate": "{toast.page}"}],
-                         [img("toast-orb", "$toast.orb"), text("toast-title", "{toast.title}", bindStyle={"color": "{toast.hex}"}),
-                          text("toast-name", "{toast.name}"), text("toast-sub", "{toast.sub}"),
-                          button("toast-x", [{"set": {"toastHide": "{toast.id}"}}], [text("toast-x-t", "X")])],
-                         visibleIf="$toastOn")], visibleIf="$ready")], id="screen")
+    box("ready", [
+        box("shell", [command, box("stage-w", [{"type": "pages", "class": "stage", "initial": "status", "pages": [{"name": n, "child": c} for n, c in pages]}])]),
+        button("toast", [{"set": {"toastHide": "{toast.id}", "soulCat": "{toast.cat}", "soul": "{toast.soul}", "abil": "{toast.abil}", "enemy": "{toast.enemy}"}},
+                         {"navigate": "{toast.page}"}],
+               [img("toast-orb", "$toast.orb"), box("toast-t", [text("toast-title", "{toast.title}", bindStyle={"color": "{toast.hex}"}),
+                                                                 text("toast-name", "{toast.name}"), text("toast-sub", "{toast.sub}")]),
+                button("toast-x", [{"set": {"toastHide": "{toast.id}"}}], [text("toast-x-t", "X")])], visibleIf="$toastOn"),
+    ], visibleIf="$ready"),
+], id="screen")
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
     json.dump(root, open(os.path.join(here, "..", "layout.json"), "w"), indent=1)
-    print("ok", len(json.dumps(root)), "windows", sorted(SIZES))
+    print("ok", len(json.dumps(root)))

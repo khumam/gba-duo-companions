@@ -20,7 +20,7 @@ local POS_OFFSET = 0x00               -- Coords16 x, y
 local MONEY_OFFSET = 0x0490           -- u32, XOR SaveBlock2's encryption key
 local FLAGS_OFFSET = 0x1270           -- one bit per flag
 local FLAG_BADGE01_GET = 0x867        -- ... through 0x86E
-local BAG_POCKETS = { items = { 0x0560, 30 }, keyItems = { 0x05D8, 30 }, balls = { 0x0630, 16 },
+local BAG_POCKETS = { items = { 0x0560, 30 }, keyItems = { 0x05D8, 30 }, balls = { 0x0650, 16 },
   tmHm = { 0x0690, 64 }, berries = { 0x0790, 46 } }
 -- struct SaveBlock2
 local PLAYER_NAME_OFFSET, TRAINER_ID_OFFSET = 0x00, 0x0A
@@ -114,8 +114,6 @@ local function itemName(id)
   return name
 end
 local function itemIcon(id)
-  if id >= TM_FIRST_ITEM and id < HM_FIRST_ITEM then return "asset:items/tm.png", true end
-  if id >= HM_FIRST_ITEM and id <= HM_LAST_ITEM then return "asset:items/hm.png", true end
   if game.itemIcons[id] then return "asset:items/" .. id .. ".png", true end
   return "", false
 end
@@ -395,6 +393,14 @@ local function readParty(count)
   local party = {}
   for i = 0, count - 1 do party[#party + 1] = readMon(i) end
   return party
+end
+
+-- The Pokemon page: the lead in its big window, the others in two columns; an odd one out fills the last row.
+local function restOf(party)
+  local rest = {}
+  for i = 2, #party do party[i].wide = false; rest[#rest + 1] = party[i] end
+  if #rest % 2 == 1 then rest[#rest].wide = true end
+  return rest
 end
 
 local function readTeam(party)
@@ -851,6 +857,7 @@ local function readSlow(sb1, sb2)
     if pocket ~= "keyItems" then bagTotal = bagTotal + total end
   end
   bag.total, bag.used, bag.capacity = tostring(bagTotal), tostring(used), "186"
+  bag.slotsPct = used / 186
   bag.hasAny, bag.isEmpty = used > 0, used == 0
   firstItem = bag.items[1]
   return { badges = badges, badgeCount = badgeCount, seen = seen, owned = owned, bag = bag, bagTotal = bagTotal, ballCount = ballCount, firstItem = firstItem }
@@ -1039,6 +1046,9 @@ local function navBase(ui)
     map = map,
     partyCount = tostring(partyCount),
     party = party,
+    hasParty = #party > 0,
+    lead = party[1],
+    rest = restOf(party),
     team = readTeam(party),
     bag = bag,
     dex = dexOut,
@@ -1110,3 +1120,35 @@ function update(ui)
   return r
 end
 -- <<< nav placement
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): the open page's tab is lit, the detail page lights the party tab; the battle pages open
+-- by themselves in a fight, so they have no tab. --------------------------------------------------------------------------
+do
+  local realUpdate = update
+  local TAB = { detail = "party" }
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "map"
+      out["nav_" .. (TAB[page] or page)] = true
+      out.posBottom = true
+    end
+    return out
+  end
+end

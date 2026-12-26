@@ -1,4 +1,7 @@
 -- The NPCs, trainers, items and doors of the current map, for the Wide / XL margins (used by game.lua). Two sources:
+-- Rev 1 (1.1, header version byte 1): the same RAM (every RAM address the pack reads is used identically by both
+-- revisions' code); ROM data sits a little further on. Picked once at load; 1.0 values stay the default.
+local REV1 = mem.u8(0x080000BC) == 1
 --  * LIVE: the game's own object events (gObjectEvents) and their sprites (gSprites). The game only keeps the
 --    objects near the camera alive (the screen plus a margin of a couple of tiles), but those really move: their
 --    position, pixel by pixel, and the way they face come straight from RAM.
@@ -23,8 +26,8 @@ M.NPC, M.TRAINER, M.ITEM = 1, 2, 3
 -- first SpriteFrameImage is the object facing the player; the palette is found by its tag in
 -- sObjectEventSpritePalettes. Anything that does not look right (another ROM, an unused graphics id) has no
 -- sprite and is left out: only real sprites are drawn.
-local GRAPHICS_INFO_TABLE, GRAPHICS_INFO_COUNT = 0x0839FDB0, 151
-local SPRITE_PALETTES, SPRITE_PALETTE_COUNT = 0x083A5158, 18
+local GRAPHICS_INFO_TABLE, GRAPHICS_INFO_COUNT = REV1 and 0x0839FE20 or 0x0839FDB0, 151
+local SPRITE_PALETTES, SPRITE_PALETTE_COUNT = REV1 and 0x083A51C8 or 0x083A5158, 18
 local SIZES = { [8] = true, [16] = true, [32] = true, [48] = true, [64] = true }
 
 local eventsAt = 0

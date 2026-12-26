@@ -1,0 +1,139 @@
+/* The Minish Cap pause menu on the second screen. Source of style.css: write here in ap (1 ap = one GBA pixel =
+   2.168 dp; the screen is 248 x 216 ap), then run  python3 ../skill/tools/packkit/css.py .
+   The top 160 ap is the game's own pause screen drawn from the ROM; the buttons under it use the menu's colours
+   (sampled from art/ref/): white plates with blue letters like its SAVE button, blue plates with a purple edge like
+   its L / R, and the black name bar. One accent: the cursor's orange marks the open tab. */
+:root {
+  --sky: #4ac6ff; --ice: #9ce7ff; --blue: #1894f7; --navy: #3100e7; --deep: #082184; --purple: #632184;
+  --orange: #ff4200; --gold: #fff794; --stone: #decece; --stone-d: #bdbdbd; --ink: #42525a;
+  --white: #ffffff; --black: #000000;
+}
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); }
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; background-color: var(--gold); }
+.abs { position: absolute; }
+.fill { left: 0; top: 0; width: 100%; height: 100%; }
+.full { width: 100%; height: 100%; }
+.pass { pointer-events: none; }
+.grow { flex: 1; }
+
+.ready { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stage { width: 100%; height: 468.288px; flex-shrink: 0; }
+.page { position: relative; width: 100%; height: 468.288px; }
+
+/* ---- the GBA screen ------------------------------------------------------------------------------------------- */
+.gba { position: absolute; left: 8.672px; top: 21.68px; width: 520.32px; height: 346.88px; overflow: hidden; }
+.hit { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; }
+.hit:pressed { background-color: #ffffff66; }
+.corner { width: 17.344px; height: 17.344px; }
+.tl { left: 0; top: 0; }
+.tr { right: 0; top: 0; }
+.bl { left: 0; bottom: 0; }
+.br { right: 0; bottom: 0; }
+.plate { width: 69.376px; height: 69.376px; }
+.shoulder:pressed { background-color: transparent; transform: scale(.9); }
+
+.namebar { padding: 2.168px; background-color: var(--white); border: 2.168px solid var(--black); border-radius: 6.504px; }
+.barin { flex: 1; flex-direction: row; justify-content: center; align-items: center; background-color: var(--black);
+  border: 2.168px solid #9c8c8c; border-radius: 4.336px; }
+.bar-t { font-size: 32.52px; line-height: 1; }
+.bar-t.bold { text-shadow: 2.168px 2.168px 0 var(--deep); }
+
+/* MAP */
+.linkhead { position: absolute; width: 34.688px; height: 34.688px; }
+.head { width: 34.688px; height: 34.688px; }
+.zclip { left: 0; top: 17.344px; width: 520.32px; height: 242.816px; overflow: hidden; }
+.zclip.low { height: 268.832px; }
+.zscroll { left: 0; top: 0; width: 520.32px; height: 555.008px; }
+.zpic { width: 520.32px; height: 555.008px; }
+.zframe { left: 0; top: 0; width: 520.32px; height: 346.88px; }
+.zframe.low { top: 8.672px; }
+
+.floors { left: 0; width: 195.12px; height: 138.752px; }
+.floor { left: 34.688px; top: 0; width: 69.376px; height: 34.688px; }
+.dlink { left: 52.032px; }
+.ditem { opacity: .22; }
+.ditem.have { opacity: 1; }
+.dinfo { justify-content: center; align-items: center; gap: 10.84px; }
+.dfloor { font-size: 82.384px; line-height: 1; }
+.dnote { font-size: 28.184px; line-height: 1; color: var(--ice); }
+.dnote.here { color: var(--gold); }
+.dnote.boss { color: var(--orange); }
+.dkeys { flex-direction: row; align-items: center; gap: 8.672px; margin-top: 6.504px; }
+.dkey { width: 34.688px; height: 34.688px; }
+.dkeys-t { font-size: 32.52px; line-height: 1; }
+
+/* GEAR and ITEMS */
+.count { font-size: 26.016px; line-height: 1; text-align: center; text-shadow: 2.168px 2.168px 0 var(--black); }
+.ammo { font-size: 26.016px; line-height: 1; color: var(--gold); text-shadow: 2.168px 2.168px 0 var(--black); }
+.worn { background-color: var(--ice); border-radius: 6.504px; }
+.disc { background-color: var(--white); border-radius: 19.512px; }
+.tag { justify-content: center; align-items: center; background-color: var(--white); border: 2.168px solid var(--ink);
+  border-radius: 6.504px; }
+.tag-l { font-size: 17.344px; line-height: 1; color: var(--ink); }
+.tag-v { font-size: 28.184px; line-height: 1; color: var(--blue); }
+
+/* ---- the row under the screen --------------------------------------------------------------------------------- */
+/* One row, exactly as wide as the name bar above it (x 16..232): the page's own buttons on the left, the four tabs
+   on the right. */
+.actrow { position: absolute; left: 34.688px; top: 392.408px; width: 273.168px; height: 43.36px; flex-direction: row; gap: 4.336px; }
+.act { height: 43.36px; min-height: 0; min-width: 0; flex-shrink: 0; flex-direction: row; justify-content: center;
+  align-items: center; gap: 4.336px; margin: 0; padding: 0 2.168px; background-color: var(--white);
+  border: 2.168px solid var(--ink); border-radius: 6.504px; }
+.act:pressed { background-color: var(--ice); }
+.act-t { font-size: 23.848px; line-height: 1; color: var(--blue); }
+.act.grow { flex: 1; }
+.act.side { width: 82.384px; }
+.act.off { background-color: var(--stone); }
+.act.off .act-t { color: var(--ink); }
+.act.dim { opacity: .45; }
+.act.on { background-color: var(--ice); border: 2.168px solid var(--blue); }
+.act-glyph { width: 34.688px; height: 34.688px; }
+.info { height: 43.36px; justify-content: center; align-items: center; padding: 0 6.504px; background-color: var(--black);
+  border: 2.168px solid var(--stone-d); border-radius: 6.504px; }
+.info-t { font-size: 19.512px; line-height: 1; text-align: center; white-space: normal; }
+
+/* ---- tabs ----------------------------------------------------------------------------------------------------- */
+/* Pictures from the ROM; the page's name is on its ribbon. The border keeps one width so nothing moves. */
+.nav { position: absolute; left: 316.528px; top: 392.408px; width: 186.448px; height: 43.36px; flex-direction: row; gap: 4.336px; }
+.tab { position: relative; width: 43.36px; height: 43.36px; min-height: 0; min-width: 0; flex-shrink: 0; margin: 0;
+  padding: 0; justify-content: center; align-items: center; background-color: var(--sky);
+  border: 3.035px solid var(--purple); border-radius: 6.504px; }
+.tab:pressed { background-color: var(--ice); }
+.tab.on { background-color: var(--white); border: 3.035px solid var(--orange); }
+.tab.cog.on { background-color: var(--sky); } /* the cog is white: it needs the blue to stay readable */
+.tabicon { width: 34.688px; height: 34.688px; }
+/* Placed from the tab's outer edge. The heart is 32 px in 41.626px (exactly 3 device px to a pixel); the sword's art
+   sits low in its 32 x 40 picture, centred on (16, 28). */
+.tabheart { position: absolute; left: 0.867px; top: 0.867px; width: 41.626px; height: 41.626px; }
+.tabsword { position: absolute; left: -13.008px; top: -39.024px; width: 69.376px; height: 86.72px; }
+.cog-i { width: 28px; height: 28px; image-rendering: auto; }
+
+/* ---- Settings ------------------------------------------------------------------------------------------------- */
+.settings { position: absolute; left: 26.016px; top: 6.504px; width: 485.632px; height: 377.232px; gap: 10.84px; padding: 15.176px;
+  background-color: var(--stone); border: 4.336px solid var(--ink); border-radius: 13.008px; }
+.set-head { height: 39.024px; flex-shrink: 0; justify-content: center; align-items: center; background-color: var(--sky);
+  border: 2.168px solid var(--purple); border-radius: 6.504px; }
+.set-head-t { font-size: 32.52px; line-height: 1; text-shadow: 2.168px 2.168px 0 var(--navy); }
+.opt { height: 65.04px; flex-shrink: 0; margin: 0; padding: 0 13.008px; flex-direction: row; align-items: center; gap: 8.672px;
+  background-color: var(--black); border: 2.168px solid var(--stone-d); border-radius: 8.672px; }
+.opt:pressed { background-color: var(--deep); }
+.opt-text { flex: 1; justify-content: center; gap: 2.168px; }
+.opt-title { font-size: 30.352px; line-height: 1; }
+.opt-desc { font-size: 21.68px; line-height: 1; color: var(--stone-d); }
+.pill { width: 125.744px; height: 39.024px; flex-shrink: 0; justify-content: center; align-items: center;
+  background-color: var(--ink); border-radius: 19.512px; }
+.pill.on { background-color: var(--blue); }
+.pill-t { font-size: 26.016px; line-height: 1; white-space: nowrap; }
+.act.back { height: 47.696px; }
+
+/* ---- waiting -------------------------------------------------------------------------------------------------- */
+.waiting { position: absolute; left: 0; top: 0; width: 100%; height: 100%; justify-content: center;
+  align-items: center; gap: 12px; }
+.boot-title { font-size: 28px; line-height: 31px; color: var(--navy); }
+.boot-sub { font-size: 18px; color: var(--purple); }
+.boot-open { width: 195.12px; }

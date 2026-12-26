@@ -1,9 +1,10 @@
--- Fire Emblem: The Sacred Stones (GBA, USA BE8E) companion: the game's own unit screen (Personal data / Items / Weapon
+-- Fire Emblem: The Sacred Stones (GBA, USA BE8E, Europe BE8P) companion: the game's own unit screen (Personal data / Items / Weapon
 -- and support level, 1/3 .. 3/3), the army list, the convoy (Supply) and the chapter Status, joined by left / right
 -- plates. Names, portraits, mini portraits and item icons are read from the player's ROM at run time.
 -- RAM / ROM map and how it was found: NOTES.md.
 
 local CODE = "BE8E"
+local CODES = { ["BE8E"] = true, ["BE8P"] = true }   -- both releases; RELEASES below has their ROM tables
 actions = actions or {}
 
 -- RAM
@@ -13,12 +14,20 @@ local CHAP = 0x0202BCF0          -- +0 play time (frames), +8 funds, +0xE chapte
 local CONVOY, NCONVOY = 0x0203A81C, 100
 local BATTLE = 0x0203A4EC        -- the battle struct the game fills for the unit on its stat screen / forecast
 
--- ROM (USA)
-local HBASE, HROOTP, TEXT = 0x0815A72C, 0x0815D488, 0x0815D48C
-local CHARS, ITEMS = 0x08803D30, 0x08809B10
-local PORTRAITS = 0x088ACBC4
-local ICONS, ICONPAL, SYMPAL = 0x085926F4, 0x085996F4, 0x08599714   -- items / weapon-type + affinity symbols
-local CHAPTERS, CHSTRIDE = 0x088B0890, 0x94
+-- ROM, per release. RAM is the same in both: every RAM address above is used by the same code in each ROM.
+-- Europe addresses were read from the literal pools of the same functions in the Europe ROM (2026-11-30).
+local RELEASES = {
+  BE8E = { hbase = 0x0815A72C, hrootp = 0x0815D488, text = 0x0815D48C, chars = 0x08803D30, items = 0x08809B10,   -- USA
+           portraits = 0x088ACBC4, icons = 0x085926F4, iconpal = 0x085996F4, sympal = 0x08599714, chapters = 0x088B0890 },
+  BE8P = { hbase = 0x08356004, hrootp = 0x0835B8A8, text = 0x0835B8AC, chars = 0x08EFFFCC, items = 0x08F05DAC,   -- Europe
+           portraits = 0x08FA8E60, icons = 0x087A39C0, iconpal = 0x087AA9C0, sympal = 0x087AA9E0, chapters = 0x08FACB2C },
+}
+local REL = RELEASES[mem.read(0x080000AC, 4)] or RELEASES[CODE]
+local HBASE, HROOTP, TEXT = REL.hbase, REL.hrootp, REL.text
+local CHARS, ITEMS = REL.chars, REL.items
+local PORTRAITS = REL.portraits
+local ICONS, ICONPAL, SYMPAL = REL.icons, REL.iconpal, REL.sympal   -- items / weapon-type + affinity symbols
+local CHAPTERS, CHSTRIDE = REL.chapters, 0x94
 
 local HIDDEN = "?????????"
 local WTYPES = { "Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark" }
@@ -376,7 +385,7 @@ end
 
 function update(ui)
   tick = tick + 1
-  if mem.read(0x080000AC, 4) ~= CODE then
+  if not RELEASES[mem.read(0x080000AC, 4)] then
     return { ready = false, waiting = true, wrongRom = mem.u32(0x08000000) ~= 0 }
   end
   local list = army()
@@ -517,4 +526,69 @@ function actions.give(k, ci)
     end
   end
   return { set = { note = ok and (u.name .. " received " .. item(v & 0xFF).name .. ".") or ("Not changed: " .. tostring(why)), cv = -1 } }
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Fire Emblem - The Sacred Stones (USA, Australia), BE8E v0, CRC32 A47246AE); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["BE8E"] = {
+    { 0x08803D30, "000019001B001D00" },
+    { 0x08809B30, "0000000054030404" },
+    { 0x088B0890, "C8321C0801000203" },
+  },
+  -- Europe (CRC32 B3005195)
+  ["BE8P"] = {
+    { 0x08F00000, "F401500201020200" },   -- character 1 (entry 0 is a blank placeholder here)
+    { 0x08F05DCC, "000000003603E603" },
+    { 0x08FACB2C, "E0E93C0801000203" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Fire Emblem: The Sacred Stones (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Fire Emblem: The Sacred Stones (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end
+
+
+-- ---- tab bar state (2026-11-30): the unit screen's three pages light UNIT; the gear lights on Settings ---------------
+do
+  local realUpdate = update
+  local TAB = { personal = "personal", items = "personal", weapons = "personal" }
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" then
+      local page = (ui and ui.page) or "personal"
+      out["nav_" .. (TAB[page] or page)] = true
+    end
+    return out
+  end
 end

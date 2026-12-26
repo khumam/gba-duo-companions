@@ -294,3 +294,48 @@ function actions.toggle(id)
   if mem.u8(owned) & bit == 0 then return end
   mem.write8(active, mem.u8(active) ~ bit)
 end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Metroid - Zero Mission (USA), BMXE v0, CRC32 5C61A844); another revision, region or a patched ROM that moved them is turned down.
+-- PROBE_TRUSTED: other releases the pack was made for, let through on their game code (not fingerprinted here).
+local PROBE_BYTES = {
+  ["BMXE"] = {
+    { 0x084470E0, "100028000F000000" },
+    { 0x0844E27C, "100008000F000000" },
+    { 0x0840E100, "3333333311211211" },
+  },
+}
+local PROBE_TRUSTED = { ["BMXP"] = true, ["BMXJ"] = true }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Metroid: Zero Mission (USA, Europe, Japan). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Metroid: Zero Mission (USA, Europe, Japan)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
+end

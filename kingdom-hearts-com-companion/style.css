@@ -1,0 +1,97 @@
+/* The pause menu's windows (art/ui.py) with live values on top. 2.168px = one game pixel;
+   python3 ../skills/tools/packkit/css.py . writes style.css. */
+@font-face { font-family: KH; src: url("assets/fonts/KHMenu.ttf"); }
+@font-face { font-family: KHBold; src: url("assets/fonts/KHMenuBold.ttf"); }
+
+.shell {
+  width: 100%; height: 100%; display: stack;
+  color: #ffffff; font-family: KH; background: #08184a;
+}
+.main { width: 537.664px; height: 468.288px; position: relative; }
+.stage, .page { width: 537.664px; height: 468.288px; }
+.page { position: relative; background-size: 537.664px 468.288px; background-repeat: no-repeat; }
+.pg-status { background-image: url("assets/ui/status.png"); }
+.pg-decks { background-image: url("assets/ui/decks.png"); }
+.pg-cards { background-image: url("assets/ui/cards.png"); }
+.pg-map { background-image: url("assets/ui/map.png"); }
+.pg-battle { background-image: url("assets/ui/battle.png"); }
+.pg-floors { background-image: url("assets/ui/floors.png"); }
+
+/* one font pixel per game pixel, the game's one-pixel drop shadow */
+text { font-size: 21.68px; line-height: 21.68px; white-space: nowrap; text-shadow: 2.168px 2.168px 0 #21213a; }
+.bold { font-family: KHBold; }
+.big { font-size: 43.36px; line-height: 43.36px; }
+.center { text-align: center; }
+.right { text-align: right; }
+.one-line { overflow: hidden; text-overflow: ellipsis; }
+.wrap { white-space: normal; line-height: 23.848px; }
+.muted { color: #9c9c9c; }
+.value { text-shadow: 2.168px 0 0 #000000, -2.168px 0 0 #000000, 0 2.168px 0 #000000, 0 -2.168px 0 #000000; }
+
+.tap:pressed { opacity: .7; }
+
+/* HP gauge */
+.gauge { background: #212121; }
+.gauge-fill { height: 100%; background: #5ad621; }
+
+/* card trays */
+.mini-grid { display: grid; grid-template-columns: repeat(3, 56.368px); gap: 0px; column-gap: 2.168px; align-content: start; }
+.cell { width: 56.368px; height: 73.712px; position: relative; }
+.ring.selected { border: 2.168px solid #ff8400; border-radius: 6.504px; }
+.track { position: relative; }
+
+.deck-list, .stock-list { gap: 0px; }
+.deck-entry { width: 320.864px; height: 93.224px; position: relative; }
+.stock-row { width: 91.056px; height: 23.848px; position: relative; margin-bottom: 2.168px; }
+.stock-row.faded { opacity: .55; }
+
+/* world map */
+.world-frame { display: stack; justify-items: center; align-items: center; overflow: hidden; }
+.world-zoom { height: 100%; max-width: 100%; position: relative; display: stack; }
+.world-art { width: 100%; height: 100%; object-fit: fill; }
+.world-marker { position: absolute; width: 43.36px; height: 52.032px; margin-left: -21.68px; margin-top: -45.528px; }
+.world-empty-sprite { width: 173.44px; height: 208.128px; }
+
+.empty { align-items: center; gap: 6.504px; }
+.empty-title { color: #ffef00; font-family: KHBold; }
+.body { white-space: normal; text-align: center; }
+
+/* the menu's pointed buttons */
+.navigation { gap: 2.168px; }
+.tab { width: 104.064px; height: 39.024px; background-size: 104.064px 39.024px; background-repeat: no-repeat; }
+.tab-status { background-image: url("assets/ui/tab-status-off.png"); }
+.tab-status.selected { background-image: url("assets/ui/tab-status-on.png"); }
+.tab-decks { background-image: url("assets/ui/tab-decks-off.png"); }
+.tab-decks.selected { background-image: url("assets/ui/tab-decks-on.png"); }
+.tab-cards { background-image: url("assets/ui/tab-cards-off.png"); }
+.tab-cards.selected { background-image: url("assets/ui/tab-cards-on.png"); }
+.tab-map { background-image: url("assets/ui/tab-map-off.png"); }
+.tab-map.selected { background-image: url("assets/ui/tab-map-on.png"); }
+.tab-battle { background-image: url("assets/ui/tab-battle-off.png"); }
+.tab-battle.selected { background-image: url("assets/ui/tab-battle-on.png"); }
+.tab-battle.inactive { background-image: url("assets/ui/tab-battle-dim.png"); pointer-events: none; }
+.tab:pressed { opacity: .7; }
+
+/* sleights, World Cards and the Journal */
+.rows { gap: 0px; }
+.lines { gap: 0px; }
+.lines text { height: 23.848px; line-height: 23.848px; }
+.sleight-row { width: 188.616px; height: 28.184px; position: relative; }
+.sleight-row .ring.selected { border: 2.168px solid #ffde00; border-radius: 6.504px; }
+.floor-grid { display: grid; grid-template-columns: repeat(4, 130.08px); gap: 0px; align-content: start; }
+.floor-cell { width: 130.08px; height: 99.728px; position: relative; }
+.floor-detail { background: #00000099; }
+.cat { width: 179.944px; height: 32.52px; position: relative; }
+.jrow { width: 316.528px; height: 23.848px; position: relative; }
+.ink { color: #394263; text-shadow: 2.168px 2.168px 0 #c6cbde; }
+.ink.locked { color: #8c94ad; }
+.dark { color: #4a2100; text-shadow: 2.168px 2.168px 0 #ffe773; }
+
+/* waiting: the menu's navy with its two cobalt rails */
+.waiting {
+  width: 537.664px; height: 468.288px; justify-content: center; align-items: center;
+  background-image: url("assets/ui/waiting.png"); background-size: 537.664px 468.288px; background-repeat: no-repeat;
+}
+.wt { align-items: center; gap: 10px; padding: 0px 20px; }
+.wt-title { width: 330px; font-family: KHBold; font-size: 28px; line-height: 31px; white-space: normal; text-align: center; }
+.wt-sub { font-size: 18px; line-height: 22px; color: #b5c6e7; }

@@ -42,6 +42,9 @@ const navbar = (i) => {
   ]);
 };
 
+const zoomKey = (step, label) =>
+  button("zoom-key", { zoom: step, state: "mapZoom" }, [text("zoom-key-t", label)]);
+
 const banner = (label, extra = "", end = true) =>
   box(`banner ${extra}`.trim(), [text("banner-text", label), grow(), ...(end ? [img("banner-end", ui("banner-end"))] : [])]);
 
@@ -79,7 +82,7 @@ const mapPage = box("content content-map", [
     text("banner-text banner-room", "{map.room}"),
     img("banner-end", ui("banner-end")),
   ]),
-  box("map-frame", [
+  box("map-wrap", [box("map-frame", [
     box("map-pan", [
       img("map-img", "$map.image"),
       box("map-dim", []),
@@ -89,6 +92,9 @@ const mapPage = box("content content-map", [
       }),
     ], { visibleIf: "$map.has" }),
     box("map-empty", [text("map-empty-text", "{map.status}")], { visibleIf: "$map.none" }),
+  ], { zoom: { min: 1, max: 3, state: "mapZoom" } }),
+    // pinch / drag on the map, or these keys (app 1.0.3+; older apps show the map at 1x)
+    box("zoom-ctl", [zoomKey("out", "-"), zoomKey("in", "+")], { visibleIf: "$map.has" }),
   ]),
   list("hatches", "$hatches", hatch),
 ]);
@@ -181,9 +187,8 @@ const layout = box("screen-root", [
       box("boot", [
         box("boot-logo", [img("logo-img", "$logo")], { visibleIf: "$hasLogo" }),
         box("boot-plate", [text("boot-title", "{waitTitle}")], { visibleIf: "$noLogo" }),
-        text("boot-sub", "{waitSub}"),
+        text("boot-sub", "GBA Duo companion pack"),
       ]),
-      box("strip", [text("strip-text", "Waiting for a loaded save.")]),
     ]),
   ], { visibleIf: "$waiting" }),
   box("shell", [
@@ -200,5 +205,30 @@ const layout = box("screen-root", [
   ], { visibleIf: "$ready" }),
 ], { id: "screen" });
 
+
+// The waiting screen's OPEN button (ui.openEarly = "1"; main.lua's update() wrapper opens the pages).
+function addOpenButton(root) {
+  const find = (n) => {
+    if (Array.isArray(n)) { for (const v of n) { const r = find(v); if (r) return r; } return null; }
+    if (n && typeof n === "object") {
+      if (n.visibleIf === "$waiting" && n.type === "box" && n.children && n.children.length) return n;
+      for (const v of Object.values(n)) { const r = find(v); if (r) return r; }
+    }
+    return null;
+  };
+  const holder = (n) => {
+    // the box holding the first text (the card with the title), so OPEN sits with it
+    for (const c of n.children || []) if (c && c.type === "text" && c.class) return n;
+    for (const c of n.children || []) if (c && typeof c === "object") { const r = holder(c); if (r) return r; }
+    if (n.child && typeof n.child === "object") return holder(n.child);
+    return null;
+  };
+  let box = find(root);
+  box = box && (holder(box) || box);
+  if (box && !box.children.some((c) => c && c.class === "wait-open"))
+    box.children.push({ type: "button", class: "wait-open", onClick: [{ set: { openEarly: "1" } }],
+                        children: [{ type: "text", class: "boot-title wait-open-t", text: "OPEN" }] });
+}
+addOpenButton(layout);
 fs.writeFileSync(new URL("../layout.json", import.meta.url), JSON.stringify(layout, null, 2) + "\n");
 console.log("ok");

@@ -23,6 +23,11 @@ local RELEASES = {
     tiles = 0x083EF458, palette = 0x083EF118,
     maps = { [0] = 0x083F06D8, 0x083F0938, 0x083F0A48, 0x083F0B2C },
   },
+  -- LeafGreen Rev 1 (1.1, BPGE version 1): the same graphics, 0x70 further on.
+  ["BPGE1"] = {
+    tiles = 0x083EF4C8, palette = 0x083EF188,
+    maps = { [0] = 0x083F0748, 0x083F09A8, 0x083F0AB8, 0x083F0B9C },
+  },
 }
 
 M.REGIONS = { [0] = "KANTO", "SEVII 1-2-3", "SEVII 4-5", "SEVII 6-7" }

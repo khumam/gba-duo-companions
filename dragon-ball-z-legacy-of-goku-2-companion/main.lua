@@ -1,27 +1,47 @@
--- Dragon Ball Z: The Legacy of Goku II (USA, ALFE) companion.
+-- Dragon Ball Z: The Legacy of Goku II (USA ALFE, Europe ALFP) companion.
 -- Addresses were found with a headless mGBA run on the real ROM and a save at East District 439;
 -- see NOTES.md for how, and for what is still open (techniques, options).
 
 local GAME      = "ALFE"
-local CHARS     = 0x03000E9C   -- six character structs, 0x1C bytes apart (Gohan, Piccolo, Vegeta, Trunks, Goku, Hercule)
+-- Europe (ALFP, En/Fr/De/Es/It), checked 2026-11-30 with the USA save loaded in both: the save block sits 0x21C later in
+-- IWRAM; the text tables hold five languages side by side (English first): items 40 bytes (5 names, 5 descriptions),
+-- technique tables 20 bytes per character, quests 32 bytes (start, end, 5 texts; the kind sits 4 bytes before).
+local GAMES     = { ALFE = true, ALFP = true }
+local EU        = mem.read(0x080000AC, 4) == "ALFP"
+local RAM_EU    = EU and 0x21C or 0
+local CHARS     = 0x03000E9C + RAM_EU   -- six character structs, 0x1C bytes apart (Gohan, Piccolo, Vegeta, Trunks, Goku, Hercule)
 local STRIDE    = 0x1C
-local INV       = 0x03000FBC   -- inventory: one byte per slot, 45 slots
-local QDONE     = 0x03000F9A   -- finished quests, one bit per quest, most significant bit first
+local INV       = 0x03000FBC + RAM_EU   -- inventory: one byte per slot, 45 slots
+local QDONE     = 0x03000F9A + RAM_EU   -- finished quests, one bit per quest, most significant bit first
 local ITAB      = 0x080E2930   -- item table: name ptr, description ptr per entry
 local QTAB      = 0x086D68E8   -- quest table: 16 bytes per entry (text ptr, kind, ...)
-local EXPT      = 0x081D9830   -- experience needed for level n, u32 at EXPT + 4n
+local EXPT      = EU and 0x0802A69C or 0x081D9830   -- experience needed for level n, u32 at EXPT + 4n
 local NQUEST    = 42
-local FLAGS     = 0x03000F44   -- event flags, one bit each, least significant bit first: flag id n is bit (n & 7) of byte n >> 3 here
+local FLAGS     = 0x03000F44 + RAM_EU   -- event flags, one bit each, least significant bit first: flag id n is bit (n & 7) of byte n >> 3 here
 local QUEST_TEXTS = 43         -- quest texts; the start / end records of text t are in table entry t - 1 (the table is shifted by one)
 local NSLOT     = 45
 local ROSTER    = { "Gohan", "Piccolo", "Vegeta", "Trunks", "Goku" }
 -- techniques: each character has a melee and two energy techniques, the name / description pointers sit in tables of five (one per
 -- character, in roster order) in the ROM. Byte +0x14 of the character struct unlocks them: bit 2 the melee, bit 3 the first energy, bit 4 the second.
-local TECH = {
+local TECH = EU and {
+  { kind = "melee",  bit = 2, names = 0x086C9C88, descs = 0x086C9CEC, lockName = 0x086C9C24, lockDesc = 0x086C9C38 },
+  { kind = "energy", bit = 3, names = 0x086C9D50, descs = 0x086C9DB4, lockName = 0x086C9C4C, lockDesc = 0x086C9C60 },
+  { kind = "energy", bit = 4, names = 0x086C9E18, descs = 0x086C9E7C, lockName = 0x086C9C4C, lockDesc = 0x086C9C60 },
+} or {
   { kind = "melee",  bit = 2, names = 0x080E2AB4, descs = 0x080E2AC8, lockName = 0x080E2AA0, lockDesc = 0x080E2AA4 },
   { kind = "energy", bit = 3, names = 0x080E2ADC, descs = 0x080E2AF0, lockName = 0x080E2AA8, lockDesc = 0x080E2AAC },
   { kind = "energy", bit = 4, names = 0x080E2B04, descs = 0x080E2B18, lockName = 0x080E2AA8, lockDesc = 0x080E2AAC },
 }
+local TSTRIDE = EU and 20 or 4   -- bytes per character in a technique table
+-- items: name / description pointer of table entry e
+local function itemName(e) return EU and mem.u32(0x086C94F4 + 40 * e) or mem.u32(ITAB + 8 * e) end
+local function itemDesc(e) return EU and mem.u32(0x086C94F4 + 40 * e + 20) or mem.u32(ITAB + 8 * e + 4) end
+-- quests: text t, and the kind / start / end of text t (USA: the record before; Europe: the kind 4 bytes before its record)
+local function questText(t) return EU and mem.u32(0x086D129C + 32 * t + 8) or mem.u32(QTAB + 16 * t) end
+local function questRec(t)
+  if EU then local r = 0x086D129C + 32 * t; return mem.u32(r - 4), mem.u32(r), mem.u32(r + 4) end
+  local r = QTAB + 16 * (t - 1); return mem.u32(r + 4), mem.u32(r + 8), mem.u32(r + 12)
+end
 
 -- inventory slot -> item table entry (slot 0 is the world-map capsule, which the table keeps last;
 -- table entry 15, the Senzu Bean, has no slot, entry 44 is that capsule, 45 the Dragon Radar)
@@ -140,7 +160,7 @@ local function techniques(i, a)
   local flags, out = mem.u8(a + 0x14), {}
   for k, t in ipairs(TECH) do
     local locked = (flags >> t.bit) & 1 == 0
-    local np, dp = t.names + 4 * (i - 1), t.descs + 4 * (i - 1)
+    local np, dp = t.names + TSTRIDE * (i - 1), t.descs + TSTRIDE * (i - 1)
     if locked then np, dp = t.lockName, t.lockDesc end
     out[k] = { name = str(mem.u32(np)), desc = str(mem.u32(dp)), locked = locked }
   end
@@ -166,7 +186,7 @@ local function member(i)
 end
 
 function update(ui)
-  if mem.read(0x080000AC, 4) ~= GAME then
+  if not GAMES[mem.read(0x080000AC, 4)] then
     return { ready = false, waiting = true }
   end
   -- (the title and file-select screens leave default values in RAM, but nobody has the joined flag there, so the party stays empty)
@@ -197,7 +217,7 @@ function update(ui)
       local e = entry(slot)
       local mx = stackMax(e)
       items[#items + 1] = {
-        slot = slot, name = str(mem.u32(ITAB + 8 * e)),
+        slot = slot, name = str(itemName(e)),
         count = n .. "/" .. mx, hasCount = mx > 1,
         icon = "asset:gfx/i" .. slot .. ".png",
       }
@@ -213,7 +233,7 @@ function update(ui)
   if ipos > 0 then
     local it = items[ipos]
     local e = entry(it.slot)
-    local desc = str(mem.u32(ITAB + 8 * e + 4))
+    local desc = str(itemDesc(e))
     detail = { slot = it.slot, name = it.name, desc = desc, big = "asset:gfx/b" .. it.slot .. ".png",
                prompt = it.name, sub = desc, canUse = false, noUse = true }
     local kind = capsule(it.slot)
@@ -240,11 +260,11 @@ function update(ui)
   local KIND = { [0] = "main", "side", "other" }
   local active = {}
   for t = 0, QUEST_TEXTS - 1 do
-    local rec = QTAB + 16 * (t - 1)
-    local sx, ex = expr(mem.u32(rec + 8)), expr(mem.u32(rec + 12))
+    local kindId, sp, ep = questRec(t)
+    local sx, ex = expr(sp), expr(ep)
     if sx and ex and evalExpr(sx) and not evalExpr(ex) then
-      local text = str(mem.u32(QTAB + 16 * t))
-      local kind = KIND[mem.u32(rec + 4)] or "other"
+      local text = str(questText(t))
+      local kind = KIND[kindId] or "other"
       if text ~= "" then active[#active + 1] = { text = text, kind = kind, main = kind == "main", side = kind == "side", other = kind == "other" } end
     end
   end
@@ -255,7 +275,7 @@ function update(ui)
   for q = 0, NQUEST - 1 do
     local byte = mem.u8(QDONE + (q >> 3))
     if (byte >> (7 - (q & 7))) & 1 == 1 then
-      done[#done + 1] = { text = str(mem.u32(QTAB + 16 * q)) }
+      done[#done + 1] = { text = str(questText(q)) }
     end
   end
 
@@ -286,4 +306,54 @@ function actions.use(slot, who)
   if count == 0 or v >= 100 then return end
   mem.write8(a, math.min(100, v + amount))
   mem.write8(INV + slot, count - 1)
+end
+
+-- ---- probe(): can this pack read this ROM? ------------------------------------------------------------------------
+-- The app asks once when the game starts (app versions without it never call this) and, on a no, shows the
+-- reason instead of wrong numbers. The bytes below are what this pack's ROM tables hold in the dump it was made
+-- from (Dragon Ball Z - The Legacy of Goku II (USA), ALFE v0, CRC32 204142E1); another revision, region or a patched ROM that moved them is turned down.
+local PROBE_BYTES = {
+  ["ALFE"] = {
+    { 0x080E2930, "462E0E08522E0E08" },
+    { 0x086D68E8, "8C6B6D0800000000" },
+    { 0x081D9830, "E021000300000000" },
+  },
+  -- Europe (CRC32 20684433)
+  ["ALFP"] = {
+    { 0x086C94F4, "C6AD6C08D2AD6C08" },
+    { 0x086D129C, "7C106D087F106D08" },
+    { 0x0802A69C, "7013000300000000" },
+  },
+}
+local PROBE_TRUSTED = { }
+
+function probe()
+  local checks = PROBE_BYTES[game.code]
+  if not checks then
+    if PROBE_TRUSTED[game.code] then return true end
+    return false, "This pack is made for Dragon Ball Z: The Legacy of Goku II (USA or Europe). This ROM is " .. game.code .. "."
+  end
+  for _, c in ipairs(checks) do
+    local want = c[2]:gsub("..", function(h) return string.char(tonumber(h, 16)) end)
+    if mem.read(c[1], #want) ~= want then
+      return false, "This copy of the game isn't the one the pack was made for (Dragon Ball Z: The Legacy of Goku II (USA or Europe)): it may be another "
+        .. "revision, a translation or a romhack."
+    end
+  end
+  return true
+end
+
+-- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
+-- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
+-- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
+-- update() has the game's data the normal pages take over by themselves.
+do
+  local realUpdate = update
+  function update(ui)
+    local out = realUpdate(ui)
+    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
+      out.waiting, out.ready, out.notReady = false, true, true
+    end
+    return out
+  end
 end

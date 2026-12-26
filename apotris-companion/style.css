@@ -1,0 +1,87 @@
+/* Apotris's menu window on the second screen. Source of style.css: write here in ap (1 ap = one game pixel = 2.168 dp
+   = 5 device pixels; the screen is 248 x 216 ap), then run  python3 ../skills/tools/packkit/css.py .
+   Colours the player can change (backdrop, panel, frame) come from main.lua; the rest are the game's two text colours:
+   white with a grey shadow, and grey with a near-black one. Fonts are the game's own (art/font.py): at 21.68px the big font
+   draws one font pixel per game pixel, at 17.344px four device pixels. */
+@font-face { font-family: "Apotris"; src: url("assets/fonts/Apotris.ttf"); }
+@font-face { font-family: "ApotrisSmall"; src: url("assets/fonts/ApotrisSmall.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Apotris"; font-size: 17.344px; line-height: 1; color: #ffffff;
+  text-shadow: 1.734px 1.734px 0 #525252; }
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; background-color: #213984; }
+.abs { position: absolute; margin: 0; }
+.ready, .page { padding: 0; }
+.page { position: relative; width: 100%; height: 100%; }
+
+.hit { padding: 0; margin: 0; min-width: 0; min-height: 0; background-color: transparent; border-width: 0;
+  border-radius: 0; flex-shrink: 0; }
+.hit:pressed { background-color: #ffffff22; }
+
+/* ---- title and alert ------------------------------------------------------------------------------------------ */
+.title { font-size: 21.68px; color: #636363; text-shadow: 2.168px 2.168px 0 #080808; }
+.alert { text-align: right; }
+
+/* ---- text -------------------------------------------------------------------------------------------------------- */
+.lbl { text-align: center; }
+.big { font-size: 21.68px; text-align: center; text-shadow: 2.168px 2.168px 0 #525252; }
+.s { font-family: "ApotrisSmall"; font-size: 21.68px; text-shadow: 2.168px 2.168px 0 #525252; }
+.head { text-align: center; }
+.center { text-align: center; }
+.off { color: #636363; text-shadow: 1.734px 1.734px 0 #080808; }
+
+/* ---- stats ------------------------------------------------------------------------------------------------------- */
+.col { flex-direction: column; gap: 0; padding: 0; overflow: visible; }
+.srow { position: relative; width: 182.112px; height: 26.016px; }
+.sval { text-align: right; }
+.tip { text-align: center; }
+.goal { text-align: right; }
+.track { overflow: hidden; }
+.blk { overflow: visible; }
+.slot { border: 2.168px solid #de5aef; border-radius: 4.336px; }
+.queue { flex-direction: column; gap: 8.672px; padding: 0; }
+.qrow { width: 69.376px; height: 34.688px; flex-shrink: 0; }
+.qpiece { width: 69.376px; height: 34.688px; }
+
+/* ---- records ----------------------------------------------------------------------------------------------------- */
+.mrow { position: relative; width: 177.776px; height: 37.94px; }
+.mrow .mname { color: #636363; text-shadow: 1.734px 1.734px 0 #080808; }
+.mrow.on .mname { color: #ffffff; text-shadow: 1.734px 1.734px 0 #525252; }
+.opts { flex-direction: row; justify-content: center; gap: 2.168px; padding: 0; }
+.opt { height: 23.848px; justify-content: center; align-items: center; }
+.opt .off { padding: 0 6.504px; }
+.rrow { position: relative; width: 320.864px; height: 39.024px; }
+.rval { text-align: right; }
+
+/* ---- profile ----------------------------------------------------------------------------------------------------- */
+.trow { position: relative; width: 182.112px; height: 30.352px; flex-shrink: 0; }
+.brow { position: relative; width: 286.176px; height: 32.52px; }
+.pieces { flex-direction: row; flex-wrap: wrap; gap: 6.504px 34.688px; padding: 0; align-content: flex-start; }
+.pcell { width: 69.376px; height: 34.688px; flex-shrink: 0; }
+
+/* ---- settings ---------------------------------------------------------------------------------------------------- */
+.orow { position: relative; width: 494.304px; height: 28.184px; flex-shrink: 0; }
+.oval { text-align: center; }
+.oval.wide { text-align: right; color: #636363; text-shadow: 1.734px 1.734px 0 #080808; }
+.oval.wide.on { color: #ffffff; text-shadow: 1.734px 1.734px 0 #525252; }
+
+/* ---- the pages, as words like the title menu ------------------------------------------------------------------- */
+.nav { padding: 0; }
+.tlabel { color: #636363; text-shadow: 1.734px 1.734px 0 #080808; }
+.tab.on .tlabel { color: #ffffff; text-shadow: 1.734px 1.734px 0 #525252; }
+.cog-i { image-rendering: auto; opacity: .45; }
+.tab.on .cog-i { opacity: 1; }
+
+/* ---- the game's Light Mode: black where it was white, white where it was grey ---------------------------------- */
+.light text { color: #000000; text-shadow: 1.734px 1.734px 0 #b5b5b5; }
+.light .s, .light .big, .light .title { text-shadow: 2.168px 2.168px 0 #b5b5b5; }
+.light .title, .light .off, .light .tlabel, .light .mrow .mname, .light .oval.wide { color: #ffffff; }
+.light .tab.on .tlabel, .light .mrow.on .mname, .light .oval.wide.on { color: #000000; }
+.light .hit:pressed { background-color: #00000022; }
+
+/* ---- waiting ----------------------------------------------------------------------------------------------------- */
+.waiting { justify-content: center; align-items: center; gap: 12px; }
+.boot-title { font-size: 28px; line-height: 31px; }
+.boot-sub { font-size: 18px; color: #949494; }
+.boot-open { width: 134.416px; height: 47.696px; justify-content: center; align-items: center; margin-top: 13.008px; }

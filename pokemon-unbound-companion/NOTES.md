@@ -64,3 +64,16 @@ found nothing outside SaveBlock1's 0xFF-filled bag area, so the flags are stored
 ## Offline check
 
 `lua` harness (scratchpad lh/run.lua) runs main.lua against a state file and the ROM and dumps update()'s table.
+
+## ROM icons (2026-12-07)
+- Item icons: 24x24 LZ77 tiles+palette table at 0x25A554, 728 entries (`pokemon-mockups/rom-icons.py`, finder `find-item-table.py`), index = item id; written to assets/items/<id>.png. Unused slots (the "?" picture) skipped. Not device-tested.
+- Badges: NOT found: the badge sheet near 0x3CD5E8 is not a badge sheet, hand-drawn badges kept.
+
+## Background (2026-12-07)
+All pages share the base `.page` stripe background; the per-page overrides for map, party, detail and battle were removed from style.css.
+
+Badges: still hand-drawn. ROM has only a 4-shape sheet near 0x3CD5E8 plus vanilla Hoenn tiles at 0x3CD3A0; the real Unbound badges are not in a table we found. Needs the Trainer Card on screen (VRAM dump) from a save or a state; a no-save New Game intro is too long to reach it in the harness.
+
+Badges (2026-12-07, update): replaced by the real ones. Trainer Card back (League Badges) is 8 OBJ sprites, 32x32 4bpp; dumped from VRAM/OAM in the harness with the player's save (Start > Trainer Card > A twice) and written to assets/badges/1..8.png (scaled 2x to 64x64). Order: top row 1-4, bottom row 5-8. Source ROM address of the tiles not traced; the earlier 'NOT found' line above is obsolete.
+
+Badge names (2026-12-07): this ROM carries the reworked gym scripts (0x1f15xxx-0x1f19xxx): Leaf (Mirskle), Vision (Vega), Wings (Alice), Fall (Mel), Battery (Galavan), Ring (Big Mo), Swamp (Tessy), Time (Benjamin). Matches the Trainer Card icon order. The old Darkness/Zap/Brawl names come from the older scripts still in the ROM.
