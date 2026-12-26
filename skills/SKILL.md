@@ -1,6 +1,6 @@
 ---
 name: gbaduo-companion-pack-design
-description: Use when adding a companion for a new game (from the player's ROM and save: headless harness, screenshots of the game's menus, memory map, ROM text and tables), or when creating, restyling or reviewing any GBADuo companion pack (manifest.json, layout.json, style.css, main.lua, assets) for a GBA/GBC game — choosing a visual style, building the screen layout, making it interactive (tap-to-detail, popups, equip, settings pills), adding Wide view / Ambient / markers through game.lua (metatile, layered and chunked 8bpp worlds, map-edge clamp, margin sprites), fitting any screen size, or deciding where sprites and icons come from (shipped PNGs, the player's ROM at runtime via gfx.*, or art drawn in code). Distilled from the Pokémon, Zelda Minish Cap, Golden Sun and Mega Man Zero packs and the app's current engine docs.
+description: Use when adding a companion for a new game (from the player's ROM and save: headless harness, screenshots of the game's menus, memory map with the autofind address finder, ROM text and tables), or when creating, restyling or reviewing any GBADuo companion pack (manifest.json, layout.json, style.css, main.lua, assets) for a GBA/GBC game — choosing a visual style, building the screen layout, making it interactive (tap-to-detail, popups, equip, settings pills), adding Wide view / Ambient / markers through game.lua (metatile, layered and chunked 8bpp worlds, map-edge clamp, margin sprites), fitting any screen size, or deciding where sprites and icons come from (shipped PNGs, the player's ROM at runtime via gfx.*, or art drawn in code). Distilled from the Pokémon, Zelda Minish Cap, Golden Sun and Mega Man Zero packs and the app's current engine docs.
 ---
 
 # GBADuo Companion Pack Design
@@ -38,7 +38,7 @@ agree. Generic "dark dashboard" packs read as foreign next to the game.
 | `theme-forest.css`, `art-kit-forest.mjs` | The ornate fantasy-forest design system (parchment/gold/moss, SVG→PNG art kit) |
 | `preview-pack.sh`, `PreviewRender.kt` | Render every page with the app's real engine on this Mac (no device), then analyse the PNGs |
 | `overview-sheet.py` | Tile a pack's screenshots into one labelled overview PNG (how to make it: "Overview sheet" below) |
-| `tools/` | `README.md` first: the toolkit (harness/play.py, ramdiff, textfind, gfxfind, packkit/run.lua, css.py, overview.sh) and finding addresses (`log()`, `gba-harness.c`, `ramsearch.py`, store/DMA/BIOS tracing), and the generators run on finished packs: `navkit.py` / `navkit_pokemon.py` (movable nav + Options row), `pixel_theme.py` / `apply_pixel_css.py` (Pokémon pixel-art restyle) |
+| `tools/` | `README.md` first: the toolkit (harness/play.py, ramdiff, textfind, gfxfind, packkit/run.lua, css.py, overview.sh), `autofind/` (one command that finds and proves addresses, see `autofind/AUTOFIND.md`) and finding addresses (`log()`, `gba-harness.c`, `ramsearch.py`, store/DMA/BIOS tracing), and the generators run on finished packs: `navkit.py` / `navkit_pokemon.py` (movable nav + Options row), `pixel_theme.py` / `apply_pixel_css.py` (Pokémon pixel-art restyle) |
 
 Engine details (selectors, properties, units, script limits) are in `docs/` (a bundled copy of the public docs; see
 `docs-site-and-simulator.md` for the page map) and in the GBA Duo app repo's
@@ -58,7 +58,8 @@ Past, FFVI and Metroid packs are worked examples (each pack's `NOTES.md` lists i
 2. **Screenshot the game's own menu screens**, every page and sub-page, into `art/ref/`. The pack is built **like
    these screens**: same panels, same order, same colours, same labels and fonts as close as the bundled fonts get.
    Sample the palette from the frames (`:root` tokens). Put the reference next to your render before calling it done.
-3. **Map the memory** (`tools/README.md` steps 3-6): the save block, every value the menus show, the ROM's name and
+3. **Map the memory**: run `tools/autofind` first ("Finding addresses with autofind" below), then do by hand only what
+   it could not prove (`tools/README.md` steps 3-6): the save block, every value the menus show, the ROM's name and
    stat tables, the EXP curve. Prove each address by writing it and screenshotting the game's screen.
 4. **Pages = the game's menu pages, in the game's order**, cycled by left / right plates at the bottom
    (`< PREV | PAGE + pips | NEXT >`, like the Pokemon / FFVI packs), plus a page the game has elsewhere when it
@@ -82,7 +83,45 @@ Past, FFVI and Metroid packs are worked examples (each pack's `NOTES.md` lists i
    convention); include alert / state variants as extra tiles. Write `NOTES.md` (ROM / RAM tables, what was checked
    where, what's not done). Not device-tested = say so.
 9. **Release** (when the player asks): bump `version`, zip without `art/`, `screenshoots/`, `NOTES.md`,
-   `preview-data.json`; add to `companions.json` and the README; set `minAppVersion` for newer features.
+   `scenarios.yaml`, `preview-data.json`; add to `companions.json` and the README; set `minAppVersion` for newer features.
+
+### Finding addresses with autofind (step 3, every new pack)
+
+One command finds and proves RAM addresses (u8/u16/u32) from a `scenarios.yaml` at the pack root; the file is also the
+record of how each value was found, so the next agent (or a second region) does not start over. Full reference:
+`tools/autofind/AUTOFIND.md`; example: `tools/autofind/scenarios.example.yaml`. Run from this repo's root with
+`python3 -I skills/tools/autofind/autofind.py`, harness at `/tmp/h/gba-harness` (build it first).
+
+1. `init <pack> --rom ... --save ...` writes the template. Fill it from what the **game's screen shows**: `boot.steps`
+   and `boot.ready` (a RAM gate that means "playing", never a save flag), `states` (the menu that shows the value:
+   `from` + `steps`), and `fields` (`name`, `type` u8/u16/u32, `known` = the number on screen, `range`, `read_in`).
+   Take `known` from screenshots of the menu you booted into; give `range` that **contains** `known`.
+2. `run <pack>` (about 10 s). Read the report: `proven` (identity + the game reads it + a write sticks, stable),
+   `likely`, `ambiguous` (several candidates, or two fields share one value), `not-found`. A field says what to add:
+   a second `known`, a `probes` action that changes only that field (spend, heal, equip), a different `read_in`.
+3. If the game saves in a way you can drive, add `save.menu` (`from: boot`, the button `steps` of START > Save > Yes,
+   found with `play.py` screenshots). autofind then writes a different value into every candidate, lets the game save
+   itself and reads the `.sav`: a value that lands in the file at the offset that held `known` is identity proof
+   without any checksum. Other `save` keys: `view` (`sav inspect FILE` says `swap8` / `xor:0xNN`), `ram` (auto: it
+   finds where the game keeps a copy of the save in RAM and uses it to cut floods; set `{offset, addr, length}` when
+   the report lists several copies), `checksum` (`sav checksum-find <pack>` asks the game when a patched save is
+   rejected).
+4. Mirrors: games often save from a copy a fixed distance from the variable they play on (Boktai +0x800, Mega Man
+   Battle Network 5 zenny `0x0200299C` and `0x020060CC`). The report lists both; **write both** in the pack's writes,
+   read the one that moves live. autofind learns that distance and prints it (`saved copy sits +0x800 ...`).
+5. `export <pack>` merges the proven fields into `gamedata.json`; `--status likely` includes the likely ones. What stays
+   `ambiguous` goes back to the manual tools, with the candidate list as the start, not from zero.
+6. Keep `scenarios.yaml` in the pack folder (it is excluded from the release zip, like `NOTES.md`) and copy the proven
+   addresses and the report's open items into `NOTES.md`.
+
+Party / slot games: list the same field for two neighbouring members (Arche and Claus level, HP, ...). autofind learns
+the record stride from the fields it proves and uses it to settle the ones that share a value (all level 26), Tales of
+Phantasia needed that. Keep `known` values different per member where the game shows different ones.
+
+Checks that bit: two fields with the same `known` (HP = max HP) cannot be told apart by values, give them different
+values or a probe; an HP the game recomputes on save never reaches the `.sav` (BN5), so a save round trip proves
+zenny / items, not HP; derived values show `derived` (writes revert), read-only is fine for display; per-game
+details (Save-menu steps, key, view) belong in that pack's `scenarios.yaml`, never in the tool.
 
 ### Lessons from the 2026-11 packs (engine and tooling)
 
@@ -263,6 +302,8 @@ section "In GBADuo packs": check a pack against its checklist before calling it 
 
 - **Waiting for a save.** `ready` that needs a magic string, "file loaded" flag or any value a save writes: the pack
   stays on the waiting screen in a new game (hit Drill Dozer, MMBN2/3, Tactics Ogre, FF Dawn of Souls). See "Live, never save-gated".
+- Hunting addresses by hand before running `tools/autofind`: it proves most fields in seconds and records how in
+  `scenarios.yaml`. Search by hand only what its report leaves `ambiguous` / `not-found`.
 - Copying the forest theme onto a game that doesn't look like a forest. The forest
   system (`theme-forest.css`) is one example; the method is "sample the game's UI".
 - Shipping third-party sprites when the ROM can draw them (legal risk, bigger zip).

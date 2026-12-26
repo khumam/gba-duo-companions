@@ -1,0 +1,35 @@
+# 2026-12-23: the pack no longer depends on this file for its addresses: they are in NOTES.md (pointer table,
+# HP at navi +0x40, bugfrags and zenny in stats). Kept as the record of the autofind run.
+# Mega Man Battle Network 5: Team Colonel (USA). Run: python3 -I skills/tools/autofind/autofind.py run mega-man-battle-network-5-companion
+game:
+  rom: ../ROMs/Mega Man Battle Network 5 - Team Colonel (USA).gba
+  save: "../ROMs/Mega Man Battle Network 5 - Team Colonel (USA) (Wii U Virtual Console) [b].sav"
+  variant: us
+
+save:
+  menu: {from: boot, steps: "st w60 d w10 d w10 d w10 d w10 d w10 d w10 d w10 a w60 a w60 a w120 a w300"}   # PET menu > Save > Yes > Yes
+  view: xor:0x9F          # this file is XOR 0x9F; decoded, RAM address = file offset - 0x100 + 0x02000000
+  # checksum-find (2026-12-21): the game checks bytes 0x100-0x7D14 (decoded); no bytesum/sum/crc recipe matched.
+  # The game writes a NEW xor key on every in-game save (0x9F here, 0x16 / 0xBD after saving), a u32 at 0x7F80 looks
+  # like the byte sum (off by a few hundred). Tried with two game-written saves as --sample (2026-12-21): the sum
+  # does not fit any range + constant + field position. Checksum still open: the game itself writes the save (menu above),
+  # so the round trip proves addresses without it. HP and max HP never reach the file from these RAM copies (derived).
+
+# The save loads straight into the overworld; the PET menu (START) shows HP, zenny, bugfrags.
+boot:
+  steps: "w600 st w120 st w120 a w120 a w120 a w200"
+
+states:
+  # The menu reads its numbers once, while it opens, so the opening press stays in `steps`.
+  pet-menu: {from: boot, steps: "st w60"}
+
+fields:
+  # Proven 2026-12-21: 0x0200299C + mirror 0x020060CC (write BOTH, else the game shows 0z).
+  - {name: zenny, type: u32, known: 999999, read_in: pet-menu}
+  # HP and max HP are both 1200 in this save, so values alone cannot tell them apart.
+  # 0x020052E8 is HP (write 0x500 -> menu 1280/1200); 0x020052EA is probably max HP.
+  # TODO: lower HP in game (or use a save with HP != max), then set known per field.
+  - {name: hp, type: u16, known: 1200, range: [1, 1200], read_in: pet-menu}
+  - {name: hpMax, type: u16, known: 1200, range: [1200, 3000], read_in: pet-menu}
+  # Value 5 matches 18 addresses. TODO: change the count in game and pick a rarer known value.
+  - {name: bugfrags, type: u32, known: 5, read_in: pet-menu}

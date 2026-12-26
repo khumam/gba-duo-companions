@@ -1,0 +1,27 @@
+# autofind scenario for Tales of Phantasia (GBA, USA/Australia, sample save: Cress, Mint, Arche, Claus).
+# Run: python3 -I skills/tools/autofind/autofind.py run tales-of-phantasia-companion
+# Values are what the SELECT menu shows for the sample save; addresses are what autofind has to find.
+game: {rom: "../ROMs/Tales of Phantasia (USA, Australia).gba", save: "../ROMs/Tales of Phantasia (USA, Australia).sav", variant: us}
+save:
+  menu: {from: boot, steps: "sel w60 u w20 a w60 a w60 u w20 a w300"}   # SELECT > Save (up wraps to it) > DATA1 > overwrite? Yes
+  view: swap8                # EEPROM 8 KB, byte-reversed in 8-byte blocks (sav inspect says so)
+boot:
+  # intro > title > CONTINUE > DATA1 > "load this data?" (cursor starts on No: up, then A) > field
+  steps: "w300 a w300 st w600 st w200 a w200 a w200 u w30 a w600"
+states:
+  menu: {from: boot, steps: "sel w60"}      # SELECT opens the field menu: party HP / TP / LV / NEXT
+fields:
+  - {name: archeHp,    type: u16, known: 1504, range: [1, 9999], read_in: menu}
+  - {name: archeMaxHp, type: u16, known: 1650, range: [1, 9999], read_in: menu}
+  - {name: archeNext,  type: u16, known: 2651, read_in: menu}
+  - {name: clausHp,    type: u16, known: 963,  range: [1, 9999], read_in: menu}
+  - {name: clausMaxHp, type: u16, known: 1641, range: [1, 9999], read_in: menu}
+  - {name: clausNext,  type: u16, known: 1130, read_in: menu}
+  - {name: cressMaxHp, type: u16, known: 2283, range: [1, 9999], read_in: menu}
+  - {name: mintMaxHp,  type: u16, known: 1783, range: [1, 9999], read_in: menu}
+  - {name: mintTp,     type: u16, known: 999,  range: [0, 999], read_in: menu}
+  - {name: mintMaxTp,  type: u16, known: 271,  range: [1, 999], read_in: menu}
+  # Levels: the party shares values (Cress, Mint and Arche are all 26), so the report lists three addresses 0xA4 apart
+  # and warns they may be three characters, not mirrors. Truth (stride 0xA4 from maxHp -0x14): archeLv 0x03000BAA.
+  - {name: clausLv,    type: u8,  known: 24,   range: [1, 99], read_in: menu}
+  - {name: archeLv,    type: u8,  known: 26,   range: [1, 99], read_in: menu}

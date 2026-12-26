@@ -1,0 +1,11 @@
+# How the values were found (by hand: screenshots, ramdiff and live writes; autofind was not used).
+boot: {steps: "w600 st w120 a w200 a w400", note: "Continue into the field; art/harness/field.steps"}
+menu: {steps: "st w90", note: "START menu; art/harness/menu.steps"}
+new_game: {steps: "art/harness/newgame.steps", note: "no save: name entry is finished with START then A"}
+fields:
+  party: {addr: 0x0202D7A0, how: "write each cell, watch the formation page"}
+  member: {addr: "0x0202A060 + id*0x110", how: "bit search against the status screens"}
+  money: {addr: 0x0202D7AC, type: u32}
+  items: {addr: "0x0202D7B2 + 2*id", type: u16, how: "diff after using an item"}
+  spirits: {addr: "0x0202D9B0 + 2*element", type: u16}
+  time: {addr: 0x0203BB5C, type: u32, note: "frames"}

@@ -1,0 +1,4012 @@
+{
+ "type": "box",
+ "class": "shell",
+ "children": [
+  {
+   "type": "box",
+   "style": {
+    "position": "absolute",
+    "left": "0",
+    "top": "0",
+    "width": "537.664px",
+    "height": "468.288px"
+   },
+   "visibleIf": "$waiting",
+   "class": "layer",
+   "children": [
+    {
+     "type": "image",
+     "src": "asset:ui/bg-wait.png",
+     "style": {
+      "position": "absolute",
+      "left": "0",
+      "top": "0",
+      "width": "537.664px",
+      "height": "468.288px"
+     }
+    },
+    {
+     "type": "text",
+     "text": "LUFIA: THE RUINS OF LORE",
+     "class": "waitTitle",
+     "style": {
+      "position": "absolute",
+      "left": "43.36px",
+      "top": "199.456px",
+      "width": "450.944px",
+      "height": "34.688px"
+     }
+    },
+    {
+     "type": "text",
+     "text": "GBA Duo companion pack",
+     "class": "waitSub",
+     "style": {
+      "position": "absolute",
+      "left": "43.36px",
+      "top": "247.152px",
+      "width": "450.944px",
+      "height": "26.016px"
+     }
+    }
+   ]
+  },
+  {
+   "type": "box",
+   "visibleIf": "$ready",
+   "class": "main",
+   "children": [
+    {
+     "type": "pages",
+     "state": "page",
+     "initial": "party",
+     "pages": [
+      {
+       "name": "party",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "src": "asset:ui/bg-party.png",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Party",
+          "style": {
+           "position": "absolute",
+           "left": "8.672px",
+           "top": "16.156px",
+           "width": "104.064px",
+           "height": "26.883px",
+           "font-size": "26.883px",
+           "line-height": "26.883px",
+           "text-align": "center"
+          },
+          "class": "title"
+         },
+         {
+          "type": "list",
+          "items": "$party",
+          "template": {
+           "type": "box",
+           "onClick": [
+            {
+             "call": "pickMember",
+             "args": [
+              "{i}"
+             ]
+            },
+            {
+             "navigate": "status"
+            }
+           ],
+           "class": "col",
+           "children": [
+            {
+             "type": "image",
+             "src": "$face",
+             "style": {
+              "position": "absolute",
+              "left": "17.344px",
+              "top": "10.84px",
+              "width": "86.72px",
+              "height": "86.72px"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "0",
+              "top": "104.714px",
+              "width": "121.408px",
+              "height": "21.68px",
+              "font-size": "21.68px",
+              "line-height": "21.68px",
+              "text-align": "center"
+             },
+             "class": "",
+             "classIf": {
+              "ko": "$ko"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{lv}",
+             "style": {
+              "position": "absolute",
+              "left": "0",
+              "top": "129.733px",
+              "width": "121.408px",
+              "height": "17.344px",
+              "font-size": "17.344px",
+              "line-height": "17.344px",
+              "text-align": "center"
+             },
+             "class": "",
+             "classIf": {
+              "ko": "$ko"
+             }
+            },
+            {
+             "type": "text",
+             "text": "HP",
+             "style": {
+              "position": "absolute",
+              "left": "8.672px",
+              "top": "155.081px",
+              "width": "43.36px",
+              "height": "18.211px",
+              "font-size": "18.211px",
+              "line-height": "18.211px",
+              "text-align": "left"
+             },
+             "class": "hp"
+            },
+            {
+             "type": "text",
+             "text": "{hp}",
+             "style": {
+              "position": "absolute",
+              "left": "39.024px",
+              "top": "153.746px",
+              "width": "73.712px",
+              "height": "19.946px",
+              "font-size": "19.946px",
+              "line-height": "19.946px",
+              "text-align": "right"
+             },
+             "class": "",
+             "classIf": {
+              "low": "$low"
+             }
+            },
+            {
+             "type": "box",
+             "style": {
+              "position": "absolute",
+              "left": "8.672px",
+              "top": "173.44px",
+              "width": "106.232px",
+              "height": "8.672px"
+             },
+             "class": "gauge",
+             "children": [
+              {
+               "type": "box",
+               "bindStyle": {
+                "width": "{hpW}"
+               },
+               "class": "fill fhp"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "AP",
+             "style": {
+              "position": "absolute",
+              "left": "8.672px",
+              "top": "198.441px",
+              "width": "43.36px",
+              "height": "18.211px",
+              "font-size": "18.211px",
+              "line-height": "18.211px",
+              "text-align": "left"
+             },
+             "class": "ap"
+            },
+            {
+             "type": "text",
+             "text": "{ap}",
+             "style": {
+              "position": "absolute",
+              "left": "39.024px",
+              "top": "197.106px",
+              "width": "73.712px",
+              "height": "19.946px",
+              "font-size": "19.946px",
+              "line-height": "19.946px",
+              "text-align": "right"
+             },
+             "class": ""
+            },
+            {
+             "type": "box",
+             "style": {
+              "position": "absolute",
+              "left": "8.672px",
+              "top": "216.8px",
+              "width": "106.232px",
+              "height": "8.672px"
+             },
+             "class": "gauge",
+             "children": [
+              {
+               "type": "box",
+               "bindStyle": {
+                "width": "{apW}"
+               },
+               "class": "fill fap"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "IP",
+             "style": {
+              "position": "absolute",
+              "left": "8.672px",
+              "top": "244.637px",
+              "width": "26.016px",
+              "height": "17.344px",
+              "font-size": "17.344px",
+              "line-height": "17.344px",
+              "text-align": "left"
+             },
+             "class": ""
+            },
+            {
+             "type": "box",
+             "style": {
+              "position": "absolute",
+              "left": "36.856px",
+              "top": "249.32px",
+              "width": "78.048px",
+              "height": "8.672px"
+             },
+             "class": "gauge",
+             "children": [
+              {
+               "type": "box",
+               "bindStyle": {
+                "width": "{ipW}"
+               },
+               "class": "fill fip"
+              }
+             ]
+            }
+           ]
+          },
+          "class": "cols",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "56.368px",
+           "width": "507.312px",
+           "height": "273.168px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "TIME",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "367.545px",
+           "width": "65.04px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{time}",
+          "style": {
+           "position": "absolute",
+           "left": "75.88px",
+           "top": "367.042px",
+           "width": "95.392px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "GOLD",
+          "style": {
+           "position": "absolute",
+           "left": "214.632px",
+           "top": "367.545px",
+           "width": "65.04px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{gold}",
+          "style": {
+           "position": "absolute",
+           "left": "316.528px",
+           "top": "365.039px",
+           "width": "195.12px",
+           "height": "24.282px",
+           "font-size": "24.282px",
+           "line-height": "24.282px",
+           "text-align": "right"
+          },
+          "class": "gold"
+         },
+         {
+          "type": "text",
+          "text": "PARTY",
+          "style": {
+           "position": "absolute",
+           "left": "27.75px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_party"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "19.078px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_party"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "6.504px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "party"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "ITEMS",
+          "style": {
+           "position": "absolute",
+           "left": "117.939px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "109.267px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_items"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "100.595px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "items"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "SKILLS",
+          "style": {
+           "position": "absolute",
+           "left": "208.128px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_skills"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "197.288px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_skills"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "194.686px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "skills"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "STATUS",
+          "style": {
+           "position": "absolute",
+           "left": "298.317px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_status"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "285.309px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_status"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "288.778px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "status"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "BOOK",
+          "style": {
+           "position": "absolute",
+           "left": "388.506px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_book"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "382.002px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_book"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "382.869px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "book"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "481.296px",
+           "top": "411.92px",
+           "width": "49.864px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "set"
+          },
+          "class": "tap"
+         }
+        ]
+       }
+      },
+      {
+       "name": "items",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "src": "asset:ui/bg-items.png",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Items",
+          "style": {
+           "position": "absolute",
+           "left": "8.672px",
+           "top": "16.156px",
+           "width": "104.064px",
+           "height": "26.883px",
+           "font-size": "26.883px",
+           "line-height": "26.883px",
+           "text-align": "center"
+          },
+          "class": "title"
+         },
+         {
+          "type": "text",
+          "text": "Items",
+          "style": {
+           "position": "absolute",
+           "left": "312.192px",
+           "top": "14.326px",
+           "width": "86.72px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "center"
+          },
+          "class": "",
+          "classIf": {
+           "gold": "$tabItems"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Discs",
+          "style": {
+           "position": "absolute",
+           "left": "424.928px",
+           "top": "14.326px",
+           "width": "86.72px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "center"
+          },
+          "class": "",
+          "classIf": {
+           "gold": "$tabDiscs"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "288.344px",
+           "top": "4.336px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$tabItems"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "398.912px",
+           "top": "4.336px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$tabDiscs"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "290.512px",
+           "top": "6.504px",
+           "width": "121.408px",
+           "height": "34.688px"
+          },
+          "onClick": {
+           "call": "itemTab",
+           "args": [
+            0
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "411.92px",
+           "top": "6.504px",
+           "width": "117.072px",
+           "height": "34.688px"
+          },
+          "onClick": {
+           "call": "itemTab",
+           "args": [
+            1
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "list",
+          "items": "$items",
+          "template": {
+           "type": "box",
+           "classIf": {
+            "on": "$on"
+           },
+           "onClick": {
+            "call": "pickItem",
+            "args": [
+             "{id}"
+            ]
+           },
+           "class": "row",
+           "children": [
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "13.008px",
+              "top": "4.986px",
+              "width": "190.784px",
+              "height": "21.68px",
+              "font-size": "21.68px",
+              "line-height": "21.68px",
+              "text-align": "left"
+             },
+             "class": "",
+             "classIf": {
+              "dim": "$dim"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{n}",
+             "style": {
+              "position": "absolute",
+              "left": "182.112px",
+              "top": "4.986px",
+              "width": "52.032px",
+              "height": "21.68px",
+              "font-size": "21.68px",
+              "line-height": "21.68px",
+              "text-align": "right"
+             },
+             "class": "",
+             "classIf": {
+              "dim": "$dim"
+             }
+            }
+           ]
+          },
+          "class": "rows2",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "67.208px",
+           "width": "502.976px",
+           "height": "182.112px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "{noItems}",
+          "style": {
+           "position": "absolute",
+           "left": "138.752px",
+           "top": "135.734px",
+           "width": "260.16px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "center"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{desc}",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "255.477px",
+           "width": "494.304px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "desc"
+         },
+         {
+          "type": "text",
+          "text": "{note}",
+          "style": {
+           "position": "absolute",
+           "left": "73.712px",
+           "top": "278.493px",
+           "width": "390.24px",
+           "height": "15.61px",
+           "font-size": "15.61px",
+           "line-height": "15.61px",
+           "text-align": "center"
+          },
+          "class": "gold"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          },
+          "visibleIf": "$canPage",
+          "class": "layer",
+          "children": [
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "333.872px",
+             "top": "271px",
+             "width": "86.72px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "page",
+             "args": [
+              -1
+             ]
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "text",
+              "text": "<",
+              "style": {
+               "position": "absolute",
+               "left": "34.688px",
+               "top": "4.154px",
+               "width": "17.344px",
+               "height": "19.946px",
+               "font-size": "19.946px",
+               "line-height": "19.946px",
+               "text-align": "left"
+              },
+              "class": "gold"
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "463.952px",
+             "top": "271px",
+             "width": "86.72px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "page",
+             "args": [
+              1
+             ]
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "text",
+              "text": ">",
+              "style": {
+               "position": "absolute",
+               "left": "34.688px",
+               "top": "4.154px",
+               "width": "17.344px",
+               "height": "19.946px",
+               "font-size": "19.946px",
+               "line-height": "19.946px",
+               "text-align": "left"
+              },
+              "class": "gold"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "{pageText}",
+            "style": {
+             "position": "absolute",
+             "left": "416.256px",
+             "top": "278.493px",
+             "width": "52.032px",
+             "height": "15.61px",
+             "font-size": "15.61px",
+             "line-height": "15.61px",
+             "text-align": "center"
+            },
+            "class": "dim"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "items": "$members",
+          "template": {
+           "type": "box",
+           "classIf": {
+            "on": "$on"
+           },
+           "onClick": {
+            "call": "useOn",
+            "args": [
+             "{i}"
+            ]
+           },
+           "class": "member",
+           "children": [
+            {
+             "type": "image",
+             "src": "$chibi",
+             "style": {
+              "position": "absolute",
+              "left": "2.168px",
+              "top": "13.008px",
+              "width": "34.688px",
+              "height": "52.032px"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "41.192px",
+              "top": "14.161px",
+              "width": "82.384px",
+              "height": "18.211px",
+              "font-size": "18.211px",
+              "line-height": "18.211px",
+              "text-align": "left"
+             },
+             "class": ""
+            },
+            {
+             "type": "text",
+             "text": "{hp}",
+             "style": {
+              "position": "absolute",
+              "left": "41.192px",
+              "top": "35.425px",
+              "width": "82.384px",
+              "height": "17.344px",
+              "font-size": "17.344px",
+              "line-height": "17.344px",
+              "text-align": "left"
+             },
+             "class": "hp",
+             "classIf": {
+              "ko": "$ko"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{ap}",
+             "style": {
+              "position": "absolute",
+              "left": "41.192px",
+              "top": "54.937px",
+              "width": "82.384px",
+              "height": "17.344px",
+              "font-size": "17.344px",
+              "line-height": "17.344px",
+              "text-align": "left"
+             },
+             "class": "ap"
+            }
+           ]
+          },
+          "class": "members",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "318.696px",
+           "width": "502.976px",
+           "height": "75.88px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "PARTY",
+          "style": {
+           "position": "absolute",
+           "left": "27.75px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_party"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "19.078px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_party"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "6.504px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "party"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "ITEMS",
+          "style": {
+           "position": "absolute",
+           "left": "117.939px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "109.267px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_items"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "100.595px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "items"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "SKILLS",
+          "style": {
+           "position": "absolute",
+           "left": "208.128px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_skills"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "197.288px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_skills"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "194.686px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "skills"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "STATUS",
+          "style": {
+           "position": "absolute",
+           "left": "298.317px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_status"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "285.309px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_status"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "288.778px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "status"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "BOOK",
+          "style": {
+           "position": "absolute",
+           "left": "388.506px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_book"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "382.002px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_book"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "382.869px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "book"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "481.296px",
+           "top": "411.92px",
+           "width": "49.864px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "set"
+          },
+          "class": "tap"
+         }
+        ]
+       }
+      },
+      {
+       "name": "skills",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "src": "asset:ui/bg-skills.png",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Skills",
+          "style": {
+           "position": "absolute",
+           "left": "8.672px",
+           "top": "16.156px",
+           "width": "104.064px",
+           "height": "26.883px",
+           "font-size": "26.883px",
+           "line-height": "26.883px",
+           "text-align": "center"
+          },
+          "class": "title"
+         },
+         {
+          "type": "text",
+          "text": "{who}",
+          "style": {
+           "position": "absolute",
+           "left": "297.016px",
+           "top": "14.326px",
+           "width": "108.4px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{whoAp}",
+          "style": {
+           "position": "absolute",
+           "left": "383.736px",
+           "top": "14.994px",
+           "width": "130.08px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "right"
+          },
+          "class": "ap"
+         },
+         {
+          "type": "list",
+          "items": "$skills",
+          "template": {
+           "type": "box",
+           "classIf": {
+            "on": "$on"
+           },
+           "onClick": {
+            "call": "pickSkill",
+            "args": [
+             "{id}"
+            ]
+           },
+           "class": "row",
+           "children": [
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "13.008px",
+              "top": "4.986px",
+              "width": "190.784px",
+              "height": "21.68px",
+              "font-size": "21.68px",
+              "line-height": "21.68px",
+              "text-align": "left"
+             },
+             "class": ""
+            },
+            {
+             "type": "text",
+             "text": "{cost}",
+             "style": {
+              "position": "absolute",
+              "left": "182.112px",
+              "top": "4.986px",
+              "width": "52.032px",
+              "height": "21.68px",
+              "font-size": "21.68px",
+              "line-height": "21.68px",
+              "text-align": "right"
+             },
+             "class": "ap"
+            }
+           ]
+          },
+          "class": "rows2",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "67.208px",
+           "width": "502.976px",
+           "height": "182.112px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "{noSkills}",
+          "style": {
+           "position": "absolute",
+           "left": "138.752px",
+           "top": "135.734px",
+           "width": "260.16px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "center"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{desc}",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "255.477px",
+           "width": "494.304px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "desc"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          },
+          "visibleIf": "$canPage",
+          "class": "layer",
+          "children": [
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "333.872px",
+             "top": "271px",
+             "width": "86.72px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "page",
+             "args": [
+              -1
+             ]
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "text",
+              "text": "<",
+              "style": {
+               "position": "absolute",
+               "left": "34.688px",
+               "top": "4.154px",
+               "width": "17.344px",
+               "height": "19.946px",
+               "font-size": "19.946px",
+               "line-height": "19.946px",
+               "text-align": "left"
+              },
+              "class": "gold"
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "463.952px",
+             "top": "271px",
+             "width": "86.72px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "page",
+             "args": [
+              1
+             ]
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "text",
+              "text": ">",
+              "style": {
+               "position": "absolute",
+               "left": "34.688px",
+               "top": "4.154px",
+               "width": "17.344px",
+               "height": "19.946px",
+               "font-size": "19.946px",
+               "line-height": "19.946px",
+               "text-align": "left"
+              },
+              "class": "gold"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "{pageText}",
+            "style": {
+             "position": "absolute",
+             "left": "416.256px",
+             "top": "278.493px",
+             "width": "52.032px",
+             "height": "15.61px",
+             "font-size": "15.61px",
+             "line-height": "15.61px",
+             "text-align": "center"
+            },
+            "class": "dim"
+           }
+          ]
+         },
+         {
+          "type": "list",
+          "items": "$members",
+          "template": {
+           "type": "box",
+           "classIf": {
+            "on": "$on"
+           },
+           "onClick": {
+            "call": "pickMember",
+            "args": [
+             "{i}"
+            ]
+           },
+           "class": "member",
+           "children": [
+            {
+             "type": "image",
+             "src": "$chibi",
+             "style": {
+              "position": "absolute",
+              "left": "2.168px",
+              "top": "13.008px",
+              "width": "34.688px",
+              "height": "52.032px"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "41.192px",
+              "top": "14.161px",
+              "width": "82.384px",
+              "height": "18.211px",
+              "font-size": "18.211px",
+              "line-height": "18.211px",
+              "text-align": "left"
+             },
+             "class": ""
+            },
+            {
+             "type": "text",
+             "text": "{hp}",
+             "style": {
+              "position": "absolute",
+              "left": "41.192px",
+              "top": "35.425px",
+              "width": "82.384px",
+              "height": "17.344px",
+              "font-size": "17.344px",
+              "line-height": "17.344px",
+              "text-align": "left"
+             },
+             "class": "hp",
+             "classIf": {
+              "ko": "$ko"
+             }
+            },
+            {
+             "type": "text",
+             "text": "{ap}",
+             "style": {
+              "position": "absolute",
+              "left": "41.192px",
+              "top": "54.937px",
+              "width": "82.384px",
+              "height": "17.344px",
+              "font-size": "17.344px",
+              "line-height": "17.344px",
+              "text-align": "left"
+             },
+             "class": "ap"
+            }
+           ]
+          },
+          "class": "members",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "318.696px",
+           "width": "502.976px",
+           "height": "75.88px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "PARTY",
+          "style": {
+           "position": "absolute",
+           "left": "27.75px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_party"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "19.078px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_party"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "6.504px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "party"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "ITEMS",
+          "style": {
+           "position": "absolute",
+           "left": "117.939px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "109.267px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_items"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "100.595px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "items"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "SKILLS",
+          "style": {
+           "position": "absolute",
+           "left": "208.128px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_skills"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "197.288px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_skills"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "194.686px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "skills"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "STATUS",
+          "style": {
+           "position": "absolute",
+           "left": "298.317px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_status"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "285.309px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_status"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "288.778px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "status"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "BOOK",
+          "style": {
+           "position": "absolute",
+           "left": "388.506px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_book"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "382.002px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_book"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "382.869px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "book"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "481.296px",
+           "top": "411.92px",
+           "width": "49.864px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "set"
+          },
+          "class": "tap"
+         }
+        ]
+       }
+      },
+      {
+       "name": "status",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "src": "asset:ui/bg-status.png",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Status",
+          "style": {
+           "position": "absolute",
+           "left": "8.672px",
+           "top": "16.156px",
+           "width": "104.064px",
+           "height": "26.883px",
+           "font-size": "26.883px",
+           "line-height": "26.883px",
+           "text-align": "center"
+          },
+          "class": "title"
+         },
+         {
+          "type": "list",
+          "items": "$heads",
+          "template": {
+           "type": "box",
+           "classIf": {
+            "on": "$on"
+           },
+           "onClick": {
+            "call": "pickMember",
+            "args": [
+             "{i}"
+            ]
+           },
+           "class": "pick",
+           "children": [
+            {
+             "type": "image",
+             "src": "$chibi",
+             "style": {
+              "position": "absolute",
+              "left": "4.336px",
+              "top": "0",
+              "width": "34.688px",
+              "height": "52.032px"
+             }
+            }
+           ]
+          },
+          "class": "heads",
+          "style": {
+           "position": "absolute",
+           "left": "320.864px",
+           "top": "0",
+           "width": "208.128px",
+           "height": "52.032px"
+          }
+         },
+         {
+          "type": "image",
+          "src": "$face",
+          "style": {
+           "position": "absolute",
+           "left": "21.68px",
+           "top": "69.376px",
+           "width": "86.72px",
+           "height": "86.72px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "{name}",
+          "style": {
+           "position": "absolute",
+           "left": "119.24px",
+           "top": "67.191px",
+           "width": "134.416px",
+           "height": "22.547px",
+           "font-size": "22.547px",
+           "line-height": "22.547px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{lvText}",
+          "style": {
+           "position": "absolute",
+           "left": "119.24px",
+           "top": "92.209px",
+           "width": "134.416px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "HP",
+          "style": {
+           "position": "absolute",
+           "left": "119.24px",
+           "top": "116.725px",
+           "width": "30.352px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "hp"
+         },
+         {
+          "type": "text",
+          "text": "{hpFull}",
+          "style": {
+           "position": "absolute",
+           "left": "151.76px",
+           "top": "116.057px",
+           "width": "91.056px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "AP",
+          "style": {
+           "position": "absolute",
+           "left": "119.24px",
+           "top": "138.405px",
+           "width": "30.352px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "ap"
+         },
+         {
+          "type": "text",
+          "text": "{apFull}",
+          "style": {
+           "position": "absolute",
+           "left": "151.76px",
+           "top": "137.737px",
+           "width": "91.056px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "EXP",
+          "style": {
+           "position": "absolute",
+           "left": "268.832px",
+           "top": "77.701px",
+           "width": "52.032px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{exp}",
+          "style": {
+           "position": "absolute",
+           "left": "357.72px",
+           "top": "75.03px",
+           "width": "151.76px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "NEXT",
+          "style": {
+           "position": "absolute",
+           "left": "268.832px",
+           "top": "108.053px",
+           "width": "52.032px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{next}",
+          "style": {
+           "position": "absolute",
+           "left": "357.72px",
+           "top": "105.382px",
+           "width": "151.76px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "IP",
+          "style": {
+           "position": "absolute",
+           "left": "268.832px",
+           "top": "138.405px",
+           "width": "26.016px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "303.52px",
+           "top": "143.088px",
+           "width": "205.96px",
+           "height": "8.672px"
+          },
+          "class": "gauge",
+          "children": [
+           {
+            "type": "box",
+            "bindStyle": {
+             "width": "{ipW}"
+            },
+            "class": "fill fip"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "ATK",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "194.105px",
+           "width": "52.032px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{atk}",
+          "style": {
+           "position": "absolute",
+           "left": "82.384px",
+           "top": "191.434px",
+           "width": "65.04px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "DEF",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "224.457px",
+           "width": "52.032px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{def}",
+          "style": {
+           "position": "absolute",
+           "left": "82.384px",
+           "top": "221.786px",
+           "width": "65.04px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "AGL",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "254.809px",
+           "width": "52.032px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{agl}",
+          "style": {
+           "position": "absolute",
+           "left": "82.384px",
+           "top": "252.138px",
+           "width": "65.04px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "INT",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "285.161px",
+           "width": "52.032px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{int}",
+          "style": {
+           "position": "absolute",
+           "left": "82.384px",
+           "top": "282.49px",
+           "width": "65.04px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "MGR",
+          "style": {
+           "position": "absolute",
+           "left": "26.016px",
+           "top": "315.513px",
+           "width": "52.032px",
+           "height": "18.211px",
+           "font-size": "18.211px",
+           "line-height": "18.211px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{mgr}",
+          "style": {
+           "position": "absolute",
+           "left": "82.384px",
+           "top": "312.842px",
+           "width": "65.04px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "list",
+          "items": "$equip",
+          "template": {
+           "type": "box",
+           "onClick": {
+            "call": "openEquip",
+            "args": [
+             "{slot}"
+            ]
+           },
+           "class": "erow",
+           "children": [
+            {
+             "type": "text",
+             "text": "{tag}",
+             "style": {
+              "position": "absolute",
+              "left": "19.512px",
+              "top": "7.657px",
+              "width": "47.696px",
+              "height": "18.211px",
+              "font-size": "18.211px",
+              "line-height": "18.211px",
+              "text-align": "left"
+             },
+             "class": "dim"
+            },
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "73.712px",
+              "top": "4.986px",
+              "width": "238.48px",
+              "height": "21.68px",
+              "font-size": "21.68px",
+              "line-height": "21.68px",
+              "text-align": "left"
+             },
+             "class": ""
+            },
+            {
+             "type": "text",
+             "text": ">",
+             "style": {
+              "position": "absolute",
+              "left": "320.864px",
+              "top": "7.657px",
+              "width": "17.344px",
+              "height": "18.211px",
+              "font-size": "18.211px",
+              "line-height": "18.211px",
+              "text-align": "right"
+             },
+             "class": "gold"
+            }
+           ]
+          },
+          "class": "erows",
+          "style": {
+           "position": "absolute",
+           "left": "173.44px",
+           "top": "186.448px",
+           "width": "351.216px",
+           "height": "151.76px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "B BUTTON",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "372.549px",
+           "width": "95.392px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "{bbtn}",
+          "style": {
+           "position": "absolute",
+           "left": "101.896px",
+           "top": "372.046px",
+           "width": "86.72px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "right"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{statNote}",
+          "style": {
+           "position": "absolute",
+           "left": "229.808px",
+           "top": "372.549px",
+           "width": "286.176px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          },
+          "visibleIf": "$popOn",
+          "class": "layer",
+          "children": [
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "0",
+             "width": "537.664px",
+             "height": "468.288px"
+            },
+            "onClick": {
+             "call": "closePop"
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "box",
+              "style": {
+               "position": "absolute",
+               "left": "0",
+               "top": "0",
+               "width": "537.664px",
+               "height": "468.288px"
+              },
+              "class": "shade"
+             }
+            ]
+           },
+           {
+            "type": "image",
+            "src": "asset:ui/pop.png",
+            "style": {
+             "position": "absolute",
+             "left": "43.36px",
+             "top": "65.04px",
+             "width": "450.944px",
+             "height": "333.872px"
+            }
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "43.36px",
+             "top": "65.04px",
+             "width": "450.944px",
+             "height": "333.872px"
+            },
+            "onClick": {
+             "call": "keepPop"
+            },
+            "class": "tap"
+           },
+           {
+            "type": "text",
+            "text": "{popTitle}",
+            "style": {
+             "position": "absolute",
+             "left": "73.712px",
+             "top": "88.706px",
+             "width": "216.8px",
+             "height": "19.946px",
+             "font-size": "19.946px",
+             "line-height": "19.946px",
+             "text-align": "left"
+            },
+            "class": ""
+           },
+           {
+            "type": "text",
+            "text": "{popWorn}",
+            "style": {
+             "position": "absolute",
+             "left": "268.832px",
+             "top": "88.706px",
+             "width": "195.12px",
+             "height": "19.946px",
+             "font-size": "19.946px",
+             "line-height": "19.946px",
+             "text-align": "right"
+            },
+            "class": "gold"
+           },
+           {
+            "type": "list",
+            "items": "$pop",
+            "template": {
+             "type": "box",
+             "onClick": {
+              "call": "pickEquip",
+              "args": [
+               "{id}"
+              ]
+             },
+             "class": "prow",
+             "children": [
+              {
+               "type": "image",
+               "src": "asset:ui/gem.png",
+               "style": {
+                "position": "absolute",
+                "left": "0",
+                "top": "-4.336px",
+                "width": "34.688px",
+                "height": "34.688px"
+               },
+               "visibleIf": "$on"
+              },
+              {
+               "type": "text",
+               "text": "{name}",
+               "style": {
+                "position": "absolute",
+                "left": "43.36px",
+                "top": "5.654px",
+                "width": "281.84px",
+                "height": "20.813px",
+                "font-size": "20.813px",
+                "line-height": "20.813px",
+                "text-align": "left"
+               },
+               "class": ""
+              },
+              {
+               "type": "text",
+               "text": "{n}",
+               "style": {
+                "position": "absolute",
+                "left": "351.216px",
+                "top": "5.654px",
+                "width": "43.36px",
+                "height": "20.813px",
+                "font-size": "20.813px",
+                "line-height": "20.813px",
+                "text-align": "right"
+               },
+               "class": ""
+              }
+             ]
+            },
+            "class": "prows",
+            "style": {
+             "position": "absolute",
+             "left": "56.368px",
+             "top": "121.408px",
+             "width": "424.928px",
+             "height": "208.128px"
+            }
+           },
+           {
+            "type": "text",
+            "text": "{popEmpty}",
+            "style": {
+             "position": "absolute",
+             "left": "84.552px",
+             "top": "200.774px",
+             "width": "368.56px",
+             "height": "20.813px",
+             "font-size": "20.813px",
+             "line-height": "20.813px",
+             "text-align": "center"
+            },
+            "class": "dim"
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "0",
+             "top": "0",
+             "width": "537.664px",
+             "height": "468.288px"
+            },
+            "visibleIf": "$popPage",
+            "class": "layer",
+            "children": [
+             {
+              "type": "box",
+              "style": {
+               "position": "absolute",
+               "left": "190.784px",
+               "top": "351.216px",
+               "width": "52.032px",
+               "height": "32.52px"
+              },
+              "onClick": {
+               "call": "page",
+               "args": [
+                -1
+               ]
+              },
+              "class": "tap",
+              "children": [
+               {
+                "type": "text",
+                "text": "<",
+                "style": {
+                 "position": "absolute",
+                 "left": "17.344px",
+                 "top": "8.49px",
+                 "width": "17.344px",
+                 "height": "19.946px",
+                 "font-size": "19.946px",
+                 "line-height": "19.946px",
+                 "text-align": "left"
+                },
+                "class": "gold"
+               }
+              ]
+             },
+             {
+              "type": "box",
+              "style": {
+               "position": "absolute",
+               "left": "294.848px",
+               "top": "351.216px",
+               "width": "52.032px",
+               "height": "32.52px"
+              },
+              "onClick": {
+               "call": "page",
+               "args": [
+                1
+               ]
+              },
+              "class": "tap",
+              "children": [
+               {
+                "type": "text",
+                "text": ">",
+                "style": {
+                 "position": "absolute",
+                 "left": "17.344px",
+                 "top": "8.49px",
+                 "width": "17.344px",
+                 "height": "19.946px",
+                 "font-size": "19.946px",
+                 "line-height": "19.946px",
+                 "text-align": "left"
+                },
+                "class": "gold"
+               }
+              ]
+             },
+             {
+              "type": "text",
+              "text": "{popPageText}",
+              "style": {
+               "position": "absolute",
+               "left": "242.816px",
+               "top": "363.045px",
+               "width": "52.032px",
+               "height": "15.61px",
+               "font-size": "15.61px",
+               "line-height": "15.61px",
+               "text-align": "center"
+              },
+              "class": "dim"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "EQUIP",
+            "style": {
+             "position": "absolute",
+             "left": "67.208px",
+             "top": "361.041px",
+             "width": "86.72px",
+             "height": "18.211px",
+             "font-size": "18.211px",
+             "line-height": "18.211px",
+             "text-align": "center"
+            },
+            "class": "gold",
+            "classIf": {
+             "dim": "$noEquip"
+            }
+           },
+           {
+            "type": "text",
+            "text": "CLOSE",
+            "style": {
+             "position": "absolute",
+             "left": "383.736px",
+             "top": "361.041px",
+             "width": "86.72px",
+             "height": "18.211px",
+             "font-size": "18.211px",
+             "line-height": "18.211px",
+             "text-align": "center"
+            },
+            "class": ""
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "60.704px",
+             "top": "353.384px",
+             "width": "99.728px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "equip"
+            },
+            "class": "tap"
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "377.232px",
+             "top": "353.384px",
+             "width": "99.728px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "closePop"
+            },
+            "class": "tap"
+           },
+           {
+            "type": "text",
+            "text": "{note}",
+            "style": {
+             "position": "absolute",
+             "left": "73.712px",
+             "top": "383.224px",
+             "width": "390.24px",
+             "height": "14.742px",
+             "font-size": "14.742px",
+             "line-height": "14.742px",
+             "text-align": "center"
+            },
+            "class": "gold"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "PARTY",
+          "style": {
+           "position": "absolute",
+           "left": "27.75px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_party"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "19.078px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_party"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "6.504px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "party"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "ITEMS",
+          "style": {
+           "position": "absolute",
+           "left": "117.939px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "109.267px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_items"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "100.595px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "items"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "SKILLS",
+          "style": {
+           "position": "absolute",
+           "left": "208.128px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_skills"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "197.288px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_skills"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "194.686px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "skills"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "STATUS",
+          "style": {
+           "position": "absolute",
+           "left": "298.317px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_status"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "285.309px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_status"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "288.778px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "status"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "BOOK",
+          "style": {
+           "position": "absolute",
+           "left": "388.506px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_book"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "382.002px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_book"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "382.869px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "book"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "481.296px",
+           "top": "411.92px",
+           "width": "49.864px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "set"
+          },
+          "class": "tap"
+         }
+        ]
+       }
+      },
+      {
+       "name": "book",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "src": "asset:ui/bg-book.png",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Book",
+          "style": {
+           "position": "absolute",
+           "left": "8.672px",
+           "top": "16.156px",
+           "width": "104.064px",
+           "height": "26.883px",
+           "font-size": "26.883px",
+           "line-height": "26.883px",
+           "text-align": "center"
+          },
+          "class": "title"
+         },
+         {
+          "type": "text",
+          "text": "{catName}",
+          "style": {
+           "position": "absolute",
+           "left": "297.016px",
+           "top": "14.326px",
+           "width": "130.08px",
+           "height": "20.813px",
+           "font-size": "20.813px",
+           "line-height": "20.813px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{found}",
+          "style": {
+           "position": "absolute",
+           "left": "418.424px",
+           "top": "15.662px",
+           "width": "95.392px",
+           "height": "19.078px",
+           "font-size": "19.078px",
+           "line-height": "19.078px",
+           "text-align": "right"
+          },
+          "class": "gold"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "69.376px",
+           "width": "56.368px",
+           "height": "49.864px"
+          },
+          "visibleIf": "$cat0",
+          "class": "sel"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/book0.png",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "75.88px",
+           "width": "34.688px",
+           "height": "34.688px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "67.208px",
+           "width": "69.376px",
+           "height": "54.2px"
+          },
+          "onClick": {
+           "call": "pickCat",
+           "args": [
+            0
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "123.576px",
+           "width": "56.368px",
+           "height": "49.864px"
+          },
+          "visibleIf": "$cat1",
+          "class": "sel"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/book3.png",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "130.08px",
+           "width": "34.688px",
+           "height": "34.688px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "121.408px",
+           "width": "69.376px",
+           "height": "54.2px"
+          },
+          "onClick": {
+           "call": "pickCat",
+           "args": [
+            1
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "177.776px",
+           "width": "56.368px",
+           "height": "49.864px"
+          },
+          "visibleIf": "$cat2",
+          "class": "sel"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/book1.png",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "184.28px",
+           "width": "34.688px",
+           "height": "34.688px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "175.608px",
+           "width": "69.376px",
+           "height": "54.2px"
+          },
+          "onClick": {
+           "call": "pickCat",
+           "args": [
+            2
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "231.976px",
+           "width": "56.368px",
+           "height": "49.864px"
+          },
+          "visibleIf": "$cat3",
+          "class": "sel"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/book4.png",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "238.48px",
+           "width": "34.688px",
+           "height": "34.688px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "229.808px",
+           "width": "69.376px",
+           "height": "54.2px"
+          },
+          "onClick": {
+           "call": "pickCat",
+           "args": [
+            3
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "286.176px",
+           "width": "56.368px",
+           "height": "49.864px"
+          },
+          "visibleIf": "$cat4",
+          "class": "sel"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/book2.png",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "292.68px",
+           "width": "34.688px",
+           "height": "34.688px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "284.008px",
+           "width": "69.376px",
+           "height": "54.2px"
+          },
+          "onClick": {
+           "call": "pickCat",
+           "args": [
+            4
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "23.848px",
+           "top": "340.376px",
+           "width": "56.368px",
+           "height": "49.864px"
+          },
+          "visibleIf": "$cat5",
+          "class": "sel"
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/book5.png",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "346.88px",
+           "width": "34.688px",
+           "height": "34.688px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "17.344px",
+           "top": "338.208px",
+           "width": "69.376px",
+           "height": "54.2px"
+          },
+          "onClick": {
+           "call": "pickCat",
+           "args": [
+            5
+           ]
+          },
+          "class": "tap"
+         },
+         {
+          "type": "list",
+          "items": "$book",
+          "template": {
+           "type": "box",
+           "class": "brow",
+           "children": [
+            {
+             "type": "text",
+             "text": "{no}",
+             "style": {
+              "position": "absolute",
+              "left": "0",
+              "top": "9.661px",
+              "width": "52.032px",
+              "height": "15.61px",
+              "font-size": "15.61px",
+              "line-height": "15.61px",
+              "text-align": "left"
+             },
+             "class": "dim"
+            },
+            {
+             "type": "text",
+             "text": "{name}",
+             "style": {
+              "position": "absolute",
+              "left": "58.536px",
+              "top": "5.654px",
+              "width": "143.088px",
+              "height": "20.813px",
+              "font-size": "20.813px",
+              "line-height": "20.813px",
+              "text-align": "left"
+             },
+             "class": "",
+             "classIf": {
+              "dim": "$dim"
+             }
+            }
+           ]
+          },
+          "class": "rows2b",
+          "style": {
+           "position": "absolute",
+           "left": "121.408px",
+           "top": "71.544px",
+           "width": "403.248px",
+           "height": "288.344px"
+          }
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          },
+          "visibleIf": "$canPage",
+          "class": "layer",
+          "children": [
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "208.128px",
+             "top": "370.728px",
+             "width": "86.72px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "page",
+             "args": [
+              -1
+             ]
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "text",
+              "text": "<",
+              "style": {
+               "position": "absolute",
+               "left": "34.688px",
+               "top": "4.154px",
+               "width": "17.344px",
+               "height": "19.946px",
+               "font-size": "19.946px",
+               "line-height": "19.946px",
+               "text-align": "left"
+              },
+              "class": "gold"
+             }
+            ]
+           },
+           {
+            "type": "box",
+            "style": {
+             "position": "absolute",
+             "left": "338.208px",
+             "top": "370.728px",
+             "width": "86.72px",
+             "height": "28.184px"
+            },
+            "onClick": {
+             "call": "page",
+             "args": [
+              1
+             ]
+            },
+            "class": "tap",
+            "children": [
+             {
+              "type": "text",
+              "text": ">",
+              "style": {
+               "position": "absolute",
+               "left": "34.688px",
+               "top": "4.154px",
+               "width": "17.344px",
+               "height": "19.946px",
+               "font-size": "19.946px",
+               "line-height": "19.946px",
+               "text-align": "left"
+              },
+              "class": "gold"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "{pageText}",
+            "style": {
+             "position": "absolute",
+             "left": "290.512px",
+             "top": "378.221px",
+             "width": "52.032px",
+             "height": "15.61px",
+             "font-size": "15.61px",
+             "line-height": "15.61px",
+             "text-align": "center"
+            },
+            "class": "dim"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "text": "PARTY",
+          "style": {
+           "position": "absolute",
+           "left": "27.75px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_party"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "19.078px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_party"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "6.504px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "party"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "ITEMS",
+          "style": {
+           "position": "absolute",
+           "left": "117.939px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "109.267px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_items"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "100.595px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "items"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "SKILLS",
+          "style": {
+           "position": "absolute",
+           "left": "208.128px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_skills"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "197.288px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_skills"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "194.686px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "skills"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "STATUS",
+          "style": {
+           "position": "absolute",
+           "left": "298.317px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_status"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "285.309px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_status"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "288.778px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "status"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "BOOK",
+          "style": {
+           "position": "absolute",
+           "left": "388.506px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_book"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "382.002px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_book"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "382.869px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "book"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "481.296px",
+           "top": "411.92px",
+           "width": "49.864px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "set"
+          },
+          "class": "tap"
+         }
+        ]
+       }
+      },
+      {
+       "name": "set",
+       "child": {
+        "type": "box",
+        "class": "page",
+        "children": [
+         {
+          "type": "image",
+          "src": "asset:ui/bg-set.png",
+          "style": {
+           "position": "absolute",
+           "left": "0",
+           "top": "0",
+           "width": "537.664px",
+           "height": "468.288px"
+          }
+         },
+         {
+          "type": "text",
+          "text": "Options",
+          "style": {
+           "position": "absolute",
+           "left": "8.672px",
+           "top": "16.156px",
+           "width": "104.064px",
+           "height": "26.883px",
+           "font-size": "26.883px",
+           "line-height": "26.883px",
+           "text-align": "center"
+          },
+          "class": "title"
+         },
+         {
+          "type": "text",
+          "text": "GAME CHANGES",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "87.37px",
+           "width": "216.8px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "left"
+          },
+          "class": ""
+         },
+         {
+          "type": "text",
+          "text": "{permText}",
+          "style": {
+           "position": "absolute",
+           "left": "416.256px",
+           "top": "87.37px",
+           "width": "86.72px",
+           "height": "21.68px",
+           "font-size": "21.68px",
+           "line-height": "21.68px",
+           "text-align": "right"
+          },
+          "class": "gold"
+         },
+         {
+          "type": "text",
+          "text": "Lets taps use healing items and change equipment.",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "121.061px",
+           "width": "476.96px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "21.68px",
+           "top": "78.048px",
+           "width": "494.304px",
+           "height": "65.04px"
+          },
+          "onClick": {
+           "call": "writePermission"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "Changing equipment: stats refresh when you",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "181.765px",
+           "width": "476.96px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "open the game's Status or Equip screen.",
+          "style": {
+           "position": "absolute",
+           "left": "34.688px",
+           "top": "205.613px",
+           "width": "476.96px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "left"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "Lufia: The Ruins of Lore Companion 0.1.0",
+          "style": {
+           "position": "absolute",
+           "left": "30.352px",
+           "top": "368.213px",
+           "width": "476.96px",
+           "height": "17.344px",
+           "font-size": "17.344px",
+           "line-height": "17.344px",
+           "text-align": "center"
+          },
+          "class": "dim"
+         },
+         {
+          "type": "text",
+          "text": "PARTY",
+          "style": {
+           "position": "absolute",
+           "left": "27.75px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_party"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "19.078px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_party"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "6.504px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "party"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "ITEMS",
+          "style": {
+           "position": "absolute",
+           "left": "117.939px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_items"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "109.267px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_items"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "100.595px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "items"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "SKILLS",
+          "style": {
+           "position": "absolute",
+           "left": "208.128px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_skills"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "197.288px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_skills"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "194.686px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "skills"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "STATUS",
+          "style": {
+           "position": "absolute",
+           "left": "298.317px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_status"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "285.309px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_status"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "288.778px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "status"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "text",
+          "text": "BOOK",
+          "style": {
+           "position": "absolute",
+           "left": "388.506px",
+           "top": "429.082px",
+           "width": "95.392px",
+           "height": "19.946px",
+           "font-size": "19.946px",
+           "line-height": "19.946px",
+           "text-align": "center"
+          },
+          "class": "nav",
+          "classIf": {
+           "on": "$nav_book"
+          }
+         },
+         {
+          "type": "image",
+          "src": "asset:ui/gem.png",
+          "style": {
+           "position": "absolute",
+           "left": "382.002px",
+           "top": "418.424px",
+           "width": "34.688px",
+           "height": "34.688px"
+          },
+          "visibleIf": "$nav_book"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "382.869px",
+           "top": "411.92px",
+           "width": "94.091px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "book"
+          },
+          "class": "tap"
+         },
+         {
+          "type": "box",
+          "style": {
+           "position": "absolute",
+           "left": "481.296px",
+           "top": "411.92px",
+           "width": "49.864px",
+           "height": "49.864px"
+          },
+          "onClick": {
+           "navigate": "set"
+          },
+          "class": "tap"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
