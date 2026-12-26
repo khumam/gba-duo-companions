@@ -32,7 +32,7 @@ local function itemArt(id)
   if not a then return nil end
   local top = id == 2 and 0 or a[1]*2   -- the game reuses the +10 star's top half for +20
   return draw("sprite", {tiles=0x0827D87C, palette=ITEM_PAL[a[2]], width=16, height=16, parts={
-    {x=0, y=0, w=16, h=8, tile=top}, {x=0, y=8, w=16, h=8, tile=16+a[1]*2}}})
+    {x=0, y=0, w=16, h=8, tile=top, bank = 0}, {x=0, y=8, w=16, h=8, tile=16+a[1]*2, bank = 0}}})
 end
 local function bounded(v, max) return math.max(0, math.min(max, v)) end
 local function levelName(w, l)

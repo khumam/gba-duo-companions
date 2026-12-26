@@ -118,6 +118,8 @@ function Calendar.read(ui)
     local championshipWins = mem.u16(0x02013D7E)
     local cupWins = mem.u16(0x02013D80)
     local out = {
+        monthIndex = shownMonth,
+        year = shownYear,
         month = months[shownMonth] .. " " .. shownYear,
         current = ("Game date  %d %s %d"):format(day, months[month], year),
         previous = math.max(firstMonth, shown - 1),
@@ -138,6 +140,7 @@ function Calendar.read(ui)
                 number = number,
                 today = shown == currentMonth and number == day,
                 selected = number == selected,
+                off = offDay(shownYear, shownMonth, number),
                 marked = flags ~= 0,
                 duel = flags & 0x3F400000 ~= 0,
             }

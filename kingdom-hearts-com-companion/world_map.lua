@@ -95,6 +95,11 @@ local function renderFloor(flags, current)
     }
 end
 
+-- The floor Sora is on, counting from 1.
+function M.floor()
+    return mem.u8(R.campaign + 0xE) + 1
+end
+
 function M.view()
     if mem.u32(R.campaign + 8) & 8 ~= 0 then return end
     local floor = mem.u8(R.campaign + 0xE)

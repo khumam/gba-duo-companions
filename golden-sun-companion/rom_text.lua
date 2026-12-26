@@ -1,9 +1,17 @@
--- Item and Djinn labels from the cartridge's context-dependent Huffman text bank.
+-- Item, Djinn, class and description text from the cartridge's context-dependent Huffman text bank.
 -- Format reference: https://github.com/Penrim/Project-Golden-Singularity/blob/main/tools/gstext.py
 local profiles = {
-  AGSE = { blocks = 0x080736B8, firstItem = 387, maxItem = 0x10C, firstDjinn = 1119 },
-  AGFE = { blocks = 0x080A9F54, firstItem = 608, maxItem = 0x1CB, firstDjinn = 1747 },
+  -- firstPsy: message of Psynergy id 0 ("Nothing"), the names follow in id order. psyTable: the ability table, one
+  -- psyStride-byte entry per id, PP cost in byte 1 (both read off the ROMs 2026-12-12, checked against the games' own
+  -- Psynergy screens).
+  AGSE = { blocks = 0x080736B8, firstItem = 387, maxItem = 0x10C, firstDjinn = 1119,
+           firstPsy = 819, psyTable = 0x0807EE60, psyStride = 16,
+           itemDesc = 118, psyDesc = 1338, djinnDesc = 1638, classBase = 1857 },
+  AGFE = { blocks = 0x080A9F54, firstItem = 608, maxItem = 0x1CB, firstDjinn = 1747,
+           firstPsy = 1447, psyTable = 0x080B7C1C, psyStride = 12,
+           itemDesc = 147, psyDesc = 2181, djinnDesc = 2481, classBase = 2915 },
 }
+local MAX_PSY = 238
 
 local rom = profiles[mem.read(0x080000AC, 4)]
 local function romAddress(addr)
@@ -121,8 +129,29 @@ end
 
 return {
   hasBank = rom ~= nil,
+  -- the one-line descriptions the game shows under its lists, and the class name of a class id
+  itemDescription = function(id)
+    if rom and id >= 1 and id <= rom.maxItem then return label(rom.itemDesc + id - 1) end
+  end,
+  psyDescription = function(id)
+    if rom and id >= 3 and id <= MAX_PSY then return label(rom.psyDesc + id) end
+  end,
+  djinnDescription = function(element, i)
+    if rom then return label(rom.djinnDesc + (element - 1) * 20 + i - 1) end
+  end,
+  class = function(id)
+    if rom and id > 0 and id < 256 then return label(rom.classBase + id) end
+  end,
   item = function(id)
     if rom and id <= rom.maxItem then return label(rom.firstItem + id - 1) end
+  end,
+  -- name and PP cost of a Psynergy id (nil when the ROM has no name for it)
+  psynergy = function(id)
+    if not rom or id < 3 or id > MAX_PSY then return nil end
+    local name = label(rom.firstPsy + id)
+    if not name then return nil end
+    local pp = rom.psyTable + id * rom.psyStride + 1
+    return name, romAddress(pp) and mem.u8(pp) or nil
   end,
   djinn = function(element, index)
     if rom then return label(rom.firstDjinn + (element - 1) * 20 + index - 1) end

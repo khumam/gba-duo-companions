@@ -17,10 +17,10 @@ Several packs for the same game are welcome. Each one keeps its own author.
    - Name it `<pack-id>-<version>.zip`.
    - Put `manifest.json` at the **root** of the zip (not inside a folder).
    - Leave out files the pack does not need at runtime: `art/`, `screenshoots/`, `NOTES.md`,
-     `preview-data.json`.
+     `scenarios.yaml`, `preview-data.json`.
 
    ```sh
-   cd my-pack && zip -rX ../my-game-companion-yourname-1.0.0.zip . -x '*.DS_Store' 'art/*' 'screenshoots/*' 'preview/*' NOTES.md preview-data.json
+   cd my-pack && zip -rX ../my-game-companion-yourname-1.0.0.zip . -x '*.DS_Store' 'art/*' 'screenshoots/*' 'preview/*' NOTES.md scenarios.yaml preview-data.json
    ```
 3. A public link to that zip on GitHub. Either of these works:
    - **A release asset** (recommended): publish a release in your repository and attach the zip.

@@ -1,0 +1,94 @@
+/* The Oracle games' menus on the second screen. Source of style.css: write here in ap (1 ap = 2.168 dp = 5 device
+   pixels; the screen is 248 x 216 ap), then run  python3 ../skill/tools/packkit/css.py .
+   The top part is the game's own screen (1 game pixel = 1.2 ap). The buttons under it use the colours of that game's
+   menu: cream like its status bar, edged with its frame bricks, which are green in Seasons and rose in Ages. One
+   accent: the cursor's red marks what is open or chosen. */
+:root {
+  --frame: #8ca510; --mid: #426310; --dark: #10295a;
+  --cream: #ffe79c; --white: #ffffff; --red: #ff1829; --ink: #101010;
+}
+.ages { --frame: #ce4a84; --mid: #6b296b; --dark: #421042; }
+
+@font-face { font-family: "Jersey"; src: url("assets/fonts/Jersey10-Regular.ttf"); }
+
+image { image-rendering: pixelated; }
+text { white-space: nowrap; font-family: "Jersey"; color: var(--white); }
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; background-color: var(--dark); }
+.abs { position: absolute; }
+.fill { left: 0; top: 0; width: 100%; height: 100%; }
+.full { width: 100%; height: 100%; }
+.grow { flex: 1; }
+
+.ready { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.stage { width: 100%; height: 216ap; flex-shrink: 0; }
+.page { position: relative; width: 100%; height: 216ap; }
+
+/* ---- the Game Boy screen -------------------------------------------------------------------------------------- */
+.gb { position: absolute; left: 28ap; top: 7ap; width: 192ap; height: 172.8ap; overflow: hidden; }
+.hit { position: absolute; padding: 0; margin: 0; min-width: 0; min-height: 0; background-color: transparent;
+  border-width: 0; border-radius: 0; }
+.hit:pressed { background-color: #ff182933; }
+.outline { border: 1.2ap solid var(--red); border-radius: 2ap; }
+
+.msg { justify-content: center; align-items: center; gap: 0.6ap; }
+.msg-name { font-size: 12ap; line-height: 1; color: var(--dark); }
+.msg-text { font-size: 9.6ap; line-height: 1; color: var(--mid); }
+
+/* MAP: covers hide the rooms not visited yet; a room is 8 of the 160 x 144 pixels */
+.covers { padding: 0; margin: 0; gap: 0; }
+.cvr { position: absolute; width: 5%; height: 5.5556%; }
+.here { position: absolute; width: 10%; height: 11.1111%; }
+
+/* ---- the row under the screen --------------------------------------------------------------------------------- */
+/* One row, exactly as wide as the screen above it (x 28..220): the page's own buttons, then the four tabs. */
+.actrow { position: absolute; left: 28ap; top: 186ap; width: 104ap; height: 21ap; flex-direction: row; gap: 2ap; }
+.act { height: 21ap; min-height: 0; min-width: 0; flex-shrink: 0; flex-direction: row; justify-content: center;
+  align-items: center; margin: 0; padding: 0 1ap; background-color: var(--cream); border: 1.4ap solid var(--frame);
+  border-radius: 3ap; }
+.act:pressed { background-color: var(--white); }
+.act-t { font-size: 11ap; line-height: 1; color: var(--ink); }
+.act.grow { flex: 1; }
+.act.on { background-color: var(--white); border: 1.4ap solid var(--red); }
+.act.dim { opacity: .45; }
+
+.nav { position: absolute; left: 134ap; top: 186ap; width: 86ap; height: 21ap; flex-direction: row; gap: 2ap; }
+.tab { position: relative; width: 20ap; height: 21ap; min-height: 0; min-width: 0; flex-shrink: 0; margin: 0;
+  padding: 0; justify-content: center; align-items: center; background-color: var(--cream);
+  border: 1.4ap solid var(--frame); border-radius: 3ap; }
+.tab:pressed { background-color: var(--white); }
+.tab.on { background-color: var(--white); border: 1.4ap solid var(--red); }
+.tab.cog { background-color: var(--mid); } /* the cog is white */
+.tab.cog.on { background-color: var(--mid); }
+/* Pictures from the game, placed from the tab's outer edge. The sword is the left 8 of its 24 x 16 picture. */
+.tabmap { position: absolute; left: 2ap; top: 2.5ap; width: 16ap; height: 16ap; }
+.tabsword { position: absolute; left: 6ap; top: 2.5ap; width: 24ap; height: 16ap; }
+.tabheart { position: absolute; left: 2ap; top: 2.5ap; width: 16ap; height: 16ap; }
+.cog-i { width: 28px; height: 28px; image-rendering: auto; }
+
+/* ---- Settings ------------------------------------------------------------------------------------------------- */
+.settings { position: absolute; left: 28ap; top: 7ap; width: 192ap; height: 172.8ap; gap: 7ap; padding: 8ap;
+  background-color: var(--cream); border: 3ap solid var(--frame); border-radius: 4ap; }
+.set-head { height: 20ap; flex-shrink: 0; justify-content: center; align-items: center; background-color: var(--mid);
+  border-radius: 3ap; }
+.set-head-t { font-size: 15ap; line-height: 1; }
+.opt { height: 34ap; flex-shrink: 0; margin: 0; padding: 0 5ap; flex-direction: row; align-items: center; gap: 4ap;
+  background-color: var(--white); border: 1ap solid var(--mid); border-radius: 4ap; }
+.opt:pressed { background-color: var(--cream); }
+.opt-text { flex: 1; justify-content: center; gap: 1.5ap; }
+.opt-title { font-size: 14ap; line-height: 1; color: var(--dark); }
+.opt-desc { font-size: 9ap; line-height: 1; color: var(--mid); }
+.pill { width: 52ap; height: 19ap; flex-shrink: 0; justify-content: center; align-items: center;
+  background-color: var(--mid); border-radius: 9.5ap; }
+.pill.on { background-color: var(--red); }
+.pill-t { font-size: 11ap; line-height: 1; }
+.help { flex: 1; justify-content: center; align-items: center; gap: 4ap; }
+.help-t { font-size: 11ap; line-height: 1; color: var(--dark); }
+.act.back { height: 22ap; width: 100%; }
+
+/* ---- waiting -------------------------------------------------------------------------------------------------- */
+.waiting { position: absolute; left: 0; top: 0; width: 100%; height: 100%; justify-content: center;
+  align-items: center; gap: 12px; }
+.boot-title { font-size: 34px; line-height: 38px; color: var(--cream); }
+.boot-sub { font-size: 20px; color: var(--white); }
+.boot-open { width: 90ap; }

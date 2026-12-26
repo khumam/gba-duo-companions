@@ -282,12 +282,40 @@ def page_more():
         box("body stack", [
             box("mm-top", [
                 button("tile wide", [lst("mini-grid", "$cells", cell), text("tile-t", "NAVI CUST")], [{"navigate": "navicust"}]),
-                button("tile narrow", [tag("DELETE TIME"), text("tile-v", "{recTime}"), text("tile-n", "{recName}"),
-                                       text("tile-s", "ALL RECORDS >")], [{"navigate": "records"}]),
+                button("tile narrow", [image("tile-map", "$map.img", visibleIf="$hasMap"),
+                                       text("tile-t", "MAP")], [{"navigate": "map"}]),
             ]),
-            box("panel wallet", [wal("Zenny", "{zenny}"), wal("BugFrag", "{bugfrag}"), wal("Place", "{place}")]),
+            box("mm-bot more-bot", [
+                button("tile rec", [tag("DELETE TIME"), text("tile-v", "{recTime}"), text("tile-n", "{recName}"),
+                                    text("tile-s", "ALL RECORDS >")], [{"navigate": "records"}]),
+                box("panel wallet", [wal("Zenny", "{zenny}"), wal("BugFrag", "{bugfrag}"), wal("Place", "{place}")]),
+            ]),
         ]),
     ]
+
+
+def page_map():
+    """MAP: the area Lan / MegaMan is in, drawn whole from the game's own map data (main.lua, NOTES.md "Map")."""
+    return [head("Map", None, None), map_body()]
+
+
+def map_body():
+    """The area as one picture: the GBA screen's frame off, a marker where Lan / MegaMan is, - / + zoom."""
+    stage = box("map-stage", [
+        image("map-img", "$map.img", classIf={"smooth": "$map.smooth"}),
+        box("map-me", [], bindStyle={"left": "{map.meX}%", "top": "{map.meY}%"}),
+    ], visibleIf="$hasMap", bindStyle={"width": "{map.boxW}px", "height": "{map.boxH}px", "background-color": "{map.backdrop}"})
+    return box("map-win", [
+        box("map-zoom", [stage,
+                         text("map-note", "Walk around the field: the area you're in is drawn here.", visibleIf="$noMap"),
+                         text("map-note", "Update GBA Duo (1.0.7 or newer) to see the map.", visibleIf="$mapFailed")],
+            zoom={"min": 1, "max": 4, "state": "mapZoom"}),
+        box("map-paused", [text("map-paused-t", "PET open: last map")], visibleIf="$mapPaused"),
+        box("map-keys", [
+            button("map-key", [text("map-key-t", "-")], {"zoom": "out", "state": "mapZoom"}),
+            button("map-key", [text("map-key-t", "+")], {"zoom": "in", "state": "mapZoom"}),
+        ]),
+    ])
 
 
 def setrow(label, caption, value, on_click):
@@ -307,15 +335,15 @@ def page_settings():
 
 PAGES = [("folder", "Folder", page_folder), ("library", "Library", page_library), ("megaman", "MegaMan", page_megaman),
          ("mail", "E-mail", page_mail), ("items", "Items", page_items), ("more", "More", page_more)]
-SUBPAGES = [("pack", page_pack), ("navicust", page_navicust), ("records", page_records), ("settings", page_settings)]
+SUBPAGES = [("pack", page_pack), ("navicust", page_navicust), ("records", page_records), ("map", page_map), ("settings", page_settings)]
 
 
 def tabbar():
-    """The series' tab bar (Battle Network 1's): the open page in yellow behind the green cursor."""
-    tabs = [button("ntab", [image("ncur", "asset:ui/cursor-green.png", classIf={"on": "$nav_" + pid}), text("ntab-t", label)],
-                   [{"navigate": pid}], classIf={"on": "$nav_" + pid})
-            for pid, label, _ in PAGES]
-    tabs.append(button("ngear", [image("ngear-i", "asset:ui/gear.png")], [{"navigate": "settings"}], classIf={"on": "$nav_settings"}))
+    """The PET's rail (the menu's icon strip): one plate per page, the open one framed in blue; page names are in the page heads."""
+    tabs = [button("ntab", [image("nico", f"asset:ui/tab-{pid}.png")], [{"navigate": pid}], classIf={"on": "$nav_" + pid})
+            for pid, _, _ in PAGES]
+    tabs.append(box("grow", []))
+    tabs.append(button("ntab ngear", [image("ngear-i", "asset:ui/gear.png")], [{"navigate": "settings"}], classIf={"on": "$nav_settings"}))
     return box("tabbar", tabs)
 
 

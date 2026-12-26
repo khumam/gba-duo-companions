@@ -82,3 +82,8 @@ fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
 - Look: cream windows (orange frame), slate windows (grey frame), tab bar slate with orange top edge, yellow open tab. Map pointer is a plain circle (no white box).
 - Data: no address changed. `main.lua` only adds `icon` to library rows and `libCodeList`.
 - Gaps: library rows have no rarity stars (no rarity data). Not device-tested.
+
+### Map check 2026-12-12 (BN1-4 pass)
+
+- Struct literal `0x02009A50` sits once in the US and the EU ROM (US 0x4b0, EU 0x4b4), so the address is the same in both.
+- Drawn through the app's real `gfx.tilemap` and compared with the harness screenshot: ACDC Town 204 x 112 and Lan's room 56 x 40 (US new game / save). All three tilemaps (BG1-3) are drawn, bottom first, as in the game. BG control `1d03 3e02 3f05` held in the real-world areas seen; no cyberworld capture exists for this pack (jack-in not reached), so the field gate is unverified there. The BN3 net-backdrop guard (`backdropOnly()`, skips a full-fill BG1 tilemap) is copied here too; the areas seen render byte-identical with and without it.

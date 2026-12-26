@@ -184,7 +184,7 @@ local function itemArt(id)
     if POW2[w] and POW2[h] and #data >= w * h // 2 then
       local x, y, bw, bh = bounds(data, w, h)
       local ok, img = pcall(gfx.sprite, { tiles = data, palette = it.pal, width = bw, height = bh,
-                                          parts = { { x = -x, y = -y, w = w, h = h, tile = 0 } } })
+                                          parts = { { x = -x, y = -y, w = w, h = h, tile = 0, bank = 0 } } })
       if ok and img then return { img = img, w = bw, h = bh } end
     end
     return { img = gfx.decode({ tiles = data, palette = it.pal, width = w, height = h }), w = w, h = h }
@@ -213,7 +213,7 @@ local function creatureArt(i)
     for _, pw in ipairs(segments(w)) do
       local y = 0
       for _, ph in ipairs(segments(h)) do
-        parts[#parts + 1] = { x = x, y = y, w = pw, h = ph, tile = off // 32 }
+        parts[#parts + 1] = { x = x, y = y, w = pw, h = ph, tile = off // 32, bank = 0 }
         off = off + pw * ph // 2
         y = y + ph
       end
@@ -229,7 +229,7 @@ local function spellArt(spell)
     local data = unpackGfx(u32(a))
     budget = budget - #data
     return gfx.sprite({ tiles = data, palette = u32(a + 8), width = 24, height = 24,
-                        parts = { { x = 0, y = 0, w = 32, h = 32, tile = 0 } } })
+                        parts = { { x = 0, y = 0, w = 32, h = 32, tile = 0, bank = 0 } } })
   end)
 end
 

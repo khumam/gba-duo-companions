@@ -1,3 +1,28 @@
+# Verification 2026-12-12 (values vs game addresses; 0.4.7, uncommitted, not device-tested)
+
+Method: headless harness on the Lv 98 TANKMAGE save (USA ROM), game screens as ground truth; EU checked offline (same RAM, tables +0x14 / +0x38).
+
+| Value shown | Address / table | How proved | Result |
+|---|---|---|---|
+| HP, MP, max HP/MP, STR CON INT LCK, ATT, DEF | RAM `0x0201327A..`, totals `0x020131EE` | pause screen vs pack output (1484/1484, 1330/1330, 203/175/170/117, 232/125) | OK |
+| LV, EXP, NEXT, gold, time, rate, souls 119/120 | `0x02013279`, `0x0201328C`, `0x02013290`, `0x020000AC`, `0x020000A6` | same screen | OK |
+| EXP curve 3L^3+20L^2+39L+22 | formula | wrote level + EXP 0 for 16 levels (1..99) and read the game's NEXT: 84, 204, 400, 1092, 5412, 15232, 32802, 100192, 225582, 426972, 722362, 1129752, 1667142, 2352532, 3019500 all equal the formula | OK |
+| Weapon ATT / STR..LCK (59) | weapon table | wrote every weapon byte, opened the pause menu, compared the game's totals with the ROM row deltas | 58 OK, **1 bug fixed** (below) |
+| Armor + accessory ATT / DEF / stats (45 + 45) | armor table | same sweep for body and accessory bytes | all 90 OK |
+| Enemy HP, EXP, drops, weakness, tolerance, soul check (112 entries) | enemy table | paged the game's Enemy book one entry at a time next to the pack's values | all OK (entry 113 = Chaos, still unseen in this save; the pack hides it) |
+| Soul counts | nibble tables | Soul Set list vs pack | OK |
+| Bullet MP cost (20 souls) | `0x080E15A6` | Soul Set message box vs pack | all OK |
+| Guardian MP cost (12 of 24 souls, the left column of the list) | `0x080E1938` | same | numbers OK, **label bug fixed** (below) |
+| Pack code vs game (equip preview) | `afterSwap` in main.lua | ran main.lua's Equip page for every owned weapon / body / accessory and compared its AFTER totals with the game's totals from the sweeps | 123 OK, 0 differ (26 skipped: not owned or wrong slot kind) |
+| EQUIP write | `actions.equip` | replayed its writes (weapon byte + totals) for Burtgang: pack wrote 253 / 127 / 203 / 177 / 170 / 117, the game's own recompute after opening the pause menu gave the same | OK |
+| Item heal values | item table | Potion..Tasty Meat texts match the table; Beef Curry used in the game: HP 100 -> 900 (+800) | OK |
+
+Bugs fixed in 0.4.7:
+- **Weapon ATT read as u16** (`+14`): Burtgang (weapon 14) has a 1 in the next byte, so the pack showed ATT 306 and the equip preview 509. ATT is u8; the byte at +15 is the weapon's DEF (game: Burtgang gives ATT +21 and DEF +1 over Gungner, DEF 127 with CON 177). The pack now shows "ATT 50  DEF 1  CON+2" and the preview 253 / 127 (the game's numbers).
+- **Guardian soul cost label**: the pack wrote "USE" for guardians whose row byte `+5` is 2 (Alastor, Giant Bat, Big Golem, Death ...); the game's box says "/TIME" for every guardian. Now always "/TIME".
+
+Not verified: map marker beyond two rooms (see Player position), enchant souls' stat bonuses, status ailments, the ability switch bits and button config (checked in 0.2.0, not repeated), the EU ROM in the harness (offline only).
+
 # 0.4.0 (2026-11-24): the game's own pause screen, re-laid for touch
 Design: `.idea/plans/cv-design2/aos-*.png` in the app repo (references in its `ref/`). Source: `art/layout.py`, `art/style.src.css`
 (ap units, `python3 art/layout.py && python3 art/css.py`; the pixel kit is no longer applied; 0.2/0.3 source in `art/v2/`).
@@ -92,10 +117,10 @@ Art is original (`art/ui.py`), palette sampled from the game's menus (`art/ref/`
 | `0x08506BD8` | u32 string pointers (2855). Each string: 2 control bytes, then text; `0x06` newline, `0x0A` end, `0x0B..0x10` button pictures (Attack, Jump, Ability, Guardian, Up, Down) |
 | strings | items 51-82, weapons 83-141, armor+accessories 142-186, souls 187-307, descriptions: items 308, weapons 340, armor 399, souls 444; enemies 565-677, enemy text 678-790 |
 | `0x08505B38` | 32 items x 16: +4 id, +6 string, +8 price u32, +12 kind (0 HP, 1 MP %, 2 cure, 3 rotten, 4 key), +14 value |
-| `0x08505D38` | 59 weapons x 28: +12 attack style (0 swing, 1 heavy, 2 thrust, 3 punch, 4 gun, 5 Valmanway), +14 ATT u16, +16..+19 STR CON INT LCK (s8) |
+| `0x08505D38` | 59 weapons x 28: +12 attack style (0 swing, 1 heavy, 2 thrust, 3 punch, 4 gun, 5 Valmanway), +14 ATT u8, +15 DEF u8 (only Burtgang has 1), +16..+19 STR CON INT LCK (s8) |
 | `0x085063AC` | 45 armor + accessories x 20: +12 slot (0 body, 1 accessory; the capes are accessories), +14 ATT, +15 DEF, +16..+19 stats |
 | `0x080E15A6` | bullet souls x 16: +8 MP (55 rows; the 56th bullet name, a second Cagnazzo, is unused) |
-| `0x080E1938` | guardian souls x 12: +4 MP, +5 cost kind (1 = per second "/TIME") |
+| `0x080E1938` | guardian souls x 12: +4 MP (+5 is 1 or 2; the game labels every guardian "/TIME" whatever it holds) |
 | `0x080E9644` | 113 enemies x 36: +8 / +10 drops (item id + 1), +12 HP, +14 MP, +16 EXP, +23 soul type, +24 soul id (1-based), +26 weak bits, +28 tolerance bits (slash, fire, water, thunder, dark, holy, poison, curse, stone) |
 | EXP | total to reach level L+1 = 3L^3 + 20L^2 + 39L + 22 (no table; fits 12 levels read off the game) |
 

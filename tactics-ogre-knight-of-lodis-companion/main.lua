@@ -105,7 +105,7 @@ local function bigImage(g)
   if cols < 1 or cols > 16 then return nil end
   local parts = {}
   for c = 0, cols - 1 do
-    parts[#parts + 1] = { x = c * 8, y = 0, w = 8, h = 16, tile = 2 * c }
+    parts[#parts + 1] = { x = c * 8, y = 0, w = 8, h = 16, tile = 2 * c, bank = 0 }
   end
   local ok, img = pcall(gfx.sprite, { tiles = BIG_TILES + first * 32, palette = TEXT_PAL, width = cols * 8, height = 16, parts = parts })
   return ok and img or nil, cols
@@ -132,7 +132,7 @@ local function icon(id)
   if id < 0 or id > ITEM_MAX then return nil end
   local bank = (ICON_BANK:sub(id + 1, id + 1) == "1") and 1 or 0
   local ok, img = pcall(gfx.sprite, { tiles = ICONS + id * 128, palette = ICON_PAL + bank * 32, width = 16, height = 16,
-    parts = { { x = 0, y = 0, w = 16, h = 16, tile = 0 } } })
+    parts = { { x = 0, y = 0, w = 16, h = 16, tile = 0, bank = 0 } } })
   return ok and img or nil
 end
 

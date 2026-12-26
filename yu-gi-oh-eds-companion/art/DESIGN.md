@@ -1,7 +1,17 @@
-# The Eternal Duelist Soul companion
+# The Eternal Duelist Soul
 
-This is a product interface for players who glance down at the AYN Thor between duel actions, then tap to read a card effect. The original Deck Edit supplies the deep blue, ice-blue rails, and gold selection. The duel HUD supplies the mint Life Points display. Duel Score supplies the parchment header, portrait strips and three aligned score columns.
+The reference is the USA game running in mGBA. The pack's windows are the game's own menu screens, built from the
+ROM's tiles, sprites, palettes and fonts, at the game's pixel positions (1 game px = 5 device px on the Thor).
 
-The Deck tab places Trunk, Main, Side and Fusion across the full page above a 3:2 list and detail split. Search stays with the list. The adjacent detail gives the ROM artwork the largest area, with type, values and a scrollable effect underneath. The Battle page opens automatically in a duel and keeps Life Points at the top with different panel widths. The hand and card detail fill a 2:3 split, mirroring the 3:2 Life Points pair above so the seams do not line up. The detail keeps an empty state when the hand is empty. The Record tab uses one table with pixel portraits to identify opponents quickly.
+- **Deck Edit**: cobalt stone wall, card list in the game's font with the little card backs, art tucked under the
+  stone frame, attribute and type icons, ATK / DEF, level stars, and the cyan Trunk / MainDeck / SideDeck strip with
+  the box on its right.
+- **Battle**: the field's sandstone, the striped Life Point counters, the hand with the finger cursor, then the
+  selected card's art, name and kind.
+- **Record**: the Duel Score screen with its portraits and green digits.
+- **Calendar**: the game's board, month name, day marks, striped cursor, gold arrows and the event text on the wood.
+- **Card view**: the card's frame and art at full size beside its text, with the owned copies underneath.
+- **Tab bar**: navy with blue keys; the open page is yellow with an orange edge, like the game's selection.
 
-The design uses Jersey 10 for its legible pixel shapes. The title is 23 dp, card names 20 dp (18 dp on narrow screens), and descriptions 16 dp with 18 dp line height. Controls in the tab bar, filters, results and pagination are at least 44 dp tall. Square rails, restrained highlights and a shared navigation position keep the screens consistent.
+The bar, the pager and the waiting screen are the pack's own, in the game's colours and font. Nothing from the game
+is shipped: only the Jersey 10 font (search box and notices). `python3 art/layout.py` rewrites `layout.json`.

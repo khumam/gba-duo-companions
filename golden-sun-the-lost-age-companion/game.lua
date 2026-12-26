@@ -1,4 +1,4 @@
--- Golden Sun (AGSE, USA/Europe): the wide view. The game keeps the whole decoded map of the current
+-- Golden Sun: The Lost Age (AGFE, USA/Europe), cloned from the Golden Sun pack: the wide view. The game keeps the whole decoded map of the current
 -- area in RAM and streams it into three 32x32 BG maps as the camera moves, so GBADuo can paint the
 -- margins beside the 240x160 frame from the same data. Reads only; the app checks every frame that
 -- this matches what the game drew and hides the margins when not. Contract: docs-packs/game-script.md
@@ -7,15 +7,15 @@
 -- Found by tracing the game's own column writer (ROM 0x0800FF54): a 128x128 grid of u32 cells at
 -- GRID (cell & 0xFFF = metatile id, 16x16 px), and a table at METATILES with 4 u16 tile entries per
 -- id (TL, TR, BL, BR). The three BG layers (BG3 ground, BG2 objects, BG1 roofs and tree tops) sit side
--- by side in that grid, one block of columns each; a layer's BG scroll is its block's start in pixels
+-- by side in that grid, one block of columns each (the Lost Age: BG2 beside BG3, BG1 below it); a layer's BG scroll is its block's start in pixels
 -- plus the camera, so the blocks' starts are the differences of the scroll values. The game keeps
 -- the scroll it will show next in SHADOW (BGnHOFS, BGnVOFS as u16, per BG from BG0) and copies it to
 -- the hardware every frame, so the hardware registers lag it by a frame while the camera moves.
--- Verified on the US ROM only (the other languages are probably the same but untested).
+-- Lost Age: verified on one scene (Venus Lighthouse forest) of the US ROM; the margin markers are off (see NOTES.md).
 
 local GRID = 0x02010000         -- 128 x 128 u32 cells
 local METATILES = 0x02020000    -- 4 u16 per metatile id
-local SHADOW = 0x03001AD0       -- the BG scroll the game will show next, 4 bytes per BG
+local SHADOW = 0x03001120       -- the BG scroll the game will show next, 4 bytes per BG (Golden Sun: 0x03001AD0)
 local REG_DISPCNT = 0x04000000
 local REG_BGCNT = 0x04000008    -- BGnCNT, 2 bytes per BG
 local REG_BGHOFS = 0x04000010   -- BGnHOFS, BGnVOFS, 4 bytes per BG
@@ -29,7 +29,7 @@ local function lag(hw, game)
   return ((hw - game + 128) % 256) - 128
 end
 
--- Markers for the wide margins: the NPCs and other actors of the area. The game keeps its actors in an array of
+-- (Unused in the Lost Age until its sprite block pointer is found.) Markers for the wide margins: the NPCs and other actors of the area. The game keeps its actors in an array of
 -- 0x70-byte structs from ACTORS (slot 0 is the party leader): handler pointer @0x00, sprite block pointer @0x50,
 -- x @0x08, height @0x0C and y @0x10, each 16.16 with the world pixel in the high half (the same space as the BG
 -- scroll; the picture's y is y - height). Found by comparing save states, checked against the leader's and
@@ -41,7 +41,7 @@ end
 -- the game's own OAM then has an entry with that tile at the spot the actor predicts, giving the real size,
 -- palette, flip and where the picture sits around the actor. That is what an actor walking across the edge of
 -- the frame gets in the margin; an actor entirely outside the frame draws nothing (no placeholder).
-local ACTORS = 0x02030EBC
+local ACTORS = 0x02032AEC   -- Golden Sun: 0x02030EBC
 local ACTOR_SIZE = 0x70
 local ACTOR_COUNT = 40
 local A_HANDLER, A_X, A_Z, A_Y, A_SPRITE = 0x00, 0x08, 0x0C, 0x10, 0x50
@@ -144,20 +144,33 @@ function wide(view)
     }
   end
 
-  -- block starts: BG3 first, then BG2, then BG1, each as far to the right as its scroll says
+  -- Each layer is a block of the grid; a block's start in pixels is its scroll minus BG3's (the camera is the same for
+  -- all three). Golden Sun puts the blocks side by side; in the Lost Age BG2 sits beside BG3 and BG1 below it.
   local base = bg[3]
-  local width = bg[2].hx - base.hx          -- pixels in one block
-  if width < 16 or width % 16 ~= 0 or width > 16 * N // 3 then return nil end
-  local cols = width // 16
-  if bg[1].hx - bg[2].hx ~= width then return nil end
-  if bg[1].hy ~= base.hy or bg[2].hy ~= base.hy then return nil end
+  local sx, sy, minx, miny = {}, {}, nil, nil
+  for n = 1, 3 do
+    sx[n], sy[n] = bg[n].hx - base.hx, bg[n].hy - base.hy
+    if sx[n] < 0 or sy[n] < 0 or sx[n] % 16 ~= 0 or sy[n] % 16 ~= 0 then return nil end
+    if sx[n] > 0 and (not minx or sx[n] < minx) then minx = sx[n] end
+    if sy[n] > 0 and (not miny or sy[n] < miny) then miny = sy[n] end
+  end
+  if not minx or minx > 16 * N // 2 then return nil end
+  -- only the two arrangements seen in the games: Golden Sun's three blocks side by side (BG3, BG2, BG1 left to right), or the
+  -- Lost Age's BG3 / BG2 side by side with BG1 below BG3
+  local side = sx[3] == 0 and sx[2] == minx and sx[1] == 2 * minx and sy[1] == 0 and sy[2] == 0
+  local below = miny and sx[3] == 0 and sx[2] == minx and sx[1] == 0 and sy[1] == miny and sy[2] == 0
+  if not (side or below) then return nil end
+  local cols = minx // 16
+  local rows = miny and miny // 16 or N
+  for n = 1, 3 do
+    if sx[n] // 16 + cols > N or sy[n] // 16 + rows > N then return nil end
+  end
 
   local layers = {}
   for n = 3, 1, -1 do
-    local start = (3 - n) * cols
     layers[#layers + 1] = {
-      grid = GRID + start * 4, stride = N, cellBytes = 4,
-      gridW = cols, gridH = N,
+      grid = GRID + (sy[n] // 16 * N + sx[n] // 16) * 4, stride = N, cellBytes = 4,
+      gridW = cols, gridH = rows,
       idMask = 0xFFF, metatiles = METATILES, tiles = bg[n].tiles,
       priority = bg[n].priority, n = n,
     }
@@ -174,8 +187,9 @@ function wide(view)
     logged = logged + 1
     log(string.format("LOW match=%.3f x=%d y=%d cols=%d", view.match, x, y, cols))
   end
-  local ok, list = pcall(markers, view, x, y, cols * 16, N * 16)
-  return { x = x, y = y, palette = 0x05000000, layers = layers, markers = ok and list or nil }
+  -- Markers (NPCs in the margins) are off: the actor array is at ACTORS in the Lost Age too (leader x/z/y checked), but the sprite
+  -- block pointer is not at +0x50 there (slot 0 holds 0); Kraden's OAM entry was not matched to a slot yet (see NOTES.md).
+  return { x = x, y = y, palette = 0x05000000, layers = layers }
 end
 
 -- The look of the game while Ambient is on (ambient.lua).

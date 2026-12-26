@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "pack": "mega-man-battle-network-5-companion",
+    "scenario": "mega-man-battle-network-5-companion/scenarios.yaml",
+    "rom": "/Users/khoerulumam/Documents/Project/Roomativ/gbaduo-companions/ROMs/Mega Man Battle Network 5 - Team Colonel (USA).gba",
+    "save": "/Users/khoerulumam/Documents/Project/Roomativ/gbaduo-companions/ROMs/Mega Man Battle Network 5 - Team Colonel (USA) (Wii U Virtual Console) [b].sav",
+    "stages": [
+      "boot",
+      "noise",
+      "ram-map",
+      "values",
+      "save-copy",
+      "rounds",
+      "roundtrip",
+      "mirror",
+      "sav",
+      "liveness",
+      "stride"
+    ],
+    "ram_map": {
+      "view": "xor:0x9F",
+      "offset": "0x100",
+      "addr": "0x02000000",
+      "length": "0x7C14"
+    },
+    "sav_map": {
+      "0x2EB": [
+        "0x020001EB"
+      ],
+      "0x2A84": [
+        "0x02002984"
+      ],
+      "0x2A94": [
+        "0x02002994"
+      ],
+      "0x2A9C": [
+        "0x0200299C"
+      ],
+      "0x2AA0": [
+        "0x020029A0"
+      ],
+      "0x42DA": [
+        "0x020041DA"
+      ],
+      "0x509D": [
+        "0x02004F9D"
+      ],
+      "0x50B1": [
+        "0x02004FB1"
+      ],
+      "0x50F5": [
+        "0x02004FF5"
+      ],
+      "0x51CB": [
+        "0x020050CB"
+      ],
+      "0x51EB": [
+        "0x020050EB"
+      ],
+      "0x61CC": [
+        "0x020060CC"
+      ],
+      "0x6AD8": [
+        "0x020069D8"
+      ],
+      "0x7468": [
+        "0x02007368"
+      ],
+      "0x746E": [
+        "0x0200736E"
+      ],
+      "0x7814": [
+        "0x02007714"
+      ]
+    }
+  },
+  "fields": {
+    "zenny": {
+      "status": "proven",
+      "addr": "0x0200299C",
+      "type": "u32",
+      "mirrors": [
+        "0x020060CC"
+      ],
+      "reason": "identity + liveness + stable",
+      "notes": [],
+      "candidates": [
+        {
+          "addr": "0x0200299C",
+          "value": 999999,
+          "identity": [
+            "known",
+            "sentinel"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020060CC",
+          "value": 999999,
+          "identity": [
+            "known",
+            "sentinel"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        }
+      ]
+    },
+    "hp": {
+      "status": "ambiguous",
+      "addr": null,
+      "type": "u16",
+      "mirrors": [],
+      "reason": "same address as hpMax: the values cannot tell them apart; give them different known values, a probe that changes only one, or a sav.offset for each",
+      "notes": [
+        "no value written to a candidate reached the saved file: the game computes this value when it saves, or the candidates are not it"
+      ],
+      "candidates": [
+        {
+          "addr": "0x020052E8",
+          "value": 1200,
+          "identity": [
+            "known"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020052EA",
+          "value": 1200,
+          "identity": [
+            "known"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020079A2",
+          "value": 1200,
+          "identity": [
+            "known"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        }
+      ]
+    },
+    "hpMax": {
+      "status": "ambiguous",
+      "addr": null,
+      "type": "u16",
+      "mirrors": [],
+      "reason": "same address as hp: the values cannot tell them apart; give them different known values, a probe that changes only one, or a sav.offset for each",
+      "notes": [
+        "no value written to a candidate reached the saved file: the game computes this value when it saves, or the candidates are not it"
+      ],
+      "candidates": [
+        {
+          "addr": "0x020052E8",
+          "value": 1200,
+          "identity": [
+            "known"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020052EA",
+          "value": 1200,
+          "identity": [
+            "known"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020079A2",
+          "value": 1200,
+          "identity": [
+            "known"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        }
+      ]
+    },
+    "bugfrags": {
+      "status": "proven",
+      "addr": "0x020029A0",
+      "type": "u32",
+      "mirrors": [
+        "0x020069D8"
+      ],
+      "reason": "identity + liveness + stable",
+      "notes": [
+        "0x030056CA: written value was reverted: the game derives or mirrors it (reads are fine, writes will not stick)"
+      ],
+      "candidates": [
+        {
+          "addr": "0x020001EB",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02002984",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02002994",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020029A0",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020041DA",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02004F9D",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02004FB1",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02004FF5",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020050CB",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020050EB",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x020069D8",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist",
+            "read"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02007368",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x0200736E",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02007714",
+          "value": 5,
+          "identity": [
+            "known-weak",
+            "sentinel"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02008184",
+          "value": 5,
+          "identity": [
+            "known-weak"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x0200AEF1",
+          "value": 5,
+          "identity": [
+            "known-weak"
+          ],
+          "live": [
+            "persist",
+            "read",
+            "write"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x02013BBB",
+          "value": 5,
+          "identity": [
+            "known-weak"
+          ],
+          "live": [
+            "persist"
+          ],
+          "stable": true
+        },
+        {
+          "addr": "0x030056CA",
+          "value": 5,
+          "identity": [
+            "known-weak"
+          ],
+          "live": [
+            "derived",
+            "read",
+            "write"
+          ],
+          "stable": true
+        }
+      ]
+    }
+  }
+}

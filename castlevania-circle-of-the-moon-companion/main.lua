@@ -30,6 +30,7 @@ local O = {
   attr = 0x3E, action = 0x3F,  -- DSS cards set, 1-based, 0 = none
   body = 0x40, armR = 0x41, armL = 0x42,
   cards = 0x46,                -- 20 owned flags: attributes 0-9, then actions 0-9
+  combos = 0x5A,               -- 100 'used once' flags, action * 10 + attribute (0-based); the game shows ??? and 0 USE until set
   count = 0xBE,                -- one count per equipment / item id (0-54); worn gear is not counted
   config = 0xF6,               -- u16 Attack, Jump, Special Move, DSS (GBA key bits)
   magic = 0x101,               -- 9 owned flags
@@ -38,15 +39,16 @@ local BLOCK_N = 0x110
 
 local ATTR_NAMES, ACTION_NAMES = {}, {}
 -- the 100 combinations' MP cost, read off the game's DSS screen: [action][attribute] = { n, unit }
+-- (Mandragora + Jupiter and every Neptune combo were read after setting their 'used' flags: the game hides cost and text until then)
 local A, T, U, S = "ATTACK", "TIME", "USE", "SHOT"
 local COST = {
   [0] = { {6,A},{2,A},{6,A},{8,A},{6,A},{6,A},{10,A},{10,A},{20,A},{40,A} },
   [1] = { {4,T},{4,T},{4,T},{16,T},{2,T},{2,T},{4,T},{16,T},{8,T},{8,T} },
-  [2] = { {4,T},{4,T},{0,U},{4,T},{8,T},{4,T},{4,T},{4,T},{8,T},{8,T} },
+  [2] = { {4,T},{4,T},{16,T},{4,T},{8,T},{4,T},{4,T},{4,T},{8,T},{8,T} },
   [3] = { {8,A},{4,A},{10,A},{4,A},{12,A},{8,A},{16,A},{16,A},{32,A},{32,A} },
   [4] = { {32,A},{64,A},{96,A},{16,A},{16,A},{16,A},{128,A},{12,A},{48,A},{32,A} },
   [5] = { {20,U},{20,U},{40,U},{30,U},{60,U},{10,U},{60,U},{80,U},{80,U},{120,U} },
-  [6] = { {0,U},{3,T},{0,U},{0,U},{0,U},{0,U},{0,U},{0,U},{0,U},{3,T} },
+  [6] = { {3,T},{3,T},{3,T},{3,T},{3,T},{3,T},{3,T},{3,T},{3,T},{3,T} },
   [7] = { {4,S},{4,A},{4,S},{4,A},{6,S},{8,A},{8,S},{16,A},{32,S},{4,S} },
   [8] = { {160,U},{120,U},{100,U},{100,U},{200,U},{80,U},{100,U},{200,U},{100,U},{100,U} },
   [9] = { {4,T},{4,T},{4,T},{8,T},{6,T},{5,U},{4,T},{4,T},{20,T},{5,T} },
@@ -60,7 +62,7 @@ local CHARS = {
   [0x4F]="G", [0x50]="+", [0x51]="'", [0x52]="N", [0x53]="Y", [0x54]="(", [0x55]=")", [0x56]="F", [0x57]="x", [0x58]="-",
   [0x59]="[", [0x5A]="]", [0x5B]=">", [0x5C]="<", [0x5D]="^", [0x5E]="v", [0x5F]="L", [0x60]="U", [0x61]="q", [0x62]="j",
   [0x63]="2", [0x64]="0", [0x65]="z", [0x66]="K", [0x67]="O", [0x68]="%", [0x69]="5", [0x6A]="1", [0x6B]="J", [0x6C]="3",
-  [0x6D]="x", [0x6E]="V", [0x6F]="Z", [0x71]="4", [0x72]="8", [0x73]="+",
+  [0x6D]="x", [0x6E]="V", [0x6F]="Z", [0x70]="/", [0x71]="4", [0x72]="8", [0x73]="+",
 }
 local KEYS = { { v = 0x0001, t = "A" }, { v = 0x0002, t = "B" }, { v = 0x0200, t = "L" }, { v = 0x0100, t = "R" } }
 local CONFIG_ROWS = { { label = "ATTACK", off = 0 }, { label = "JUMP", off = 2 }, { label = "SPECIAL MOVE", off = 4 }, { label = "DSS", off = 6 } }
@@ -158,16 +160,26 @@ end
 
 local function comboOf(attr1, act1)  -- 1-based as in RAM; returns text, cost n, cost unit
   if attr1 < 1 or act1 < 1 then return D.noEffect, "", "" end
+  if b8(O.combos + (act1 - 1) * 10 + attr1 - 1) == 0 then return "???", "0", "/USE" end   -- the game's own box for a combo not tried yet
   local c = COST[act1 - 1][attr1]
   return D.combo[(act1 - 1) * 10 + attr1 - 1], tostring(c[1]), "/" .. c[2]
 end
 
 -- totals with gear `ids` worn instead of the current ones: the sum of the table rows (+75 each for both Double Grips)
+-- Star Bracelet (24) "depends on which arm it is on": the table row is the right arm (STR, INT +25); on the left it gives DEF, LCK +25
+-- (checked with the game's own totals: R24 -> 835/1300/835/810, L24 -> 810/1325/810/835 over the body-only 810/1300/810/810)
+local LEFT_ARM = { [24] = { 0, 25, 0, 25 } }
+local function armStats(id, left)
+  local e = (id >= 1 and id <= 40) and D.equip[id] or nil
+  if not e then return nil end
+  return (left and LEFT_ARM[id]) or e.stats
+end
+
 local function gearSum(body, r, l)
   local s = { 0, 0, 0, 0 }
-  for _, id in ipairs({ body, r, l }) do
-    local e = (id >= 1 and id <= 40) and D.equip[id] or nil
-    if e then for k = 1, 4 do s[k] = s[k] + e.stats[k] end end
+  for n, id in ipairs({ body, r, l }) do
+    local st = armStats(id, n == 3)
+    if st then for k = 1, 4 do s[k] = s[k] + st[k] end end
   end
   if r == 23 and l == 23 then for k = 1, 4 do s[k] = s[k] + 75 end end   -- the pair adds 75 (the game: 885 -> 810 taking one off)
   return s
@@ -287,7 +299,9 @@ local function pageItem(out, ui)
   out.ipick = { name = "", desc = "Use or equip items", bonus = "", id = -1, tab = tab, canSet = false, isSet = false, canUse = false, full = false }
   if pick >= 0 and pick <= 54 and (pick == 0 or b8(O.count + pick) > 0 or (tab <= 3 and cur[tab] == pick)) then
     local e = D.equip[pick]
-    out.ipick = { name = e.name, desc = e.desc, bonus = e.bonus or "", id = pick, tab = tab, canSet = false, isSet = false, canUse = false, full = false }
+    local bonus = e.bonus or ""
+    if tab == 3 and LEFT_ARM[pick] then bonus = bonusText(LEFT_ARM[pick]) end
+    out.ipick = { name = e.name, desc = e.desc, bonus = bonus, id = pick, tab = tab, canSet = false, isSet = false, canUse = false, full = false }
     if tab <= 3 then
       local ok = (pick == 0) or (e.kind == (tab == 1 and "body" or "arm"))
       out.ipick.isSet = cur[tab] == pick

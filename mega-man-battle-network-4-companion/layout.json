@@ -1578,6 +1578,34 @@
                             "class": "tile narrow",
                             "onClick": [
                               {
+                                "navigate": "map"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "tile-map",
+                                "src": "$map.img",
+                                "visibleIf": "$hasMap"
+                              },
+                              {
+                                "type": "text",
+                                "class": "tile-t",
+                                "text": "MAP"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "box",
+                        "class": "mm-bot more-bot",
+                        "children": [
+                          {
+                            "type": "button",
+                            "class": "tile rec",
+                            "onClick": [
+                              {
                                 "navigate": "records"
                               }
                             ],
@@ -1603,58 +1631,58 @@
                                 "text": "ALL RECORDS >"
                               }
                             ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "box",
-                        "class": "panel wallet",
-                        "children": [
-                          {
-                            "type": "box",
-                            "class": "wal",
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "wal-k",
-                                "text": "Zenny"
-                              },
-                              {
-                                "type": "text",
-                                "class": "wal-v",
-                                "text": "{zenny}"
-                              }
-                            ]
                           },
                           {
                             "type": "box",
-                            "class": "wal",
+                            "class": "panel wallet",
                             "children": [
                               {
-                                "type": "text",
-                                "class": "wal-k",
-                                "text": "BugFrag"
+                                "type": "box",
+                                "class": "wal",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "wal-k",
+                                    "text": "Zenny"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "wal-v",
+                                    "text": "{zenny}"
+                                  }
+                                ]
                               },
                               {
-                                "type": "text",
-                                "class": "wal-v",
-                                "text": "{bugfrag}"
-                              }
-                            ]
-                          },
-                          {
-                            "type": "box",
-                            "class": "wal",
-                            "children": [
-                              {
-                                "type": "text",
-                                "class": "wal-k",
-                                "text": "Place"
+                                "type": "box",
+                                "class": "wal",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "wal-k",
+                                    "text": "BugFrag"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "wal-v",
+                                    "text": "{bugfrag}"
+                                  }
+                                ]
                               },
                               {
-                                "type": "text",
-                                "class": "wal-v",
-                                "text": "{place}"
+                                "type": "box",
+                                "class": "wal",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "class": "wal-k",
+                                    "text": "Place"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "class": "wal-v",
+                                    "text": "{place}"
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -2345,6 +2373,132 @@
               }
             },
             {
+              "name": "map",
+              "child": {
+                "type": "box",
+                "class": "page map",
+                "children": [
+                  {
+                    "type": "box",
+                    "class": "head",
+                    "children": [
+                      {
+                        "type": "text",
+                        "class": "head-title",
+                        "text": "Map"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "box",
+                    "class": "map-win",
+                    "children": [
+                      {
+                        "type": "box",
+                        "class": "map-zoom",
+                        "children": [
+                          {
+                            "type": "box",
+                            "class": "map-stage",
+                            "children": [
+                              {
+                                "type": "image",
+                                "class": "map-img",
+                                "src": "$map.img",
+                                "classIf": {
+                                  "smooth": "$map.smooth"
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "class": "map-me",
+                                "children": [],
+                                "bindStyle": {
+                                  "left": "{map.meX}%",
+                                  "top": "{map.meY}%"
+                                }
+                              }
+                            ],
+                            "visibleIf": "$hasMap",
+                            "bindStyle": {
+                              "width": "{map.boxW}px",
+                              "height": "{map.boxH}px",
+                              "background-color": "{map.backdrop}"
+                            }
+                          },
+                          {
+                            "type": "text",
+                            "class": "map-note",
+                            "text": "Walk around the field: the area you're in is drawn here.",
+                            "visibleIf": "$noMap"
+                          },
+                          {
+                            "type": "text",
+                            "class": "map-note",
+                            "text": "Update GBA Duo (1.0.7 or newer) to see the map.",
+                            "visibleIf": "$mapFailed"
+                          }
+                        ],
+                        "zoom": {
+                          "min": 1,
+                          "max": 4,
+                          "state": "mapZoom"
+                        }
+                      },
+                      {
+                        "type": "box",
+                        "class": "map-paused",
+                        "children": [
+                          {
+                            "type": "text",
+                            "class": "map-paused-t",
+                            "text": "PET open: last map"
+                          }
+                        ],
+                        "visibleIf": "$mapPaused"
+                      },
+                      {
+                        "type": "box",
+                        "class": "map-keys",
+                        "children": [
+                          {
+                            "type": "button",
+                            "class": "map-key",
+                            "onClick": {
+                              "zoom": "out",
+                              "state": "mapZoom"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "map-key-t",
+                                "text": "-"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "button",
+                            "class": "map-key",
+                            "onClick": {
+                              "zoom": "in",
+                              "state": "mapZoom"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "class": "map-key-t",
+                                "text": "+"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "name": "settings",
               "child": {
                 "type": "box",
@@ -2490,16 +2644,8 @@
               "children": [
                 {
                   "type": "image",
-                  "class": "ncur",
-                  "src": "asset:ui/cursor-green.png",
-                  "classIf": {
-                    "on": "$nav_folder"
-                  }
-                },
-                {
-                  "type": "text",
-                  "class": "ntab-t",
-                  "text": "Folder"
+                  "class": "nico",
+                  "src": "asset:ui/tab-folder.png"
                 }
               ],
               "classIf": {
@@ -2517,16 +2663,8 @@
               "children": [
                 {
                   "type": "image",
-                  "class": "ncur",
-                  "src": "asset:ui/cursor-green.png",
-                  "classIf": {
-                    "on": "$nav_library"
-                  }
-                },
-                {
-                  "type": "text",
-                  "class": "ntab-t",
-                  "text": "Library"
+                  "class": "nico",
+                  "src": "asset:ui/tab-library.png"
                 }
               ],
               "classIf": {
@@ -2544,16 +2682,8 @@
               "children": [
                 {
                   "type": "image",
-                  "class": "ncur",
-                  "src": "asset:ui/cursor-green.png",
-                  "classIf": {
-                    "on": "$nav_megaman"
-                  }
-                },
-                {
-                  "type": "text",
-                  "class": "ntab-t",
-                  "text": "MegaMan"
+                  "class": "nico",
+                  "src": "asset:ui/tab-megaman.png"
                 }
               ],
               "classIf": {
@@ -2571,16 +2701,8 @@
               "children": [
                 {
                   "type": "image",
-                  "class": "ncur",
-                  "src": "asset:ui/cursor-green.png",
-                  "classIf": {
-                    "on": "$nav_mail"
-                  }
-                },
-                {
-                  "type": "text",
-                  "class": "ntab-t",
-                  "text": "E-mail"
+                  "class": "nico",
+                  "src": "asset:ui/tab-mail.png"
                 }
               ],
               "classIf": {
@@ -2598,16 +2720,8 @@
               "children": [
                 {
                   "type": "image",
-                  "class": "ncur",
-                  "src": "asset:ui/cursor-green.png",
-                  "classIf": {
-                    "on": "$nav_items"
-                  }
-                },
-                {
-                  "type": "text",
-                  "class": "ntab-t",
-                  "text": "Items"
+                  "class": "nico",
+                  "src": "asset:ui/tab-items.png"
                 }
               ],
               "classIf": {
@@ -2625,16 +2739,8 @@
               "children": [
                 {
                   "type": "image",
-                  "class": "ncur",
-                  "src": "asset:ui/cursor-green.png",
-                  "classIf": {
-                    "on": "$nav_more"
-                  }
-                },
-                {
-                  "type": "text",
-                  "class": "ntab-t",
-                  "text": "More"
+                  "class": "nico",
+                  "src": "asset:ui/tab-more.png"
                 }
               ],
               "classIf": {
@@ -2642,8 +2748,13 @@
               }
             },
             {
+              "type": "box",
+              "class": "grow",
+              "children": []
+            },
+            {
               "type": "button",
-              "class": "ngear",
+              "class": "ntab ngear",
               "onClick": [
                 {
                   "navigate": "settings"

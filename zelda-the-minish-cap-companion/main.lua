@@ -96,6 +96,7 @@ end
 -- (pauseMenu.c: x * 160 / 0xF90 + 40), so Link's world position maps straight onto
 -- it. An unknown release falls back to the pack's drawn map.
 local rom_gfx = pack.require("rom_gfx")
+local dungeon_map = pack.require("dungeon_map")
 local FALLBACK_MAP = "asset:ui/map-terrain.png"
 
 -- Where each dungeon sits on that map, in %.
@@ -316,6 +317,11 @@ local function readDungeonMap(ui, inDungeon, idx, location)
   local meta = FLOORS[idx] or { 1, 3, 3 }
   local count, top, bossFloor = meta[1], meta[2], meta[3]
   local row = math.min(mem.u16(DUNGEON_MAP_Y) >> 11, count - 1)
+  local viewRow = row
+  if ui ~= nil and tonumber(ui.dungeonFloorVisit) == visit and tonumber(ui.dungeonFloorFrom) == row then
+    local picked = tonumber(ui.dungeonFloor)
+    if picked ~= nil then viewRow = math.max(0, math.min(count - 1, picked)) end
+  end
   local cleared = idx >= 1 and flag(idx + 1)
   local floors = {}
   for i = 0, count - 1 do
@@ -323,10 +329,13 @@ local function readDungeonMap(ui, inDungeon, idx, location)
     floors[#floors + 1] = {
       name = floorName(n),
       here = i == row,
+      selected = i == viewRow,
       -- The compass shows the boss's floor until the boss is beaten, as in the game.
       boss = hasCompass and not cleared and n == bossFloor,
     }
   end
+
+  local auto = dungeon_map.read(idx, viewRow, row, hasMap, hasCompass, cleared)
 
   local function item(kind, name, owned)
     return { name = name, icon = rom_gfx.dungeonItem(kind) or "", owned = owned, missing = not owned }
@@ -341,9 +350,16 @@ local function readDungeonMap(ui, inDungeon, idx, location)
     showWorld = showWorld,
     showDungeon = not showWorld,
     visit = visit,
+    linkRow = row,
     name = (entry and entry[2] or location):upper(),
-    floor = floorName(top - row),
+    floor = floorName(top - viewRow),
     floors = floors,
+    hasAutomap = auto ~= nil,
+    automap = auto or {
+      image = "", showLink = false, showLinkDim = false, linkX = "50", linkY = "50",
+      chests = {}, hasBoss = false, bossX = "50", bossY = "50",
+      hasEntry = false, entryX = "50", entryY = "50",
+    },
     items = {
       item("map", "MAP", hasMap),
       item("compass", "COMPASS", hasCompass),

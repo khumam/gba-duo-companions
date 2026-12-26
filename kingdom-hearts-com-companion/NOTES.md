@@ -47,18 +47,52 @@ live deck-counter glyph in OAM/VRAM while the arena's HP is valid.
 Automatic entry retries until the selected page reflects Battle, and
 the slot remains visible and disabled outside a fight.
 
-## Redesign 2026-12-06 (mockup `art/mockup-v2.png`)
+## Sleights, friends, World Cards and Journal
 
-Style + layout only. `main.lua` unchanged: same addresses, same snapshot fields.
+`P` is the player block (`02039CA8` USA, `0203A2B8` Europe). Offsets are the same on both releases.
 
-- 5-tab nav: Status, Decks, Cards, Map, Battle (cobalt tabs, selected = cobalt fill + gold border).
-- Pages built from windows (`plate`, `window`, `tag` helpers in `art/layout.py`).
-  - Status: Sora hero, HP, Max CP, EXP + NEXT, Moogle pts, Equipped strip (hidden when `$equipped` is nil).
-  - Cards (map cards): 4-col tray + detail with art, stock by value, description.
-  - Map (world): same layout as Sword of Mana; small - / + zoom keys, room chip.
-  - Battle: HUD window, card stack, CURRENT / NEXT windows.
-  - Waiting: two centred lines, no box.
-- Build: `python3 art/layout.py` (writes layout.json), `python3 art/render.py` (overview PNG; needs `JAVA_HOME` JDK 17, `/tmp/h/kh.gba`, `/tmp/h/kh/field.bin`).
-- Backups of the pre-redesign pack: `art/layout.base.py`, `art/layout.base.json`, `art/style.base.css`.
-- Preview quirks: this save has `stats.equipped` = 12 so `equipped` is nil and the Equipped window is hidden; Battle tile uses sample values and the Sora sprite as stand-in card art.
-- Not device-tested. Not committed.
+| Data | Source |
+| --- | --- |
+| Sleights learned / still NEW | 16-byte bit fields at `P+14` and `P+24`. `tables.lua` maps bit to sleight id. |
+| Sleight names | Pre-drawn sprites: three sheets, `game_data.lua` `sleightSheets`; palette `sleightPalette`. |
+| Sleight description and requirement | USA table `0903BD0C`, Europe `090D15C8` (other order, see `textSlot`). |
+| Friend cards held | Byte at `P+84`: Goofy, Donald, Aladdin, Ariel, Jack, Peter Pan, Beast, Pluto. |
+| CARDS IN USE | `u16` list from `P+3D8` to `P+C18`. |
+| World card per floor | `P+8E + 4 * (floor - 1)`, floors 1-12. Current floor is campaign `+E`, plus 1. |
+| World name, art, description | 0x34-byte records at `09EF90CC` / `09F849CC`. |
+| Journal unlocked / new | 32-byte bit fields at `P+3C` and `P+5C`; 238 entries over 11 categories. |
+| Journal records | USA `0815574C` (56 bytes each), Europe `0887B200` (52 bytes, English is language 0). |
+
+Checked in the harness against the game: the sleight bit order (one bit at a time), the NEW bits, friend bits,
+CARDS IN USE, the floor stride, journal bit order. World Cards with several floors written into RAM gives the
+grid order, the red chip for the floor Sora is on, the yellow rim for the cursor and the green path between two
+neighbouring floors that both have a world; the pack follows all four. USA and Europe ROM tables hold the same
+journal titles and lines, and all 73 sleight texts match between the two. A Europe new game played into Traverse Town has the same learned bits as the USA one at the same moment.
+The Europe ROM rejects the USA save, so late-game Europe values were not seen live.
+
+## Redesign 2026-12-12: the game's own menu windows
+
+Every page copies the matching pause-menu screen (references in `art/ref/`), one art pixel per game pixel on a
+248 x 216 grid.
+
+- `art/ui.py` draws the window art (arrow title plates, rails, teal windows, deck windows, card trays with their
+  filter tabs, description windows, HUD pieces, pointed tabs) into `assets/ui/`.
+- `art/glyphs.py` + `art/font.py` make `KHMenu.ttf` / `KHMenuBold.ttf` (original pixel font, 7 px caps).
+- `art/layout.py` places everything with absolute positions that match `ui.py`. `art/style.src.css` becomes
+  `style.css` with `python3 ../skills/tools/packkit/css.py .`.
+- Review Decks and Map Cards tabs filter the tray (card type / room colour); arrows page it, 12 at a time.
+- The deck tray draws the game's own crown-shaped mini cards (card record `+4` tiles, `+8` palette, 16 x 32).
+- Card stack capture now skips OBJ palettes 0 and 1: Sora's sprite and shadow were caught in the tutorial fight.
+  Seen only in tutorial captures; check that no card piece goes missing in later fights.
+- Status has the game's sleight list (type tabs, NEW stickers, the description window with its R key), the
+  FRIENDS window and the padded numbers; Review Decks has CARDS IN USE; World Map links to World Cards; Status
+  links to the Journal.
+- Journal: the game's three menus are flattened into one list of 11 categories. Entries head with STORY / CARDS /
+  CHARACTERS and page with the PAGE L / R plate, as in the game. Entries not found stay `?????????`. Card
+  pictures get a drawn crown frame. Not copied: Jiminy Cricket, the character portraits on name plates, the
+  Mickey-head completion marks and the World Cards backdrop painting.
+- Not device-tested. Pages rendered in the engine from USA dumps; Europe's mini cards decode the same from its ROM.
+
+Rebuild: `python3 art/ui.py && python3 art/font.py && python3 art/layout.py && python3 ../skills/tools/packkit/css.py .`
+Overview: `python3 art/render.py` (needs `JAVA_HOME` JDK 17; see the script's header for `KH_ROM`, `KH_DUMP`,
+`KH_BATTLE`). The `floors` and `journal-locked` tiles poke sample bytes into a copy of the dump. `tables.lua` holds the bit-to-id and category tables and is read by `game_data.lua`. The supplied save is modified: HP 999, 90 of most room cards.

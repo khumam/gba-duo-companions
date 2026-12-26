@@ -120,10 +120,33 @@ Sword got the REG frame.
 - Blue Moon is not device-tested. Blue Moon Europe was compared on data only, not against its own game screens.
 - Delete Time navi names are checked only for the five navis this save has; the other name indices are unverified.
 - Pack sorts other than ID were not compared on Blue Moon.
-- No Map page: field backgrounds are 8bpp and `gfx.tilemap` draws 4bpp only.
+- Map page: added 2026-12-12, needs app 1.0.7 (`gfx.tilemap` `bpp = 8`); see "Map" below. On an older app the page says to update.
 - Comm. and Save menus.
 - No character art; an original emblem fills those slots.
 - NaviCust bug state is not mapped (the page explains the command line instead).
 - SP / DS chips with attack 1000 or more show no number. No element icons.
 - Xfolder has no REG; SET REG allows standard chips with MB <= RegMem only (stricter than the game may be).
 - Pack list shows 150 rows; sort to reach the rest.
+
+## Map (2026-12-12, needs app 1.0.7)
+
+Same field engine as Battle Network 1-3, but the area is two 256-colour backgrounds.
+
+| Address | What |
+|---|---|
+| `0x0200D8E0` | map struct (same on Red Sun and Blue Moon, USA and Europe; found by reading the literal in the area-loader routine, RS US `0x08026144`, then checked in all four ROMs): u8 width, u8 height (tiles), +4 / +6 s16 camera tile relative to the area's middle, +0xC pointer to the tilemap block |
+| block `0x02014000` | header +0 is a total size (not a layer), +4 = `0xC` -> tilemap 1, +8 = `0xC + w*h*2` -> tilemap 2: only two u16 tilemaps, width x height each |
+| BG1 / BG2 control | `1d83` / `3e82` (priority 3 / 2), bit 7 set = 256 colours, char base 0: tiles at VRAM `0x06000000`, 64 bytes each, BG palette RAM; the pack reads bpp and char base from the registers each tick |
+| BG3 | the net's / room's backdrop, a separate layer (cyber `3f0b` 4bpp, real world `3f8d` 8bpp, off in the real world): left out, the backdrop colour (palette entry 0) fills the rest |
+| IWRAM `0x03000800` | BG1's 32 x 32 buffer: a window onto tilemap 1 (its origin is offset, not map % 32) |
+
+- Seen: BlackEarth2 (cyber, 160 x 114, camera -26 / 27 then moving) and the NAXA observatory (real world, new game, 84 x 64, camera -13 / -6), on Red Sun US, Blue Moon US (save), Blue Moon EU and Red Sun EU (new game; same picture).
+- Field gate: scene byte 4, BG1 and BG2 both 256-colour, and a 16-byte piece of BG1's IWRAM buffer (with 3 or more distinct tiles) found at an even offset in tilemap 1. The PET's sub-screens and battles fail it, the page keeps the last map with a "PET open" tag.
+- Marker = camera middle ((camX + w/2) x 8, (camY + h/2) x 8). Against the screenshot the true screen centre is within about 8 px (cyber) / 4-6 px (real world) of it, invisible at map scale.
+- Drawn with `gfx.tilemap{ layers = {...bpp = 8}, scale = n }`, scale = smallest that fits 512 px. Old apps ignore `bpp` and would draw garbage, so the pack asks once `pcall(gfx.tilemap, {bpp = 7 ...})`: the new app throws ("bpp must be 4 or 8"), the old one answers; then the page shows "Update GBA Duo (1.0.7 or newer)" (checked with the app's script.c from before the change: probe answers, no picture, `mapFailed`). `minAppVersion` is NOT raised (an old app would refuse the whole pack).
+- Cost: ~58k instructions on the cyber page (160 x 114), ~19k real world.
+- More page: MAP tile with the picture next to NAVI CUST; DELETE TIME and the wallet moved to a row below.
+- Not done: cyberworld areas other than BlackEarth2, BG2 content check (its buffer was empty there), device test.
+
+## Nav (2026-12-22)
+The tab bar is now the PET's icon rail (user's choice, N1 mockup, replacing the BN1-style word bar): a strip in `--edge` (red or purple per variant) with one light plate per page (icons `assets/ui/tab-*.png`, 16 x 16 drawn in `art/ui.py`, shown at 32 px) and the gear at the right; the open page's plate turns cream with a blue frame. Icon-only: the page name is the page head. The overview PNG still shows the old word bar (the dumps for Red Sun / Blue Moon and the VRAM for the map were not at hand); rebuild it with `art/harness/preview.sh`.

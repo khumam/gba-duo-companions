@@ -115,7 +115,7 @@ fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
 | block +4 / +8 / +0xC | u32 offsets of three u16 tilemaps, width x height each (entries exactly as the BG wants them) |
 | BG1-3 control | `1d03 3e02 3f05` in the field (char base from each), tiles in VRAM, BG palette RAM |
 
-- Area seen: 144 x 120 (Undernet 7); tilemaps 2 and 3 -> BG2, BG3 (tilemap 1 is not drawn). Camera middle in map pixels = ((camX + width / 2) x 8, (camY + height / 2) x 8); the
+- Area seen: 144 x 120 (Undernet 7); all three tilemaps -> BG1-3. 2026-12-12: tilemap 1 is drawn again (`backdropOnly()` in main.lua skips it only when it is the net's full-fill stripe pattern: every cell set, 16 or fewer tile ids; decided once per area): in real-world areas (Virus Lab, new game) BG1 holds the floor and room shell, without it only the walls showed; in the net (Undernet 7, 17280 of 17280 cells, 9 ids) drawing it painted a grey 86 x 86 px block, so it is skipped there. Camera middle in map pixels = ((camX + width / 2) x 8, (camY + height / 2) x 8); the
   camera follows Lan / MegaMan, so that is the marker (the frame is the 240 x 160 screen around it).
 - Drawn with `gfx.tilemap{ layers = ..., scale = n }` (app change 2026-12-01: layered + shrunk tilemaps, up to 512 px
   out), scale = the smallest that fits 512. Only while BG2's IWRAM buffer holds a piece of the area's BG2 tilemap: the
@@ -132,3 +132,8 @@ fills BG2's buffer at IWRAM 0x03001000 reads the whole area from EWRAM):
 - `art/style.src.css` has the shared redesign block plus pack extras; build: `python3 art/layout.py` then `python3 -I skill/tools/packkit/css.py PACK`.
 - Same look as BN1 (cream / slate windows, grid background kept). Map pointer is a plain circle. `assets/ui/mm-face.png` copied from BN1.
 - Data: no address changed. Mail reader shows no body text (the pack has none). Not device-tested.
+
+### Map check 2026-12-12 (BN1-4 pass)
+
+- Struct literal `0x0200C700` sits once in each of the four ROMs (US/EU, Blue/White) at the same boot routine spot (+0x504).
+- Captures drawn through the app's real `gfx.tilemap` (scratch driver) and checked against the harness screenshot: Undernet 7 (Blue US save) and Virus Lab (White US new game, 60 x 52). The frame/marker land on the screenshot; camera offsets within a few px.

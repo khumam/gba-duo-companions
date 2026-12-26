@@ -5,6 +5,8 @@
 -- enemy table 0x19D0 (English names; found by their strings and bytes, 2026-11-30).
 local GAMES  = { A88E = true, A88P = true }
 local EU     = mem.read(0x080000AC, 4) == "A88P"
+local SCREENS = pack.require("screens")   -- the pages, drawn from the ROM's own menu graphics
+local ROWS   = SCREENS.ROWS
 local DEBUG  = false       -- true logs the foe ids and the item uses (adb logcat -s GBADuoPack)
 local MARIO  = 0x02004840      -- live stat block, Luigi's is 0x3C bytes later
 local STRIDE = 0x3C
@@ -23,6 +25,25 @@ local ORDER = { "Mushrooms", "Super Mushrooms", "Ultra Mushrooms", "Max Mushroom
   "Teeheespresso" }
 local BEAN_NAMES = { "Woo Beans", "Hoo Beans", "Chuckle Beans", "Hee Beans" }
 
+-- the little icon in front of each item row (an offset into the menu's sprite block); the Starbeans drinks have none
+local ITEM_ICON = {}
+for i, n in ipairs({ 4, 4, 4, 2, 1, 1, 1, 1 }) do
+  local offset = 0x3580 + 0x20 * (i - 1)
+  for _ = 1, n do ITEM_ICON[#ITEM_ICON + 1] = offset end
+end
+
+-- Gear the brothers wear: a byte each for badge, pants and accessory, 0xFF when nothing is worn. The names and
+-- descriptions come from the ROM's own tables (8 bytes an entry); [row] turns the game's id into the table's row.
+local GEAR = {
+  { key = "pants", at = 0x4A, table = EU and 0x083BF548 or 0x083BDBB4,
+    row = { 0,1,2,3,41,15,42,5,43,6,7,8,9,10,11,12,13,14,16,17,18,4,19,20,21,22,23,44,45,24,25,26,27,28,29,30,31,32,33,34,
+      35,36,37,38,39,40 } },
+  { key = "badge", at = 0x49, table = EU and 0x083BE788 or 0x083BCDF4,
+    row = { 0,40,1,41,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,
+      38,39,42,43 } },
+  { key = "acc", at = 0x4B, table = EU and 0x083C03A8 or 0x083BEA14, row = { 0,2,6,1,4,5,3 } },
+}
+
 local cache = {}
 local function str(p)
   if p < 0x08000000 or p >= 0x0A000000 then return "" end
@@ -32,7 +53,7 @@ local function str(p)
   for i = 0, 80 do
     local b = mem.u8(p + i)
     if b == 0 then break end
-    t[#t + 1] = string.char(b)
+    t[#t + 1] = (b >= 32 and b < 127) and string.char(b) or " "
   end
   s = table.concat(t); cache[p] = s; return s
 end
@@ -71,8 +92,23 @@ local function bro(who, name)
     hpPct = (maxHp > 0) and math.min(1, hp / maxHp) or 0, bpPct = (maxBp > 0) and math.min(1, bp / maxBp) or 0,
     pow = u16(a + 0x34), speed = u16(a + 0x38), def = u16(a + 0x3C), stache = u16(a + 0x40),
     exp = exp, next = (nextAt > exp) and (nextAt - exp) or 0,
-    face = "asset:gfx/" .. string.lower(name) .. ".png", round = "asset:gfx/round_" .. string.lower(name) .. ".png",
   }
+end
+
+-- pants, badge, accessory in the order the game lists them; false for an empty slot
+local function gearOf(who)
+  local out = {}
+  for i, g in ipairs(GEAR) do
+    local id = mem.u8(MARIO + STRIDE * who + g.at)
+    local row = g.row[id + 1]
+    local entry = false
+    if row then
+      local name = str(mem.u32(g.table + 8 * row))
+      if name ~= "" then entry = { name = name, desc = str(mem.u32(g.table + 8 * row + 4)) } end
+    end
+    out[i] = entry
+  end
+  return out
 end
 
 -- ---- Battle ---------------------------------------------------------------------------------------
@@ -181,6 +217,20 @@ function actions.pickItem(idx)
   if selectedItem == idx then selectedItem = nil else selectedItem = idx end
 end
 
+-- The list pages show ROWS rows at a time; rows are tapped by their place on screen.
+local scroll, shownRows, shownFoes, foePick = 0, {}, {}, nil
+function actions.pickRow(k)
+  local r = shownRows[tonumber(k) or 0]
+  if r then actions.pickItem(r.idx) end
+end
+function actions.pickFoe(k)
+  local r = shownFoes[tonumber(k) or 0]
+  if r then foePick = r.idx end
+end
+function actions.scrollList(dir)
+  scroll = math.max(0, scroll + (tonumber(dir) or 0))
+end
+
 function actions.useItem(whoName)
   local who = (whoName == "luigi") and 1 or 0
   local label = (who == 1) and "Luigi" or "Mario"
@@ -220,6 +270,27 @@ function actions.useItem(whoName)
   return say(name .. ": " .. table.concat(parts, ", "))
 end
 
+function init()
+  local ok, why = pcall(pack.require("art").warm)
+  if not ok then log("art: " .. tostring(why)) end
+end
+
+-- every page's pictures, kept so a page shows its last ones the moment it is opened again
+local view = {}
+
+local function draw(page, data)
+  local fn = SCREENS[page] or SCREENS.pass
+  local ok, result = pcall(fn, data)
+  if ok then view[page] = result; return nil end
+  log("draw " .. page .. ": " .. tostring(result))
+  return "This screen needs GBA Duo 1.0.5 or newer."
+end
+
+local function waitingView()
+  local err = draw("waiting", {})
+  return { ready = false, waiting = true, v = view, drawError = err }
+end
+
 function update(ui)
   if not GAMES[mem.read(0x080000AC, 4)] then return { ready = false, waiting = true } end
   local mario, luigi = bro(0, "Mario"), bro(1, "Luigi")
@@ -228,88 +299,109 @@ function update(ui)
   if not battle and (mario.maxHp == 0 or mario.maxHp > 999 or luigi.maxHp == 0 or luigi.maxHp > 999) then
     local closedBattle = wasBattle and ui.page == "battle" and pageBefore
     wasBattle, pageBefore = false, nil
-    return { ready = false, waiting = true, ui = closedBattle and { navigate = closedBattle } or nil }
+    if tostring(ui.openEarly) ~= "1" then
+      local out = waitingView()
+      out.ui = closedBattle and { navigate = closedBattle } or nil
+      return out
+    end
+    -- OPEN was tapped with no game data yet: the pages show, holding nothing
+    for _, b in ipairs({ mario, luigi }) do
+      b.level, b.hp, b.maxHp, b.bp, b.maxBp, b.pow, b.speed, b.def, b.stache, b.exp, b.next = 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    end
   end
 
-  local whoMario, foes, foe, battleText = true, {}, { name = "", hint = "", hp = 0, maxHp = 0,
-    level = "--", def = "--", speed = "--" }, "No battle right now"
+  local foeRows, foeText = {}, "No battle right now."
   if battle then
     for who, b in pairs({ [mario] = battle.mario, [luigi] = battle.luigi }) do
       who.hp, who.maxHp, who.bp, who.maxBp = b.hp, b.maxHp, b.bp, b.maxBp
-      who.hpPct = math.min(1, b.hp / b.maxHp)
-      who.bpPct = (b.maxBp > 0) and math.min(1, b.bp / b.maxBp) or 0
       who.pow, who.def, who.speed, who.stache = b.pow, b.def, b.speed, b.stache
     end
-    local chosen = wasBattle and tonumber(ui.foe)
+    if not wasBattle then foePick = nil end
     local pick
     for k, f in ipairs(battle.foes) do
-      local name = foeName(f.id)
-      local row = {
-        idx = f.slot, name = name or ("Enemy #" .. f.id), n = string.char(64 + k), hp = f.hp, maxHp = f.maxHp,
-        hpPct = math.min(1, f.hp / f.maxHp), down = f.hp == 0, sel = false,
-        level = f.level, def = f.def, speed = f.speed, hint = name and "" or "Name not listed",
-      }
-      foes[#foes + 1] = row
-      if chosen == f.slot or (not pick and f.hp > 0) then pick = row end
+      local name = foeName(f.id) or ("Enemy #" .. f.id)
+      if #battle.foes > 1 then name = name .. " " .. string.char(64 + k) end
+      foeRows[k] = { idx = f.slot, name = name, value = f.hp .. "/" .. f.maxHp, foe = f }
+      if foePick == f.slot or (not pick and f.hp > 0) then
+        if not (pick and pick.idx == foePick) then pick = foeRows[k] end
+      end
     end
-    pick = pick or foes[1]
+    pick = pick or foeRows[1]
     if pick then
       pick.sel = true
-      foe = { name = (#foes > 1) and (pick.name .. " " .. pick.n) or pick.name, hint = pick.hint,
-        hp = pick.hp, maxHp = pick.maxHp, level = pick.level, def = pick.def, speed = pick.speed }
+      local f = pick.foe
+      foeText = string.format("LV %d   HP %d/%d   DEF %d   SPEED %d", f.level, f.hp, f.maxHp, f.def, f.speed)
     end
-    whoMario = not battle.luigi or (battle.mario ~= nil and ui.who ~= "luigi")
-    local w, wb = whoMario and "Mario" or "Luigi", (whoMario and battle.mario or battle.luigi)
-    battleText = wb and string.format("%s: HP %d/%d   BP %d/%d", w, wb.hp, wb.maxHp, wb.bp, wb.maxBp) or "Battle starting"
   end
+  if #foeRows == 0 then
+    foeRows = { { name = "No foes right now." }, false, { name = "A fight opens this" }, { name = "page by itself and" },
+      { name = "lists them with HP." } }
+  end
+  shownFoes = foeRows
 
   local frames = mem.u32(TIME)
   local items = {}
   for i = 0, #ORDER - 1 do
     local q = mem.u8(ITEMS + i)
-    if q >= 1 and q <= 99 then items[#items + 1] = { idx = i, name = ORDER[i + 1], qty = q } end
+    if q >= 1 and q <= 99 then items[#items + 1] = { idx = i, name = ORDER[i + 1], qty = q, icon = ITEM_ICON[i + 1] } end
   end
   local beans = {}
   for i = 0, 3 do
     local q = mem.u8(BEANS + i)
-    if q >= 1 and q <= 99 then beans[#beans + 1] = { idx = 100 + i, name = BEAN_NAMES[i + 1], qty = q } end
+    if q >= 1 and q <= 99 then beans[#beans + 1] = { idx = 100 + i, name = BEAN_NAMES[i + 1], qty = q, icon = 0x36A0 + 0x20 * i } end
   end
   local tab = ui.tab or "items"
   local list = (tab == "beans") and beans or items
-  if tab ~= lastTab then selectedItem = nil; lastTab = tab end     -- the other tab starts with nothing picked
+  if tab ~= lastTab then selectedItem, scroll = nil, 0; lastTab = tab end   -- the other tab starts with nothing picked
   local sel
   for _, it in ipairs(list) do if it.idx == selectedItem then sel = it end end
   if not sel then selectedItem = nil end                            -- a used-up item drops out of the list
-  for _, it in ipairs(list) do it.sel = (sel ~= nil and it.idx == sel.idx) end
-  local text = (#list > 0) and "Tap an item to select it, tap it again to put it back" or ""
+  local text = (#list > 0) and "Tap an item to pick it." or ""
   if sel then
     if tab == "beans" then
       for i = 0, 7 do
         if str(mem.u32(BTAB + 8 * i)) == sel.name then text = str(mem.u32(BTAB + 8 * i + 4)) end
       end
     else
-      text = sel.name .. ": " .. describe(sel.name)
-      if EFFECTS[sel.name] then          -- the bar is one line: the long hint only when it fits
-        if #text <= 34 then text = text .. "  Tap Mario or Luigi to use."
-        elseif #text <= 44 then text = text .. "  Tap a bro to use." end
+      text = describe(sel.name)
+      if EFFECTS[sel.name] then          -- the bar is one line: the hint only when it fits
+        if #text <= 22 then text = text .. "  Tap a brother."
+        end
       end
     end
   end
   if useMsg and frames >= useMsgAt and frames - useMsgAt < 300 then text = useMsg end   -- the last use, for 5 seconds
 
-  local who = ui.bro or "mario"
+  scroll = math.min(scroll, math.max(0, #list - ROWS))
+  shownRows = {}
+  for i = 1, ROWS do
+    local it = list[scroll + i]
+    if it then
+      shownRows[i] = { idx = it.idx, name = it.name, value = tostring(it.qty), icon = it.icon,
+        sel = sel ~= nil and it.idx == sel.idx }
+    end
+  end
+  if #list == 0 then shownRows[1] = { name = (tab == "beans") and "No beans yet." or "No items yet." } end
+
+  local who = (ui.bro == "luigi") and "luigi" or "mario"
+  local seconds = frames // 60
   local out = {
-    ready = true, waiting = false, mario = mario, luigi = luigi, sel = (who == "luigi") and luigi or mario,
-    isMario = (who ~= "luigi"), isLuigi = (who == "luigi"),
-    coins = u16(COINS), time = string.format("%d:%02d", frames // 216000, (frames // 3600) % 60),
-    list = list, itemsTab = (tab ~= "beans"), beansTab = (tab == "beans"), selText = text, noList = #list == 0,
-    inBattle = battle ~= nil, noBattle = battle == nil, foes = foes, foe = foe,
-    whoMario = whoMario, whoLuigi = not whoMario, battleText = battleText,
+    ready = true, waiting = false, v = view, isMario = who == "mario", isLuigi = who == "luigi",
+    itemsTab = tab ~= "beans", beansTab = tab == "beans",
   }
+  local page = ui.page or "pass"
+  local message
+  if useMsg and frames >= useMsgAt and frames - useMsgAt < 300 then message = useMsg end
+  out.drawError = draw(page, {
+    mario = mario, luigi = luigi, who = who, coins = u16(COINS), seconds = seconds,
+    gear = { mario = gearOf(0), luigi = gearOf(1) }, eq = tonumber(ui.eq),
+    rows = shownRows, tab = tab, more = { up = scroll > 0, down = scroll + ROWS < #list },
+    message = page == "items" and text or message, foeRows = foeRows, foeText = foeText,
+  })
   -- the battle page opens by itself when a fight starts, and the page you were on comes back when it ends
   if battle and not wasBattle then
     pageBefore = ui.page ~= "battle" and (ui.page or "pass") or nil
-    out.ui = { navigate = pageBefore and "battle" or nil, set = { foe = -1 } }
+    if pageBefore then out.ui = { navigate = "battle" } end
   elseif wasBattle and not battle then
     if pageBefore and ui.page == "battle" then out.ui = { navigate = pageBefore } end
     pageBefore = nil
@@ -327,12 +419,14 @@ local PROBE_BYTES = {
     { 0x083BB7F4, "802F2008942F2008" },
     { 0x083BCCD4, "7C70200890702008" },
     { 0x08500A9C, "02000400FCB84F08" },
+    { 0x08A57A88, "BF4101FF088010C0" },   -- the menu's sprite block
   },
   -- Europe (CRC32 170CC574)
   ["A88P"] = {
     { 0x083BD188, "5040200864402008" },
     { 0x083BE668, "4C81200860812008" },
     { 0x0850246C, "02000400CCD24F08" },
+    { 0x08A59458, "BF4101FF088010C0" },   -- the menu's sprite block
   },
 }
 local PROBE_TRUSTED = { }
@@ -351,30 +445,4 @@ function probe()
     end
   end
   return true
-end
-
--- ---- OPEN on the waiting screen ----------------------------------------------------------------------------------
--- The waiting screen's OPEN button sets ui.openEarly: the pages then open at once with no game values, so the
--- companion is never stuck waiting (title screen, no save yet). Nothing more is read from the game; as soon as
--- update() has the game's data the normal pages take over by themselves.
-do
-  local realUpdate = update
-  function update(ui)
-    local out = realUpdate(ui)
-    if type(out) == "table" and out.waiting and ui and ui.openEarly == "1" then
-      out.waiting, out.ready, out.notReady = false, true, true
-    end
-    return out
-  end
-end
-
-
--- ---- tab bar state (2026-11-30): light the open page's tab; the gear lights on Settings -------------------------------
-do
-  local realUpdate = update
-  function update(ui)
-    local out = realUpdate(ui)
-    if type(out) == "table" then out["nav_" .. ((ui and ui.page) or "pass")] = true end
-    return out
-  end
 end
