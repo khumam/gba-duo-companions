@@ -91,7 +91,7 @@ The only game write: SET A / SET B writes save + 0xB4 / 0xB5, swapping when the 
 
 - Map: tap a region = cursor + name; tap it again (or ZOOM) = its close-up, UP / DOWN scroll it.
   Covered regions show `?????????` and do not open (the button reads LOCKED). LINK picks Link's region, DUNGEON
-  (only inside one) goes back to the floors. In a dungeon the page opens on the floor list: tap a floor, or UP / DOWN.
+  (only inside one) goes back to the dungeon. In a dungeon the page opens on the dungeon map: tap a floor, or UP / DOWN.
 - Gear: tap anything = name + one line; unowned shows `?????????` / "Not found yet."
 - Items: tap a slot, then SET B / SET A. RUPEES jumps to Gear.
 - L / R plates and the picture tabs change pages; the cog holds WIDE VIEW, COLOR, GAME CHANGES.
@@ -125,7 +125,21 @@ in English. `wr:02033A90=01 st w120 R w90 R w90` opens the world map even when t
 `skill/tools/packkit/gfxmock.py` was fixed along the way: in `gfx.sprite` an earlier part covers a later one, as
 in the app (the shield lost its emblem in previews).
 
+## Dungeon map (0.1.1)
+
+The game's own dungeon screen: floor column, map / big key / compass, and the floor's 128 x 128 map at (80, 16).
+`dmap.lua` builds it from the room pictures in the ROM; room list, floors and chests are in `dungeon_data.lua`
+(from the full pack's automap by [Sauce4117](https://github.com/Sauce4117), pull request 17). Room colours: BG bank 12 at 0x085B3D70 (Europe).
+Marks (Link, chest, boss skull): 0x0892B1D0. Both found again in the USA ROM by `art/gen_addr.py`.
+The small-key count under the R button is the pack's addition. Paused, the game reads area 0, so the pack lights the
+last dungeon room it saw; opened for the first time while paused, that room keeps the visited colour.
+
+Checked against the game's screen (Dark Hyrule Castle 1F, late save): everything visited, and visit flags cleared
+with map only, compass only and both. Flags and items were set by hand. All 23
+floors in the app's `script.c` with both ROMs (same pictures, worst tick 340k of 1M). Not tested on a device,
+and not while walking through a dungeon.
+
 ## Not in this version
 
-Dungeon room drawing (floor list only), map-hint / kinstone markers, flag variants of regions 9 / 11 / 14,
+Map-hint / kinstone markers, flag variants of regions 9 / 11 / 14,
 kinstones, Ezlo hints, SAVE / SLEEP. Not added to `companions.json` or the README yet (release step).

@@ -1,4 +1,5 @@
 -- Static dungeon layout & room metadata extracted from zeldaret/tmc (refs/tmc).
+-- Part of the dungeon automap by Sauce4117 (https://github.com/Sauce4117).
 -- Used by Option B (all-region BZME/BZMP/BZMJ) while reading gMapData pixels
 -- directly from the loaded ROM at runtime.
 

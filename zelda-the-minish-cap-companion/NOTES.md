@@ -21,6 +21,10 @@ tab glyphs from `art/clean_glyphs.py` (`assets/ui/cg-*.png`, drawn at the exact 
 - Previews: `assets/_preview/` holds icons rendered from the USA ROM for the preview kit only; keep it OUT of the release zip
   (with `art/`, `screenshoots/`, `NOTES.md`, `preview-data.json`). Not checked on a device yet.
 
+## Dungeon automap
+
+The live multi-floor dungeon map (`dungeon_map.lua`, `dungeon_data.lua`) is by [Sauce4117](https://github.com/Sauce4117), pull request 17.
+
 # The Legend of Zelda: The Minish Cap companion — build notes
 
 Sources: the [zeldaret/tmc](https://github.com/zeldaret/tmc) decompilation

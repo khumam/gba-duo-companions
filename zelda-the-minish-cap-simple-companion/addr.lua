@@ -35,6 +35,8 @@ M.releases = {
     scrollGfx = 0x08911870,
     floorGfx = 0x0892F6B0,
     mapObj = 0x08936CB0,
+    mapPal = 0x085B3D70,
+    mapMarks = 0x0892B1D0,
     regions = {
       [0] = { tiles = 0x08944FB0, frame = 0x08937FB0, content = 0x0893A7B0, palette = 0x085B3930 },
       [1] = { tiles = 0x08944FB0, frame = 0x089384B0, content = 0x0893AFB0, palette = 0x085B3930 },
@@ -88,6 +90,8 @@ M.releases = {
     scrollGfx = 0x08914AA0,
     floorGfx = 0x089328E0,
     mapObj = 0x08939EE0,
+    mapPal = 0x085B4860,
+    mapMarks = 0x0892E400,
     regions = {
       [0] = { tiles = 0x089481E0, frame = 0x0893B1E0, content = 0x0893D9E0, palette = 0x085B4420 },
       [1] = { tiles = 0x089481E0, frame = 0x0893B6E0, content = 0x0893E1E0, palette = 0x085B4420 },

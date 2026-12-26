@@ -24,6 +24,8 @@ A={ # name: (EU address, bytes to match)
  'uiSheet':(0x088FF150,1536),'glyphA':(0x085C3970,128),'glyphB':(0x085C39F0,128),
  'elemWind':(0x081FD020,128),'elemFire':(0x081FD2A0,128),'elemWater':(0x081FD520,128),'elemEarth':(0x081FD7A0,128),
  'heartGfx':(0x08910E70,2048),'scrollGfx':(0x08911870,256),'floorGfx':(0x0892F6B0,1280),'mapObj':(0x08936CB0,4864),
+ # dungeon map: room colours (BG bank 12) and the marks drawn on it (Link, chest, boss skull)
+ 'mapPal':(0x085B3D70,32),'mapMarks':(0x0892B1D0,0x560),
 }
 regions=[]
 for r in range(17):

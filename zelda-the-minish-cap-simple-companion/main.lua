@@ -5,6 +5,7 @@
 -- full Minish Cap pack. Everything saved lives in gSave, at the same address in US and EU.
 
 local screen = pack.require("screen")
+local dmap = pack.require("dmap")
 
 local SAVE = 0x02002A40
 local SAVE_INVALID, SAVE_INITIALIZED = SAVE + 0x000, SAVE + 0x001
@@ -157,7 +158,14 @@ local function dungeonView(ui, idx)
   local hasMap, hasCompass, hasBigKey = bits & 1 ~= 0, bits & 2 ~= 0, bits & 4 ~= 0
   local cleared = flag(idx + 1)
 
-  local function floorName(n) return n >= 3 and (n - 2) .. "F" or "B" .. (3 - n) end
+  local map = dmap.read(idx, sel, row, hasMap, hasCompass)
+  if map then
+    local icon = screen.mapChest()
+    for _, c in ipairs(map.chests) do c.left, c.top, c.icon = px(c.x), px(c.y), icon end
+    if map.showLink then
+      map.linkLeft, map.linkTop, map.linkIcon = px(map.linkX), px(map.linkY), screen.mapLink()
+    end
+  end
   local out = {
     frame = screen.frame("dung"),
     name = DUNGEONS[idx],
@@ -166,12 +174,8 @@ local function dungeonView(ui, idx)
     link = screen.linkHead(),
     upRow = math.max(sel - 1, 0),
     downRow = math.min(sel + 1, count - 1),
-    floor = floorName(top - sel),
-    here = sel == row,
-    away = sel ~= row,
-    hereName = "Link is on " .. floorName(top - row),
-    boss = hasCompass and not cleared and (top - sel) == boss,
-    noCompass = not hasCompass,
+    map = map,
+    bossIcon = screen.mapBoss(),
     keys = "x " .. u8(DUNGEON_KEYS + idx),
     keyIcon = screen.dungeonItem("smallKey"),
     mapIcon = screen.dungeonItem("map"), hasMap = hasMap,
@@ -179,7 +183,9 @@ local function dungeonView(ui, idx)
     compassIcon = screen.dungeonItem("compass"), hasCompass = hasCompass,
   }
   for i = 0, 4 do
-    out["f" .. i] = i < count and { show = true, src = screen.floor(top - i), sel = i == sel } or { show = false }
+    out["f" .. i] = i < count and { show = true, src = screen.floor(top - i), sel = i == sel,
+      -- the compass shows the boss's floor until the boss is beaten, as in the game
+      boss = hasCompass and not cleared and (top - i) == boss } or { show = false }
   end
   return out
 end

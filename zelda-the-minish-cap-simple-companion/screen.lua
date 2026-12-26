@@ -236,6 +236,31 @@ function M.floor(n)
   end)
 end
 
+-- The marks of the dungeon map: Link's small head (two layers), a chest, the boss's skull.
+function M.mapLink()
+  return draw("map link", gfx.sprite, function(r)
+    -- two objects on one spot, as in the game: the upper one uses the palette 14 banks on
+    return { tiles = r.mapMarks, palette = r.objPal, width = 8, height = 8, parts = {
+      { x = 0, y = 0, w = 8, h = 8, tile = 0, bank = 14 },
+      { x = 0, y = 0, w = 8, h = 8, tile = 4, bank = 0 },
+    } }
+  end)
+end
+
+function M.mapChest()
+  return draw("map chest", gfx.sprite, function(r) return one(r.mapMarks + 0x60, r.objPal, 8, 8) end)
+end
+
+function M.mapBoss()
+  return draw("map boss", gfx.sprite, function(r) return one(r.mapMarks + 0x4E0, r.objPal + 32, 16, 16) end)
+end
+
+-- The room colours: 16 BGR555 colours, for the picture dmap.lua builds.
+function M.mapPalette()
+  local r = R()
+  return r and mem.read(r.mapPal, 32) or nil
+end
+
 -- The dungeon map page's map (0x50), compass (0x51) and big key (0x52), and the small key (0x53).
 local DUNGEON_ITEMS = { map = { 0x50, 4 }, compass = { 0x51, 0 }, bigKey = { 0x52, 4 }, smallKey = { 0x53, 4 } }
 

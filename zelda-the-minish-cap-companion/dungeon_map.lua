@@ -1,4 +1,5 @@
 -- Live multi-floor Dungeon Automap (Option B: All-Region BZME/BZMP/BZMJ).
+-- By Sauce4117 (https://github.com/Sauce4117).
 -- Uses static dungeon layout/chest metadata from dungeon_data.lua (extracted from
 -- zeldaret/tmc) and reads gMapData 2bpp room pixel graphics directly from the
 -- loaded ROM at runtime using region-accurate addresses from map.json.

@@ -126,6 +126,9 @@ def dungeon():
         rows.append(button("hit", [image("abs floor", "$map.dungeon.f%d.src" % i, visibleIf="$map.dungeon.f%d.show" % i)],
                            setv(floor=i), at=(20, i * 12, 60, 12), visibleIf="$map.dungeon.f%d.show" % i))
     for i in range(5):
+        rows.append(box("pass", [image("full", "$map.dungeon.bossIcon")], at=(62, i * 12, 16, 16),
+                        visibleIf="$map.dungeon.f%d.boss" % i))
+    for i in range(5):
         rows.append(box("pass", [cursor("cur", "$map.dungeon.f%d.sel" % i)], at=(39, i * 12 - 1, 26, 18)))
     kids.append(box("abs floors", rows, bindStyle={"top": "{map.dungeon.top}"}))
     kids.append(box("pass linkhead dlink", [image("head", "$map.dungeon.link")],
@@ -133,13 +136,15 @@ def dungeon():
     for key, x, have in (("mapIcon", 16, "hasMap"), ("keyBigIcon", 38, "hasBigKey"), ("compassIcon", 60, "hasCompass")):
         kids.append(box("ditem", [image("full", "$map.dungeon." + key)], at=(x, 115, 16, 16),
                         classIf={"have": "$map.dungeon." + have}))
-    kids.append(box("dinfo", [
-        text("dfloor", "{map.dungeon.floor}"),
-        text("dnote here", "LINK IS HERE", visibleIf="$map.dungeon.here"),
-        text("dnote", "{map.dungeon.hereName}", visibleIf="$map.dungeon.away"),
-        text("dnote boss", "BOSS FLOOR", visibleIf="$map.dungeon.boss"),
-        box("dkeys", [image("dkey", "$map.dungeon.keyIcon"), text("dkeys-t", "{map.dungeon.keys}")]),
-    ], at=(86, 18, 122, 112)))
+    kids.append(box("pass", [image("dmap-pic", "$map.dungeon.map.image")], at=(80, 16, 128, 128)))
+    kids.append(node("list", "abs pass", (0, 0, 240, 160), items="$map.dungeon.map.chests",
+                     template=box("pass dmark", [image("dmark-pic", "$icon")],
+                                  bindStyle={"left": "{left}", "top": "{top}"})))
+    kids.append(box("pass dmark", [image("dmark-pic", "$map.dungeon.map.linkIcon")],
+                    visibleIf="$map.dungeon.map.showLink",
+                    bindStyle={"left": "{map.dungeon.map.linkLeft}", "top": "{map.dungeon.map.linkTop}"}))
+    kids.append(box("dkeys pass", [image("dkey", "$map.dungeon.keyIcon"), text("dkeys-t", "{map.dungeon.keys}")],
+                    at=(210, 94, 16, 30)))
     kids.append(namebar("{map.dungeon.name}", "bar-t bold"))
     return box("abs fill", kids, visibleIf="$map.isDungeon")
 
